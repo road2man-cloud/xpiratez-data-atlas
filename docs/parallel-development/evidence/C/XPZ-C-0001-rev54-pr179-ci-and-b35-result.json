@@ -1,0 +1,50 @@
+{
+  "schema": "XPZ_C_REV54_PR179_PROGRESS_V1",
+  "previousCandidate": "077510b0d90935656172ef85603b1b073608c59d",
+  "mainBefore": "4b4e668da24c60fdc54f6c3c8888642372994d4c",
+  "mainIntegrated": "9a1684796f367ad09096aa45c519fcbadeb8bda5",
+  "mainFiles": [
+    {
+      "path": "public/data/soldier-career-normalized-v1-direct.js",
+      "old": "642e8c62249df25afe9d561a80f9ae0ff1a8a0a3",
+      "new": "42094876524dcdd67fd5511221e51c1a83f1166c"
+    },
+    {
+      "path": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+      "old": "6337513c2456cbaaa8dc4a95f227a0779cf5b6b8",
+      "new": "7a78b9a5eb67786dc722896cba568bc446658f95"
+    }
+  ],
+  "ci": {
+    "data": 48747089871,
+    "performance": 48747089870,
+    "captain": {
+      "run": 48747089898,
+      "conclusion": "failure",
+      "cause": "ERR_MODULE_NOT_FOUND js-yaml in check:items:v2; previous mirror error resolved; 4513 numerical replays passed"
+    }
+  },
+  "replay": {
+    "run": 48747617275,
+    "commit": "56024cd02c45465ed28fe40a737e600877a215a7",
+    "artifact": 16501698519,
+    "artifactSha256": "e1cdea134605a252679cb354c2b3324293e83b88b9f7cbd4463b317f7456fc2f",
+    "inputJsonSha256": "93318a5d1131850a427549bf055f90b0af546885631cb92eceb99fbec40b9ca3",
+    "actions": 2146,
+    "research": 1429,
+    "month": 34,
+    "difficulty": 1,
+    "claims": 24,
+    "worldDigest": "6138813277b573fc42bd25058bdff5dd6fe3f13706bb7f8e45dadb2cf921bc44",
+    "priorWorldDigest": "6138813277b573fc42bd25058bdff5dd6fe3f13706bb7f8e45dadb2cf921bc44",
+    "preparedAcquisitionVersion": "60c1ef5542b6c4e0a7d1115587af9b974bd83216320593c5b5a174925f21299a",
+    "projectedAcquisitionVersion": "b00bb4fafa8264694ac7b6e3b0b9709d136b6656b263bfe69f39d91dfbac513c",
+    "stateKey": "316865652109f0e2bda0898136beee712a426da6d6ca1d3c6604d46d02f8590d",
+    "ok": true,
+    "actualGameCertified": false,
+    "scope": "prior candidate with three inherited conditional duel rows; not the new main input identity"
+  },
+  "fix": ".github/workflows/verify-captain-g-rewards.yml: install exact js-yaml and playwright-core versions before any checks; retain all checks",
+  "next": "Observe new PR179 checks once; A admission of current inputs and coordinated remaining B/D work; official publication only after approval. No rerun of prior B35 input. New source identity must not reuse previous effective digest.",
+  "production": false
+}
