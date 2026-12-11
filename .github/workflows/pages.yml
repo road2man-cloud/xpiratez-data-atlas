@@ -42,12 +42,19 @@ jobs:
           node-version: "22"
 
       - name: Install atlas verification dependencies
-        run: npm install --no-save --package-lock=false playwright-core@1.64.0
+        run: npm install --no-save --package-lock=false js-yaml@4.1.0 playwright-core@1.64.0
 
       - name: Prepare deployment-only soldier source catalog gzip
         run: |
           node tools/build-public-gzip.mjs --only=soldier-source-catalog
           node tools/build-public-gzip.mjs --only=soldier-source-catalog --check
+
+      - name: Prepare canonical career archive for verification
+        run: |
+          set -euo pipefail
+          git fetch origin gh-pages
+          node --test tools/test-parallel-XPZ-A-0003-browser.mjs tools/test-parallel-XPZ-A-0003-pages.mjs
+          node tools/normalized-career-pages-transport.mjs prepare HEAD origin/gh-pages "$RUNNER_TEMP/career-pages-receipt.json"
 
       - name: Verify atlas data and frontend
         run: |
@@ -94,7 +101,9 @@ jobs:
 
       - name: Publish public tree to gh-pages
         run: |
+          set -euo pipefail
           git fetch origin gh-pages
+          PARENT=$(git rev-parse origin/gh-pages)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
@@ -111,12 +120,8 @@ jobs:
           test "$(git hash-object public/data/soldier-source-catalog.json)" = "$(git rev-parse HEAD:public/data/soldier-source-catalog.json)"
           CATALOG_GZIP_BLOB=$(git hash-object -w public/data/soldier-source-catalog.json.gz)
           git update-index --add --cacheinfo 100644 "$CATALOG_GZIP_BLOB" data/soldier-source-catalog.json.gz
-          # The independent producer commits the canonical pack to main.
-          # Preserve an already deployed checkpoint only until the first main pack exists.
-          if ! git cat-file -e HEAD:public/data/soldier-career-normalized-v1.json.gz 2>/dev/null && git cat-file -e origin/gh-pages:data/soldier-career-normalized-v1.json.gz 2>/dev/null; then
-            BLOB=$(git rev-parse origin/gh-pages:data/soldier-career-normalized-v1.json.gz)
-            git update-index --add --cacheinfo 100644 "$BLOB" data/soldier-career-normalized-v1.json.gz
-          fi
+          # Include exactly the archive generation and selector used by browser smoke.
+          node tools/normalized-career-pages-transport.mjs stage "$RUNNER_TEMP/career-pages-receipt.json" "$PARENT"
           for name in items-index.json research-index.json entities.json schema.json manifest.json; do
             BLOB=$(git rev-parse "HEAD:public/items/data/$name")
             git update-index --add --cacheinfo 100644 "$BLOB" "data/$name"
@@ -136,7 +141,6 @@ jobs:
           test "$(git rev-parse "$TREE:data/resource-chunks/items")" = "$(git rev-parse HEAD:public/items/data/resource-chunks/items)"
           test "$(git rev-parse "$TREE:data/resource-chunks/armors")" = "$(git rev-parse HEAD:public/data/resource-chunks/armors)"
 
-          PARENT=$(git rev-parse origin/gh-pages)
           # A newer scoped deployment may have completed while this job was validating.
           LIVE_SOURCE=$(git log -1 --format=%B "$PARENT" | sed -nE "s/^(Publish public atlas from |Atlas-Soldier-Source: )([0-9a-f]{40})$/\\2/p" | head -n 1)
           if [ -n "$LIVE_SOURCE" ] && [ "$LIVE_SOURCE" != "$ATLAS_PAGES_SOURCE" ] && git merge-base --is-ancestor "$ATLAS_PAGES_SOURCE" "$LIVE_SOURCE"; then
