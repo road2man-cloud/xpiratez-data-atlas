@@ -6,6 +6,7 @@ on:
       - .github/workflows/produce-soldier-chronology.yml
       - tools/build-soldier-chronology-publication.mjs
       - tools/build-canonical-research-prefix-index.mjs
+      - tools/canonical-seed-attempt-identity.mjs
       - tools/normalized-career-archive-io.mjs
       - tools/oxce-native/**
       - public/branch-soldier-atlas-career-core.js
@@ -1303,7 +1304,7 @@ jobs:
             selected="$out"
             # A concurrent source change is not permission to overwrite its
             # pack. Re-run recovery using that exact tree's current rules.
-            if ! git diff --quiet "$ATLAS_PRODUCTION_SOURCE" "$parent" -- public tools/build-canonical-research-prefix-index.mjs tools/normalized-career-archive-io.mjs tools/oxce-native; then
+            if ! git diff --quiet "$ATLAS_PRODUCTION_SOURCE" "$parent" -- public tools/build-canonical-research-prefix-index.mjs tools/canonical-seed-attempt-identity.mjs tools/normalized-career-archive-io.mjs tools/oxce-native; then
               if ! git show "$parent:tools/build-canonical-research-prefix-index.mjs" | grep -F 'ATLAS_RESEARCH_RECOVERY_ONLY' >/dev/null; then
                 echo "Latest producer lacks recovery mode; retaining artifact."
                 exit 0

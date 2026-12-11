@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync,renameSync,readdirSync,existsSync} from 'node
 import {gunzipSync} from 'node:zlib';
 import {iterateCareerArchiveFile} from './normalized-career-archive-io.mjs';
 import {createHash} from 'node:crypto';
+import {canonicalSeedAttemptIdentity,migrateSeedAttemptState} from './canonical-seed-attempt-identity.mjs';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {appendNativeResearch} from './oxce-native/bridge.mjs';
@@ -618,7 +619,11 @@ export function expandCanonicalResearchSeeds(pack,data,index,{
  finite=indexedFiniteSupply,newSession=newForwardSession,maxTargets=6,maxMs=45000,maxActions=512,
  maxPackChars=CANONICAL_RESEARCH_PACK_CHAR_BUDGET,now=Date.now,nativeBinary=null
 }={}){
- const rows={...pack.rows},attempts={...pack.seedExpansion?.attempts},started=now();
+ const started=now();
+ const identity=canonicalSeedAttemptIdentity(pack,data,'research',{maxTargets,maxMs,maxActions,maxPackChars,nativeEnabled:!!nativeBinary});
+ const migration=migrateSeedAttemptState(pack.seedExpansion,'research',identity);
+ pack={...pack,seedExpansion:migration.expansion};
+ const rows={...pack.rows},attempts={...migration.attempts};
  // Native search has its own retry history. An exhausted historical JS
  // search does not exhaust a new engine or a new replayed campaign prefix.
  // This is scheduling metadata only, never completion evidence.
@@ -1102,8 +1107,11 @@ export function upgradeCanonicalResearchSupply(pack,data,index,{
  newSession=newForwardSession,finite=indexedFiniteSupply,purchase=specimenPurchase,
  maxTargets=4,maxMs=25000,maxActions=512,maxPackChars=CANONICAL_RESEARCH_PACK_CHAR_BUDGET,now=Date.now
 }={}){
- const rows={...pack.rows},attempts={...pack.seedExpansion?.supplyAttempts};
  const start=now(),expired=()=>now()-start>=maxMs;
+ const identity=canonicalSeedAttemptIdentity(pack,data,'supply',{maxTargets,maxMs,maxActions,maxPackChars});
+ const migration=migrateSeedAttemptState(pack.seedExpansion,'supply',identity);
+ pack={...pack,seedExpansion:migration.expansion};
+ const rows={...pack.rows},attempts={...migration.attempts};
  const stats={eligible:0,tried:0,replaced:0,savedExternalUnits:0,prefixRejected:0};
  const valid=new Set((index.sources||[]).filter(x=>x.targetActive).map(x=>x.source));
  const coverage=new Set([...valid,...Object.keys(index.rows||{})]).size;

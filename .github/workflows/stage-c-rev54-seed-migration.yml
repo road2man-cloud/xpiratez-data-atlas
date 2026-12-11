@@ -1,0 +1,48 @@
+name: C rev54 actual seed migration candidate
+on:
+  push:
+    branches: [worker/c-0001-rev54-seed-cache-migration]
+    paths:
+      - 'tools/stage-XPZ-C-rev54-seed-migration.mjs'
+      - '.github/workflows/stage-c-rev54-seed-migration.yml'
+permissions:
+  contents: write
+concurrency:
+  group: c-rev54-actual-seed-migration
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false js-yaml@4.1.0
+      - name: Materialize actual migrated pack with production settings
+        run: |
+          set -euo pipefail
+          node --max-old-space-size=4096 tools/stage-XPZ-C-rev54-seed-migration.mjs "$RUNNER_TEMP/precomputed-research-seeds-v10.js" "$RUNNER_TEMP/seed-migration.json"
+      - name: Preserve reviewable migration result
+        uses: actions/upload-artifact@v4
+        with:
+          name: c-rev54-actual-seed-migration
+          path: |
+            ${{ runner.temp }}/precomputed-research-seeds-v10.js
+            ${{ runner.temp }}/seed-migration.json
+      - name: Store isolated candidate commit, never publish
+        env:
+          TARGET_BRANCH: worker/c-0001-rev54-migrated-seed-pack
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/worker/c-0001-rev54-seed-cache-migration"
+          test -z "$(git ls-remote origin "refs/heads/$TARGET_BRANCH")"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cp "$RUNNER_TEMP/precomputed-research-seeds-v10.js" public/soldiers/modern/precomputed-research-seeds-v10.js
+          cp "$RUNNER_TEMP/seed-migration.json" docs/parallel-development/evidence/C/XPZ-C-0001-rev54-actual-seed-migration-result.json
+          git add -- public/soldiers/modern/precomputed-research-seeds-v10.js docs/parallel-development/evidence/C/XPZ-C-0001-rev54-actual-seed-migration-result.json
+          git commit -m "stage(C): actual migrated research seed pack for A review"
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
+          git rev-parse HEAD
