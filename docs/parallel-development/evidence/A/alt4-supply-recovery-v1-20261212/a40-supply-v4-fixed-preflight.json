@@ -1,0 +1,121 @@
+{
+  "schema": "XPZ_A40_V4_PREFLIGHT",
+  "inputSha": "fa85729140f440c94fe96950110fc9347e4a9b05eb24d24a89340421afbf2ed4",
+  "generatedSha": "9bab203526514b63edc88c560d2a939bee34b46cefc6fdb7fa11bcd3bf48b6a0",
+  "restoreCalls": [
+    {
+      "line": 126,
+      "source": "const s=fast.restoreForwardSession(residence,a.route),rules=residence.researchRules,index=fast.makeForwardIndex(residence);"
+    },
+    {
+      "line": 878,
+      "source": "q=engine.restoreForwardSession(pSpawn,collapseBranch.route);assert.equal(digest(q.current()),collapseBranch.finalDigest);assert.equal(q.actionCount(),3819);assert.equal(q.current().researched.size,2805);base=q.current();protectedAll=[...base.researched].filter(id=>active(base,id));"
+    },
+    {
+      "line": 922,
+      "source": "const verify=engine.restoreForwardSession(pSpawn,{...a.route,steps:route});assert.equal(digest(verify.current()),digest(final));report.independentReplay=true;writeFileSync(new URL('forward-main-six-goals-a40-supply-v3-result.json',\"file:///D:/workspace/xpz-a-forward-fast-20261208/test-forward-main-ang010-receipt.mjs\"),JSON.stringify(report,null,2)+'\\n',{flag:'wx'});console.log('RESULT '+JSON.stringify({summary,probes,after:status(),independentRep"
+    }
+  ],
+  "earlyReferences": [
+    {
+      "line": 533,
+      "source": "function plan(id){if(active(q.current(),id)||q.current().disabled.has(id))return;const mark=q.actionCount(),h=digest(q.current());const r=planner.produceLogicalResearchRoute(id,pSpawn,{newSession:()=>q,trustedForwardSession:true,requireAcquiredSpecimens:true,maxExternalUnits:0,preferMapLootEvidence:true,maxAttempts:240,maxVisits:1200,maxDepth:22,maxMethods:16,maxDependencyOrders:2,maxChoiceRetries:1,deadlineMs:Date.now()+7000,retainChoicePoints:true,preferOpen:protectedIds,preserveStockResearch:"
+    },
+    {
+      "line": 535,
+      "source": "const status=()=>[...new Set([...ids,\"STR_SHADOW_COMMUNICATOR\",\"STR_TEC_006\",\"STR_TEC_007\",\"STR_DARK_STAR\",\"STR_SCHOOLING_2_B\",\"STR_SOULSENSE\",\"STR_SMUGGLER_NEGOTIATOR\",\"STR_TANNHAUSER_GATES\",\"STR_GRAVITY_PHYSICS\"])].map(id=>({id,active:active(q.current(),id),disabled:q.current().disabled.has(id),stock:q.current().items[id]||0,missing:(rules[id]?.dependencies??[]).filter(k=>!active(q.current(),k))}));"
+    },
+    {
+      "line": 538,
+      "source": "function apply(step,tag){const n=q.actionCount(),h=digest(q.current()),r=q.append(step);let ok=r.ok;if(ok&&q.current().pendingFree){const t=q.current().pendingFree;ok=false;for(const id of t.choices){const nn=q.actionCount(),f=q.append({type:'freeResearch',source:t.source,research:id,assumeOutcome:t.choices.length>1});if(f.ok&&safe(q.current())){ok=true;break;}while(q.actionCount()>nn)q.undo();}}if(ok&&!safe(q.current()))ok=false;if(!ok){while(q.actionCount()>n)q.undo();assert.equal(digest(q.cur"
+    },
+    {
+      "line": 539,
+      "source": "function claim(id,src){if(active(q.current(),id)||q.current().items[id]>0)return;const p=src.missionPaths[0];if(!p.researchPositive.every(x=>active(q.current(),x))||p.researchNegative.some(x=>active(q.current(),x)))return;const m=Math.max(51,q.current().month);if(m>q.current().month&&!apply({type:'advanceMonth',month:m},'month:'+m))return;const e={item:id,terrain:src.terrain,block:src.block,deployment:p.deployment,mission:p.mission,script:p.script,month:m};apply({type:'externalInputs',items:{[id"
+    },
+    {
+      "line": 544,
+      "source": "const stock=id=>q.current().items[id]||0;"
+    },
+    {
+      "line": 545,
+      "source": "const audit=()=>auditIds.map(id=>({id,active:active(q.current(),id),disabled:q.current().disabled.has(id),stock:stock(id),rule:pSpawn.researchRules[id]}));"
+    },
+    {
+      "line": 552,
+      "source": "const eligible=r=>(r.requires??[]).every(id=>active(q.current(),id))&&(r.requiresBaseFunc??[]).every(id=>q.current().baseFunctions.has(id))&&q.current().funds>=(r.cost??0);"
+    },
+    {
+      "line": 554,
+      "source": "function redeem(id,cost){if(active(q.current(),id))return;if(!active(q.current(),id+'_PREQ'))plan(id+'_PREQ');if(!active(q.current(),id+'_PREQ'))return;needCredit(cost);if(!stock(id)&&stock(creditId)>=cost)apply({type:'manufacture',item:id,recipe:id,count:1},'redeem:'+id);if(stock(id))apply({type:'research',id},'research:'+id);}"
+    },
+    {
+      "line": 774,
+      "source": "const latestWorld=q.current(),initial=latestWorld,protectedIds=[...latestWorld.researched].filter(id=>active(latestWorld,id)),probes=[],before=status();"
+    },
+    {
+      "line": 779,
+      "source": "const missing=id=>(pSpawn.researchRules[id]?.dependencies??[]).filter(k=>!active(q.current(),k));"
+    },
+    {
+      "line": 780,
+      "source": "const state=()=>targets.map(id=>({id,active:active(q.current(),id),disabled:q.current().disabled.has(id),stock:stock(id),missing:missing(id)}));"
+    },
+    {
+      "line": 784,
+      "source": "function getTile(){return mod.mapSpecimenRoutes(pSpawn,comm,1,q.current().month).filter(x=>x.evidence.placement==='specialTileRecovery').find(x=>x.researchPositive.every(id=>active(q.current(),id))&&!x.researchNegative.some(id=>active(q.current(),id))&&x.itemNegative.every(id=>!stock(id)&&!q.current().otherItems?.[id]));}"
+    },
+    {
+      "line": 788,
+      "source": " if(active(q.current(),id)||stock(id))return;"
+    },
+    {
+      "line": 789,
+      "source": " const candidates=mod.mapSpecimenRoutes(pSpawn,id,1,q.current().month).filter(x=>x.evidence.placement===placement||(placement==='fixedOnBlock'&&!x.evidence.placement));"
+    },
+    {
+      "line": 790,
+      "source": " const c=candidates.find(x=>x.researchPositive.every(k=>active(q.current(),k))&&!x.researchNegative.some(k=>active(q.current(),k))&&x.itemNegative.every(k=>!stock(k)&&!q.current().otherItems?.[k]));"
+    },
+    {
+      "line": 793,
+      "source": " if(c.evidence.month>q.current().month&&!apply({type:'advanceMonth',month:c.evidence.month},'receipt-month:'+id))return;"
+    },
+    {
+      "line": 794,
+      "source": " assert(mod.checkMapSpecimenAssumption(q.current(),r,pSpawn).ok);"
+    },
+    {
+      "line": 795,
+      "source": " if(apply(r,'receipt:'+id)){assert.equal(stock(id),1);const n=q.actionCount();assert(!q.append(r).ok);assert.equal(q.actionCount(),n);}"
+    },
+    {
+      "line": 797,
+      "source": "function study(id){if(!active(q.current(),id)&&stock(id))apply({type:'research',id},'study:'+id);}"
+    },
+    {
+      "line": 799,
+      "source": "console.log('CHAIN BEFORE '+JSON.stringify(frontier.map(id=>({id,active:active(q.current(),id),stock:stock(id),missing:missing(id)}))));"
+    },
+    {
+      "line": 803,
+      "source": "assert(active(q.current(),pd)&&active(q.current(),battery)&&active(q.current(),citypass));"
+    },
+    {
+      "line": 813,
+      "source": "assert(active(q.current(),'STR_TEC_006')&&active(q.current(),'STR_SMUGGLER_NEGOTIATOR')&&active(q.current(),comm));"
+    },
+    {
+      "line": 823,
+      "source": "const state=()=>[wife,g113,g114,g115,g117a,sorc,g117,'STR_DOCTOR_X_A70','STR_VAMPIRE_ESSENCE'].map(id=>({id,active:active(q.current(),id),disabled:q.current().disabled.has(id),stock:stock(id),missing:missing(id)}));"
+    },
+    {
+      "line": 842,
+      "source": "const safe=()=>!q.current().pendingFree&&protectedAll.every(id=>active(q.current(),id));"
+    }
+  ],
+  "collapseLine": 878,
+  "instrumented": 3,
+  "compiled": true,
+  "campaignExecuted": false
+}
