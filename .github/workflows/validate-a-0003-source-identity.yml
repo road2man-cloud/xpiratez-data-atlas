@@ -1,0 +1,33 @@
+name: Validate A-0003 source identity rejection (no publication)
+on:
+  push:
+    branches: [worker/a-0003-archive-transport]
+    paths:
+      - 'public/soldiers/modern/comparison-main.js'
+      - 'tools/test-parallel-XPZ-A-0003-source-identity.mjs'
+      - '.github/workflows/validate-a-0003-source-identity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax and catalog inputs
+        run: |
+          node --check public/soldiers/modern/comparison-main.js
+          node --check tools/test-parallel-XPZ-A-0003-source-identity.mjs
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog
+      - name: Install browser
+        run: |
+          npm install --no-save --package-lock=false playwright-core@1.64.0
+          if ! command -v google-chrome >/dev/null 2>&1; then
+            npx playwright-core install chromium
+          fi
+      - name: Reject incompatible origin inputs
+        run: node tools/test-parallel-XPZ-A-0003-source-identity.mjs

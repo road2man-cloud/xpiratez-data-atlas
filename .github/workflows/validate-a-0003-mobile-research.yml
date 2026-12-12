@@ -1,0 +1,32 @@
+name: Validate A-0003 research mobile catalog (no publication)
+on:
+  push:
+    branches: [worker/a-0003-archive-transport]
+    paths:
+      - '.github/workflows/validate-a-0003-mobile-research.yml'
+      - '.github/workflows/large-db-performance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    if: github.ref == 'refs/heads/worker/a-0003-archive-transport'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare and verify deployment-only catalog
+        run: |
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog --check
+      - name: Install browser dependency
+        run: |
+          npm install --no-save --package-lock=false playwright-core@1.64.0
+          if ! command -v google-chrome >/dev/null 2>&1; then
+            npx playwright-core install chromium
+          fi
+      - name: Run original failed mobile research case only
+        run: node tools/check-site-browser.mjs --local --pages=research

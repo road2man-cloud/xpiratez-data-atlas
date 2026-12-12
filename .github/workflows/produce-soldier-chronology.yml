@@ -1197,7 +1197,7 @@ jobs:
           for n in 1 2 3; do
             git fetch origin main
             parent=$(git rev-parse origin/main)
-            if ! git diff --quiet "$ATLAS_PRODUCTION_SOURCE" "$parent" -- "$file" public/research-v2/forward public/soldiers/modern public/research-methods-v173.js public/data public/branch-soldier-atlas-career-core.js ':(exclude)public/soldiers/modern/precomputed-research-seeds-v10.js' ':(exclude)public/soldiers/modern/logical-research-route.js' ':(exclude)public/data/soldier-career-normalized-v1.json.gz'; then
+            if ! git diff --quiet "$ATLAS_PRODUCTION_SOURCE" "$parent" -- "$file" public/research-v2/forward public/soldiers/modern public/research-methods-v173.js public/data public/branch-soldier-atlas-career-core.js ':(exclude)public/soldiers/modern/precomputed-research-seeds-v10.js' ':(exclude)public/soldiers/modern/logical-research-route.js' ':(exclude)public/data/soldier-career-normalized-v1.json.gz' ':(exclude)public/data/soldier-career-normalized-v1.parts/**'; then
               echo "ALT4 input changed; preserving candidate artifact."
               exit 0
             fi
@@ -1352,11 +1352,11 @@ jobs:
           file=data/soldier-career-normalized-v1.json.gz
           prior="$RUNNER_TEMP/soldier-career-prior.gz"
           git fetch origin gh-pages
-          echo "LIVE_PACK_AT_START=$(git rev-parse "origin/gh-pages:$file" 2>/dev/null || true)" >> "$GITHUB_ENV"
-          if [ -s "public/$file" ]; then
-            cp "public/$file" "$prior"
-          elif git cat-file -e "origin/gh-pages:$file" 2>/dev/null; then
-            git show "origin/gh-pages:$file" > "$prior"
+          transport=tools/normalized-career-git-transport.mjs
+          if [ "$(node "$transport" identity HEAD "public/$file")" != missing ]; then
+            node "$transport" restore HEAD "public/$file" "$prior"
+          elif [ "$(node "$transport" identity origin/gh-pages "$file")" != missing ]; then
+            node "$transport" restore origin/gh-pages "$file" "$prior"
           fi
           recovered="$RUNNER_TEMP/soldier-chronology-recovered"
           mkdir -p "$recovered"
@@ -1450,24 +1450,25 @@ jobs:
           rm -f "$index"
           trap 'rm -f "$index"' EXIT
           export GIT_INDEX_FILE="$index"
-          blob=$(git hash-object -w "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz")
+          transport=tools/normalized-career-git-transport.mjs
+          out="$RUNNER_TEMP/soldier-career-normalized-v1.json.gz"
           for n in 1 2 3; do
             git fetch origin main
             parent=$(git rev-parse origin/main)
             # An engine edit does not discard completed action candidates. Keep
             # the actual fingerprint. Never merge across changed source data.
-            if ! git diff --quiet "$ATLAS_PRODUCTION_SOURCE" "$parent" -- public/data ':(exclude)public/data/soldier-career-normalized-v1.json.gz'; then
+            if ! git diff --quiet "$ATLAS_PRODUCTION_SOURCE" "$parent" -- public/data ':(exclude)public/data/soldier-career-normalized-v1.json.gz' ':(exclude)public/data/soldier-career-normalized-v1.parts/**'; then
               echo "Source inputs changed; produced pack retained as artifact."
               exit 0
             fi
             # A concurrent pack-only publication is not a source change.
             # Reuse the existing canonical producer with zero replay budget to
             # combine same-engine accepted rows and carryover candidates.
-            if ! git diff --quiet "$ATLAS_PRODUCTION_SOURCE" "$parent" -- "$file"; then
+            if [ "$(node "$transport" identity "$ATLAS_PRODUCTION_SOURCE" "$file")" != "$(node "$transport" identity "$parent" "$file")" ]; then
               current="$RUNNER_TEMP/soldier-career-concurrent.gz"
               merged="$RUNNER_TEMP/soldier-career-merged.gz"
               out="$RUNNER_TEMP/soldier-career-normalized-v1.json.gz"
-              if ! git show "$parent:$file" > "$current"; then
+              if ! node "$transport" restore "$parent" "$file" "$current"; then
                 echo "Concurrent pack unavailable; retaining artifact."
                 exit 0
               fi
@@ -1500,30 +1501,36 @@ jobs:
                 exit 0
               fi
               mv "$merged" "$out"
-              blob=$(git hash-object -w "$out")
-            fi
-            if [ "$(git rev-parse "$parent:$file" 2>/dev/null || true)" = "$blob" ]; then
-              echo "ATLAS_PERSISTED_PACK=$blob" >> "$GITHUB_ENV"
-              exit 0
             fi
             git read-tree "$parent"
-            git update-index --add --cacheinfo 100644 "$blob" "$file"
+            identity=$(node "$transport" stage "$out" "$file")
             tree=$(git write-tree)
+            if [ "$identity" = "$(node "$transport" identity "$parent" "$file")" ]; then
+              echo "ATLAS_PERSISTED_PACK=$identity" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            # Do not persist split packs until both the browser and Pages consumer are integrated.
+            if [[ "$identity" == parts:* ]]; then
+              echo 'Split archive consumer integration pending; retaining artifact.'
+              exit 0
+            fi
             commit=$(printf 'Persist normalized Soldier career action sequences\n\nAtlas-Normalized-Source: %s\n' "$ATLAS_PRODUCTION_SOURCE" | git commit-tree "$tree" -p "$parent")
             if git push origin "$commit":refs/heads/main; then
-              echo "ATLAS_PERSISTED_PACK=$blob" >> "$GITHUB_ENV"
-              gh workflow run pages.yml --ref main || true
+              echo "ATLAS_PERSISTED_PACK=$identity" >> "$GITHUB_ENV"
               exit 0
             fi
           done
           exit 1
 
-      - name: Publish canonical candidate pack without changing other live assets
+      - name: Request verified Pages publication of canonical candidate pack
         if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          blob="${ATLAS_PERSISTED_PACK:-}"
-          [ -n "$blob" ] || exit 0
+          identity="${ATLAS_PERSISTED_PACK:-}"
+          [ -n "$identity" ] || exit 0
+          transport=tools/normalized-career-git-transport.mjs
           node --input-type=module - "$RUNNER_TEMP/soldier-career-normalized-v1.json.gz" <<'JS'
           import {readCareerArchiveFile} from './tools/normalized-career-archive-io.mjs';
           const counts={};const p=await readCareerArchiveFile(process.argv[2],{sections:[],counts});
@@ -1531,28 +1538,8 @@ jobs:
           JS
           git fetch origin main gh-pages
           file=data/soldier-career-normalized-v1.json.gz
-          live=$(git rev-parse origin/gh-pages)
-          [ "$(git rev-parse "origin/main:public/$file")" = "$blob" ] || exit 0
-          old=$(git rev-parse "$live:$file" 2>/dev/null || true)
-          [ "$old" != "$blob" ] || exit 0
-          [ "$old" = "${LIVE_PACK_AT_START:-}" ] || exit 0
-          for name in soldier-origin-candidates.json soldiers-modern-index.json.gz soldier-source-catalog.json branch-soldier-results.json.gz; do
-            [ "$(git rev-parse "$live:data/$name")" = "$(git rev-parse "$ATLAS_PRODUCTION_SOURCE:public/data/$name")" ] || exit 0
-          done
-          # Publish only to a live consumer that loads the pack and replays it.
-          git show "$live:soldiers/modern/comparison-main.js" | grep -F 'ATLAS_CAREER_NORMALIZED_V2' >/dev/null
-          git show "$live:branch-soldier-atlas-career.js" | grep -F 'tryNormalizedCareer(' >/dev/null
-          git show "$live:soldiers/modern/normalized-career-replay-v11.js" | grep -F 'replay(saved.actions,data' >/dev/null
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          index=$(mktemp)
-          rm -f "$index"
-          trap 'rm -f "$index"' EXIT
-          export GIT_INDEX_FILE="$index"
-          git read-tree "$live"
-          git update-index --add --cacheinfo 100644 "$blob" "$file"
-          tree=$(git write-tree)
-          [ "$(git diff-tree --no-commit-id --name-only -r "$live" "$tree")" = "$file" ] || exit 1
-          source=$(git log -1 --format=%B "$live" | sed -nE 's/^(Publish public atlas from |Atlas-Soldier-Source: )([0-9a-f]{40})$/\2/p' | head -n 1)
-          commit=$(printf 'Publish generated Soldier career candidates\n\nAtlas-Soldier-Source: %s\nAtlas-Normalized-Source: %s\n' "$source" "$ATLAS_PRODUCTION_SOURCE" | git commit-tree "$tree" -p "$live")
-          git push origin "$commit":refs/heads/gh-pages || echo 'Concurrent live publication won; canonical main pack retained.'
+          [ "$(node "$transport" identity origin/main "public/$file")" = "$identity" ] || exit 0
+          [ "$(node "$transport" identity origin/gh-pages "$file")" != "$identity" ] || exit 0
+          # The full Pages gate prepares the selector and validates the exact archive
+          # generation before publishing either representation. Never push a pack alone.
+          gh workflow run pages.yml --ref main || echo 'Pages dispatch failed; canonical main pack retained.'

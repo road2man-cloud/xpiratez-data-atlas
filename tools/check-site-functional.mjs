@@ -8,7 +8,7 @@ import {fileURLToPath} from "node:url";
 import {chromium} from "playwright-core";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../public");
-const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".json":"application/json; charset=utf-8",".css":"text/css; charset=utf-8",".gz":"application/octet-stream"};
+const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".mjs":"text/javascript; charset=utf-8",".json":"application/json; charset=utf-8",".css":"text/css; charset=utf-8",".gz":"application/octet-stream"};
 const server=http.createServer(async(req,res)=>{
   try{
     const uri=new URL(req.url,"http://localhost");
@@ -59,9 +59,18 @@ async function scenario(name,fn,opts={}){
   }
   finally{await context.close();}
 }
+const catalogURL=slug=>base+slug+"/"+(slug==="research"?"?version=legacy":"");
+// The shared Soldier registry is intentionally gzip-only (no canonical raw JSON).
+// Fail closed when that mandatory source is unavailable, rather than invent rows.
+async function verifySoldierRegistryFailure(page){
+  await page.locator('#originMaxima[data-validation="error"]').waitFor({timeout:60000});
+  assert.match(await page.locator('#catalogStatus').innerText(),/비교표 연결 실패/);
+  assert.equal(await page.locator('#originTable tbody tr[data-route-key]').count(),0);
+  assert.equal(await page.locator('#rowCount[data-route-status="loaded"]').count(),0);
+}
 const visibleRows=async(page,selector)=>{await page.locator(selector).first().waitFor({state:"attached"});return page.locator(selector).count();};
 async function catalogInteractions(page,slug){
-  await page.goto(base+slug+"/",{waitUntil:"domcontentloaded"});
+  await page.goto(catalogURL(slug),{waitUntil:"domcontentloaded"});
   assert.equal(await visibleRows(page,"#tbody tr"),100);
   assert.equal(await page.locator("#tbody tr").count(),100,"bounded list");
   const first=await page.locator("#tbody tr").first().getAttribute("data-id");
@@ -92,8 +101,22 @@ async function catalogInteractions(page,slug){
 }
 await scenario("items list/sort/pager/compare/drawer/search",p=>catalogInteractions(p,"items"));
 await scenario("research list/sort/pager/compare/drawer/search",p=>catalogInteractions(p,"research"));
+await scenario("research 2.1 default redirect and source detail",async page=>{
+  await page.goto(base+"research/");
+  await page.waitForURL(url=>url.pathname.endsWith("/research-v2/"));
+  await page.locator('#status[data-state="validated"]').waitFor({timeout:30000});
+  const rows=page.locator("#rows tr[data-id]");
+  assert.equal(await rows.count(),100);
+  const id=await rows.first().getAttribute("data-id");
+  assert(id);
+  await page.goto(base+"research/#research="+encodeURIComponent(id));
+  await page.waitForURL(url=>url.pathname.endsWith("/research-v2/")&&url.searchParams.get("id")===id);
+  await page.locator("#detail").waitFor({state:"visible",timeout:30000});
+  assert((await page.locator("#detail-meta").innerText()).startsWith(id+" · 원본:"));
+  assert(await page.locator("#detail-fields tr").count()>0);
+});
 await scenario("research detailed dossier has no duplicated legacy list",async page=>{
-  await page.goto(base+"research/#research=STR_CUNNING",{waitUntil:"domcontentloaded"});
+  await page.goto(base+"research/?version=legacy#research=STR_CUNNING",{waitUntil:"domcontentloaded"});
   await page.locator("#detail .game-dossier").waitFor();
   assert.equal(await page.locator("#detail .game-dossier").count(),1,"single game-style dossier");
   assert.equal(await page.locator("#detail details.game-more").count(),0,"old duplicate analysis accordion must be removed");
@@ -111,7 +134,7 @@ await scenario("research detailed dossier has no duplicated legacy list",async p
   assert(await page.locator("#detail .insight-panel").isVisible(),"advanced route analysis remains accessible");
 });
 await scenario("research alternative/nested/self/cycle count",async page=>{
-  await page.goto(base+"research/");await visibleRows(page,"#tbody tr");
+  await page.goto(catalogURL("research"));await visibleRows(page,"#tbody tr");
   for(const [filter,expected] of [["alternative",42],["nested",8],["self-source",3],["cycle",95]]){
     await page.locator('[data-filter="branch"]').selectOption(filter);
     assert.equal(await page.locator("#tbody tr").count(),expected,filter);
@@ -133,7 +156,7 @@ await scenario("items research cross-reference opens correct detail",async page=
 });
 for(const slug of ["items","research","armors","weapons","soldiers","trainings","crafts","manufacture"]){
   await scenario(slug+" no DecompressionStream fallback",async page=>{
-    await page.goto(base+slug+"/",{waitUntil:"domcontentloaded"});
+    await page.goto(catalogURL(slug),{waitUntil:"domcontentloaded"});
     const selector={items:"#tbody tr",research:"#tbody tr",armors:"#armorTable tbody tr",weapons:"#weaponTable tbody tr",soldiers:"#originTable tbody tr",trainings:"#trainingTable tbody tr",crafts:"#craftTable tbody tr",manufacture:"#manufactureTable tbody tr"}[slug];
     const rows=page.locator(slug==='trainings'?'#originTable tbody tr':selector);
     // This original 210 MB (uncompressed) Soldier chronology archive is
@@ -144,10 +167,25 @@ for(const slug of ["items","research","armors","weapons","soldiers","trainings",
 }
 for(const slug of ["items","research","armors","weapons","soldiers","trainings","crafts","manufacture"]){
   await scenario(slug+" corrupted gzip fallback",async page=>{
-    await page.goto(base+slug+"/",{waitUntil:"domcontentloaded"});
+    await page.goto(catalogURL(slug),{waitUntil:"domcontentloaded"});
     const selector={items:"#tbody tr",research:"#tbody tr",armors:"#armorTable tbody tr",weapons:"#weaponTable tbody tr",soldiers:"#originTable tbody tr",trainings:"#trainingTable tbody tr",crafts:"#craftTable tbody tr",manufacture:"#manufactureTable tbody tr"}[slug];
-    assert((await visibleRows(page,slug==='trainings'?'#originTable tbody tr':selector))>0,"decompression error must recover via canonical JSON");
+    if(slug==="soldiers"||slug==="trainings")await verifySoldierRegistryFailure(page);
+    else assert((await visibleRows(page,slug==='trainings'?'#originTable tbody tr':selector))>0,"decompression error must recover via canonical JSON");
   },{corruptGzip:true});
+}
+for(const slug of ["soldiers","trainings"]){
+  for(const fault of ["corrupt","missing"]){
+    await scenario(slug+" raw-backed modern index "+fault+" gzip recovery",async page=>{
+      let raw=0,faulted=0;
+      await page.route("**/data/soldiers-modern-index.json",route=>{raw++;return route.continue();});
+      await page.route("**/data/soldiers-modern-index.json.gz",route=>{faulted++;return route.fulfill(fault==="corrupt"?{status:200,contentType:"application/octet-stream",body:"not gzip"}:{status:404,body:"not found"});});
+      await page.goto(catalogURL(slug),{waitUntil:"domcontentloaded"});
+      await page.locator('#originMaxima[data-validation="validated"]').waitFor({timeout:120000});
+      await page.locator('#rowCount[data-route-status="loaded"]').waitFor({timeout:120000});
+      assert(faulted>0&&raw>0,"must exercise actual gzip failure and raw fallback");
+      assert(await page.locator('#originTable tbody tr[data-route-key]').count()>0);
+    });
+  }
 }
 await scenario("weapons unified standard rankings: Tommygun, filters, kung-fu and live comparison",async page=>{
   await page.goto(base+"weapons/");
@@ -216,8 +254,15 @@ await scenario("weapons unified UAC chain-gun comparison and deep links",async p
     "research deep-link absent");
   assert(await page.locator('#detailBody a[href^="../manufacture/#recipe="]').count(),
     "manufacture deep-link absent");
-  await page.locator('#detailBody a[href^="../research/#research="]').first().click();
-  await page.waitForURL(url=>url.pathname.endsWith("/research/")&&url.hash.startsWith("#research="));  await page.locator("#detail .game-dossier").waitFor({state:"visible",timeout:30000});
+  const researchLink=page.locator('#detailBody a[href^="../research/#research="]').first();
+  const researchId=new URLSearchParams(new URL(await researchLink.getAttribute("href"),page.url()).hash.slice(1)).get("research");
+  assert(researchId,"research link must identify a topic");
+  await researchLink.click();
+  await page.waitForURL(url=>url.pathname.endsWith("/research-v2/")&&url.searchParams.get("id")===researchId);
+  await page.locator('#status[data-state="validated"]').waitFor({timeout:30000});
+  await page.locator("#detail").waitFor({state:"visible",timeout:30000});
+  assert((await page.locator("#detail-meta").innerText()).startsWith(researchId+" · 원본:"),"2.1 detail must match linked topic");
+  assert(await page.locator("#detail-fields tr").count()>0,"source-declared fields must load");
   await page.goto(base+"weapons/");
   await ranked.first().waitFor({state:"visible",timeout:35000});
   await page.locator("#search").fill("UAC 체인건");
@@ -335,8 +380,9 @@ const loadedSelector={
 for(const slug of Object.keys(loadedSelector)){
   await scenario(slug+" missing gzip HTTP 404 fallback",async page=>{
     await page.route(/\.json\.gz(?:\?|$)/,route=>route.fulfill({status:404,body:"not found"}));
-    await page.goto(base+slug+"/",{waitUntil:"domcontentloaded"});
-    assert((await visibleRows(page,slug==='trainings'?'#originTable tbody tr':loadedSelector[slug]))>0,"HTTP 404 gzip must fall back to JSON");
+    await page.goto(catalogURL(slug),{waitUntil:"domcontentloaded"});
+    if(slug==="soldiers"||slug==="trainings")await verifySoldierRegistryFailure(page);
+    else assert((await visibleRows(page,slug==='trainings'?'#originTable tbody tr':loadedSelector[slug]))>0,"HTTP 404 gzip must fall back to JSON");
   });
 }
 await scenario("transient network failure permits same-page runtime retry",async page=>{
