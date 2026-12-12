@@ -1,0 +1,132 @@
+{
+  "schema": "XPZ_B_GDX_FREE_RESEARCH_V1",
+  "source": {
+    "main": "b4d4aedfa25fefe47649248843100384647924be",
+    "worker": "7fecc20a706151fbacc2ed85f0c45e8d36d48b2f",
+    "pin": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    "id": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+  },
+  "start": {
+    "actions": 2131,
+    "research": 1424,
+    "month": 30,
+    "funds": 0,
+    "sourceStock": 1,
+    "hostage": 1
+  },
+  "end": {
+    "actions": 2133,
+    "research": 1425,
+    "month": 30,
+    "funds": 0,
+    "sourceStock": 0,
+    "hostage": 1,
+    "target": true,
+    "pending": null
+  },
+  "missingHostageResearch": [
+    "STR_HYPERWAVE_MYSTICISM",
+    "STR_HIDDEN_DESIRES"
+  ],
+  "log": [
+    {
+      "tag": "ordinary duplicate must be rejected",
+      "step": {
+        "type": "research",
+        "id": "STR_SMUGGLER_CAPTAIN"
+      },
+      "ok": false,
+      "reason": "완료된 연구의 재실행 가능성은 실제 연구실 표시 또는 반복 연구 증거가 필요: STR_SMUGGLER_CAPTAIN",
+      "actions": 2131,
+      "sourceStock": 1,
+      "pending": null,
+      "added": []
+    },
+    {
+      "tag": "free grant without pending draw rejected",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_CAPTAIN",
+        "research": "STR_SLAVE_MAGICAL",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_SMUGGLER_CAPTAIN",
+      "actions": 2131,
+      "sourceStock": 1,
+      "pending": null,
+      "added": []
+    },
+    {
+      "tag": "conditional repeat with existing specimen",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SMUGGLER_CAPTAIN",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2132,
+      "sourceStock": 0,
+      "pending": "STR_SMUGGLER_CAPTAIN",
+      "added": []
+    },
+    {
+      "tag": "listed free research outcome",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_CAPTAIN",
+        "research": "STR_SLAVE_MAGICAL",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2133,
+      "sourceStock": 0,
+      "pending": null,
+      "added": [
+        "STR_SLAVE_MAGICAL"
+      ]
+    },
+    {
+      "tag": "duplicate free choice rejected",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_CAPTAIN",
+        "research": "STR_SLAVE_MAGICAL",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_SMUGGLER_CAPTAIN",
+      "actions": 2133,
+      "sourceStock": 0,
+      "pending": null,
+      "added": []
+    }
+  ],
+  "lost": [],
+  "added": [
+    "STR_SLAVE_MAGICAL"
+  ],
+  "suffix": [
+    {
+      "type": "repeatResearch",
+      "id": "STR_SMUGGLER_CAPTAIN",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SMUGGLER_CAPTAIN",
+      "research": "STR_SLAVE_MAGICAL",
+      "assumeOutcome": true
+    }
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false
+}

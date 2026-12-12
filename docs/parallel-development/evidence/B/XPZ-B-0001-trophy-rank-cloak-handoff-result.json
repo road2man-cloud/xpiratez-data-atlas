@@ -1,0 +1,636 @@
+{
+  "schema": "XPZ_B_TROPHY_RANK_CLOAK_HANDOFF_V1",
+  "priorCommit": "5f3ee88f642c714c24a96cbe99435a39649168a0",
+  "aAudit": {
+    "commit": "8b0a94a51ad221eb2451d17dccd110a12db9eb42",
+    "workflowRun": 47668905322,
+    "previousBlocker": "ALKO"
+  },
+  "provenance": {
+    "main": "b4d4aedfa25fefe47649248843100384647924be",
+    "worker": "7fecc20a706151fbacc2ed85f0c45e8d36d48b2f",
+    "pin": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    "id": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+  },
+  "ruleSha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6",
+  "fundingPolicy": {
+    "sufficientFundsAssumedByUser": true,
+    "economyCertified": false,
+    "constructionTimeCertified": false
+  },
+  "start": {
+    "actions": 588,
+    "month": 20,
+    "research": 646,
+    "score": null,
+    "funds": 37200,
+    "difficulty": null,
+    "rank3": false,
+    "rank4": false,
+    "newspaper": false,
+    "cloak": false,
+    "shadows": true,
+    "pending": null,
+    "missingRank3": [],
+    "missingRank4": [
+      "STR_NEWSPAPER",
+      "STR_CAPTAINS_RANK_03"
+    ]
+  },
+  "baselineAudit": {
+    "kind": "compatible",
+    "allowedDifficulties": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "evidence": [],
+    "conflicts": [],
+    "unknown": [],
+    "note": "Only shared difficulty consistency is checked; resources, geography, RNG, calendar duration and global optimality remain unverified"
+  },
+  "newspaperState": {
+    "actions": 589,
+    "month": 20,
+    "research": 646,
+    "score": null,
+    "funds": 37200,
+    "difficulty": null,
+    "rank3": false,
+    "rank4": false,
+    "newspaper": false,
+    "cloak": false,
+    "shadows": true,
+    "pending": null,
+    "missingRank3": [],
+    "missingRank4": [
+      "STR_NEWSPAPER",
+      "STR_CAPTAINS_RANK_03"
+    ]
+  },
+  "ranks": [
+    {
+      "id": "STR_CAPTAINS_RANK_03",
+      "gate": [
+        "STR_ANY_BASIC_TROPHY_UNLOCKED",
+        "STR_SURVIVAL",
+        "STR_VIOLENCE",
+        "STR_WEIRDNESS",
+        "STR_CUNNING",
+        "STR_CAPTAINS_RANK_02"
+      ],
+      "negative": [
+        "STR_CAPTAINS_RANK_03"
+      ],
+      "minScore": 4000,
+      "firstMonth": 3,
+      "timer": [
+        60,
+        1360
+      ]
+    },
+    {
+      "id": "STR_CAPTAINS_RANK_04",
+      "gate": [
+        "STR_NEWSPAPER",
+        "STR_CAPTAINS_RANK_03"
+      ],
+      "negative": [
+        "STR_CAPTAINS_RANK_04"
+      ],
+      "minScore": 5000,
+      "firstMonth": 4,
+      "timer": [
+        60,
+        1360
+      ]
+    }
+  ],
+  "rankResults": [
+    {
+      "id": "STR_CAPTAINS_RANK_03",
+      "ok": true,
+      "monthStart": {
+        "actions": 590,
+        "month": 21,
+        "research": 646,
+        "score": null,
+        "funds": 37200,
+        "difficulty": null,
+        "rank3": false,
+        "rank4": false,
+        "newspaper": false,
+        "cloak": false,
+        "shadows": true,
+        "pending": null,
+        "missingRank3": [],
+        "missingRank4": [
+          "STR_NEWSPAPER",
+          "STR_CAPTAINS_RANK_03"
+        ]
+      },
+      "scoreRequired": 4000,
+      "scoreCertified": false
+    },
+    {
+      "id": "STR_CAPTAINS_RANK_04",
+      "ok": true,
+      "monthStart": {
+        "actions": 592,
+        "month": 22,
+        "research": 648,
+        "score": null,
+        "funds": 37200,
+        "difficulty": null,
+        "rank3": true,
+        "rank4": false,
+        "newspaper": true,
+        "cloak": false,
+        "shadows": true,
+        "pending": null,
+        "missingRank3": [],
+        "missingRank4": []
+      },
+      "scoreRequired": 5000,
+      "scoreCertified": false
+    }
+  ],
+  "attempts": [
+    {
+      "tag": "reuse source-bound newspaper supply",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_NEWSPAPER": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "색인 임무 선행조건 충족 후 지도 표본 회수 가정: STR_NEWSPAPER",
+        "mapLootEvidence": {
+          "item": "STR_NEWSPAPER",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_ATTACK_BANDIT_RAID",
+          "deploymentRow": 4,
+          "mission": "STR_MUTANT_POGROM_DISTRESS_NO_PENALTY",
+          "script": "recurringTerrorNoPenalty1",
+          "race": "STR_BANDIT",
+          "wave": 2,
+          "month": 20
+        }
+      },
+      "ok": true,
+      "reason": null,
+      "notes": [
+        "외부 획득 미검증: 색인 임무 선행조건 충족 후 지도 표본 회수 가정: STR_NEWSPAPER",
+        "색인 임무 장비 회수: STR_MUTANT_POGROM_DISTRESS_NO_PENALTY / recurringTerrorNoPenalty1 · 20개월 · STR_BANDIT / STR_ATTACK_BANDIT_RAID 편성 4번",
+        "색인 장비 1개를 회수한다는 조건부 가정. 실제 임무 생성·적 배치·전투 승리·장비 보존 및 회수는 미검증"
+      ],
+      "added": [],
+      "before": {
+        "actions": 588,
+        "month": 20,
+        "research": 646,
+        "score": null,
+        "funds": 37200,
+        "difficulty": null,
+        "rank3": false,
+        "rank4": false,
+        "newspaper": false,
+        "cloak": false,
+        "shadows": true,
+        "pending": null,
+        "missingRank3": [],
+        "missingRank4": [
+          "STR_NEWSPAPER",
+          "STR_CAPTAINS_RANK_03"
+        ]
+      },
+      "after": {
+        "actions": 589,
+        "month": 20,
+        "research": 646,
+        "score": null,
+        "funds": 37200,
+        "difficulty": null,
+        "rank3": false,
+        "rank4": false,
+        "newspaper": false,
+        "cloak": false,
+        "shadows": true,
+        "pending": null,
+        "missingRank3": [],
+        "missingRank4": [
+          "STR_NEWSPAPER",
+          "STR_CAPTAINS_RANK_03"
+        ]
+      }
+    },
+    {
+      "tag": "newspaper research",
+      "step": {
+        "type": "research",
+        "id": "STR_NEWSPAPER"
+      },
+      "ok": false,
+      "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_NEWSPAPER",
+      "notes": [],
+      "added": [],
+      "before": {
+        "actions": 589,
+        "month": 20,
+        "research": 646,
+        "score": null,
+        "funds": 37200,
+        "difficulty": null,
+        "rank3": false,
+        "rank4": false,
+        "newspaper": false,
+        "cloak": false,
+        "shadows": true,
+        "pending": null,
+        "missingRank3": [],
+        "missingRank4": [
+          "STR_NEWSPAPER",
+          "STR_CAPTAINS_RANK_03"
+        ]
+      },
+      "after": {
+        "actions": 589,
+        "month": 20,
+        "research": 646,
+        "score": null,
+        "funds": 37200,
+        "difficulty": null,
+        "rank3": false,
+        "rank4": false,
+        "newspaper": false,
+        "cloak": false,
+        "shadows": true,
+        "pending": null,
+        "missingRank3": [],
+        "missingRank4": [
+          "STR_NEWSPAPER",
+          "STR_CAPTAINS_RANK_03"
+        ]
+      }
+    },
+    {
+      "tag": "negative pre-rank04 cloak test",
+      "step": {
+        "type": "research",
+        "id": "STR_CLOAKING_DEVICE"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_CAPTAINS_RANK_04",
+      "notes": [],
+      "added": [],
+      "before": {
+        "actions": 589,
+        "month": 20,
+        "research": 646,
+        "score": null,
+        "funds": 37200,
+        "difficulty": null,
+        "rank3": false,
+        "rank4": false,
+        "newspaper": false,
+        "cloak": false,
+        "shadows": true,
+        "pending": null,
+        "missingRank3": [],
+        "missingRank4": [
+          "STR_NEWSPAPER",
+          "STR_CAPTAINS_RANK_03"
+        ]
+      },
+      "after": {
+        "actions": 589,
+        "month": 20,
+        "research": 646,
+        "score": null,
+        "funds": 37200,
+        "difficulty": null,
+        "rank3": false,
+        "rank4": false,
+        "newspaper": false,
+        "cloak": false,
+        "shadows": true,
+        "pending": null,
+        "missingRank3": [],
+        "missingRank4": [
+          "STR_NEWSPAPER",
+          "STR_CAPTAINS_RANK_03"
+        ]
+      }
+    },
+    {
+      "tag": "advance to next monthly rank scheduling opportunity",
+      "step": {
+        "type": "advanceMonth",
+        "month": 21
+      },
+      "ok": true,
+      "reason": null,
+      "notes": [],
+      "added": [],
+      "before": {
+        "actions": 589,
+        "month": 20,
+        "research": 646,
+        "score": null,
+        "funds": 37200,
+        "difficulty": null,
+        "rank3": false,
+        "rank4": false,
+        "newspaper": false,
+        "cloak": false,
+        "shadows": true,
+        "pending": null,
+        "missingRank3": [],
+        "missingRank4": [
+          "STR_NEWSPAPER",
+          "STR_CAPTAINS_RANK_03"
+        ]
+      },
+      "after": {
+        "actions": 590,
+        "month": 21,
+        "research": 646,
+        "score": null,
+        "funds": 37200,
+        "difficulty": null,
+        "rank3": false,
+        "rank4": false,
+        "newspaper": false,
+        "cloak": false,
+        "shadows": true,
+        "pending": null,
+        "missingRank3": [],
+        "missingRank4": [
+          "STR_NEWSPAPER",
+          "STR_CAPTAINS_RANK_03"
+        ]
+      }
+    },
+    {
+      "tag": "monthly rank award with score and delivery conditional",
+      "step": {
+        "type": "eventResearch",
+        "research": "STR_CAPTAINS_RANK_03",
+        "event": "STR_CAPTAINS_RANK_03",
+        "script": "STR_CAPTAINS_RANK_03",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "notes": [
+        "평가 점수 미확인",
+        "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+        "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_NEWSPAPER ← STR_CAPTAINS_RANK_03",
+        "자동 연구 STR_NEWSPAPER의 getOneFree는 이번 큐에서 추첨하지 않음"
+      ],
+      "added": [
+        "STR_CAPTAINS_RANK_03",
+        "STR_NEWSPAPER"
+      ],
+      "before": {
+        "actions": 590,
+        "month": 21,
+        "research": 646,
+        "score": null,
+        "funds": 37200,
+        "difficulty": null,
+        "rank3": false,
+        "rank4": false,
+        "newspaper": false,
+        "cloak": false,
+        "shadows": true,
+        "pending": null,
+        "missingRank3": [],
+        "missingRank4": [
+          "STR_NEWSPAPER",
+          "STR_CAPTAINS_RANK_03"
+        ]
+      },
+      "after": {
+        "actions": 591,
+        "month": 21,
+        "research": 648,
+        "score": null,
+        "funds": 37200,
+        "difficulty": null,
+        "rank3": true,
+        "rank4": false,
+        "newspaper": true,
+        "cloak": false,
+        "shadows": true,
+        "pending": null,
+        "missingRank3": [],
+        "missingRank4": []
+      }
+    },
+    {
+      "tag": "advance to next monthly rank scheduling opportunity",
+      "step": {
+        "type": "advanceMonth",
+        "month": 22
+      },
+      "ok": true,
+      "reason": null,
+      "notes": [],
+      "added": [],
+      "before": {
+        "actions": 591,
+        "month": 21,
+        "research": 648,
+        "score": null,
+        "funds": 37200,
+        "difficulty": null,
+        "rank3": true,
+        "rank4": false,
+        "newspaper": true,
+        "cloak": false,
+        "shadows": true,
+        "pending": null,
+        "missingRank3": [],
+        "missingRank4": []
+      },
+      "after": {
+        "actions": 592,
+        "month": 22,
+        "research": 648,
+        "score": null,
+        "funds": 37200,
+        "difficulty": null,
+        "rank3": true,
+        "rank4": false,
+        "newspaper": true,
+        "cloak": false,
+        "shadows": true,
+        "pending": null,
+        "missingRank3": [],
+        "missingRank4": []
+      }
+    },
+    {
+      "tag": "monthly rank award with score and delivery conditional",
+      "step": {
+        "type": "eventResearch",
+        "research": "STR_CAPTAINS_RANK_04",
+        "event": "STR_CAPTAINS_RANK_04",
+        "script": "STR_CAPTAINS_RANK_04",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "notes": [
+        "평가 점수 미확인",
+        "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+        "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_NEWSPAPER ← STR_CAPTAINS_RANK_04",
+        "자동 연구 STR_NEWSPAPER의 getOneFree는 이번 큐에서 추첨하지 않음"
+      ],
+      "added": [
+        "STR_CAPTAINS_RANK_04"
+      ],
+      "before": {
+        "actions": 592,
+        "month": 22,
+        "research": 648,
+        "score": null,
+        "funds": 37200,
+        "difficulty": null,
+        "rank3": true,
+        "rank4": false,
+        "newspaper": true,
+        "cloak": false,
+        "shadows": true,
+        "pending": null,
+        "missingRank3": [],
+        "missingRank4": []
+      },
+      "after": {
+        "actions": 593,
+        "month": 22,
+        "research": 649,
+        "score": null,
+        "funds": 37200,
+        "difficulty": null,
+        "rank3": true,
+        "rank4": true,
+        "newspaper": true,
+        "cloak": false,
+        "shadows": true,
+        "pending": null,
+        "missingRank3": [],
+        "missingRank4": []
+      }
+    },
+    {
+      "tag": "normal cloak research",
+      "step": {
+        "type": "research",
+        "id": "STR_CLOAKING_DEVICE"
+      },
+      "ok": true,
+      "reason": null,
+      "notes": [
+        "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+        "조건부 자동 연구 큐(엔진 실행 미검증): STR_NEWSPAPER ← STR_CLOAKING_DEVICE",
+        "자동 연구 STR_NEWSPAPER의 getOneFree는 이번 큐에서 추첨하지 않음"
+      ],
+      "added": [
+        "STR_CLOAKING_DEVICE"
+      ],
+      "before": {
+        "actions": 593,
+        "month": 22,
+        "research": 649,
+        "score": null,
+        "funds": 37200,
+        "difficulty": null,
+        "rank3": true,
+        "rank4": true,
+        "newspaper": true,
+        "cloak": false,
+        "shadows": true,
+        "pending": null,
+        "missingRank3": [],
+        "missingRank4": []
+      },
+      "after": {
+        "actions": 594,
+        "month": 22,
+        "research": 650,
+        "score": null,
+        "funds": 37200,
+        "difficulty": null,
+        "rank3": true,
+        "rank4": true,
+        "newspaper": true,
+        "cloak": true,
+        "shadows": true,
+        "pending": null,
+        "missingRank3": [],
+        "missingRank4": []
+      }
+    }
+  ],
+  "cloakOk": true,
+  "end": {
+    "actions": 594,
+    "month": 22,
+    "research": 650,
+    "score": null,
+    "funds": 37200,
+    "difficulty": null,
+    "rank3": true,
+    "rank4": true,
+    "newspaper": true,
+    "cloak": true,
+    "shadows": true,
+    "pending": null,
+    "missingRank3": [],
+    "missingRank4": []
+  },
+  "lost": [],
+  "addedIds": [
+    "STR_CAPTAINS_RANK_03",
+    "STR_NEWSPAPER",
+    "STR_CAPTAINS_RANK_04",
+    "STR_CLOAKING_DEVICE"
+  ],
+  "context": {
+    "kind": "compatible",
+    "allowedDifficulties": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "evidence": [],
+    "conflicts": [],
+    "unknown": [],
+    "note": "Only shared difficulty consistency is checked; resources, geography, RNG, calendar duration and global optimality remain unverified"
+  },
+  "actualGameCertified": false,
+  "fullSuffixReplayed": false,
+  "productionChanged": false,
+  "limitations": [
+    "Rank score thresholds not certified",
+    "Monthly opportunities separated, no simulation of exact delivery clock",
+    "Newspaper recovery and random award conditional",
+    "Original prefix difficulty may still constrain normal difficulty; no rank replan of A branch"
+  ]
+}

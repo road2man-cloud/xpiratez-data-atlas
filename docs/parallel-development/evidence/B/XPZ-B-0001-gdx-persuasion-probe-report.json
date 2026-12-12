@@ -1,0 +1,2600 @@
+{
+  "schema": "XPZ_B_GDX_PERSUASION_PROBE_V1",
+  "source": {
+    "main": "b4d4aedfa25fefe47649248843100384647924be",
+    "worker": "7fecc20a706151fbacc2ed85f0c45e8d36d48b2f",
+    "pin": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    "id": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+  },
+  "initial": [
+    {
+      "id": "STR_PERSUASION",
+      "done": false,
+      "disabled": false,
+      "stock": 0,
+      "missing": [
+        "STR_CEREMONY_DEP",
+        "STR_MOST_COMMON_POWER",
+        "STR_WENCH_OUTFIT",
+        "STR_BOOK_OF_SERMONS"
+      ],
+      "item": null,
+      "functions": [],
+      "supply": null
+    },
+    {
+      "id": "STR_CEREMONY_DEP",
+      "done": false,
+      "disabled": false,
+      "stock": 0,
+      "missing": [
+        "STR_SHAKEUP_CEREMONY",
+        "STR_BONDING_CEREMONY",
+        "STR_REVOLUTIONARY_TRAINING",
+        "STR_CAT_PATH",
+        "STR_MAGOS_CEREMONY"
+      ],
+      "item": null,
+      "functions": [],
+      "supply": null
+    },
+    {
+      "id": "STR_SHAKEUP_CEREMONY",
+      "done": false,
+      "disabled": false,
+      "stock": 0,
+      "missing": [],
+      "item": null,
+      "functions": [],
+      "supply": null
+    },
+    {
+      "id": "STR_PARTY",
+      "done": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": [],
+      "item": null,
+      "functions": [],
+      "supply": null
+    },
+    {
+      "id": "STR_MOST_COMMON_POWER",
+      "done": false,
+      "disabled": false,
+      "stock": 0,
+      "missing": [
+        "STR_OLD_EARTH_VOODOO",
+        "STR_RIBBON"
+      ],
+      "item": null,
+      "functions": [],
+      "supply": null
+    },
+    {
+      "id": "STR_OLD_EARTH_VOODOO",
+      "done": false,
+      "disabled": false,
+      "stock": 0,
+      "missing": [],
+      "item": null,
+      "functions": [],
+      "supply": null
+    },
+    {
+      "id": "STR_SECTOWEED",
+      "done": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": [],
+      "item": "STR_SECTOWEED",
+      "functions": [],
+      "supply": {
+        "buy": 3250,
+        "buyRequires": [
+          "STR_CONTACT_RETICULANS"
+        ],
+        "events": [
+          {
+            "event": "STR_START_COUNTRY_CHINA_EVENT",
+            "scriptRoutes": [
+              {
+                "script": "STR_START_COUNTRY_CHINA_EVENT",
+                "positive": [],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": 0
+              }
+            ]
+          },
+          {
+            "event": "STR_NOGREEN_YESGOLD_DEALER",
+            "scriptRoutes": [
+              {
+                "script": "STR_NOGREEN_YESGOLD_EVENTS",
+                "positive": [
+                  "STR_CAPTAIN_YESGOLD_NOGREEN"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_NOGREEN_YESGOLD_EVENTS_THIEF",
+                "positive": [
+                  "STR_CAPTAIN_THIEF",
+                  "STR_CAPTAIN_YESGOLD_NOGREEN"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              }
+            ]
+          },
+          {
+            "event": "STR_DELINQUENT_SPORTS_BAD",
+            "scriptRoutes": [
+              {
+                "script": "STR_DELINQUENT_SCORE",
+                "positive": [
+                  "STR_SCHOOLING_1"
+                ],
+                "negative": [],
+                "firstMonth": 1,
+                "lastMonth": null
+              }
+            ]
+          }
+        ],
+        "manufacture": [
+          {
+            "id": "STR_GDXCAR_EX",
+            "quantity": 20,
+            "implicit": false,
+            "requires": [
+              "STR_GDXCAR_EX"
+            ],
+            "requiresBaseFunc": [
+              "SHOP"
+            ],
+            "requiredItems": {
+              "STR_GDXCAR_ITEM": 1
+            },
+            "cost": 1000
+          }
+        ],
+        "randomManufacture": [
+          {
+            "id": "STR_LOOTBOX_EXPEDITION_EX",
+            "count": 20,
+            "weight": 1,
+            "weightTotal": 21,
+            "requires": [
+              "STR_EXPEDITIONS"
+            ],
+            "requiredItems": {
+              "STR_LOOTBOX_EXPEDITION": 1
+            },
+            "requiresBaseFunc": []
+          },
+          {
+            "id": "STR_WASTELANDER_BACKPACK_EX",
+            "count": 7,
+            "weight": 250,
+            "weightTotal": 19338,
+            "requires": [
+              "STR_WASTELANDER_BACKPACK"
+            ],
+            "requiredItems": {
+              "STR_WASTELANDER_BACKPACK": 1
+            },
+            "requiresBaseFunc": []
+          },
+          {
+            "id": "STR_LOOTBOX_MEDICAL_EX",
+            "count": 50,
+            "weight": 5,
+            "weightTotal": 25,
+            "requires": [
+              "STR_LOOTBOX_MEDICAL"
+            ],
+            "requiredItems": {
+              "STR_LOOTBOX_MEDICAL": 1
+            },
+            "requiresBaseFunc": []
+          },
+          {
+            "id": "STR_LOOTBOX_SMUGGLER_EX",
+            "count": 50,
+            "weight": 1,
+            "weightTotal": 50,
+            "requires": [
+              "STR_LOOTBOX_SMUGGLER"
+            ],
+            "requiredItems": {
+              "STR_LOOTBOX_SMUGGLER": 1
+            },
+            "requiresBaseFunc": [
+              "WORKS",
+              "CPU"
+            ]
+          },
+          {
+            "id": "STR_CASINO_KUPON_1_RECLAIM",
+            "count": 12,
+            "weight": 1,
+            "weightTotal": 175,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_1": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ]
+          },
+          {
+            "id": "STR_CASINO_KUPON_2_RECLAIM",
+            "count": 12,
+            "weight": 1,
+            "weightTotal": 189,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_2": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ]
+          },
+          {
+            "id": "STR_CASINO_KUPON_3_RECLAIM",
+            "count": 12,
+            "weight": 1,
+            "weightTotal": 201,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_3": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "STR_RIBBON",
+      "done": false,
+      "disabled": false,
+      "stock": 0,
+      "missing": [
+        "STR_MUTANT_BLESSINGS"
+      ],
+      "item": null,
+      "functions": [],
+      "supply": {
+        "buy": 0,
+        "buyRequires": [],
+        "events": [],
+        "manufacture": [
+          {
+            "id": "STR_RIBBON",
+            "quantity": 1,
+            "implicit": true,
+            "requires": [
+              "STR_RIBBON"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_BANDAGE": 1,
+              "STR_MUTANT_BLESSINGS": 1,
+              "STR_GLAMOUR": 1
+            },
+            "cost": 25
+          }
+        ],
+        "randomManufacture": []
+      }
+    },
+    {
+      "id": "STR_MUTANT_BLESSINGS",
+      "done": false,
+      "disabled": false,
+      "stock": 0,
+      "missing": [],
+      "item": "STR_MUTANT_BLESSINGS",
+      "functions": [],
+      "supply": {
+        "buy": 0,
+        "buyRequires": [],
+        "events": [
+          {
+            "event": "STR_TURAN_THIEVERY"
+          },
+          {
+            "event": "STR_JACKLAZY_MAN_OF_THE_CLOTH"
+          },
+          {
+            "event": "STR_DUMBLAZY_BLESSINGS"
+          },
+          {
+            "event": "STR_DUMBLAZY_DONATION"
+          },
+          {
+            "event": "STR_RED_WANDERING_MONSTERS",
+            "scriptRoutes": [
+              {
+                "script": "STR_CAPTAIN_RED_EVENTS_1",
+                "positive": [
+                  "STR_CAPTAIN_RED"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_CAPTAIN_RED_EVENTS_2",
+                "positive": [
+                  "STR_CAPTAIN_RED"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_CAPTAIN_RED_EVENTS_3",
+                "positive": [
+                  "STR_CAPTAIN_RED"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              }
+            ]
+          },
+          {
+            "event": "STR_GREEN_PRAYERS"
+          },
+          {
+            "event": "STR_GRAY_WANDERING_MONSTERS"
+          },
+          {
+            "event": "STR_THROWING_MONEY"
+          },
+          {
+            "event": "STR_BLESSINGS"
+          },
+          {
+            "event": "STR_SACRIFICES"
+          }
+        ],
+        "manufacture": [
+          {
+            "id": "STR_LIZARDMAN_STATUE_EX",
+            "quantity": 9,
+            "implicit": false,
+            "requires": [
+              "STR_LIZARDMAN_STATUE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_LIZARDMAN_STATUE": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_EMANCIPATION_SLAVE_SKILLED",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_EMANCIPATION"
+            ],
+            "requiresBaseFunc": [
+              "LIB"
+            ],
+            "requiredItems": {
+              "STR_SLAVE_SKILLED": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_FARMHOUSE",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_FARMHOUSE"
+            ],
+            "requiresBaseFunc": [
+              "LIB",
+              "CULT"
+            ],
+            "requiredItems": {
+              "STR_SLAVE_MAID": 5,
+              "STR_REAPER_TERRORIST": 1,
+              "STR_UFO_NAVIGATION": 1,
+              "STR_RET_FUSION_REACTOR": 1,
+              "STR_ALIEN_ALLOYS": 10,
+              "STR_GLAMOUR": 10
+            },
+            "cost": 15000
+          },
+          {
+            "id": "STR_CIVILIAN_TRIBAL_BOUNTY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_CIVILIAN_TRIBAL"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_CIVILIAN_TRIBAL": 1
+            },
+            "cost": 0
+          }
+        ],
+        "randomManufacture": [
+          {
+            "id": "STR_LIZARDMAN_STATUE_EX",
+            "count": 1,
+            "weight": 1,
+            "weightTotal": 5,
+            "requires": [
+              "STR_LIZARDMAN_STATUE"
+            ],
+            "requiredItems": {
+              "STR_LIZARDMAN_STATUE": 1
+            },
+            "requiresBaseFunc": [
+              "WORKS"
+            ]
+          },
+          {
+            "id": "STR_LIZARDMAN_STATUE_EX",
+            "count": 11,
+            "weight": 1,
+            "weightTotal": 5,
+            "requires": [
+              "STR_LIZARDMAN_STATUE"
+            ],
+            "requiredItems": {
+              "STR_LIZARDMAN_STATUE": 1
+            },
+            "requiresBaseFunc": [
+              "WORKS"
+            ]
+          },
+          {
+            "id": "STR_LIZARDMAN_STATUE_EX",
+            "count": 21,
+            "weight": 1,
+            "weightTotal": 5,
+            "requires": [
+              "STR_LIZARDMAN_STATUE"
+            ],
+            "requiredItems": {
+              "STR_LIZARDMAN_STATUE": 1
+            },
+            "requiresBaseFunc": [
+              "WORKS"
+            ]
+          },
+          {
+            "id": "STR_LIZARDMAN_STATUE_EX",
+            "count": 31,
+            "weight": 1,
+            "weightTotal": 5,
+            "requires": [
+              "STR_LIZARDMAN_STATUE"
+            ],
+            "requiredItems": {
+              "STR_LIZARDMAN_STATUE": 1
+            },
+            "requiresBaseFunc": [
+              "WORKS"
+            ]
+          },
+          {
+            "id": "STR_LIZARDMAN_STATUE_EX",
+            "count": 41,
+            "weight": 1,
+            "weightTotal": 5,
+            "requires": [
+              "STR_LIZARDMAN_STATUE"
+            ],
+            "requiredItems": {
+              "STR_LIZARDMAN_STATUE": 1
+            },
+            "requiresBaseFunc": [
+              "WORKS"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "STR_WENCH_OUTFIT",
+      "done": false,
+      "disabled": false,
+      "stock": 0,
+      "missing": [
+        "STR_LINGERIE"
+      ],
+      "item": null,
+      "functions": [],
+      "supply": {
+        "buy": 0,
+        "buyRequires": [],
+        "events": [],
+        "manufacture": [
+          {
+            "id": "STR_WENCH_OUTFIT",
+            "quantity": 1,
+            "implicit": true,
+            "requires": [
+              "STR_WENCH_OUTFIT"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_LINGERIE": 3
+            },
+            "cost": 50
+          }
+        ],
+        "randomManufacture": []
+      }
+    },
+    {
+      "id": "STR_LINGERIE",
+      "done": false,
+      "disabled": false,
+      "stock": 0,
+      "missing": [],
+      "item": "STR_LINGERIE",
+      "functions": [],
+      "supply": {
+        "buy": 0,
+        "buyRequires": [],
+        "events": [
+          {
+            "event": "STR_START_COUNTRY_CANADA_EVENT",
+            "scriptRoutes": [
+              {
+                "script": "STR_START_COUNTRY_CANADA_EVENT",
+                "positive": [],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": 0
+              }
+            ]
+          },
+          {
+            "event": "STR_LATIN_EMPIRE_DUELS_EVENT_DANCER",
+            "scriptRoutes": [
+              {
+                "script": "STR_LATIN_EMPIRE_DUELS_DANCER",
+                "positive": [
+                  "STR_CAPTAINS_RANK_02",
+                  "STR_CAPTAIN_DUMBASS"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER",
+                "positive": [
+                  "STR_CAPTAINS_RANK_02",
+                  "STR_CAPTAIN_JACKDUMB"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              }
+            ]
+          },
+          {
+            "event": "STR_RANDOM_THIEVERY",
+            "scriptRoutes": [
+              {
+                "script": "STR_CAPTAIN_GOLD_EVENTS_PURE",
+                "positive": [
+                  "STR_CAPTAIN_GOLD"
+                ],
+                "negative": [
+                  "STR_CAPTAIN_RED",
+                  "STR_CAPTAIN_GREEN",
+                  "STR_CAPTAIN_GRAY"
+                ],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_CAPTAIN_JACKLAZY_EVENTS_PUSSY",
+                "positive": [
+                  "STR_CAPTAIN_PUSSY_UP",
+                  "STR_CAPTAIN_JACKLAZY"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              }
+            ]
+          },
+          {
+            "event": "STR_WASTELAND_SORCERESS",
+            "scriptRoutes": [
+              {
+                "script": "STR_WASTELAND_SORCERESS",
+                "positive": [
+                  "STR_WEIRDNESS"
+                ],
+                "negative": [
+                  "STR_WASTELAND_SORCERESS"
+                ],
+                "firstMonth": 5,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_WASTELAND_SORCERESS_ACCEL",
+                "positive": [
+                  "STR_WEIRDNESS"
+                ],
+                "negative": [
+                  "STR_WASTELAND_SORCERESS"
+                ],
+                "firstMonth": 10,
+                "lastMonth": null
+              }
+            ]
+          },
+          {
+            "event": "STR_GAMBLING_NIGHT_WIN",
+            "scriptRoutes": [
+              {
+                "script": "STR_NOGREEN_YESGOLD_EVENTS",
+                "positive": [
+                  "STR_CAPTAIN_YESGOLD_NOGREEN"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_NOGREEN_YESGOLD_EVENTS_THIEF",
+                "positive": [
+                  "STR_CAPTAIN_THIEF",
+                  "STR_CAPTAIN_YESGOLD_NOGREEN"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_GAMBLING_NIGHT",
+                "positive": [
+                  "STR_GAMBLING",
+                  "STR_PIRATEZ_HIERARCHY"
+                ],
+                "negative": [
+                  "STR_CODEX_GRAY",
+                  "STR_CAPTAIN_SOREASS"
+                ],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_GAMBLING_NIGHT_GAMBLER",
+                "positive": [
+                  "STR_TROPHY_GAMBLER",
+                  "STR_CAPTAIN_GOLD"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_GAMBLING_NIGHT_GOLD",
+                "positive": [
+                  "STR_GAMBLING",
+                  "STR_PIRATEZ_HIERARCHY",
+                  "STR_CAPTAIN_GOLD"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_GAMBLING_NIGHT_GRAY",
+                "positive": [
+                  "STR_GAMBLING",
+                  "STR_PIRATEZ_HIERARCHY",
+                  "STR_CODEX_GRAY"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              }
+            ]
+          },
+          {
+            "event": "STR_KNOCK_KNOCK_ATTACKED_IN_BED",
+            "scriptRoutes": [
+              {
+                "script": "STR_NOGOLD_YESGREEN_EVENTS",
+                "positive": [
+                  "STR_CAPTAIN_YESGREEN_NOGOLD"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_NOGOLD_YESGREEN_EVENTS_PRIEST",
+                "positive": [
+                  "STR_CAPTAIN_PRIEST",
+                  "STR_CAPTAIN_YESGREEN_NOGOLD"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_KNOCK_KNOCK_DUMBLAZY_1",
+                "positive": [
+                  "STR_CAPTAIN_DUMBLAZY"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_KNOCK_KNOCK_DUMBLAZY_2",
+                "positive": [
+                  "STR_CAPTAIN_DUMBLAZY"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              }
+            ]
+          }
+        ],
+        "manufacture": [
+          {
+            "id": "STR_LINGERIE_XXX",
+            "quantity": 25,
+            "implicit": false,
+            "requires": [
+              "STR_PIRATEY_LINGERIE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "LIB"
+            ],
+            "requiredItems": {
+              "STR_GUILD_CORPSE": 20,
+              "STR_PORN": 1
+            },
+            "cost": 1500
+          },
+          {
+            "id": "STR_GDXCAR_EX",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_GDXCAR_EX"
+            ],
+            "requiresBaseFunc": [
+              "SHOP"
+            ],
+            "requiredItems": {
+              "STR_GDXCAR_ITEM": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_SECTOID_COMMANDER_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_SECTOID_COMMANDER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_SECTOID_COMMANDER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GUILD_ATTENDANT_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_ATTENDANT"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_ATTENDANT": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GUILD_LEADER_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_LEADER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_LEADER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GUILD_COMMANDER_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_COMMANDER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_COMMANDER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_CHURCH_HANDMAID_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_CHURCH_HANDMAID"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_CHURCH_HANDMAID": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_CHURCH_MATRON_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_CHURCH_MATRON"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_CHURCH_MATRON": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_HUMAN_NOBLEWOMAN_ROBBERY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_HUMAN_NOBLEWOMAN"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_HUMAN_NOBLEWOMAN": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_SECTOID_COMMANDER_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_SECTOID_COMMANDER",
+              "STR_GLAMOUR"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_SECTOID_COMMANDER": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_GUILD_ATTENDANT_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_ATTENDANT",
+              "STR_SALVAGE"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_ATTENDANT": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GUILD_LEADER_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_LEADER",
+              "STR_PERSUASION"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_LEADER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_CHURCH_HANDMAID_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_CHURCH_HANDMAID",
+              "STR_SALVAGE"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_CHURCH_HANDMAID": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_HUMAN_NOBLEWOMAN_SEDUCE",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_HUMAN_NOBLEWOMAN",
+              "STR_HIDDEN_DESIRES"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_HUMAN_NOBLEWOMAN": 1,
+              "STR_SPIDER_SILK": 4
+            },
+            "cost": 0
+          }
+        ],
+        "randomManufacture": [
+          {
+            "id": "STR_SCAMMING",
+            "count": 1,
+            "weight": 200,
+            "weightTotal": 3000,
+            "requires": [
+              "STR_SCAMMING"
+            ],
+            "requiredItems": {
+              "STR_GOVT_CORPSE": 1
+            },
+            "requiresBaseFunc": []
+          },
+          {
+            "id": "STR_SCAMMING",
+            "count": 5,
+            "weight": 40,
+            "weightTotal": 3000,
+            "requires": [
+              "STR_SCAMMING"
+            ],
+            "requiredItems": {
+              "STR_GOVT_CORPSE": 1
+            },
+            "requiresBaseFunc": []
+          },
+          {
+            "id": "STR_PRINCES_GIFT_OPEN",
+            "count": 3,
+            "weight": 2,
+            "weightTotal": 18,
+            "requires": [
+              "STR_PRINCES_GIFT"
+            ],
+            "requiredItems": {
+              "STR_PRINCES_GIFT": 1
+            },
+            "requiresBaseFunc": []
+          },
+          {
+            "id": "STR_CASINO_KUPON_1_RECLAIM",
+            "count": 1,
+            "weight": 1,
+            "weightTotal": 175,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_1": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ]
+          },
+          {
+            "id": "STR_CASINO_KUPON_2_RECLAIM",
+            "count": 3,
+            "weight": 1,
+            "weightTotal": 189,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_2": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ]
+          },
+          {
+            "id": "STR_CASINO_KUPON_2_RECLAIM",
+            "count": 1,
+            "weight": 1,
+            "weightTotal": 189,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_2": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ]
+          },
+          {
+            "id": "STR_CASINO_KUPON_3_RECLAIM",
+            "count": 3,
+            "weight": 1,
+            "weightTotal": 201,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_3": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ]
+          },
+          {
+            "id": "STR_CASINO_KUPON_3_RECLAIM",
+            "count": 1,
+            "weight": 1,
+            "weightTotal": 201,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_3": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ]
+          },
+          {
+            "id": "STR_WIZ_128_EX",
+            "count": 1,
+            "weight": 20,
+            "weightTotal": 480,
+            "requires": [
+              "STR_WIZ_128"
+            ],
+            "requiredItems": {
+              "STR_WIZ_128": 1
+            },
+            "requiresBaseFunc": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "STR_BOOK_OF_SERMONS",
+      "done": false,
+      "disabled": false,
+      "stock": 0,
+      "missing": [],
+      "item": "STR_BOOK_OF_SERMONS",
+      "functions": [],
+      "supply": {
+        "randomManufacture": [
+          {
+            "id": "STR_CASINO_KUPON_1_RECLAIM",
+            "quantity": 1,
+            "weight": 1,
+            "weightTotal": 175,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_1": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ],
+            "cost": 0
+          },
+          {
+            "id": "STR_CASINO_KUPON_2_RECLAIM",
+            "quantity": 1,
+            "weight": 1,
+            "weightTotal": 189,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_2": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ],
+            "cost": 0
+          },
+          {
+            "id": "STR_CASINO_KUPON_3_RECLAIM",
+            "quantity": 1,
+            "weight": 1,
+            "weightTotal": 201,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_3": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ],
+            "cost": 0
+          },
+          {
+            "id": "STR_LOOTBOX_EXPEDITION_EX",
+            "quantity": 1,
+            "weight": 1,
+            "weightTotal": 21,
+            "requires": [
+              "STR_EXPEDITIONS"
+            ],
+            "requiredItems": {
+              "STR_LOOTBOX_EXPEDITION": 1
+            },
+            "requiresBaseFunc": [],
+            "cost": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "STR_CAPTAIN_RED",
+      "done": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": [
+        "STR_CAPTAIN_DUMBASS",
+        "STR_CAPTAIN_SOREASS",
+        "STR_CAPTAIN_SOREDUMB",
+        "STR_CAPTAIN_PRIEST",
+        "STR_CAPTAIN_MAGE",
+        "STR_CAPTAIN_RULER",
+        "STR_CAPTAIN_RED_UP",
+        "STR_CODEX_RED_AWAKENED"
+      ],
+      "item": null,
+      "functions": [],
+      "supply": null
+    },
+    {
+      "id": "STR_CAPTAIN_JACKLAZY",
+      "done": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": [
+        "STR_CAPTAIN_LAZYASS",
+        "STR_CAPTAIN_THIEF",
+        "STR_CAPTAIN_MAGE",
+        "STR_CAPTAIN_JACKLAZY_UP"
+      ],
+      "item": null,
+      "functions": [],
+      "supply": null
+    },
+    {
+      "id": "STR_GAMBLING",
+      "done": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": [],
+      "item": null,
+      "functions": [],
+      "supply": null
+    }
+  ],
+  "final": [
+    {
+      "id": "STR_PERSUASION",
+      "done": false,
+      "disabled": false,
+      "stock": 0,
+      "missing": [
+        "STR_BOOK_OF_SERMONS"
+      ],
+      "item": null,
+      "functions": [],
+      "supply": null
+    },
+    {
+      "id": "STR_CEREMONY_DEP",
+      "done": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": [
+        "STR_BONDING_CEREMONY",
+        "STR_REVOLUTIONARY_TRAINING",
+        "STR_CAT_PATH",
+        "STR_MAGOS_CEREMONY"
+      ],
+      "item": null,
+      "functions": [],
+      "supply": null
+    },
+    {
+      "id": "STR_SHAKEUP_CEREMONY",
+      "done": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": [],
+      "item": null,
+      "functions": [],
+      "supply": null
+    },
+    {
+      "id": "STR_PARTY",
+      "done": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": [],
+      "item": null,
+      "functions": [],
+      "supply": null
+    },
+    {
+      "id": "STR_MOST_COMMON_POWER",
+      "done": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": [],
+      "item": null,
+      "functions": [],
+      "supply": null
+    },
+    {
+      "id": "STR_OLD_EARTH_VOODOO",
+      "done": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": [],
+      "item": null,
+      "functions": [],
+      "supply": null
+    },
+    {
+      "id": "STR_SECTOWEED",
+      "done": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": [],
+      "item": "STR_SECTOWEED",
+      "functions": [],
+      "supply": {
+        "buy": 3250,
+        "buyRequires": [
+          "STR_CONTACT_RETICULANS"
+        ],
+        "events": [
+          {
+            "event": "STR_START_COUNTRY_CHINA_EVENT",
+            "scriptRoutes": [
+              {
+                "script": "STR_START_COUNTRY_CHINA_EVENT",
+                "positive": [],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": 0
+              }
+            ]
+          },
+          {
+            "event": "STR_NOGREEN_YESGOLD_DEALER",
+            "scriptRoutes": [
+              {
+                "script": "STR_NOGREEN_YESGOLD_EVENTS",
+                "positive": [
+                  "STR_CAPTAIN_YESGOLD_NOGREEN"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_NOGREEN_YESGOLD_EVENTS_THIEF",
+                "positive": [
+                  "STR_CAPTAIN_THIEF",
+                  "STR_CAPTAIN_YESGOLD_NOGREEN"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              }
+            ]
+          },
+          {
+            "event": "STR_DELINQUENT_SPORTS_BAD",
+            "scriptRoutes": [
+              {
+                "script": "STR_DELINQUENT_SCORE",
+                "positive": [
+                  "STR_SCHOOLING_1"
+                ],
+                "negative": [],
+                "firstMonth": 1,
+                "lastMonth": null
+              }
+            ]
+          }
+        ],
+        "manufacture": [
+          {
+            "id": "STR_GDXCAR_EX",
+            "quantity": 20,
+            "implicit": false,
+            "requires": [
+              "STR_GDXCAR_EX"
+            ],
+            "requiresBaseFunc": [
+              "SHOP"
+            ],
+            "requiredItems": {
+              "STR_GDXCAR_ITEM": 1
+            },
+            "cost": 1000
+          }
+        ],
+        "randomManufacture": [
+          {
+            "id": "STR_LOOTBOX_EXPEDITION_EX",
+            "count": 20,
+            "weight": 1,
+            "weightTotal": 21,
+            "requires": [
+              "STR_EXPEDITIONS"
+            ],
+            "requiredItems": {
+              "STR_LOOTBOX_EXPEDITION": 1
+            },
+            "requiresBaseFunc": []
+          },
+          {
+            "id": "STR_WASTELANDER_BACKPACK_EX",
+            "count": 7,
+            "weight": 250,
+            "weightTotal": 19338,
+            "requires": [
+              "STR_WASTELANDER_BACKPACK"
+            ],
+            "requiredItems": {
+              "STR_WASTELANDER_BACKPACK": 1
+            },
+            "requiresBaseFunc": []
+          },
+          {
+            "id": "STR_LOOTBOX_MEDICAL_EX",
+            "count": 50,
+            "weight": 5,
+            "weightTotal": 25,
+            "requires": [
+              "STR_LOOTBOX_MEDICAL"
+            ],
+            "requiredItems": {
+              "STR_LOOTBOX_MEDICAL": 1
+            },
+            "requiresBaseFunc": []
+          },
+          {
+            "id": "STR_LOOTBOX_SMUGGLER_EX",
+            "count": 50,
+            "weight": 1,
+            "weightTotal": 50,
+            "requires": [
+              "STR_LOOTBOX_SMUGGLER"
+            ],
+            "requiredItems": {
+              "STR_LOOTBOX_SMUGGLER": 1
+            },
+            "requiresBaseFunc": [
+              "WORKS",
+              "CPU"
+            ]
+          },
+          {
+            "id": "STR_CASINO_KUPON_1_RECLAIM",
+            "count": 12,
+            "weight": 1,
+            "weightTotal": 175,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_1": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ]
+          },
+          {
+            "id": "STR_CASINO_KUPON_2_RECLAIM",
+            "count": 12,
+            "weight": 1,
+            "weightTotal": 189,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_2": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ]
+          },
+          {
+            "id": "STR_CASINO_KUPON_3_RECLAIM",
+            "count": 12,
+            "weight": 1,
+            "weightTotal": 201,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_3": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "STR_RIBBON",
+      "done": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": [],
+      "item": null,
+      "functions": [],
+      "supply": {
+        "buy": 0,
+        "buyRequires": [],
+        "events": [],
+        "manufacture": [
+          {
+            "id": "STR_RIBBON",
+            "quantity": 1,
+            "implicit": true,
+            "requires": [
+              "STR_RIBBON"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_BANDAGE": 1,
+              "STR_MUTANT_BLESSINGS": 1,
+              "STR_GLAMOUR": 1
+            },
+            "cost": 25
+          }
+        ],
+        "randomManufacture": []
+      }
+    },
+    {
+      "id": "STR_MUTANT_BLESSINGS",
+      "done": true,
+      "disabled": false,
+      "stock": 5,
+      "missing": [],
+      "item": "STR_MUTANT_BLESSINGS",
+      "functions": [],
+      "supply": {
+        "buy": 0,
+        "buyRequires": [],
+        "events": [
+          {
+            "event": "STR_TURAN_THIEVERY"
+          },
+          {
+            "event": "STR_JACKLAZY_MAN_OF_THE_CLOTH"
+          },
+          {
+            "event": "STR_DUMBLAZY_BLESSINGS"
+          },
+          {
+            "event": "STR_DUMBLAZY_DONATION"
+          },
+          {
+            "event": "STR_RED_WANDERING_MONSTERS",
+            "scriptRoutes": [
+              {
+                "script": "STR_CAPTAIN_RED_EVENTS_1",
+                "positive": [
+                  "STR_CAPTAIN_RED"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_CAPTAIN_RED_EVENTS_2",
+                "positive": [
+                  "STR_CAPTAIN_RED"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_CAPTAIN_RED_EVENTS_3",
+                "positive": [
+                  "STR_CAPTAIN_RED"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              }
+            ]
+          },
+          {
+            "event": "STR_GREEN_PRAYERS"
+          },
+          {
+            "event": "STR_GRAY_WANDERING_MONSTERS"
+          },
+          {
+            "event": "STR_THROWING_MONEY"
+          },
+          {
+            "event": "STR_BLESSINGS"
+          },
+          {
+            "event": "STR_SACRIFICES"
+          }
+        ],
+        "manufacture": [
+          {
+            "id": "STR_LIZARDMAN_STATUE_EX",
+            "quantity": 9,
+            "implicit": false,
+            "requires": [
+              "STR_LIZARDMAN_STATUE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_LIZARDMAN_STATUE": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_EMANCIPATION_SLAVE_SKILLED",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_EMANCIPATION"
+            ],
+            "requiresBaseFunc": [
+              "LIB"
+            ],
+            "requiredItems": {
+              "STR_SLAVE_SKILLED": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_FARMHOUSE",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_FARMHOUSE"
+            ],
+            "requiresBaseFunc": [
+              "LIB",
+              "CULT"
+            ],
+            "requiredItems": {
+              "STR_SLAVE_MAID": 5,
+              "STR_REAPER_TERRORIST": 1,
+              "STR_UFO_NAVIGATION": 1,
+              "STR_RET_FUSION_REACTOR": 1,
+              "STR_ALIEN_ALLOYS": 10,
+              "STR_GLAMOUR": 10
+            },
+            "cost": 15000
+          },
+          {
+            "id": "STR_CIVILIAN_TRIBAL_BOUNTY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_CIVILIAN_TRIBAL"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_CIVILIAN_TRIBAL": 1
+            },
+            "cost": 0
+          }
+        ],
+        "randomManufacture": [
+          {
+            "id": "STR_LIZARDMAN_STATUE_EX",
+            "count": 1,
+            "weight": 1,
+            "weightTotal": 5,
+            "requires": [
+              "STR_LIZARDMAN_STATUE"
+            ],
+            "requiredItems": {
+              "STR_LIZARDMAN_STATUE": 1
+            },
+            "requiresBaseFunc": [
+              "WORKS"
+            ]
+          },
+          {
+            "id": "STR_LIZARDMAN_STATUE_EX",
+            "count": 11,
+            "weight": 1,
+            "weightTotal": 5,
+            "requires": [
+              "STR_LIZARDMAN_STATUE"
+            ],
+            "requiredItems": {
+              "STR_LIZARDMAN_STATUE": 1
+            },
+            "requiresBaseFunc": [
+              "WORKS"
+            ]
+          },
+          {
+            "id": "STR_LIZARDMAN_STATUE_EX",
+            "count": 21,
+            "weight": 1,
+            "weightTotal": 5,
+            "requires": [
+              "STR_LIZARDMAN_STATUE"
+            ],
+            "requiredItems": {
+              "STR_LIZARDMAN_STATUE": 1
+            },
+            "requiresBaseFunc": [
+              "WORKS"
+            ]
+          },
+          {
+            "id": "STR_LIZARDMAN_STATUE_EX",
+            "count": 31,
+            "weight": 1,
+            "weightTotal": 5,
+            "requires": [
+              "STR_LIZARDMAN_STATUE"
+            ],
+            "requiredItems": {
+              "STR_LIZARDMAN_STATUE": 1
+            },
+            "requiresBaseFunc": [
+              "WORKS"
+            ]
+          },
+          {
+            "id": "STR_LIZARDMAN_STATUE_EX",
+            "count": 41,
+            "weight": 1,
+            "weightTotal": 5,
+            "requires": [
+              "STR_LIZARDMAN_STATUE"
+            ],
+            "requiredItems": {
+              "STR_LIZARDMAN_STATUE": 1
+            },
+            "requiresBaseFunc": [
+              "WORKS"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "STR_WENCH_OUTFIT",
+      "done": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": [],
+      "item": null,
+      "functions": [],
+      "supply": {
+        "buy": 0,
+        "buyRequires": [],
+        "events": [],
+        "manufacture": [
+          {
+            "id": "STR_WENCH_OUTFIT",
+            "quantity": 1,
+            "implicit": true,
+            "requires": [
+              "STR_WENCH_OUTFIT"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_LINGERIE": 3
+            },
+            "cost": 50
+          }
+        ],
+        "randomManufacture": []
+      }
+    },
+    {
+      "id": "STR_LINGERIE",
+      "done": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": [],
+      "item": "STR_LINGERIE",
+      "functions": [],
+      "supply": {
+        "buy": 0,
+        "buyRequires": [],
+        "events": [
+          {
+            "event": "STR_START_COUNTRY_CANADA_EVENT",
+            "scriptRoutes": [
+              {
+                "script": "STR_START_COUNTRY_CANADA_EVENT",
+                "positive": [],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": 0
+              }
+            ]
+          },
+          {
+            "event": "STR_LATIN_EMPIRE_DUELS_EVENT_DANCER",
+            "scriptRoutes": [
+              {
+                "script": "STR_LATIN_EMPIRE_DUELS_DANCER",
+                "positive": [
+                  "STR_CAPTAINS_RANK_02",
+                  "STR_CAPTAIN_DUMBASS"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_LATIN_EMPIRE_DUELS_EXTRA_TROUBLEMAKER",
+                "positive": [
+                  "STR_CAPTAINS_RANK_02",
+                  "STR_CAPTAIN_JACKDUMB"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              }
+            ]
+          },
+          {
+            "event": "STR_RANDOM_THIEVERY",
+            "scriptRoutes": [
+              {
+                "script": "STR_CAPTAIN_GOLD_EVENTS_PURE",
+                "positive": [
+                  "STR_CAPTAIN_GOLD"
+                ],
+                "negative": [
+                  "STR_CAPTAIN_RED",
+                  "STR_CAPTAIN_GREEN",
+                  "STR_CAPTAIN_GRAY"
+                ],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_CAPTAIN_JACKLAZY_EVENTS_PUSSY",
+                "positive": [
+                  "STR_CAPTAIN_PUSSY_UP",
+                  "STR_CAPTAIN_JACKLAZY"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              }
+            ]
+          },
+          {
+            "event": "STR_WASTELAND_SORCERESS",
+            "scriptRoutes": [
+              {
+                "script": "STR_WASTELAND_SORCERESS",
+                "positive": [
+                  "STR_WEIRDNESS"
+                ],
+                "negative": [
+                  "STR_WASTELAND_SORCERESS"
+                ],
+                "firstMonth": 5,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_WASTELAND_SORCERESS_ACCEL",
+                "positive": [
+                  "STR_WEIRDNESS"
+                ],
+                "negative": [
+                  "STR_WASTELAND_SORCERESS"
+                ],
+                "firstMonth": 10,
+                "lastMonth": null
+              }
+            ]
+          },
+          {
+            "event": "STR_GAMBLING_NIGHT_WIN",
+            "scriptRoutes": [
+              {
+                "script": "STR_NOGREEN_YESGOLD_EVENTS",
+                "positive": [
+                  "STR_CAPTAIN_YESGOLD_NOGREEN"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_NOGREEN_YESGOLD_EVENTS_THIEF",
+                "positive": [
+                  "STR_CAPTAIN_THIEF",
+                  "STR_CAPTAIN_YESGOLD_NOGREEN"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_GAMBLING_NIGHT",
+                "positive": [
+                  "STR_GAMBLING",
+                  "STR_PIRATEZ_HIERARCHY"
+                ],
+                "negative": [
+                  "STR_CODEX_GRAY",
+                  "STR_CAPTAIN_SOREASS"
+                ],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_GAMBLING_NIGHT_GAMBLER",
+                "positive": [
+                  "STR_TROPHY_GAMBLER",
+                  "STR_CAPTAIN_GOLD"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_GAMBLING_NIGHT_GOLD",
+                "positive": [
+                  "STR_GAMBLING",
+                  "STR_PIRATEZ_HIERARCHY",
+                  "STR_CAPTAIN_GOLD"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_GAMBLING_NIGHT_GRAY",
+                "positive": [
+                  "STR_GAMBLING",
+                  "STR_PIRATEZ_HIERARCHY",
+                  "STR_CODEX_GRAY"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              }
+            ]
+          },
+          {
+            "event": "STR_KNOCK_KNOCK_ATTACKED_IN_BED",
+            "scriptRoutes": [
+              {
+                "script": "STR_NOGOLD_YESGREEN_EVENTS",
+                "positive": [
+                  "STR_CAPTAIN_YESGREEN_NOGOLD"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_NOGOLD_YESGREEN_EVENTS_PRIEST",
+                "positive": [
+                  "STR_CAPTAIN_PRIEST",
+                  "STR_CAPTAIN_YESGREEN_NOGOLD"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_KNOCK_KNOCK_DUMBLAZY_1",
+                "positive": [
+                  "STR_CAPTAIN_DUMBLAZY"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              },
+              {
+                "script": "STR_KNOCK_KNOCK_DUMBLAZY_2",
+                "positive": [
+                  "STR_CAPTAIN_DUMBLAZY"
+                ],
+                "negative": [],
+                "firstMonth": 0,
+                "lastMonth": null
+              }
+            ]
+          }
+        ],
+        "manufacture": [
+          {
+            "id": "STR_LINGERIE_XXX",
+            "quantity": 25,
+            "implicit": false,
+            "requires": [
+              "STR_PIRATEY_LINGERIE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "LIB"
+            ],
+            "requiredItems": {
+              "STR_GUILD_CORPSE": 20,
+              "STR_PORN": 1
+            },
+            "cost": 1500
+          },
+          {
+            "id": "STR_GDXCAR_EX",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_GDXCAR_EX"
+            ],
+            "requiresBaseFunc": [
+              "SHOP"
+            ],
+            "requiredItems": {
+              "STR_GDXCAR_ITEM": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_SECTOID_COMMANDER_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_SECTOID_COMMANDER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_SECTOID_COMMANDER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GUILD_ATTENDANT_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_ATTENDANT"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_ATTENDANT": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GUILD_LEADER_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_LEADER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_LEADER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GUILD_COMMANDER_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_COMMANDER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_COMMANDER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_CHURCH_HANDMAID_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_CHURCH_HANDMAID"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_CHURCH_HANDMAID": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_CHURCH_MATRON_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_CHURCH_MATRON"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_CHURCH_MATRON": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_HUMAN_NOBLEWOMAN_ROBBERY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_HUMAN_NOBLEWOMAN"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_HUMAN_NOBLEWOMAN": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_SECTOID_COMMANDER_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_SECTOID_COMMANDER",
+              "STR_GLAMOUR"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_SECTOID_COMMANDER": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_GUILD_ATTENDANT_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_ATTENDANT",
+              "STR_SALVAGE"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_ATTENDANT": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GUILD_LEADER_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_LEADER",
+              "STR_PERSUASION"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_LEADER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_CHURCH_HANDMAID_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_CHURCH_HANDMAID",
+              "STR_SALVAGE"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_CHURCH_HANDMAID": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_HUMAN_NOBLEWOMAN_SEDUCE",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_HUMAN_NOBLEWOMAN",
+              "STR_HIDDEN_DESIRES"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_HUMAN_NOBLEWOMAN": 1,
+              "STR_SPIDER_SILK": 4
+            },
+            "cost": 0
+          }
+        ],
+        "randomManufacture": [
+          {
+            "id": "STR_SCAMMING",
+            "count": 1,
+            "weight": 200,
+            "weightTotal": 3000,
+            "requires": [
+              "STR_SCAMMING"
+            ],
+            "requiredItems": {
+              "STR_GOVT_CORPSE": 1
+            },
+            "requiresBaseFunc": []
+          },
+          {
+            "id": "STR_SCAMMING",
+            "count": 5,
+            "weight": 40,
+            "weightTotal": 3000,
+            "requires": [
+              "STR_SCAMMING"
+            ],
+            "requiredItems": {
+              "STR_GOVT_CORPSE": 1
+            },
+            "requiresBaseFunc": []
+          },
+          {
+            "id": "STR_PRINCES_GIFT_OPEN",
+            "count": 3,
+            "weight": 2,
+            "weightTotal": 18,
+            "requires": [
+              "STR_PRINCES_GIFT"
+            ],
+            "requiredItems": {
+              "STR_PRINCES_GIFT": 1
+            },
+            "requiresBaseFunc": []
+          },
+          {
+            "id": "STR_CASINO_KUPON_1_RECLAIM",
+            "count": 1,
+            "weight": 1,
+            "weightTotal": 175,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_1": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ]
+          },
+          {
+            "id": "STR_CASINO_KUPON_2_RECLAIM",
+            "count": 3,
+            "weight": 1,
+            "weightTotal": 189,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_2": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ]
+          },
+          {
+            "id": "STR_CASINO_KUPON_2_RECLAIM",
+            "count": 1,
+            "weight": 1,
+            "weightTotal": 189,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_2": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ]
+          },
+          {
+            "id": "STR_CASINO_KUPON_3_RECLAIM",
+            "count": 3,
+            "weight": 1,
+            "weightTotal": 201,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_3": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ]
+          },
+          {
+            "id": "STR_CASINO_KUPON_3_RECLAIM",
+            "count": 1,
+            "weight": 1,
+            "weightTotal": 201,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_3": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ]
+          },
+          {
+            "id": "STR_WIZ_128_EX",
+            "count": 1,
+            "weight": 20,
+            "weightTotal": 480,
+            "requires": [
+              "STR_WIZ_128"
+            ],
+            "requiredItems": {
+              "STR_WIZ_128": 1
+            },
+            "requiresBaseFunc": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "STR_BOOK_OF_SERMONS",
+      "done": false,
+      "disabled": false,
+      "stock": 0,
+      "missing": [],
+      "item": "STR_BOOK_OF_SERMONS",
+      "functions": [],
+      "supply": {
+        "randomManufacture": [
+          {
+            "id": "STR_CASINO_KUPON_1_RECLAIM",
+            "quantity": 1,
+            "weight": 1,
+            "weightTotal": 175,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_1": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ],
+            "cost": 0
+          },
+          {
+            "id": "STR_CASINO_KUPON_2_RECLAIM",
+            "quantity": 1,
+            "weight": 1,
+            "weightTotal": 189,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_2": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ],
+            "cost": 0
+          },
+          {
+            "id": "STR_CASINO_KUPON_3_RECLAIM",
+            "quantity": 1,
+            "weight": 1,
+            "weightTotal": 201,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_3": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ],
+            "cost": 0
+          },
+          {
+            "id": "STR_LOOTBOX_EXPEDITION_EX",
+            "quantity": 1,
+            "weight": 1,
+            "weightTotal": 21,
+            "requires": [
+              "STR_EXPEDITIONS"
+            ],
+            "requiredItems": {
+              "STR_LOOTBOX_EXPEDITION": 1
+            },
+            "requiresBaseFunc": [],
+            "cost": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "STR_CAPTAIN_RED",
+      "done": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": [
+        "STR_CAPTAIN_DUMBASS",
+        "STR_CAPTAIN_SOREASS",
+        "STR_CAPTAIN_SOREDUMB",
+        "STR_CAPTAIN_PRIEST",
+        "STR_CAPTAIN_MAGE",
+        "STR_CAPTAIN_RULER",
+        "STR_CAPTAIN_RED_UP",
+        "STR_CODEX_RED_AWAKENED"
+      ],
+      "item": null,
+      "functions": [],
+      "supply": null
+    },
+    {
+      "id": "STR_CAPTAIN_JACKLAZY",
+      "done": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": [
+        "STR_CAPTAIN_LAZYASS",
+        "STR_CAPTAIN_THIEF",
+        "STR_CAPTAIN_MAGE",
+        "STR_CAPTAIN_JACKLAZY_UP"
+      ],
+      "item": null,
+      "functions": [],
+      "supply": null
+    },
+    {
+      "id": "STR_GAMBLING",
+      "done": true,
+      "disabled": false,
+      "stock": 0,
+      "missing": [],
+      "item": null,
+      "functions": [],
+      "supply": null
+    }
+  ],
+  "log": [
+    {
+      "index": 249,
+      "step": {
+        "type": "research",
+        "id": "STR_SHAKEUP_CEREMONY"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_CEREMONY_DEP",
+        "STR_SHAKEUP_CEREMONY"
+      ],
+      "closed": []
+    },
+    {
+      "index": 250,
+      "step": {
+        "type": "research",
+        "id": "STR_OLD_EARTH_VOODOO"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_OLD_EARTH_VOODOO"
+      ],
+      "closed": []
+    },
+    {
+      "index": 251,
+      "step": {
+        "type": "eventResearch",
+        "research": "STR_LINGERIE",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_LINGERIE"
+      ],
+      "closed": []
+    },
+    {
+      "index": 252,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "index": 253,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 251,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "index": 254,
+      "step": {
+        "type": "research",
+        "id": "STR_MUTANT_BLESSINGS"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_MUTANT_BLESSINGS"
+      ],
+      "closed": []
+    },
+    {
+      "index": 255,
+      "step": {
+        "type": "research",
+        "id": "STR_RIBBON"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_RIBBON"
+      ],
+      "closed": []
+    },
+    {
+      "index": 256,
+      "step": {
+        "type": "research",
+        "id": "STR_MOST_COMMON_POWER"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_MOST_COMMON_POWER"
+      ],
+      "closed": []
+    },
+    {
+      "index": 257,
+      "step": {
+        "type": "research",
+        "id": "STR_WENCH_OUTFIT"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "AUX_BAD_TOUCH",
+        "AUX_GOOD_TOUCH",
+        "STR_WENCH_OUTFIT"
+      ],
+      "closed": []
+    }
+  ],
+  "actions": 257,
+  "research": 340,
+  "month": 9,
+  "pendingFree": null,
+  "suffix": [
+    {
+      "type": "research",
+      "id": "STR_SHAKEUP_CEREMONY"
+    },
+    {
+      "type": "research",
+      "id": "STR_OLD_EARTH_VOODOO"
+    },
+    {
+      "type": "eventResearch",
+      "research": "STR_LINGERIE",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 251,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_MUTANT_BLESSINGS"
+    },
+    {
+      "type": "research",
+      "id": "STR_RIBBON"
+    },
+    {
+      "type": "research",
+      "id": "STR_MOST_COMMON_POWER"
+    },
+    {
+      "type": "research",
+      "id": "STR_WENCH_OUTFIT"
+    }
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false
+}

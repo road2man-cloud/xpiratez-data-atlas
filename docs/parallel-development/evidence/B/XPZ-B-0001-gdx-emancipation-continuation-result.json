@@ -1,0 +1,3669 @@
+{
+  "schema": "XPZ_B_EMANCIPATION_PROBE_V1",
+  "ledger": 50,
+  "base": {
+    "actions": 2131,
+    "research": 1413
+  },
+  "end": {
+    "actions": 2139,
+    "research": 1424
+  },
+  "added": [
+    "STR_CIGAR",
+    "STR_CODE_GOVT_ENABLE",
+    "STR_DAMSEL_PATRON_DRESS_UC",
+    "STR_DAMSEL_RECRUITMENT",
+    "STR_DAMSEL_SACRIFICE",
+    "STR_GOVT_HACKING",
+    "STR_LEVITATOR",
+    "STR_MINING_LASER",
+    "STR_PEASANT_ARMOR_SAILOR_UC",
+    "STR_PIRATEY_LINGERIE",
+    "STR_PIRATE_HAT"
+  ],
+  "lost": [],
+  "log": [
+    {
+      "pass": 0,
+      "id": "STR_GNOME_TOME_3",
+      "ok": false,
+      "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_GNOME_TOME_3"
+    },
+    {
+      "pass": 0,
+      "id": "STR_GNOME_TOME_5",
+      "ok": false,
+      "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_GNOME_TOME_5"
+    },
+    {
+      "pass": 0,
+      "id": "STR_GNOME_TOME_6",
+      "ok": false,
+      "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_GNOME_TOME_6"
+    },
+    {
+      "pass": 0,
+      "id": "STR_GNOME_TOME_9",
+      "ok": false,
+      "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_GNOME_TOME_9"
+    },
+    {
+      "pass": 0,
+      "id": "STR_REJECT_THE_POWER",
+      "ok": false,
+      "reason": "비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_REJECT_THE_POWER"
+    },
+    {
+      "pass": 0,
+      "id": "STR_GNOME_TOME_13",
+      "ok": false,
+      "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_GNOME_TOME_13"
+    },
+    {
+      "pass": 0,
+      "id": "STR_CINDERELLA_PROJECT_PREQ",
+      "ok": false,
+      "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_CINDERELLA_PROJECT_PREQ"
+    },
+    {
+      "pass": 0,
+      "id": "STR_CONTACT_GNOME_MUSEUM",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_CINDERELLA_PROJECT_PREQ"
+    },
+    {
+      "pass": 0,
+      "id": "STR_PERSON_OF_CULTURE_TRAINING",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_CONTACT_GNOME_MUSEUM"
+    },
+    {
+      "pass": 0,
+      "id": "STR_DIPLOMACY",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_PERSON_OF_CULTURE_TRAINING"
+    },
+    {
+      "pass": 0,
+      "id": "STR_SCHOOLING_2_B",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_DIPLOMACY"
+    },
+    {
+      "pass": 0,
+      "id": "STR_GOVT_HACKING",
+      "ok": true,
+      "reason": null
+    },
+    {
+      "pass": 0,
+      "id": "STR_SLAVE_SKILLED",
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_SLAVE_SKILLED"
+    },
+    {
+      "pass": 0,
+      "id": "STR_MINING_LASER",
+      "ok": true,
+      "reason": null
+    },
+    {
+      "pass": 0,
+      "id": "STR_RAIL_DRIVER",
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_RAIL_DRIVER"
+    },
+    {
+      "pass": 0,
+      "id": "STR_VESSEL_EXCAVATOR_BLUEPRINT",
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_VESSEL_EXCAVATOR_BLUEPRINT"
+    },
+    {
+      "pass": 0,
+      "id": "STR_LEVITATOR",
+      "ok": true,
+      "reason": null
+    },
+    {
+      "pass": 0,
+      "id": "STR_MINING_SHIP_ADVANCE",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_SLAVE_SKILLED; 필수 dependencies 미완료: STR_RAIL_DRIVER; 필수 dependencies 미완료: STR_VESSEL_EXCAVATOR_BLUEPRINT"
+    },
+    {
+      "pass": 0,
+      "id": "STR_PIRATEY_LINGERIE",
+      "ok": true,
+      "reason": null
+    },
+    {
+      "pass": 0,
+      "id": "STR_ACADEMY_LEGACY",
+      "ok": false,
+      "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_ACADEMY_LEGACY"
+    },
+    {
+      "pass": 0,
+      "id": "STR_PIRATE_HAT",
+      "ok": true,
+      "reason": null
+    },
+    {
+      "pass": 0,
+      "id": "STR_CIGAR",
+      "ok": true,
+      "reason": null
+    },
+    {
+      "pass": 0,
+      "id": "STR_STOP_SIGN",
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_STOP_SIGN"
+    },
+    {
+      "pass": 0,
+      "id": "STR_BANDIT_RUFFIAN",
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_BANDIT_RUFFIAN"
+    },
+    {
+      "pass": 0,
+      "id": "STR_BANDIT_TROUBLEMAKER",
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_BANDIT_TROUBLEMAKER"
+    },
+    {
+      "pass": 0,
+      "id": "STR_BANDIT_HIGHWAYMAN",
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_BANDIT_HIGHWAYMAN"
+    },
+    {
+      "pass": 0,
+      "id": "STR_JUDICAL_EDUCATION",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_STOP_SIGN; 필수 dependencies 미완료: STR_BANDIT_RUFFIAN; 필수 dependencies 미완료: STR_BANDIT_TROUBLEMAKER; 필수 dependencies 미완료: STR_BANDIT_HIGHWAYMAN"
+    },
+    {
+      "pass": 0,
+      "id": "STR_DAMSEL_SACRIFICE",
+      "ok": true,
+      "reason": null
+    },
+    {
+      "pass": 0,
+      "id": "STR_DAMSEL_RECRUITMENT",
+      "ok": true,
+      "reason": null
+    },
+    {
+      "pass": 0,
+      "id": "STR_SIMPLETON_TRAINING",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_BANDIT_HIGHWAYMAN; 필수 dependencies 미완료: STR_BANDIT_RUFFIAN; 필수 dependencies 미완료: STR_BANDIT_TROUBLEMAKER"
+    },
+    {
+      "pass": 0,
+      "id": "STR_CIVILIZATION",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_SCHOOLING_2_B; 필수 dependencies 미완료: STR_MINING_SHIP_ADVANCE; 필수 dependencies 미완료: STR_ACADEMY_LEGACY; 필수 dependencies 미완료: STR_CONTACT_GNOME_MUSEUM; 필수 dependencies 미완료: STR_JUDICAL_EDUCATION; 필수 dependencies 미완료: STR_SIMPLETON_TRAINING"
+    },
+    {
+      "pass": 0,
+      "id": "STR_SLAVE_SKILLED_TRAINING",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_SLAVE_SKILLED"
+    },
+    {
+      "pass": 0,
+      "id": "STR_EMANCIPATION",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_CIVILIZATION; 필수 dependencies 미완료: STR_SLAVE_SKILLED_TRAINING"
+    },
+    {
+      "pass": 1,
+      "id": "STR_GNOME_TOME_3",
+      "ok": false,
+      "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_GNOME_TOME_3"
+    },
+    {
+      "pass": 1,
+      "id": "STR_GNOME_TOME_5",
+      "ok": false,
+      "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_GNOME_TOME_5"
+    },
+    {
+      "pass": 1,
+      "id": "STR_GNOME_TOME_6",
+      "ok": false,
+      "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_GNOME_TOME_6"
+    },
+    {
+      "pass": 1,
+      "id": "STR_GNOME_TOME_9",
+      "ok": false,
+      "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_GNOME_TOME_9"
+    },
+    {
+      "pass": 1,
+      "id": "STR_REJECT_THE_POWER",
+      "ok": false,
+      "reason": "비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_REJECT_THE_POWER"
+    },
+    {
+      "pass": 1,
+      "id": "STR_GNOME_TOME_13",
+      "ok": false,
+      "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_GNOME_TOME_13"
+    },
+    {
+      "pass": 1,
+      "id": "STR_CINDERELLA_PROJECT_PREQ",
+      "ok": false,
+      "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_CINDERELLA_PROJECT_PREQ"
+    },
+    {
+      "pass": 1,
+      "id": "STR_CONTACT_GNOME_MUSEUM",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_CINDERELLA_PROJECT_PREQ"
+    },
+    {
+      "pass": 1,
+      "id": "STR_PERSON_OF_CULTURE_TRAINING",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_CONTACT_GNOME_MUSEUM"
+    },
+    {
+      "pass": 1,
+      "id": "STR_DIPLOMACY",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_PERSON_OF_CULTURE_TRAINING"
+    },
+    {
+      "pass": 1,
+      "id": "STR_SCHOOLING_2_B",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_DIPLOMACY"
+    },
+    {
+      "pass": 1,
+      "id": "STR_SLAVE_SKILLED",
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_SLAVE_SKILLED"
+    },
+    {
+      "pass": 1,
+      "id": "STR_RAIL_DRIVER",
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_RAIL_DRIVER"
+    },
+    {
+      "pass": 1,
+      "id": "STR_VESSEL_EXCAVATOR_BLUEPRINT",
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_VESSEL_EXCAVATOR_BLUEPRINT"
+    },
+    {
+      "pass": 1,
+      "id": "STR_MINING_SHIP_ADVANCE",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_SLAVE_SKILLED; 필수 dependencies 미완료: STR_RAIL_DRIVER; 필수 dependencies 미완료: STR_VESSEL_EXCAVATOR_BLUEPRINT"
+    },
+    {
+      "pass": 1,
+      "id": "STR_ACADEMY_LEGACY",
+      "ok": false,
+      "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_ACADEMY_LEGACY"
+    },
+    {
+      "pass": 1,
+      "id": "STR_STOP_SIGN",
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_STOP_SIGN"
+    },
+    {
+      "pass": 1,
+      "id": "STR_BANDIT_RUFFIAN",
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_BANDIT_RUFFIAN"
+    },
+    {
+      "pass": 1,
+      "id": "STR_BANDIT_TROUBLEMAKER",
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_BANDIT_TROUBLEMAKER"
+    },
+    {
+      "pass": 1,
+      "id": "STR_BANDIT_HIGHWAYMAN",
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_BANDIT_HIGHWAYMAN"
+    },
+    {
+      "pass": 1,
+      "id": "STR_JUDICAL_EDUCATION",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_STOP_SIGN; 필수 dependencies 미완료: STR_BANDIT_RUFFIAN; 필수 dependencies 미완료: STR_BANDIT_TROUBLEMAKER; 필수 dependencies 미완료: STR_BANDIT_HIGHWAYMAN"
+    },
+    {
+      "pass": 1,
+      "id": "STR_SIMPLETON_TRAINING",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_BANDIT_HIGHWAYMAN; 필수 dependencies 미완료: STR_BANDIT_RUFFIAN; 필수 dependencies 미완료: STR_BANDIT_TROUBLEMAKER"
+    },
+    {
+      "pass": 1,
+      "id": "STR_CIVILIZATION",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_SCHOOLING_2_B; 필수 dependencies 미완료: STR_MINING_SHIP_ADVANCE; 필수 dependencies 미완료: STR_ACADEMY_LEGACY; 필수 dependencies 미완료: STR_CONTACT_GNOME_MUSEUM; 필수 dependencies 미완료: STR_JUDICAL_EDUCATION; 필수 dependencies 미완료: STR_SIMPLETON_TRAINING"
+    },
+    {
+      "pass": 1,
+      "id": "STR_SLAVE_SKILLED_TRAINING",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_SLAVE_SKILLED"
+    },
+    {
+      "pass": 1,
+      "id": "STR_EMANCIPATION",
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_CIVILIZATION; 필수 dependencies 미완료: STR_SLAVE_SKILLED_TRAINING"
+    }
+  ],
+  "remaining": [
+    {
+      "id": "STR_GNOME_TOME_3",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [
+          "STR_CINDERELLA_PROJECT_PREQ"
+        ],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GNOME_TOME_3",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": [
+        {
+          "event": "STR_BOOKWORM_WISDOM",
+          "resultMode": "oneRandomResearch",
+          "choiceCount": 164,
+          "scriptIds": [
+            "STR_CAPTAIN_LAZYSORE_EVENTS_1",
+            "STR_CAPTAIN_LAZYSORE_EVENTS_2",
+            "STR_CAPTAIN_LAZYSORE_EVENTS_3",
+            "STR_BOOKWORM_2",
+            "STR_BOOKWORM_3",
+            "STR_BOOKWORM_4"
+          ],
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_LAZYSORE_EVENTS_1",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 775
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_LAZYSORE_EVENTS_2",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 775
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_LAZYSORE_EVENTS_3",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 775
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_BOOKWORM_2",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 275
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 1,
+              "lastMonth": null,
+              "executionOdds": 18,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE",
+                "STR_CAPTAINS_LOG_01"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_BOOKWORM_3",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 100,
+                  "totalWeight": 325
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 1,
+              "lastMonth": null,
+              "executionOdds": 18,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE",
+                "STR_CAPTAINS_LOG_01"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [
+                "STR_LIBRARY"
+              ],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_BOOKWORM_4",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 325
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 1,
+              "lastMonth": null,
+              "executionOdds": 18,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE",
+                "STR_CAPTAINS_LOG_02"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STR_GNOME_TOME_5",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [
+          "STR_CINDERELLA_PROJECT_PREQ"
+        ],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GNOME_TOME_5",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": [
+        {
+          "event": "STR_BOOKWORM_WISDOM",
+          "resultMode": "oneRandomResearch",
+          "choiceCount": 164,
+          "scriptIds": [
+            "STR_CAPTAIN_LAZYSORE_EVENTS_1",
+            "STR_CAPTAIN_LAZYSORE_EVENTS_2",
+            "STR_CAPTAIN_LAZYSORE_EVENTS_3",
+            "STR_BOOKWORM_2",
+            "STR_BOOKWORM_3",
+            "STR_BOOKWORM_4"
+          ],
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_LAZYSORE_EVENTS_1",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 775
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_LAZYSORE_EVENTS_2",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 775
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_LAZYSORE_EVENTS_3",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 775
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_BOOKWORM_2",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 275
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 1,
+              "lastMonth": null,
+              "executionOdds": 18,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE",
+                "STR_CAPTAINS_LOG_01"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_BOOKWORM_3",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 100,
+                  "totalWeight": 325
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 1,
+              "lastMonth": null,
+              "executionOdds": 18,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE",
+                "STR_CAPTAINS_LOG_01"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [
+                "STR_LIBRARY"
+              ],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_BOOKWORM_4",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 325
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 1,
+              "lastMonth": null,
+              "executionOdds": 18,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE",
+                "STR_CAPTAINS_LOG_02"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STR_GNOME_TOME_6",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [
+          "STR_CINDERELLA_PROJECT_PREQ"
+        ],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GNOME_TOME_6",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": [
+        {
+          "event": "STR_BOOKWORM_WISDOM",
+          "resultMode": "oneRandomResearch",
+          "choiceCount": 164,
+          "scriptIds": [
+            "STR_CAPTAIN_LAZYSORE_EVENTS_1",
+            "STR_CAPTAIN_LAZYSORE_EVENTS_2",
+            "STR_CAPTAIN_LAZYSORE_EVENTS_3",
+            "STR_BOOKWORM_2",
+            "STR_BOOKWORM_3",
+            "STR_BOOKWORM_4"
+          ],
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_LAZYSORE_EVENTS_1",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 775
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_LAZYSORE_EVENTS_2",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 775
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_LAZYSORE_EVENTS_3",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 775
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_BOOKWORM_2",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 275
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 1,
+              "lastMonth": null,
+              "executionOdds": 18,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE",
+                "STR_CAPTAINS_LOG_01"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_BOOKWORM_3",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 100,
+                  "totalWeight": 325
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 1,
+              "lastMonth": null,
+              "executionOdds": 18,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE",
+                "STR_CAPTAINS_LOG_01"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [
+                "STR_LIBRARY"
+              ],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_BOOKWORM_4",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 325
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 1,
+              "lastMonth": null,
+              "executionOdds": 18,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE",
+                "STR_CAPTAINS_LOG_02"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STR_GNOME_TOME_9",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [
+          "STR_CINDERELLA_PROJECT_PREQ"
+        ],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GNOME_TOME_9",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": [
+        {
+          "event": "STR_GNOME_TOME_9_EVENT",
+          "resultMode": "oneRandomResearch",
+          "choiceCount": 1,
+          "scriptIds": [
+            "STR_GNOME_TOME_9_EVENT"
+          ],
+          "scripts": [
+            {
+              "script": "STR_GNOME_TOME_9_EVENT",
+              "mode": "oneTimeRandom",
+              "monthWeights": [],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": 100,
+              "oneTimeTotal": 100,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 100,
+              "researchPositive": [
+                "STR_WARBIRD_BLUEPRINTS"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STR_REJECT_THE_POWER",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_QUESTION_OF_DRILL"
+        ],
+        "disables": [
+          "STR_EMBRACE_THE_POWER",
+          "STR_TINY_DRILL_INVESTIGATION"
+        ],
+        "reenables": [],
+        "unlocks": [
+          "STR_CINDERELLA_PROJECT_PREQ"
+        ],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_REJECT_THE_POWER",
+        "requiresBaseFunc": [],
+        "cost": 1
+      },
+      "disabled": true,
+      "stock": 0,
+      "supply": null,
+      "eventSources": []
+    },
+    {
+      "id": "STR_GNOME_TOME_13",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [
+          "STR_CINDERELLA_PROJECT_PREQ"
+        ],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GNOME_TOME_13",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": [
+        {
+          "event": "STR_BOOKWORM_WISDOM",
+          "resultMode": "oneRandomResearch",
+          "choiceCount": 164,
+          "scriptIds": [
+            "STR_CAPTAIN_LAZYSORE_EVENTS_1",
+            "STR_CAPTAIN_LAZYSORE_EVENTS_2",
+            "STR_CAPTAIN_LAZYSORE_EVENTS_3",
+            "STR_BOOKWORM_2",
+            "STR_BOOKWORM_3",
+            "STR_BOOKWORM_4"
+          ],
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_LAZYSORE_EVENTS_1",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 775
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_LAZYSORE_EVENTS_2",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 775
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_LAZYSORE_EVENTS_3",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 775
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_BOOKWORM_2",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 275
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 1,
+              "lastMonth": null,
+              "executionOdds": 18,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE",
+                "STR_CAPTAINS_LOG_01"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_BOOKWORM_3",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 100,
+                  "totalWeight": 325
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 1,
+              "lastMonth": null,
+              "executionOdds": 18,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE",
+                "STR_CAPTAINS_LOG_01"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [
+                "STR_LIBRARY"
+              ],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_BOOKWORM_4",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 325
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 1,
+              "lastMonth": null,
+              "executionOdds": 18,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE",
+                "STR_CAPTAINS_LOG_02"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STR_CINDERELLA_PROJECT_PREQ",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_GNOME_TOME_3",
+          "STR_GNOME_TOME_5",
+          "STR_GNOME_TOME_6",
+          "STR_GNOME_TOME_9",
+          "STR_REJECT_THE_POWER",
+          "STR_GNOME_TOME_13"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_CINDERELLA_PROJECT_PREQ",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": []
+    },
+    {
+      "id": "STR_CONTACT_GNOME_MUSEUM",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_CAPTAINS_LOG_01",
+          "STR_SCHOOLING_1",
+          "STR_NO_CIVILIAN_TRAFFIC",
+          "STR_CINDERELLA_PROJECT_PREQ",
+          "STR_NEWSPAPER",
+          "STR_BIG_BONE",
+          "STR_AMPHORE",
+          "STR_OLD_BOOKS"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_CONTACT_GNOME_MUSEUM",
+        "requiresBaseFunc": [],
+        "cost": 10
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": []
+    },
+    {
+      "id": "STR_PERSON_OF_CULTURE_TRAINING",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_LIBRARY",
+          "STR_CHRONICLES_001",
+          "STR_CONTACT_GNOME_MUSEUM",
+          "STR_AMMO_MANUFACTURING_1",
+          "STR_METAL_ARMOR",
+          "STR_MOST_COMMON_POWER",
+          "STR_NEPOTISM",
+          "STR_SOCIALIZING",
+          "STR_LINGERIE",
+          "STR_BIKINI_PRODUCTION"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_PERSON_OF_CULTURE_TRAINING",
+        "requiresBaseFunc": [],
+        "cost": 10
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": []
+    },
+    {
+      "id": "STR_DIPLOMACY",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_CONTACT_SMUGGLERS",
+          "STR_CONTACT_DEALERS",
+          "STR_CONTACT_THEBAN",
+          "STR_CONTACT_ROMANICA",
+          "STR_PERSON_OF_CULTURE_TRAINING",
+          "STR_PLOTTING",
+          "STR_BEASTMEN",
+          "STR_HUMANS",
+          "STR_SCHOOLING_2",
+          "STR_CROWNING_UC",
+          "STR_ART_PIECE",
+          "STR_RECRUITMENT_DEP",
+          "STR_CAPTAINS_LOG_02",
+          "STR_CAPTAINS_RANK_06",
+          "STR_HELLERIUM_ECONOMY"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_DIPLOMACY",
+        "requiresBaseFunc": [],
+        "cost": 40
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": []
+    },
+    {
+      "id": "STR_SCHOOLING_2_B",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_SCHOOLING_2",
+          "STR_ANALYTICS",
+          "STR_OPTRONICS",
+          "STR_POWER_SOURCE_TWEAKING",
+          "STR_CHEMISTRY",
+          "STR_QUANTUM_MECHANICS",
+          "STR_SC_WIRE_USE",
+          "STR_MUTANT_PHYSIOLOGY",
+          "STR_HYPERWAVES",
+          "STR_ENGINEER_PLUS",
+          "STR_WINE",
+          "STR_CHOCOLATE",
+          "STR_MAGNETOHARMONICS",
+          "STR_DIPLOMACY",
+          "STR_EXOSUITS",
+          "STR_ADVANCED_WEAPONS",
+          "STR_SISTER_VICTIM_RECRUITMENT_BRAINER"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_SCHOOLING_2_B",
+        "requiresBaseFunc": [
+          "LIB",
+          "STUDY",
+          "ANAL"
+        ],
+        "cost": 500
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": []
+    },
+    {
+      "id": "STR_SLAVE_SKILLED",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": true,
+        "returnsItem": false,
+        "neededItem": "STR_SLAVE_SKILLED",
+        "requiresBaseFunc": [],
+        "cost": 8
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": {
+        "exists": true,
+        "buyCost": 0,
+        "buyRequires": [],
+        "buyRequirements": [],
+        "buyRequiresBaseFunc": [],
+        "buyRequiresCountry": null,
+        "generalRequires": [],
+        "manufacture": [
+          {
+            "id": "STR_GUILD_SPACE_TECH_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_SPACE_TECH",
+              "STR_SALVAGE"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_SPACE_TECH": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GUILD_ENGINEER_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_ENGINEER",
+              "STR_PERSUASION"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_ENGINEER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_SLAVE_SKILLED",
+            "quantity": 1,
+            "implicit": true,
+            "requires": [
+              "STR_SLAVE_SKILLED_TRAINING"
+            ],
+            "requiresBaseFunc": [
+              "CULT",
+              "LIB",
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_SLAVE": 1,
+              "STR_GLAMOUR": 2
+            },
+            "cost": 6000
+          }
+        ],
+        "randomManufacture": [
+          {
+            "id": "STR_BLACKMAIL",
+            "count": 1,
+            "weight": 35,
+            "weightTotal": 1500,
+            "requires": [
+              "STR_BLACKMAIL"
+            ],
+            "requiredItems": {
+              "STR_GOVT_CORPSE": 1,
+              "STR_PORN": 2
+            },
+            "requiresBaseFunc": []
+          },
+          {
+            "id": "STR_CASINO_KUPON_4_RECLAIM",
+            "count": 1,
+            "weight": 1,
+            "weightTotal": 133,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_4": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ]
+          },
+          {
+            "id": "STR_CASINO_KUPON_5_RECLAIM",
+            "count": 3,
+            "weight": 1,
+            "weightTotal": 86,
+            "requires": [
+              "STR_GAMBLING"
+            ],
+            "requiredItems": {
+              "STR_CASINO_KUPON_5": 1
+            },
+            "requiresBaseFunc": [
+              "GAMB"
+            ]
+          }
+        ],
+        "researchGrants": [],
+        "eventGrants": [],
+        "mapLoot": {
+          "sources": [],
+          "sourceCount": 0,
+          "possiblyTruncated": false
+        }
+      },
+      "eventSources": [
+        {
+          "event": "STR_NORED_YESGRAY_DRINKING_CONTEST",
+          "resultMode": "oneRandomResearch",
+          "choiceCount": 62,
+          "scriptIds": [
+            "STR_NORED_YESGREY_EVENTS",
+            "STR_NORED_YESGREY_EVENTS_OCCULTIST"
+          ],
+          "scripts": [
+            {
+              "script": "STR_NORED_YESGREY_EVENTS",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 100,
+                  "totalWeight": 600
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 25,
+              "researchPositive": [
+                "STR_CAPTAIN_YESGRAY_NORED"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_NORED_YESGREY_EVENTS_OCCULTIST",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 100,
+                  "totalWeight": 600
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 25,
+              "researchPositive": [
+                "STR_CAPTAIN_MAGE",
+                "STR_CAPTAIN_YESGRAY_NORED"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STR_RAIL_DRIVER",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": true,
+        "returnsItem": false,
+        "neededItem": "STR_RAIL_DRIVER",
+        "requiresBaseFunc": [
+          "WORKS",
+          "STUDY"
+        ],
+        "cost": 25
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": [
+        {
+          "event": "STR_LAZYSORE_GUN_RESEARCH",
+          "resultMode": "oneRandomResearch",
+          "choiceCount": 136,
+          "scriptIds": [
+            "STR_CAPTAIN_LAZYSORE_EVENTS_1",
+            "STR_CAPTAIN_LAZYSORE_EVENTS_2",
+            "STR_CAPTAIN_LAZYSORE_EVENTS_3"
+          ],
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_LAZYSORE_EVENTS_1",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 775
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_LAZYSORE_EVENTS_2",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 775
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_LAZYSORE_EVENTS_3",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 775
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STR_VESSEL_EXCAVATOR_BLUEPRINT",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": true,
+        "returnsItem": false,
+        "neededItem": "STR_VESSEL_EXCAVATOR_BLUEPRINT",
+        "requiresBaseFunc": [],
+        "cost": 5
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": [
+        {
+          "event": "STR_CLEMBORG_INTRODUCTION",
+          "resultMode": "oneRandomResearch",
+          "choiceCount": 1,
+          "scriptIds": [
+            "STR_CLEMBORG_INTRODUCTION"
+          ],
+          "scripts": [
+            {
+              "script": "STR_CLEMBORG_INTRODUCTION",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 100,
+                  "totalWeight": 100
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 3,
+              "lastMonth": 3,
+              "executionOdds": 100,
+              "researchPositive": [],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            }
+          ]
+        },
+        {
+          "event": "STR_DOUBLEGRAY_AIR_LORE",
+          "resultMode": "oneRandomResearch",
+          "choiceCount": 48,
+          "scriptIds": [
+            "STR_CAPTAIN_DOUBLEGRAY_EVENTS"
+          ],
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_DOUBLEGRAY_EVENTS",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 100,
+                  "totalWeight": 225
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 35,
+              "researchPositive": [
+                "STR_CAPTAIN_DOUBLEGRAY"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STR_MINING_SHIP_ADVANCE",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_SLAVE",
+          "STR_SLAVE_BRUTE",
+          "STR_SLAVE_SKILLED",
+          "STR_SLAVE_MANAGER",
+          "STR_ZEPPELIN_ADVANCE",
+          "STR_MINING_LASER",
+          "STR_RAIL_DRIVER",
+          "STR_VESSEL_EXCAVATOR_BLUEPRINT",
+          "STR_CONTACT_SHIP_JUNKYARD",
+          "STR_CLOAKING_DEVICE",
+          "STR_LEVITATOR"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_MINING_SHIP_ADVANCE",
+        "requiresBaseFunc": [],
+        "cost": 30
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": []
+    },
+    {
+      "id": "STR_ACADEMY_LEGACY",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_ACADEMY_LEGACY",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": []
+    },
+    {
+      "id": "STR_STOP_SIGN",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": true,
+        "returnsItem": false,
+        "neededItem": "STR_STOP_SIGN",
+        "requiresBaseFunc": [],
+        "cost": 2
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": [
+        {
+          "event": "STR_LAZYSORE_GUN_RESEARCH",
+          "resultMode": "oneRandomResearch",
+          "choiceCount": 136,
+          "scriptIds": [
+            "STR_CAPTAIN_LAZYSORE_EVENTS_1",
+            "STR_CAPTAIN_LAZYSORE_EVENTS_2",
+            "STR_CAPTAIN_LAZYSORE_EVENTS_3"
+          ],
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_LAZYSORE_EVENTS_1",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 775
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_LAZYSORE_EVENTS_2",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 775
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_LAZYSORE_EVENTS_3",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 75,
+                  "totalWeight": 775
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_LAZYSORE"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STR_BANDIT_RUFFIAN",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [
+          "STR_BANDIT"
+        ],
+        "lookup": null,
+        "getOneFree": [
+          "STR_MEGAPOL",
+          "STR_RUSTY_BLADE",
+          "STR_CRACK",
+          "STR_VODKA",
+          "STR_BEER",
+          "STR_CASH_BAG",
+          "STR_MONEY_PURSE",
+          "STR_GOVT_CORPSE",
+          "STR_EVIL_GRASS",
+          "STR_PORN",
+          "STR_ORANGE",
+          "STR_SECTOWEED",
+          "STR_SMUGGLER",
+          "STR_RIFLE_AK",
+          "STR_MACHINEGUN_LIGHT",
+          "STR_CHUPACABRA_TERRORIST",
+          "STR_GIANTSPIDER_TERRORIST",
+          "STR_GIANT_BEETLE_TERRORIST",
+          "STR_GIANT_RAT_TERRORIST",
+          "STR_LOOTBOX_PREPPER",
+          "MALE_CIVILIAN",
+          "FEMALE_CIVILIAN",
+          "CIVILIAN_MUT_3",
+          "CIVILIAN_MUT_4",
+          "CIVILIAN_MUT_5",
+          "CIVILIAN_MUT_7",
+          "CIVILIAN_DORF",
+          "STR_PINUP_061",
+          "STR_PINUP_072",
+          "STR_PINUP_154",
+          "STR_HIGHWAYMAN_QUAD",
+          "TRUCK_TURRET_14MM_ARMOR",
+          "FIELD_GUN_ARMOR",
+          "STR_VESSEL_BANDIT_WASP",
+          "STR_VESSEL_RUFF_RAIDERS",
+          "STR_VESSEL_BANDIT_ZEPP",
+          "STR_VESSEL_MILCONVOY",
+          "STR_VESSEL_GHOUL_CRAWLER_BLUEPRINT"
+        ],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": true,
+        "returnsItem": false,
+        "neededItem": "STR_BANDIT_RUFFIAN",
+        "requiresBaseFunc": [],
+        "cost": 7
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": {
+        "exists": true,
+        "buyCost": 0,
+        "buyRequires": [],
+        "buyRequirements": [],
+        "buyRequiresBaseFunc": [],
+        "buyRequiresCountry": null,
+        "generalRequires": [],
+        "manufacture": [],
+        "randomManufacture": [],
+        "researchGrants": [],
+        "eventGrants": [
+          {
+            "event": "STR_TROUBLESEEKING_ENEMY",
+            "grants": [
+              {
+                "mode": "randomOneOf",
+                "choices": 73
+              }
+            ],
+            "scriptIds": [
+              "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+              "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+              "STR_CAPTAIN_JACKDUMB_EVENTS_3",
+              "STR_TROUBLESEEKING_2",
+              "STR_TROUBLESEEKING_3",
+              "STR_TROUBLESEEKING_4"
+            ],
+            "directResearchAwards": [],
+            "scriptRoutes": [
+              {
+                "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+                "mode": "weighted",
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 50,
+                    "totalWeight": 1335
+                  }
+                ],
+                "oneTimeEarlier": [],
+                "oneTimeWeight": null,
+                "oneTimeTotal": null,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "executionOdds": 20,
+                "researchPositive": [
+                  "STR_CAPTAIN_JACKDUMB"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "facilityPositive": [],
+                "facilityNegative": [],
+                "soldierTypePositive": [],
+                "soldierTypeNegative": [],
+                "regionPositive": [],
+                "regionNegative": [],
+                "countryPositive": [],
+                "countryNegative": [],
+                "pactPositive": [],
+                "pactNegative": [],
+                "otherConditions": {}
+              },
+              {
+                "script": "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+                "mode": "weighted",
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 50,
+                    "totalWeight": 1335
+                  }
+                ],
+                "oneTimeEarlier": [],
+                "oneTimeWeight": null,
+                "oneTimeTotal": null,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "executionOdds": 20,
+                "researchPositive": [
+                  "STR_CAPTAIN_JACKDUMB"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "facilityPositive": [],
+                "facilityNegative": [],
+                "soldierTypePositive": [],
+                "soldierTypeNegative": [],
+                "regionPositive": [],
+                "regionNegative": [],
+                "countryPositive": [],
+                "countryNegative": [],
+                "pactPositive": [],
+                "pactNegative": [],
+                "otherConditions": {}
+              },
+              {
+                "script": "STR_CAPTAIN_JACKDUMB_EVENTS_3",
+                "mode": "weighted",
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 50,
+                    "totalWeight": 1335
+                  }
+                ],
+                "oneTimeEarlier": [],
+                "oneTimeWeight": null,
+                "oneTimeTotal": null,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "executionOdds": 20,
+                "researchPositive": [
+                  "STR_CAPTAIN_JACKDUMB"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "facilityPositive": [],
+                "facilityNegative": [],
+                "soldierTypePositive": [],
+                "soldierTypeNegative": [],
+                "regionPositive": [],
+                "regionNegative": [],
+                "countryPositive": [],
+                "countryNegative": [],
+                "pactPositive": [],
+                "pactNegative": [],
+                "otherConditions": {}
+              },
+              {
+                "script": "STR_TROUBLESEEKING_2",
+                "mode": "weighted",
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 50,
+                    "totalWeight": 525
+                  }
+                ],
+                "oneTimeEarlier": [],
+                "oneTimeWeight": null,
+                "oneTimeTotal": null,
+                "firstMonth": 1,
+                "lastMonth": null,
+                "executionOdds": 23,
+                "researchPositive": [
+                  "STR_CAPTAINS_LOG_01",
+                  "STR_CAPTAIN_JACKDUMB"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "facilityPositive": [],
+                "facilityNegative": [],
+                "soldierTypePositive": [],
+                "soldierTypeNegative": [],
+                "regionPositive": [],
+                "regionNegative": [],
+                "countryPositive": [],
+                "countryNegative": [],
+                "pactPositive": [],
+                "pactNegative": [],
+                "otherConditions": {}
+              },
+              {
+                "script": "STR_TROUBLESEEKING_3",
+                "mode": "weighted",
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 50,
+                    "totalWeight": 550
+                  }
+                ],
+                "oneTimeEarlier": [],
+                "oneTimeWeight": null,
+                "oneTimeTotal": null,
+                "firstMonth": 1,
+                "lastMonth": null,
+                "executionOdds": 23,
+                "researchPositive": [
+                  "STR_CAPTAINS_LOG_01",
+                  "STR_CAPTAIN_JACKDUMB"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "facilityPositive": [],
+                "facilityNegative": [],
+                "soldierTypePositive": [],
+                "soldierTypeNegative": [],
+                "regionPositive": [],
+                "regionNegative": [],
+                "countryPositive": [],
+                "countryNegative": [],
+                "pactPositive": [],
+                "pactNegative": [],
+                "otherConditions": {}
+              },
+              {
+                "script": "STR_TROUBLESEEKING_4",
+                "mode": "weighted",
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 50,
+                    "totalWeight": 675
+                  }
+                ],
+                "oneTimeEarlier": [],
+                "oneTimeWeight": null,
+                "oneTimeTotal": null,
+                "firstMonth": 1,
+                "lastMonth": null,
+                "executionOdds": 23,
+                "researchPositive": [
+                  "STR_CAPTAINS_LOG_01",
+                  "STR_CAPTAIN_DUMBASS",
+                  "STR_CAPTAIN_SAINT"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "facilityPositive": [],
+                "facilityNegative": [],
+                "soldierTypePositive": [],
+                "soldierTypeNegative": [],
+                "regionPositive": [],
+                "regionNegative": [],
+                "countryPositive": [],
+                "countryNegative": [],
+                "pactPositive": [],
+                "pactNegative": [],
+                "otherConditions": {}
+              }
+            ]
+          }
+        ],
+        "mapLoot": {
+          "sources": [],
+          "sourceCount": 0,
+          "possiblyTruncated": false
+        }
+      },
+      "eventSources": []
+    },
+    {
+      "id": "STR_BANDIT_TROUBLEMAKER",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [
+          "STR_BANDIT"
+        ],
+        "lookup": null,
+        "getOneFree": [
+          "STR_CRACK",
+          "STR_VODKA",
+          "STR_BEER",
+          "STR_MONEY_PURSE",
+          "STR_GOVT_CORPSE",
+          "STR_EVIL_GRASS",
+          "STR_ORANGE",
+          "STR_SECTOWEED",
+          "STR_SMUGGLER",
+          "STR_CONSUMER_GOODS",
+          "STR_HIGHWAYMAN_QUAD",
+          "STR_VESSEL_RUFF_RAIDERS",
+          "STR_VESSEL_BANDIT_ZEPP",
+          "STR_PRIZE_FREAK_001",
+          "STR_LOOTBOX_PREPPER",
+          "STR_SENSOVISION",
+          "MALE_CIVILIAN",
+          "FEMALE_CIVILIAN",
+          "CIVILIAN_MUT_3",
+          "CIVILIAN_MUT_4",
+          "CIVILIAN_MUT_5",
+          "CIVILIAN_MUT_7",
+          "CIVILIAN_DORF",
+          "STR_PINUP_008",
+          "STR_PINUP_025",
+          "STR_PINUP_029",
+          "STR_PINUP_034",
+          "STR_PINUP_059",
+          "STR_PINUP_061",
+          "STR_PINUP_063",
+          "STR_PINUP_069",
+          "STR_PINUP_072",
+          "STR_PINUP_082",
+          "STR_PINUP_087",
+          "STR_PINUP_093",
+          "STR_PINUP_094",
+          "STR_PINUP_100",
+          "STR_PINUP_114",
+          "STR_PINUP_154",
+          "STR_PINUP_163"
+        ],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": true,
+        "returnsItem": false,
+        "neededItem": "STR_BANDIT_TROUBLEMAKER",
+        "requiresBaseFunc": [],
+        "cost": 5
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": {
+        "exists": true,
+        "buyCost": 0,
+        "buyRequires": [],
+        "buyRequirements": [],
+        "buyRequiresBaseFunc": [],
+        "buyRequiresCountry": null,
+        "generalRequires": [],
+        "manufacture": [],
+        "randomManufacture": [],
+        "researchGrants": [],
+        "eventGrants": [
+          {
+            "event": "STR_DUMBASS_IMPRISONED",
+            "grants": [
+              {
+                "mode": "everyMulti",
+                "count": 2
+              }
+            ],
+            "scriptIds": [
+              "STR_CAPTAIN_DUMBASS_EVENTS_1",
+              "STR_CAPTAIN_DUMBASS_EVENTS_2",
+              "STR_CAPTAIN_DUMBASS_EVENTS_3",
+              "STR_CAPTAIN_DUMBASS_EVENTS_4"
+            ]
+          },
+          {
+            "event": "STR_TROUBLESEEKING_ENEMY",
+            "grants": [
+              {
+                "mode": "randomOneOf",
+                "choices": 73
+              }
+            ],
+            "scriptIds": [
+              "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+              "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+              "STR_CAPTAIN_JACKDUMB_EVENTS_3",
+              "STR_TROUBLESEEKING_2",
+              "STR_TROUBLESEEKING_3",
+              "STR_TROUBLESEEKING_4"
+            ],
+            "directResearchAwards": [],
+            "scriptRoutes": [
+              {
+                "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+                "mode": "weighted",
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 50,
+                    "totalWeight": 1335
+                  }
+                ],
+                "oneTimeEarlier": [],
+                "oneTimeWeight": null,
+                "oneTimeTotal": null,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "executionOdds": 20,
+                "researchPositive": [
+                  "STR_CAPTAIN_JACKDUMB"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "facilityPositive": [],
+                "facilityNegative": [],
+                "soldierTypePositive": [],
+                "soldierTypeNegative": [],
+                "regionPositive": [],
+                "regionNegative": [],
+                "countryPositive": [],
+                "countryNegative": [],
+                "pactPositive": [],
+                "pactNegative": [],
+                "otherConditions": {}
+              },
+              {
+                "script": "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+                "mode": "weighted",
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 50,
+                    "totalWeight": 1335
+                  }
+                ],
+                "oneTimeEarlier": [],
+                "oneTimeWeight": null,
+                "oneTimeTotal": null,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "executionOdds": 20,
+                "researchPositive": [
+                  "STR_CAPTAIN_JACKDUMB"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "facilityPositive": [],
+                "facilityNegative": [],
+                "soldierTypePositive": [],
+                "soldierTypeNegative": [],
+                "regionPositive": [],
+                "regionNegative": [],
+                "countryPositive": [],
+                "countryNegative": [],
+                "pactPositive": [],
+                "pactNegative": [],
+                "otherConditions": {}
+              },
+              {
+                "script": "STR_CAPTAIN_JACKDUMB_EVENTS_3",
+                "mode": "weighted",
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 50,
+                    "totalWeight": 1335
+                  }
+                ],
+                "oneTimeEarlier": [],
+                "oneTimeWeight": null,
+                "oneTimeTotal": null,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "executionOdds": 20,
+                "researchPositive": [
+                  "STR_CAPTAIN_JACKDUMB"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "facilityPositive": [],
+                "facilityNegative": [],
+                "soldierTypePositive": [],
+                "soldierTypeNegative": [],
+                "regionPositive": [],
+                "regionNegative": [],
+                "countryPositive": [],
+                "countryNegative": [],
+                "pactPositive": [],
+                "pactNegative": [],
+                "otherConditions": {}
+              },
+              {
+                "script": "STR_TROUBLESEEKING_2",
+                "mode": "weighted",
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 50,
+                    "totalWeight": 525
+                  }
+                ],
+                "oneTimeEarlier": [],
+                "oneTimeWeight": null,
+                "oneTimeTotal": null,
+                "firstMonth": 1,
+                "lastMonth": null,
+                "executionOdds": 23,
+                "researchPositive": [
+                  "STR_CAPTAINS_LOG_01",
+                  "STR_CAPTAIN_JACKDUMB"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "facilityPositive": [],
+                "facilityNegative": [],
+                "soldierTypePositive": [],
+                "soldierTypeNegative": [],
+                "regionPositive": [],
+                "regionNegative": [],
+                "countryPositive": [],
+                "countryNegative": [],
+                "pactPositive": [],
+                "pactNegative": [],
+                "otherConditions": {}
+              },
+              {
+                "script": "STR_TROUBLESEEKING_3",
+                "mode": "weighted",
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 50,
+                    "totalWeight": 550
+                  }
+                ],
+                "oneTimeEarlier": [],
+                "oneTimeWeight": null,
+                "oneTimeTotal": null,
+                "firstMonth": 1,
+                "lastMonth": null,
+                "executionOdds": 23,
+                "researchPositive": [
+                  "STR_CAPTAINS_LOG_01",
+                  "STR_CAPTAIN_JACKDUMB"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "facilityPositive": [],
+                "facilityNegative": [],
+                "soldierTypePositive": [],
+                "soldierTypeNegative": [],
+                "regionPositive": [],
+                "regionNegative": [],
+                "countryPositive": [],
+                "countryNegative": [],
+                "pactPositive": [],
+                "pactNegative": [],
+                "otherConditions": {}
+              },
+              {
+                "script": "STR_TROUBLESEEKING_4",
+                "mode": "weighted",
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 50,
+                    "totalWeight": 675
+                  }
+                ],
+                "oneTimeEarlier": [],
+                "oneTimeWeight": null,
+                "oneTimeTotal": null,
+                "firstMonth": 1,
+                "lastMonth": null,
+                "executionOdds": 23,
+                "researchPositive": [
+                  "STR_CAPTAINS_LOG_01",
+                  "STR_CAPTAIN_DUMBASS",
+                  "STR_CAPTAIN_SAINT"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "facilityPositive": [],
+                "facilityNegative": [],
+                "soldierTypePositive": [],
+                "soldierTypeNegative": [],
+                "regionPositive": [],
+                "regionNegative": [],
+                "countryPositive": [],
+                "countryNegative": [],
+                "pactPositive": [],
+                "pactNegative": [],
+                "otherConditions": {}
+              }
+            ]
+          }
+        ],
+        "mapLoot": {
+          "sources": [],
+          "sourceCount": 0,
+          "possiblyTruncated": false
+        }
+      },
+      "eventSources": [
+        {
+          "event": "STR_DOUBLEGOLD_FACES_AND_MASKS",
+          "resultMode": "oneRandomResearch",
+          "choiceCount": 32,
+          "scriptIds": [
+            "STR_CAPTAIN_DOUBLEGOLD_EVENTS"
+          ],
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_DOUBLEGOLD_EVENTS",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 100,
+                  "totalWeight": 300
+                },
+                {
+                  "month": 10,
+                  "weight": 100,
+                  "totalWeight": 200
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 35,
+              "researchPositive": [
+                "STR_CAPTAIN_DOUBLEGOLD"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STR_BANDIT_HIGHWAYMAN",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [
+          "STR_BANDIT"
+        ],
+        "lookup": null,
+        "getOneFree": [
+          "STR_MEGAPOL",
+          "STR_LAPUTA",
+          "STR_ALIEN_TERROR",
+          "STR_MISSION_SMUGGLING",
+          "STR_MISSION_GOLD_TRANSPORT",
+          "STR_VESSEL_FOOT_PATROL",
+          "STR_VESSEL_BLACK_BOMBER",
+          "STR_VESSEL_POL_PATROL",
+          "STR_VESSEL_BANDIT_MOSQUITO",
+          "STR_VESSEL_BANDIT_WASP",
+          "STR_VESSEL_BANDIT_COBRA",
+          "STR_REVOLVER_POLICE",
+          "STR_PISTOL",
+          "STR_COLT45",
+          "STR_OLD_MAGNUM",
+          "STR_MAGNUM",
+          "STR_HEAVY_PISTOL",
+          "STR_SKORPION",
+          "STR_AUTO_RIFLE",
+          "STR_TOMMYGUN",
+          "STR_SHOTGUN",
+          "STR_SHOTGUN_POLICE",
+          "STR_SHOTGUN_PA",
+          "STR_OLD_RIFLE",
+          "STR_MACHINEGUN_LIGHT",
+          "STR_SNIPER_RIFLE",
+          "STR_ACID_GRENADE",
+          "STR_CRACK",
+          "STR_VODKA",
+          "STR_BEER",
+          "STR_PADD",
+          "STR_WRENCH",
+          "STR_CASH_BAG",
+          "STR_MONEY_PURSE",
+          "STR_ORANGE",
+          "STR_SECTOWEED",
+          "STR_SMUGGLER",
+          "STR_CONSUMER_GOODS",
+          "STR_HIGHWAYMAN_QUAD",
+          "STR_GECKO_SAM",
+          "FIELD_GUN_ARMOR",
+          "TRUCK_TURRET_14MM_ARMOR",
+          "STR_VESSEL_RUFF_RAIDERS",
+          "STR_VESSEL_MILCONVOY",
+          "STR_VESSEL_BANDIT_ZEPP",
+          "STR_VESSEL_POL_PATROL",
+          "STR_VESSEL_POL_CHASER",
+          "STR_VESSEL_POL_CRUISER",
+          "STR_VESSEL_POL_DROPSHIP",
+          "STR_SENSOVISION",
+          "STR_GRAVBALL_LEAGUE",
+          "MALE_CIVILIAN",
+          "FEMALE_CIVILIAN",
+          "CIVILIAN_MUT_3",
+          "CIVILIAN_MUT_4",
+          "CIVILIAN_MUT_5",
+          "CIVILIAN_MUT_7",
+          "CIVILIAN_DORF",
+          "STR_PINUP_061",
+          "STR_PINUP_068",
+          "STR_PINUP_072",
+          "STR_PINUP_135",
+          "STR_PINUP_152",
+          "STR_PINUP_154",
+          "STR_PINUP_164",
+          "STR_PINUP_165"
+        ],
+        "getOneFreeProtected": {
+          "STR_HIGHWAYMEN_ORGANIZATION_PREQ2": [
+            "STR_HIGHWAYMEN_ORGANIZATION"
+          ]
+        },
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": true,
+        "returnsItem": false,
+        "neededItem": "STR_BANDIT_HIGHWAYMAN",
+        "requiresBaseFunc": [],
+        "cost": 10
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": {
+        "exists": true,
+        "buyCost": 0,
+        "buyRequires": [],
+        "buyRequirements": [],
+        "buyRequiresBaseFunc": [],
+        "buyRequiresCountry": null,
+        "generalRequires": [],
+        "manufacture": [],
+        "randomManufacture": [],
+        "researchGrants": [],
+        "eventGrants": [
+          {
+            "event": "STR_TROUBLESEEKING_ENEMY",
+            "grants": [
+              {
+                "mode": "randomOneOf",
+                "choices": 73
+              }
+            ],
+            "scriptIds": [
+              "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+              "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+              "STR_CAPTAIN_JACKDUMB_EVENTS_3",
+              "STR_TROUBLESEEKING_2",
+              "STR_TROUBLESEEKING_3",
+              "STR_TROUBLESEEKING_4"
+            ],
+            "directResearchAwards": [],
+            "scriptRoutes": [
+              {
+                "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+                "mode": "weighted",
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 50,
+                    "totalWeight": 1335
+                  }
+                ],
+                "oneTimeEarlier": [],
+                "oneTimeWeight": null,
+                "oneTimeTotal": null,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "executionOdds": 20,
+                "researchPositive": [
+                  "STR_CAPTAIN_JACKDUMB"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "facilityPositive": [],
+                "facilityNegative": [],
+                "soldierTypePositive": [],
+                "soldierTypeNegative": [],
+                "regionPositive": [],
+                "regionNegative": [],
+                "countryPositive": [],
+                "countryNegative": [],
+                "pactPositive": [],
+                "pactNegative": [],
+                "otherConditions": {}
+              },
+              {
+                "script": "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+                "mode": "weighted",
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 50,
+                    "totalWeight": 1335
+                  }
+                ],
+                "oneTimeEarlier": [],
+                "oneTimeWeight": null,
+                "oneTimeTotal": null,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "executionOdds": 20,
+                "researchPositive": [
+                  "STR_CAPTAIN_JACKDUMB"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "facilityPositive": [],
+                "facilityNegative": [],
+                "soldierTypePositive": [],
+                "soldierTypeNegative": [],
+                "regionPositive": [],
+                "regionNegative": [],
+                "countryPositive": [],
+                "countryNegative": [],
+                "pactPositive": [],
+                "pactNegative": [],
+                "otherConditions": {}
+              },
+              {
+                "script": "STR_CAPTAIN_JACKDUMB_EVENTS_3",
+                "mode": "weighted",
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 50,
+                    "totalWeight": 1335
+                  }
+                ],
+                "oneTimeEarlier": [],
+                "oneTimeWeight": null,
+                "oneTimeTotal": null,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "executionOdds": 20,
+                "researchPositive": [
+                  "STR_CAPTAIN_JACKDUMB"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "facilityPositive": [],
+                "facilityNegative": [],
+                "soldierTypePositive": [],
+                "soldierTypeNegative": [],
+                "regionPositive": [],
+                "regionNegative": [],
+                "countryPositive": [],
+                "countryNegative": [],
+                "pactPositive": [],
+                "pactNegative": [],
+                "otherConditions": {}
+              },
+              {
+                "script": "STR_TROUBLESEEKING_2",
+                "mode": "weighted",
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 50,
+                    "totalWeight": 525
+                  }
+                ],
+                "oneTimeEarlier": [],
+                "oneTimeWeight": null,
+                "oneTimeTotal": null,
+                "firstMonth": 1,
+                "lastMonth": null,
+                "executionOdds": 23,
+                "researchPositive": [
+                  "STR_CAPTAINS_LOG_01",
+                  "STR_CAPTAIN_JACKDUMB"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "facilityPositive": [],
+                "facilityNegative": [],
+                "soldierTypePositive": [],
+                "soldierTypeNegative": [],
+                "regionPositive": [],
+                "regionNegative": [],
+                "countryPositive": [],
+                "countryNegative": [],
+                "pactPositive": [],
+                "pactNegative": [],
+                "otherConditions": {}
+              },
+              {
+                "script": "STR_TROUBLESEEKING_3",
+                "mode": "weighted",
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 50,
+                    "totalWeight": 550
+                  }
+                ],
+                "oneTimeEarlier": [],
+                "oneTimeWeight": null,
+                "oneTimeTotal": null,
+                "firstMonth": 1,
+                "lastMonth": null,
+                "executionOdds": 23,
+                "researchPositive": [
+                  "STR_CAPTAINS_LOG_01",
+                  "STR_CAPTAIN_JACKDUMB"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "facilityPositive": [],
+                "facilityNegative": [],
+                "soldierTypePositive": [],
+                "soldierTypeNegative": [],
+                "regionPositive": [],
+                "regionNegative": [],
+                "countryPositive": [],
+                "countryNegative": [],
+                "pactPositive": [],
+                "pactNegative": [],
+                "otherConditions": {}
+              },
+              {
+                "script": "STR_TROUBLESEEKING_4",
+                "mode": "weighted",
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 50,
+                    "totalWeight": 675
+                  }
+                ],
+                "oneTimeEarlier": [],
+                "oneTimeWeight": null,
+                "oneTimeTotal": null,
+                "firstMonth": 1,
+                "lastMonth": null,
+                "executionOdds": 23,
+                "researchPositive": [
+                  "STR_CAPTAINS_LOG_01",
+                  "STR_CAPTAIN_DUMBASS",
+                  "STR_CAPTAIN_SAINT"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "facilityPositive": [],
+                "facilityNegative": [],
+                "soldierTypePositive": [],
+                "soldierTypeNegative": [],
+                "regionPositive": [],
+                "regionNegative": [],
+                "countryPositive": [],
+                "countryNegative": [],
+                "pactPositive": [],
+                "pactNegative": [],
+                "otherConditions": {}
+              }
+            ]
+          }
+        ],
+        "mapLoot": {
+          "sources": [],
+          "sourceCount": 0,
+          "possiblyTruncated": false
+        }
+      },
+      "eventSources": [
+        {
+          "event": "STR_UNJUST_IMPRISONMENT",
+          "resultMode": "oneRandomResearch",
+          "choiceCount": 17,
+          "scriptIds": [
+            "STR_CAPTAIN_GOLD_EVENTS_PURE"
+          ],
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_PURE",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 100,
+                  "totalWeight": 300
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 25,
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "researchNegative": [
+                "STR_CAPTAIN_RED",
+                "STR_CAPTAIN_GREEN",
+                "STR_CAPTAIN_GRAY"
+              ],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STR_JUDICAL_EDUCATION",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_OGRE_RECRUITMENT",
+          "STR_SOLDIER_TYPE_GNOME",
+          "STR_LIBRARY",
+          "STR_MEGAPOL",
+          "STR_STOP_SIGN",
+          "STR_GOVT_DETECTIVE",
+          "STR_BANDIT_RUFFIAN",
+          "STR_BANDIT_TROUBLEMAKER",
+          "STR_BANDIT_HIGHWAYMAN",
+          "STR_BANDIT_DRIFTER",
+          "STR_GODS_E4",
+          "STR_NO_CIVILIAN_TRAFFIC",
+          "STR_CAPTAINS_RANK_05"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_JUDICAL_EDUCATION",
+        "requiresBaseFunc": [
+          "LIB"
+        ],
+        "cost": 30
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": []
+    },
+    {
+      "id": "STR_SIMPLETON_TRAINING",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_PSI_LAB",
+          "STR_PERSUASION",
+          "STR_BEASTMEN_TAMING",
+          "STR_PERSONAL_ATTENTION",
+          "STR_SOLDIER_TYPE_PEA",
+          "STR_SOLDIER_TYPE_SS",
+          "STR_DAMSEL_RECRUITMENT",
+          "STR_HUMAN_MALE_3",
+          "STR_HUMAN_FEMALE_4",
+          "STR_HUMAN_LABOURER",
+          "STR_HUMAN_LABOURER_FEM",
+          "STR_HUMAN_GOLDEN_BOY",
+          "STR_HUMAN_SHARP_GUY",
+          "STR_BANDIT_BOY",
+          "STR_BANDIT_HIGHWAYMAN",
+          "STR_BANDIT_DRIFTER",
+          "STR_BANDIT_RUFFIAN",
+          "STR_BANDIT_TROUBLEMAKER"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_SIMPLETON_TRAINING",
+        "requiresBaseFunc": [],
+        "cost": 15
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": []
+    },
+    {
+      "id": "STR_CIVILIZATION",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_SCHOOLING_2_B",
+          "STR_ANALYTICS",
+          "STR_LUXURY_SPA",
+          "STR_LINGERIE_SET",
+          "STR_INDUSTRIAL_PRINTER",
+          "STR_GOVT_HACKING",
+          "STR_MINING_SHIP_ADVANCE",
+          "STR_GLAMOUR_USE",
+          "STR_PIRATEY_LINGERIE",
+          "STR_GLADIATOR_TRAINING",
+          "STR_ACADEMY_LEGACY",
+          "STR_ARISTOCRACY",
+          "STR_PIRATE_HAT",
+          "STR_CIGAR",
+          "STR_CONTACT_GNOME_MUSEUM",
+          "STR_JUDICAL_EDUCATION",
+          "STR_SIMPLETON_TRAINING",
+          "STR_CAPTAINS_RANK_08"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_CIVILIZATION",
+        "requiresBaseFunc": [
+          "LIB",
+          "CULT",
+          "ANAL"
+        ],
+        "cost": 100
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": []
+    },
+    {
+      "id": "STR_SLAVE_SKILLED_TRAINING",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_SOLDIER_TYPE_SS",
+          "STR_SLAVE_SKILLED",
+          "STR_INDUSTRIAL_TOOLS"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_SLAVE_SKILLED_TRAINING",
+        "requiresBaseFunc": [
+          "CULT",
+          "LIB",
+          "WORKS"
+        ],
+        "cost": 35
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": []
+    },
+    {
+      "id": "STR_EMANCIPATION",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_CIVILIZATION",
+          "STR_SLAVE_SKILLED_TRAINING",
+          "STR_CROWNING_UC"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_EMANCIPATION",
+        "requiresBaseFunc": [
+          "CULT"
+        ],
+        "cost": 20
+      },
+      "disabled": false,
+      "stock": 0,
+      "supply": null,
+      "eventSources": []
+    }
+  ],
+  "suffix": [
+    {
+      "type": "research",
+      "id": "STR_GOVT_HACKING"
+    },
+    {
+      "type": "research",
+      "id": "STR_MINING_LASER"
+    },
+    {
+      "type": "research",
+      "id": "STR_LEVITATOR"
+    },
+    {
+      "type": "research",
+      "id": "STR_PIRATEY_LINGERIE"
+    },
+    {
+      "type": "research",
+      "id": "STR_PIRATE_HAT"
+    },
+    {
+      "type": "research",
+      "id": "STR_CIGAR"
+    },
+    {
+      "type": "research",
+      "id": "STR_DAMSEL_SACRIFICE"
+    },
+    {
+      "type": "research",
+      "id": "STR_DAMSEL_RECRUITMENT"
+    }
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "stocks": {
+    "STR_DOCTOR_X_A40": 1,
+    "STR_FOWLER_SWORD": 1,
+    "STR_GDX_LAB_BLUEPRINT": 1
+  },
+  "next": "Trace raw reverse unlock and reenable sources for STR_REJECT_THE_POWER and STR_CINDERELLA_PROJECT_PREQ; compare preserved reject branch before integration. Resolve skilled slave salvage and other specimen sources without fabricated grants."
+}

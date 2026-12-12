@@ -1,0 +1,575 @@
+{
+  "schema": "XPZ_B_SEED_FRONTIER_V1",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "A": "20e2eef844bfe93fde567cc867d083821c22bccd",
+  "seedBlob": "2d818c0f7d36705b81a7cfa59361513e5868d8fd",
+  "seedSha256": "73abdcb1ff6a47da98c9850003608a2e5fcd42a6f27a82d5355e4196c786203d",
+  "audit": {
+    "rows": 463,
+    "easy": 12,
+    "generic": 395,
+    "ordinaryCloak": 46
+  },
+  "unindexed": [
+    "STR_SLAVE_MAGICAL",
+    "STR_HOSTAGE_LOVER_OF_DR_X",
+    "STR_GDX_009",
+    "STR_GDX_010",
+    "STR_DOCTOR_X_KNIGHT_60"
+  ],
+  "summary": {
+    "known-difficulty-0-conflict": 2,
+    "unbound-acquisition": 11,
+    "prefix-replayed": 4
+  },
+  "uniquePrefixes": 17,
+  "results": [
+    {
+      "source": "STR_CODEX_RED_AWAKENED",
+      "end": 18,
+      "hash": "a4b7cb5eab224b1853437dd870672a92481e231524fe625e338cc866f52b1857",
+      "targets": [
+        "STR_CLOAKING_DEVICE"
+      ],
+      "firstEasy": 17,
+      "firstGeneric": 4,
+      "ordinaryCloak": -1,
+      "failure": null,
+      "status": "known-difficulty-0-conflict",
+      "endState": {
+        "actions": 0,
+        "research": 0,
+        "month": 0,
+        "difficulty": null,
+        "funds": 0,
+        "knight60": 0,
+        "activeTargets": []
+      }
+    },
+    {
+      "source": "STR_DREAMLINK_TRAINING",
+      "end": 29,
+      "hash": "d100c6a52f41804c51f5a1800ece56202fd0570bd8cb5feb2bafb3b8976bccd3",
+      "targets": [
+        "STR_CLOAKING_DEVICE"
+      ],
+      "firstEasy": -1,
+      "firstGeneric": 2,
+      "ordinaryCloak": 28,
+      "failure": {
+        "index": 2,
+        "step": {
+          "type": "externalInputs",
+          "items": {
+            "STR_NEWSPAPER": 1
+          },
+          "functions": [],
+          "funds": 0,
+          "reason": "연구 표본·기지 기능: STR_NEWSPAPER",
+          "assumption": true
+        },
+        "reason": "strict screen: generic external acquisition lacks map/facility witness; no manual injection attempted"
+      },
+      "status": "unbound-acquisition",
+      "endState": {
+        "actions": 2,
+        "research": 1,
+        "month": 0,
+        "difficulty": 1,
+        "funds": 0,
+        "knight60": 0,
+        "activeTargets": []
+      }
+    },
+    {
+      "source": "STR_DREAMLINK_TRAINING",
+      "end": 28,
+      "hash": "3f975b55c3bfdb82ddd65aea87c65da65e77cc9b6f826dc4fbe6ecef1e5833a9",
+      "targets": [
+        "STR_CAPTAINS_RANK_04"
+      ],
+      "firstEasy": -1,
+      "firstGeneric": 2,
+      "ordinaryCloak": -1,
+      "failure": {
+        "index": 2,
+        "step": {
+          "type": "externalInputs",
+          "items": {
+            "STR_NEWSPAPER": 1
+          },
+          "functions": [],
+          "funds": 0,
+          "reason": "연구 표본·기지 기능: STR_NEWSPAPER",
+          "assumption": true
+        },
+        "reason": "strict screen: generic external acquisition lacks map/facility witness; no manual injection attempted"
+      },
+      "status": "unbound-acquisition",
+      "endState": {
+        "actions": 2,
+        "research": 1,
+        "month": 0,
+        "difficulty": 1,
+        "funds": 0,
+        "knight60": 0,
+        "activeTargets": []
+      }
+    },
+    {
+      "source": "STR_ACTIVITIES_ENTERPRISE",
+      "end": 29,
+      "hash": "6f85a63fc32b0f3535d9aab80a0d72a0b8715b6e48466518311f000491dbbce9",
+      "targets": [
+        "STR_WASTELAND_SORCERESS"
+      ],
+      "firstEasy": -1,
+      "firstGeneric": 2,
+      "ordinaryCloak": -1,
+      "failure": {
+        "index": 2,
+        "step": {
+          "type": "externalInputs",
+          "items": {
+            "STR_CODEX_GREEN": 1
+          },
+          "functions": [
+            "CPU"
+          ],
+          "funds": 0,
+          "reason": "연구 표본·기지 기능: STR_CODEX_GREEN",
+          "assumption": true
+        },
+        "reason": "strict screen: generic external acquisition lacks map/facility witness; no manual injection attempted"
+      },
+      "status": "unbound-acquisition",
+      "endState": {
+        "actions": 2,
+        "research": 18,
+        "month": 0,
+        "difficulty": null,
+        "funds": 0,
+        "knight60": 0,
+        "activeTargets": []
+      }
+    },
+    {
+      "source": "STR_HUNTRESS_TRAINING",
+      "end": 4,
+      "hash": "79ceaca06f0ec608aca306ee1a049a09b55b5e87005ab04bf5705d09c3dc0826",
+      "targets": [
+        "STR_WASTELAND_PRIESTESS"
+      ],
+      "firstEasy": -1,
+      "firstGeneric": -1,
+      "ordinaryCloak": -1,
+      "failure": null,
+      "endState": {
+        "actions": 4,
+        "research": 20,
+        "month": 5,
+        "difficulty": null,
+        "funds": 0,
+        "knight60": 0,
+        "activeTargets": [
+          "STR_WASTELAND_PRIESTESS"
+        ]
+      },
+      "status": "prefix-replayed"
+    },
+    {
+      "source": "STR_ETHEREAL_TRAVEL",
+      "end": 7,
+      "hash": "79499e22d3c1a59adcb3e71c91ffc833308d9724be83bcb29c6b8b8bacc0415e",
+      "targets": [
+        "STR_WASTELAND_PRIESTESS"
+      ],
+      "firstEasy": -1,
+      "firstGeneric": -1,
+      "ordinaryCloak": -1,
+      "failure": null,
+      "endState": {
+        "actions": 7,
+        "research": 19,
+        "month": 5,
+        "difficulty": 1,
+        "funds": 0,
+        "knight60": 0,
+        "activeTargets": [
+          "STR_WASTELAND_PRIESTESS"
+        ]
+      },
+      "status": "prefix-replayed"
+    },
+    {
+      "source": "STR_VIP_015",
+      "end": 200,
+      "hash": "b8042bd9eb57c290a026d02c25bea4b0f5547bdefaf6572d213ecf2c16fd6379",
+      "targets": [
+        "STR_HYPERWAVE_MYSTICISM"
+      ],
+      "firstEasy": 113,
+      "firstGeneric": 6,
+      "ordinaryCloak": -1,
+      "failure": null,
+      "status": "known-difficulty-0-conflict",
+      "endState": {
+        "actions": 0,
+        "research": 0,
+        "month": 0,
+        "difficulty": null,
+        "funds": 0,
+        "knight60": 0,
+        "activeTargets": []
+      }
+    },
+    {
+      "source": "STR_DISRUPTOR_MYSTICISM",
+      "end": 374,
+      "hash": "01fedbb9d8b1812d57926fb77bf9eb5ecb9125bac851369d896574629f58545c",
+      "targets": [
+        "STR_HYPERWAVE_MYSTICISM"
+      ],
+      "firstEasy": -1,
+      "firstGeneric": 7,
+      "ordinaryCloak": 117,
+      "failure": {
+        "index": 7,
+        "step": {
+          "type": "externalInputs",
+          "items": {
+            "STR_CODEX_GREEN": 1
+          },
+          "functions": [
+            "CPU"
+          ],
+          "funds": 0,
+          "reason": "연구 표본·기지 기능: STR_CODEX_GREEN",
+          "assumption": true
+        },
+        "reason": "strict screen: generic external acquisition lacks map/facility witness; no manual injection attempted"
+      },
+      "status": "unbound-acquisition",
+      "endState": {
+        "actions": 7,
+        "research": 18,
+        "month": 0,
+        "difficulty": 1,
+        "funds": 0,
+        "knight60": 0,
+        "activeTargets": []
+      }
+    },
+    {
+      "source": "STR_CODEX_GRAY_AWAKENED",
+      "end": 383,
+      "hash": "2584170a016eed0846748ecfc6e5aa7166404f4695cb4dbb8de158777342cff7",
+      "targets": [
+        "STR_HIDDEN_DESIRES"
+      ],
+      "firstEasy": -1,
+      "firstGeneric": 2,
+      "ordinaryCloak": 243,
+      "failure": {
+        "index": 2,
+        "step": {
+          "type": "externalInputs",
+          "items": {
+            "STR_CODEX_GRAY": 1
+          },
+          "functions": [
+            "CPU"
+          ],
+          "funds": 0,
+          "reason": "연구 표본·기지 기능: STR_CODEX_GRAY",
+          "assumption": true
+        },
+        "reason": "strict screen: generic external acquisition lacks map/facility witness; no manual injection attempted"
+      },
+      "status": "unbound-acquisition",
+      "endState": {
+        "actions": 2,
+        "research": 19,
+        "month": 0,
+        "difficulty": null,
+        "funds": 0,
+        "knight60": 0,
+        "activeTargets": []
+      }
+    },
+    {
+      "source": "STR_PSI_EXCESS",
+      "end": 447,
+      "hash": "5ed7d576ad62e5b7d66771769ec128b4cd864a6f4bb7c4dae4e63416b2ba32fa",
+      "targets": [
+        "STR_HIDDEN_DESIRES"
+      ],
+      "firstEasy": -1,
+      "firstGeneric": 2,
+      "ordinaryCloak": 325,
+      "failure": {
+        "index": 2,
+        "step": {
+          "type": "externalInputs",
+          "items": {
+            "STR_CODEX_GOLD": 1
+          },
+          "functions": [
+            "CPU"
+          ],
+          "funds": 0,
+          "reason": "연구 표본·기지 기능: STR_CODEX_GOLD",
+          "assumption": true
+        },
+        "reason": "strict screen: generic external acquisition lacks map/facility witness; no manual injection attempted"
+      },
+      "status": "unbound-acquisition",
+      "endState": {
+        "actions": 2,
+        "research": 19,
+        "month": 0,
+        "difficulty": null,
+        "funds": 0,
+        "knight60": 0,
+        "activeTargets": []
+      }
+    },
+    {
+      "source": "STR_VIP_CLUB",
+      "end": 480,
+      "hash": "6a93d8a153a193261844a196ffe520f2740d225c12e3f973ebbd54e1df96d8bc",
+      "targets": [
+        "STR_HIDDEN_DESIRES"
+      ],
+      "firstEasy": -1,
+      "firstGeneric": 2,
+      "ordinaryCloak": 297,
+      "failure": {
+        "index": 2,
+        "step": {
+          "type": "externalInputs",
+          "items": {
+            "STR_CODEX_RED": 1
+          },
+          "functions": [
+            "CPU"
+          ],
+          "funds": 0,
+          "reason": "연구 표본·기지 기능: STR_CODEX_RED",
+          "assumption": true
+        },
+        "reason": "strict screen: generic external acquisition lacks map/facility witness; no manual injection attempted"
+      },
+      "status": "unbound-acquisition",
+      "endState": {
+        "actions": 2,
+        "research": 19,
+        "month": 0,
+        "difficulty": null,
+        "funds": 0,
+        "knight60": 0,
+        "activeTargets": []
+      }
+    },
+    {
+      "source": "STR_SHADOWSYNS",
+      "end": 90,
+      "hash": "aff612e5422ae7449186b949ba1eb56611af33c599d3b2bcfb87c0372302607f",
+      "targets": [
+        "STR_DOCTOR_X",
+        "STR_GDX_011"
+      ],
+      "firstEasy": -1,
+      "firstGeneric": 22,
+      "ordinaryCloak": -1,
+      "failure": {
+        "index": 22,
+        "step": {
+          "type": "externalInputs",
+          "items": {
+            "STR_GDX_005": 1
+          },
+          "functions": [],
+          "funds": 0,
+          "assumption": true,
+          "reason": "원본 필요 표본·기지 기능의 외부 확보 가정: STR_GDX_005"
+        },
+        "reason": "strict screen: generic external acquisition lacks map/facility witness; no manual injection attempted"
+      },
+      "status": "unbound-acquisition",
+      "endState": {
+        "actions": 22,
+        "research": 40,
+        "month": 0,
+        "difficulty": null,
+        "funds": 0,
+        "knight60": 0,
+        "activeTargets": []
+      }
+    },
+    {
+      "source": "STR_AREAS_ANY",
+      "end": 107,
+      "hash": "b879360838adc2456d0314ea21f04ab706c411d81cf619d98eda15f7847d0f65",
+      "targets": [
+        "STR_DOCTOR_X",
+        "STR_GDX_011"
+      ],
+      "firstEasy": -1,
+      "firstGeneric": 0,
+      "ordinaryCloak": -1,
+      "failure": {
+        "index": 0,
+        "step": {
+          "type": "externalInputs",
+          "items": {
+            "STR_MUTON_NAVIGATOR": 1
+          },
+          "functions": [],
+          "funds": 0,
+          "assumption": true,
+          "reason": "원본 필요 표본·기지 기능의 외부 확보 가정: STR_MUTON_NAVIGATOR"
+        },
+        "reason": "strict screen: generic external acquisition lacks map/facility witness; no manual injection attempted"
+      },
+      "status": "unbound-acquisition",
+      "endState": {
+        "actions": 0,
+        "research": 0,
+        "month": 0,
+        "difficulty": null,
+        "funds": 0,
+        "knight60": 0,
+        "activeTargets": []
+      }
+    },
+    {
+      "source": "STR_MISSION_UAC_VAULTS_PREQ",
+      "end": 104,
+      "hash": "079a5ccd681c814a3c3169e71e20f03d4368410b58817a5a4d618aff58a2f595",
+      "targets": [
+        "STR_DOCTOR_X",
+        "STR_GDX_011"
+      ],
+      "firstEasy": -1,
+      "firstGeneric": 4,
+      "ordinaryCloak": -1,
+      "failure": {
+        "index": 4,
+        "step": {
+          "type": "externalInputs",
+          "items": {
+            "STR_CODEX_RED": 1
+          },
+          "functions": [
+            "CPU"
+          ],
+          "funds": 0,
+          "reason": "연구 표본·기지 기능: STR_CODEX_RED",
+          "assumption": true
+        },
+        "reason": "strict screen: generic external acquisition lacks map/facility witness; no manual injection attempted"
+      },
+      "status": "unbound-acquisition",
+      "endState": {
+        "actions": 4,
+        "research": 18,
+        "month": 0,
+        "difficulty": null,
+        "funds": 0,
+        "knight60": 0,
+        "activeTargets": []
+      }
+    },
+    {
+      "source": "STR_CRY_GRENADE",
+      "end": 13,
+      "hash": "7da5fd6d9f50e59ecb1d16b269b029f0c1a0f7bc0369034b69842c4deb3b6f74",
+      "targets": [
+        "STR_EMBRACE_THE_POWER"
+      ],
+      "firstEasy": -1,
+      "firstGeneric": -1,
+      "ordinaryCloak": -1,
+      "failure": null,
+      "endState": {
+        "actions": 13,
+        "research": 20,
+        "month": 5,
+        "difficulty": null,
+        "funds": 0,
+        "knight60": 0,
+        "activeTargets": [
+          "STR_EMBRACE_THE_POWER"
+        ]
+      },
+      "status": "prefix-replayed"
+    },
+    {
+      "source": "AUX_ACAR_WEAPON_FLAMER",
+      "end": 7,
+      "hash": "ac1800fd90165b9ada7dfd7cfad49653b230d7739454f8f8fb4aa940ebcf6aa5",
+      "targets": [
+        "STR_EMBRACE_THE_POWER"
+      ],
+      "firstEasy": -1,
+      "firstGeneric": 1,
+      "ordinaryCloak": -1,
+      "failure": {
+        "index": 1,
+        "step": {
+          "type": "externalInputs",
+          "items": {
+            "STR_CODEX_GREEN": 1
+          },
+          "functions": [
+            "CPU"
+          ],
+          "funds": 0,
+          "reason": "연구 표본·기지 기능: STR_CODEX_GREEN",
+          "assumption": true
+        },
+        "reason": "strict screen: generic external acquisition lacks map/facility witness; no manual injection attempted"
+      },
+      "status": "unbound-acquisition",
+      "endState": {
+        "actions": 1,
+        "research": 0,
+        "month": 0,
+        "difficulty": 1,
+        "funds": 0,
+        "knight60": 0,
+        "activeTargets": []
+      }
+    },
+    {
+      "source": "STR_EMBRACE_THE_POWER",
+      "end": 13,
+      "hash": "8cb2fad3b6b0f6bc81d6dc8a7bc1a69a5686c892805312844933080087037d7b",
+      "targets": [
+        "STR_EMBRACE_THE_POWER"
+      ],
+      "firstEasy": -1,
+      "firstGeneric": -1,
+      "ordinaryCloak": -1,
+      "failure": null,
+      "endState": {
+        "actions": 13,
+        "research": 23,
+        "month": 0,
+        "difficulty": null,
+        "funds": 0,
+        "knight60": 0,
+        "activeTargets": [
+          "STR_EMBRACE_THE_POWER"
+        ]
+      },
+      "status": "prefix-replayed"
+    }
+  ],
+  "pinCount": 142,
+  "missing": [],
+  "scope": "pinned combined engine, fresh contextual sessions, strict exclusion of generic external inputs, no difficulty or state injection; screening is not a proof of route infeasibility",
+  "actualGameCertified": false,
+  "productionChanged": false
+}

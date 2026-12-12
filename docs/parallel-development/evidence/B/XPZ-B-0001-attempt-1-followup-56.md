@@ -1,0 +1,8 @@
+# XPZ-B-0001 followup-56
+
+Ledger 54 and remote B HEAD 6dfec81baad9cdaece8f5e51e1f7d8f3dcd413bd verified; previous result 2204/1478 independently validated, evidence copied and followup-55 note saved. Existing staging paths preserved. New isolated source syntax and execution exit 0.
+2204/1478 -> 2211/1480, month 34 difficulty 1, funds 574981000. Seven accepted actions, two new researches STR_DOCTOR_X_KNIGHT_60 and STR_SHADOW_DESCENT, ten negative tests, no lost active research, no pending free. Purchased 3 academy scientists, 45000000; produced 6 grav parts and 3 PBA corpses; 3 wrecked suits, armor, Knight60. Final Knight60 stock 1, Knight50 and separate armor stock 0, guild exterminator retained 1, grav stock 2, guild corpse 12. Reverse strip and re-equip tested in isolated branch, undo restores exact final state. Shadow descent conditional free outcome 1/2. Purchase availability conditional; actual game certification false.
+Raw inputs and all fixed outputs compared with indexed production, cost and stock deltas asserted.
+Source SHA256: 8F7906BC011642A5101903260BBB5DE62E08C09BA15397B8BB2B258F1DBEF0E2
+Result SHA256: 80041DB02F6B8DF6B2AEBB2FDFF2580B664BAFA6EA9E8437532E3480126F7DC5
+Next: do not rerun the historical successful candidate. Verify remote HEAD, inventory missing evidence from last registered worker commit through followup-56, register B-only source/evidence on worker branch using isolated checkout (do not commit existing staged runtime/specimen edits inadvertently). Coordinate A-owned common engine integration and gate tests; preserve month30 alternative, all prior artifacts, and distinguish candidate from actual-game certification and production deployment.

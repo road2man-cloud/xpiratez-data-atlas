@@ -1,0 +1,684 @@
+{
+  "schema": "XPZ_B_GDX_SHADOWTECH_SUPPLY_V1",
+  "source": {
+    "main": "bde57fb59b63f308b06310fd1b9cc9f1b8b240ab",
+    "a": "1dc9fd58a15e691b9927186f50e49bf9040c1984",
+    "b": "ddfd191bdbb499ca40cc2af63ea9a6e91fcfc493",
+    "artifactId": 16002053942,
+    "artifactSha256": "7122e0161adba3529c51c78402e7a02d78ff569eff6c71f6589cb65fa1a486c4",
+    "pins": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/forward-core.js": "3d32a3dbab22f0d3fa310447eacb8254f699baf4",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b",
+      "public/soldiers/modern/logical-research-route.js": "1cd4b19942f12500b2e052fcea279f6c9a8e9134"
+    },
+    "ruleSha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "eventSha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6",
+    "factionSha256": "c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95",
+    "nobleSha256": "2aa22ae5b26e30fe047b7629c10a34afc297fa5fd9a89e9bfdf1a39ed74d522d"
+  },
+  "raw": {
+    "missionRule": "  - type: STR_LOC_KKK_HOUSE\n    objective: 3\n    spawnZone: 0\n    raceWeights:\n      0:\n          STR_MIXED_KKK: 100\n    waves: *dummyWave",
+    "deployment": "  - type: STR_LOC_KKK_HOUSE\n    alert: STR_ALERT_BOUNTY_HUNT_D\n    alertBackground: BATTLE_BACKGROUND_42.SCR\n    alertDescription: STR_LOC_KKK_HOUSE_BRIEFING\n    briefing:\n      palette: 7\n      music: GMENBASE\n      background: BATTLE_BACKGROUND_42.SCR\n      showTarget: false\n      title: STR_LOC_KKK_HOUSE_TITLE\n      desc: STR_LOC_KKK_HOUSE_BRIEFING\n    markerName: STR_MARKER_LOC_KKK_HOUSE\n    duration: [20, 40]\n    width: 40\n    length: 40\n    height: 9\n    script: STANDARD4\n    customUfo: STR_LOC_KKK_HOUSE\n    terrains:\n      - CULTA\n      - COMRCURBAN\n      - INDUSTRIALSLUM\n      - ISLANDURBAN\n      - URBAN\n      - URBANJUNKUFO\n      - URBANWAR\n      - URBAN_WASTE\n    data:\n      - alienRank: 5\n        lowQty: 2\n        highQty: 2\n        dQty: 4\n        percentageOutsideUfo: 30\n        itemSets:\n          -\n            - STR_REVOLVER\n            - STR_REVOLVER_DRUM\n            - STR_REVOLVER_DRUM\n            - STR_REVOLVER_DRUM\n            - STR_MACHETE\n            - STR_CREDIT_CHIP_D\n            - STR_CREDIT_CHIP_M\n            - STR_VODKA\n            - STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\n          -\n            - STR_SMG\n            - STR_SMG_CLIP\n            - STR_SMG_CLIP\n            - STR_BEER\n            - STR_VODKA\n            - STR_VODKA\n            - STR_CREDIT_CHIP_M\n            - STR_CREDIT_CHIP_M\n            - STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\n          -\n            - STR_SHOTGUN_LT\n            - STR_SHOTGUN_SHELLS\n            - STR_SHOTGUN_SHELLS\n            - STR_SHOTGUN_SHELLS\n            - STR_CREDIT_CHIP_00\n            - STR_CREDIT_CHIP_00\n            - STR_CRACK\n            - STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\n          -\n            - STR_NOOSE\n            - STR_BEER\n            - STR_CREDIT_CHIP_D\n            - STR_CREDIT_CHIP_M\n            - STR_CREDIT_CHIP_M\n            - STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\n          -\n            - STR_RIFLE_LT\n            - STR_RIFLE_AK_CLIP\n            - STR_RIFLE_AK_CLIP\n            - STR_BEER\n            - STR_CREDIT_CHIP_D\n            - STR_CREDIT_CHIP_D\n            - STR_CREDIT_CHIP_D\n            - STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+    "scriptRule": "  - type: humanistHouse\n    missionWeights:\n      0:\n        STR_LOC_KKK_HOUSE: 100\n    regionWeights:\n      0:\n        REGION_KKK_HOUSE: 100\n    useTable: false\n    executionOdds: 16\n    researchTriggers:\n      STR_BOUNTY_HUNTING: true\n      STR_BOUNTY_HUNTING_A_PASS: false\n    startDelay: 1000\n    randomDelay: 40000\n",
+    "dummy": "waves: &dummyWave\n      - ufo: dummy\n        count: 1\n        trajectory: CA_SPAWN\n        timer: 1000\n        objective: true",
+    "trophy": "  - name: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE\n    cost: 1\n    points: 25\n    needItem: true\n    unlocks:\n      - STR_ANY_BASIC_TROPHY_UNLOCKED",
+    "bounty": "  - name: STR_BOUNTY_HUNTING\n    cost: 5\n    points: 35\n    dependencies:\n      - STR_VIOLENCE\n      - STR_CAPTAINS_RANK_01",
+    "gnome": "  - name: STR_GNOME\n    requiresBaseFunc: [CPU]\n    cost: 25\n    points: 25\n    needItem: true\n    getOneFree:\n      - STR_SHADOWS\n      - STR_OLD_BOOKS\n      - STR_MARSEC\n      - STR_NINJA\n      - STR_HISTORY_001\n      - STR_HISTORY_002\n      - STR_HISTORY_003\n      - STR_HISTORY_004\n      - STR_HISTORY_005\n      - STR_HISTORY_006\n      - STR_HISTORY_007\n      - STR_HISTORY_008\n      - STR_HISTORY_009\n      - STR_HISTORY_010\n      - STR_HISTORY_011\n      - STR_HISTORY_016\n      - STR_HISTORY_019\n      - STR_GNOME_TOME_3\n      - STR_GNOME_TOME_5\n      - STR_GNOME_TOME_6\n      - STR_GNOME_TOME_9\n      - STR_GNOME_TOME_13\n      - STR_WEIRDNESS\n      - STR_STUN_BATON\n      - STR_WRENCH\n      - STR_FAN\n      - STR_SUPER_STAPLER\n      - STR_ARC_WELDER\n      - STR_MACHINEGUN_LIGHT\n      - STR_DYNAMITE\n      - STR_PARTS_WEAPON_ADV\n      - STR_PARTS_WEAPON_MC\n      - STR_PARTS_GAUSS_CAPACITOR\n      - STR_PARTS_GAUSS_COIL\n      - STR_PARTS_LASER_CRYSTAL\n      - STR_PARTS_LASER_LENS\n      - STR_PARTS_HEAVY_COUPLINGS\n      - STR_ROBOTIC_SPIDERS\n      - STR_ADVANCED_WEAPONS\n      - STR_SMALL_MEDIPACK\n      - STR_SC_WIRE\n      - STR_ELERIUM_115\n      - STR_ALIEN_ALLOYS\n      - STR_SECURITY_CORPSE\n      - STR_MUTON_CORPSE\n      - STR_YELLOW_GEM\n      - STR_BLUE_GEM\n      - STR_GREEN_GEM\n      - STR_RED_GEM\n      - STR_DIAMOND\n      - STR_SILVER_BAR\n      - STR_ORE\n      - STR_LIQUID_METALS\n      - STR_HC_BS_AMMO\n      - STR_SSRL\n      - PILLBOX_ARMOR\n      - FIELD_GUN_ARMOR\n      - STR_TURRET_MINIGUN_ARMOR\n      - STR_VIPER_LAUNCHER_DAMAGED\n      - STR_SHROOM_BROWN\n      - STR_SHROOM_RED\n      - STR_SHROOM_WHITE\n      - STR_CHOCOLATE\n      - STR_PINK_DESERTS\n      - STR_UNDERGROUND_ANOMALY\n      - STR_GRAVBALL_LEAGUE\n      - STR_JILLSVILLE\n      - STR_RIMRIDERS\n      - STR_PEREGRINES\n      - STR_HELLERIUM_ECONOMY\n      - STR_CAR_CORPSE\n      - STR_SECRET_SOCIETIES\n      - STR_GNOME_MINING_SUIT\n      - STR_FROG_INTERCEPTOR\n      - STR_ECLIPSE_INTERCEPTOR\n      - STR_X35_INTERCEPTOR\n      - STR_MIG_INTERCEPTOR\n      - STR_RED_BARON_INTERCEPTOR\n      - STR_HURICANE_INTERCEPTOR\n      - STR_PINUP_113\n      - STR_PINUP_118\n      - STR_PINUP_125\n      - STR_PINUP_133\n      - STR_PINUP_134\n      - STR_PINUP_135\n      - STR_PINUP_138\n      - STR_PINUP_140\n      - STR_PINUP_141\n      - STR_PINUP_144\n      - STR_PINUP_146\n      - STR_PINUP_153\n      - STR_PINUP_156\n      - STR_PINUP_161\n      - STR_VIP_008\n      - STR_VIP_010\n      - STR_POETRY_001\n      - STR_POETRY_002\n      - STR_POETRY_003\n    getOneFreeProtected:\n      STR_OLD_BOOKS:\n        - STR_SCHOOL_BOOKS_ITEM\n      STR_CLOAKING_DEVICE:\n        - STR_SHADOWTECH\n      STR_THE_UNDERGROUND_FACILITY_QUEST:\n        - STR_TENTACLEHIVE_TERRORIST"
+  },
+  "projection": {
+    "placement": "deploymentItemSet",
+    "deployment": "STR_LOC_KKK_HOUSE",
+    "deploymentRow": 1,
+    "count": 1,
+    "itemLevels": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "missionPaths": [
+      {
+        "deployment": "STR_LOC_KKK_HOUSE",
+        "mission": "STR_LOC_KKK_HOUSE",
+        "script": "humanistHouse",
+        "race": "STR_MIXED_KKK",
+        "wave": 1,
+        "executionOdds": 16,
+        "firstMonth": 0,
+        "lastMonth": null,
+        "monthWeights": [
+          {
+            "month": 0,
+            "weight": 100
+          }
+        ],
+        "raceWeights": [
+          {
+            "month": 0,
+            "weight": 100
+          }
+        ],
+        "researchPositive": [
+          "STR_BOUNTY_HUNTING"
+        ],
+        "researchNegative": [
+          "STR_BOUNTY_HUNTING_A_PASS"
+        ],
+        "itemPositive": [],
+        "itemNegative": []
+      }
+    ],
+    "missionPathsTruncated": false,
+    "evidence": "pinned raw deployment row1, trophy in all five itemSets, raw mission/script/race/dummy wave; conditional battle recovery"
+  },
+  "start": {
+    "actions": 550,
+    "research": 643,
+    "month": 20,
+    "difficulty": 1,
+    "pending": null,
+    "functions": [
+      "CPU",
+      "LIB",
+      "CULT",
+      "SHOP",
+      "DEN",
+      "MED",
+      "LAB",
+      "STUDY"
+    ],
+    "active": {
+      "STR_CLOAKING_DEVICE": false,
+      "STR_SHADOWTECH": false,
+      "STR_CAPTAINS_RANK_03": false,
+      "STR_CAPTAINS_RANK_04": false,
+      "STR_NEWSPAPER": false,
+      "STR_TROPHY_GAMBLER": false,
+      "STR_ANY_BASIC_TROPHY_UNLOCKED": false,
+      "STR_GNOME": true,
+      "STR_SHADOW_CHASING": false,
+      "STR_HYPERWAVE_MYSTICISM": false,
+      "STR_GOLDHAWK_PROCUREMENT": false,
+      "STR_SAKURABUS_PROCUREMENT": false,
+      "STR_WHITEWORM_PROCUREMENT": false,
+      "STR_SCARAB_PROCUREMENT": false,
+      "STR_MI2400_PROCUREMENT": false,
+      "STR_VERDANT_SNAKE_PROCUREMENT": false,
+      "STR_SAPPHIRE_JELLYFISH_PROCUREMENT": false,
+      "STR_SHADOWBAT_PROCUREMENT": false,
+      "STR_SHADOWS": true,
+      "STR_LOKNAR_RECRUITMENT": true,
+      "STR_LOKNAR_ORIGINS": true,
+      "STR_EMBRACE_THE_POWER": true,
+      "STR_HYPERWAVES": true,
+      "STR_SHADOW_CHASING_DEP": false,
+      "STR_SOULSENSE": false,
+      "STR_ANUS": false,
+      "STR_SECTOWEED": true,
+      "STR_UK": false,
+      "STR_SURVIVAL": true,
+      "STR_VIOLENCE": true,
+      "STR_WEIRDNESS": true,
+      "STR_CUNNING": true,
+      "STR_CAPTAINS_RANK_02": true,
+      "STR_GAMBLING": true,
+      "STR_CRACK": true,
+      "STR_CIGAR": false,
+      "STR_PIRATEZ_HIERARCHY": true,
+      "STR_CODEX_GOLD": true
+    },
+    "stock": {
+      "STR_GLAMOUR": 134,
+      "STR_MELON": 0,
+      "STR_EGGPLANT": 0,
+      "STR_BANANAS": 0,
+      "STR_PUMPKIN": 0,
+      "STR_RED_PEPPER": 0,
+      "STR_GRAPES": 0,
+      "STR_ORANGE": 0,
+      "STR_TROPHY_CREDIT_MUTANT_ALLIANCE": 0,
+      "STR_TROPHY_CREDIT_JACK": 0,
+      "STR_CREDIT_CHIP_M": 100,
+      "STR_NEWSPAPER": 0,
+      "STR_GNOME": 1,
+      "STR_TROPHY_GAMBLER": 0,
+      "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE": 0
+    }
+  },
+  "end": {
+    "actions": 561,
+    "research": 652,
+    "month": 22,
+    "difficulty": 1,
+    "pending": null,
+    "functions": [
+      "CPU",
+      "LIB",
+      "CULT",
+      "SHOP",
+      "DEN",
+      "MED",
+      "LAB",
+      "STUDY"
+    ],
+    "active": {
+      "STR_CLOAKING_DEVICE": true,
+      "STR_SHADOWTECH": true,
+      "STR_CAPTAINS_RANK_03": true,
+      "STR_CAPTAINS_RANK_04": true,
+      "STR_NEWSPAPER": true,
+      "STR_TROPHY_GAMBLER": false,
+      "STR_ANY_BASIC_TROPHY_UNLOCKED": true,
+      "STR_GNOME": true,
+      "STR_SHADOW_CHASING": true,
+      "STR_HYPERWAVE_MYSTICISM": false,
+      "STR_GOLDHAWK_PROCUREMENT": false,
+      "STR_SAKURABUS_PROCUREMENT": false,
+      "STR_WHITEWORM_PROCUREMENT": false,
+      "STR_SCARAB_PROCUREMENT": false,
+      "STR_MI2400_PROCUREMENT": false,
+      "STR_VERDANT_SNAKE_PROCUREMENT": false,
+      "STR_SAPPHIRE_JELLYFISH_PROCUREMENT": false,
+      "STR_SHADOWBAT_PROCUREMENT": false,
+      "STR_SHADOWS": true,
+      "STR_LOKNAR_RECRUITMENT": true,
+      "STR_LOKNAR_ORIGINS": true,
+      "STR_EMBRACE_THE_POWER": true,
+      "STR_HYPERWAVES": true,
+      "STR_SHADOW_CHASING_DEP": true,
+      "STR_SOULSENSE": false,
+      "STR_ANUS": false,
+      "STR_SECTOWEED": true,
+      "STR_UK": false,
+      "STR_SURVIVAL": true,
+      "STR_VIOLENCE": true,
+      "STR_WEIRDNESS": true,
+      "STR_CUNNING": true,
+      "STR_CAPTAINS_RANK_02": true,
+      "STR_GAMBLING": true,
+      "STR_CRACK": true,
+      "STR_CIGAR": false,
+      "STR_PIRATEZ_HIERARCHY": true,
+      "STR_CODEX_GOLD": true
+    },
+    "stock": {
+      "STR_GLAMOUR": 134,
+      "STR_MELON": 0,
+      "STR_EGGPLANT": 0,
+      "STR_BANANAS": 0,
+      "STR_PUMPKIN": 0,
+      "STR_RED_PEPPER": 0,
+      "STR_GRAPES": 0,
+      "STR_ORANGE": 0,
+      "STR_TROPHY_CREDIT_MUTANT_ALLIANCE": 0,
+      "STR_TROPHY_CREDIT_JACK": 0,
+      "STR_CREDIT_CHIP_M": 100,
+      "STR_NEWSPAPER": 1,
+      "STR_GNOME": 1,
+      "STR_TROPHY_GAMBLER": 0,
+      "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE": 1
+    }
+  },
+  "added": [
+    "STR_ANY_BASIC_TROPHY_UNLOCKED",
+    "STR_CAPTAINS_RANK_03",
+    "STR_CAPTAINS_RANK_04",
+    "STR_CLOAKING_DEVICE",
+    "STR_NEWSPAPER",
+    "STR_SHADOWTECH",
+    "STR_SHADOW_CHASING",
+    "STR_SHADOW_CHASING_DEP",
+    "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE"
+  ],
+  "lost": [],
+  "negative": [
+    "direct Shadowtech before procurement",
+    "cloak before captain rank4",
+    "trophy before recovery",
+    "wrong deployment row"
+  ],
+  "log": [
+    {
+      "tag": "direct Shadowtech before procurement",
+      "step": {
+        "type": "research",
+        "id": "STR_SHADOWTECH"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_GOLDHAWK_PROCUREMENT; 필수 dependencies 미완료: STR_SAKURABUS_PROCUREMENT; 필수 dependencies 미완료: STR_WHITEWORM_PROCUREMENT; 필수 dependencies 미완료: STR_SCARAB_PROCUREMENT; 필수 dependencies 미완료: STR_MI2400_PROCUREMENT; 필수 dependencies 미완료: STR_VERDANT_SNAKE_PROCUREMENT; 필수 dependencies 미완료: STR_SAPPHIRE_JELLYFISH_PROCUREMENT; 필수 dependencies 미완료: STR_SHADOWBAT_PROCUREMENT",
+      "added": [],
+      "beforeActions": 550,
+      "afterActions": 550,
+      "month": 20
+    },
+    {
+      "tag": "cloak before captain rank4",
+      "step": {
+        "type": "research",
+        "id": "STR_CLOAKING_DEVICE"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_CAPTAINS_RANK_04",
+      "added": [],
+      "beforeActions": 550,
+      "afterActions": 550,
+      "month": 20
+    },
+    {
+      "tag": "trophy before recovery",
+      "step": {
+        "type": "research",
+        "id": "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE"
+      },
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+      "added": [],
+      "beforeActions": 550,
+      "afterActions": 550,
+      "month": 20
+    },
+    {
+      "tag": "wrong deployment row",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional one recovered trophy from pinned mission deployment equipment",
+        "mapLootEvidence": {
+          "item": "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_LOC_KKK_HOUSE",
+          "deploymentRow": 2,
+          "mission": "STR_LOC_KKK_HOUSE",
+          "script": "humanistHouse",
+          "race": "STR_MIXED_KKK",
+          "wave": 1,
+          "month": 20
+        }
+      },
+      "ok": false,
+      "reason": "지도 표본 출처·수량·임무 연구/아이템 조건 미충족",
+      "added": [],
+      "beforeActions": 550,
+      "afterActions": 550,
+      "month": 20
+    },
+    {
+      "tag": "conditional one basic trophy recovery",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional one recovered trophy from pinned mission deployment equipment",
+        "mapLootEvidence": {
+          "item": "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_LOC_KKK_HOUSE",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_KKK_HOUSE",
+          "script": "humanistHouse",
+          "race": "STR_MIXED_KKK",
+          "wave": 1,
+          "month": 20
+        }
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 550,
+      "afterActions": 551,
+      "month": 20
+    },
+    {
+      "tag": "duplicate trophy receipt defect probe",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional one recovered trophy from pinned mission deployment equipment",
+        "mapLootEvidence": {
+          "item": "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_LOC_KKK_HOUSE",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_KKK_HOUSE",
+          "script": "humanistHouse",
+          "race": "STR_MIXED_KKK",
+          "wave": 1,
+          "month": 20
+        }
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 551,
+      "afterActions": 552,
+      "month": 20,
+      "rolledBack": true
+    },
+    {
+      "tag": "basic trophy research",
+      "step": {
+        "type": "research",
+        "id": "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_ANY_BASIC_TROPHY_UNLOCKED",
+        "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE"
+      ],
+      "beforeActions": 551,
+      "afterActions": 552,
+      "month": 20
+    },
+    {
+      "tag": "original source-bound newspaper evidence at same month",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_NEWSPAPER": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "색인 임무 선행조건 충족 후 지도 표본 회수 가정: STR_NEWSPAPER",
+        "mapLootEvidence": {
+          "item": "STR_NEWSPAPER",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_ATTACK_BANDIT_RAID",
+          "deploymentRow": 4,
+          "mission": "STR_MUTANT_POGROM_DISTRESS_NO_PENALTY",
+          "script": "recurringTerrorNoPenalty1",
+          "race": "STR_BANDIT",
+          "wave": 2,
+          "month": 20
+        }
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 552,
+      "afterActions": 553,
+      "month": 20
+    },
+    {
+      "tag": "rank3 separate monthly opportunity",
+      "step": {
+        "type": "advanceMonth",
+        "month": 21
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 553,
+      "afterActions": 554,
+      "month": 21
+    },
+    {
+      "tag": "rank3 conditional score",
+      "step": {
+        "type": "eventResearch",
+        "research": "STR_CAPTAINS_RANK_03",
+        "event": "STR_CAPTAINS_RANK_03",
+        "script": "STR_CAPTAINS_RANK_03",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_CAPTAINS_RANK_03",
+        "STR_NEWSPAPER"
+      ],
+      "beforeActions": 554,
+      "afterActions": 555,
+      "month": 21
+    },
+    {
+      "tag": "rank4 separate monthly opportunity",
+      "step": {
+        "type": "advanceMonth",
+        "month": 22
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 555,
+      "afterActions": 556,
+      "month": 22
+    },
+    {
+      "tag": "rank4 conditional score",
+      "step": {
+        "type": "eventResearch",
+        "research": "STR_CAPTAINS_RANK_04",
+        "event": "STR_CAPTAINS_RANK_04",
+        "script": "STR_CAPTAINS_RANK_04",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_CAPTAINS_RANK_04"
+      ],
+      "beforeActions": 556,
+      "afterActions": 557,
+      "month": 22
+    },
+    {
+      "tag": "ordinary cloak research",
+      "step": {
+        "type": "research",
+        "id": "STR_CLOAKING_DEVICE"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_CLOAKING_DEVICE"
+      ],
+      "beforeActions": 557,
+      "afterActions": 558,
+      "month": 22
+    },
+    {
+      "tag": "gnome repeat after cloak",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_GNOME",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 558,
+      "afterActions": 559,
+      "month": 22
+    },
+    {
+      "tag": "protected Shadowtech award",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GNOME",
+        "research": "STR_SHADOWTECH",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_SHADOWTECH"
+      ],
+      "beforeActions": 559,
+      "afterActions": 560,
+      "month": 22
+    },
+    {
+      "tag": "Shadow Chasing",
+      "step": {
+        "type": "research",
+        "id": "STR_SHADOW_CHASING"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_SHADOW_CHASING",
+        "STR_SHADOW_CHASING_DEP"
+      ],
+      "beforeActions": 560,
+      "afterActions": 561,
+      "month": 22
+    },
+    {
+      "tag": "hyperwave remaining dependencies probe",
+      "step": {
+        "type": "research",
+        "id": "STR_HYPERWAVE_MYSTICISM"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_SOULSENSE; 필수 dependencies 미완료: STR_ANUS; 필수 dependencies 미완료: STR_UK",
+      "added": [],
+      "beforeActions": 561,
+      "afterActions": 561,
+      "month": 22
+    }
+  ],
+  "duplicateReceiptDefect": {
+    "accepted": true,
+    "rolledBack": true,
+    "productionFix": false,
+    "reason": "forward append lacks map claim identity guard; do not admit duplicate"
+  },
+  "protectedAward": {
+    "id": "STR_SHADOWTECH",
+    "ticketCount": 1,
+    "totalTickets": 65,
+    "probability": 0.015384615384615385,
+    "conditional": true,
+    "sequential": false,
+    "provenanceKnown": true,
+    "direct": false,
+    "guards": [
+      "STR_CLOAKING_DEVICE"
+    ]
+  },
+  "remainingHyperDependencies": [
+    "STR_SOULSENSE",
+    "STR_ANUS",
+    "STR_UK"
+  ],
+  "suffix": [
+    {
+      "type": "externalInputs",
+      "items": {
+        "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE": 1
+      },
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "Conditional one recovered trophy from pinned mission deployment equipment",
+      "mapLootEvidence": {
+        "item": "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+        "placement": "deploymentItemSet",
+        "deployment": "STR_LOC_KKK_HOUSE",
+        "deploymentRow": 1,
+        "mission": "STR_LOC_KKK_HOUSE",
+        "script": "humanistHouse",
+        "race": "STR_MIXED_KKK",
+        "wave": 1,
+        "month": 20
+      }
+    },
+    {
+      "type": "research",
+      "id": "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE"
+    },
+    {
+      "type": "externalInputs",
+      "items": {
+        "STR_NEWSPAPER": 1
+      },
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "색인 임무 선행조건 충족 후 지도 표본 회수 가정: STR_NEWSPAPER",
+      "mapLootEvidence": {
+        "item": "STR_NEWSPAPER",
+        "placement": "deploymentItemSet",
+        "deployment": "STR_ATTACK_BANDIT_RAID",
+        "deploymentRow": 4,
+        "mission": "STR_MUTANT_POGROM_DISTRESS_NO_PENALTY",
+        "script": "recurringTerrorNoPenalty1",
+        "race": "STR_BANDIT",
+        "wave": 2,
+        "month": 20
+      }
+    },
+    {
+      "type": "advanceMonth",
+      "month": 21
+    },
+    {
+      "type": "eventResearch",
+      "research": "STR_CAPTAINS_RANK_03",
+      "event": "STR_CAPTAINS_RANK_03",
+      "script": "STR_CAPTAINS_RANK_03",
+      "assumeOutcome": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 22
+    },
+    {
+      "type": "eventResearch",
+      "research": "STR_CAPTAINS_RANK_04",
+      "event": "STR_CAPTAINS_RANK_04",
+      "script": "STR_CAPTAINS_RANK_04",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_CLOAKING_DEVICE"
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_GNOME",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GNOME",
+      "research": "STR_SHADOWTECH",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_SHADOW_CHASING"
+    }
+  ],
+  "actualGameCertified": false,
+  "fullCampaignReplayed": false,
+  "productionChanged": false,
+  "limitations": [
+    "New in-memory isolated map projection, not production runtime update.",
+    "Mission generation, target arrival, battle success, item recovery and score not certified.",
+    "Prior candidate pinned to earlier local input; new main canonical prefix changes not merged.",
+    "Rank events and free research conditional; no actual research durations or gameplay.",
+    "Early trophy route is independent of prior food trophy; full suffix integration belongs to A."
+  ]
+}

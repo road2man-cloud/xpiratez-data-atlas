@@ -1,0 +1,587 @@
+{
+  "schema": "XPZ_B_HYPERWAVE_FRONTIER_V1",
+  "actions": 33,
+  "month": 5,
+  "difficulty": 1,
+  "active": [
+    "STR_CAPTAIN_PERSONALITY_TEST",
+    "STR_CAPTAIN_PUSSY",
+    "STR_CAPTAIN_PERSONALITY_TEST_DONE",
+    "STR_NONPROFIT_LAB_PREQ",
+    "STR_CAPTAIN_PUSSY_UP",
+    "STR_CAPTAIN_PRIEST",
+    "STR_CAPTAIN_DOUBLEGREEN",
+    "STR_CAPTAIN_DUMBLAZY",
+    "STR_CAPTAIN_GOLD",
+    "STR_CAPTAIN_GREEN",
+    "STR_CAPTAIN_RED",
+    "STR_CAPTAIN_SOREDUMB",
+    "STR_CAPTAIN_YESGREEN_NOGOLD",
+    "STR_CAPTAIN_YESGREEN_NORED",
+    "STR_CREATIVITY",
+    "STR_HONOR",
+    "STR_JUSTICE",
+    "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+    "STR_WASTELAND_PRIESTESS",
+    "STR_NEWSPAPER_001",
+    "STR_NEWSPAPER",
+    "STR_WAT_DO",
+    "STR_PIRATE_LIFE",
+    "STR_PIRATE_STYLE",
+    "STR_SAILOR_UNIFORM",
+    "CIV_ARMOR_LOKNAR_1",
+    "STR_JACKSTOWN_SCOUTING",
+    "STR_JACKSTOWN_ZZZ",
+    "STR_KULTUR",
+    "STR_CLOTHING_UC",
+    "STR_PIRATE_FLAG",
+    "STR_VIOLENCE",
+    "STR_VIOLENCE_ZZZ",
+    "STR_CAPTAINS_RANK_01",
+    "STR_BOUNTY_HUNTING",
+    "STR_TROPHIES",
+    "STR_BOUNTY_HUNTING_PRIZE_BLACK_ADDER_PREQ",
+    "STR_BOUNTY_HUNTING_PRIZE_DURATHREAD_PREQ",
+    "STR_BOUNTY_HUNTING_PRIZE_EAGLE_PREQ",
+    "STR_BOUNTY_HUNTING_PRIZE_HARPOON_CARBINE_PREQ",
+    "STR_BOUNTY_HUNTING_PRIZE_MARTIAL_ARTS_PREQ",
+    "STR_BOUNTY_HUNTING_PRIZE_MINI_SHOTGUN_PREQ",
+    "STR_BOUNTY_HUNTING_PRIZE_PEACEMAKER_PREQ",
+    "STR_BOUNTY_HUNTING_PRIZE_PIRANHA_PREQ",
+    "STR_BOUNTY_HUNTING_PRIZE_SILENCED_PISTOL_PREQ",
+    "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+    "STR_ANY_BASIC_TROPHY_UNLOCKED",
+    "STR_SURVIVAL",
+    "STR_FIRST_AID_KIT",
+    "STR_SURVIVAL_ZZZ",
+    "STR_LABORATORY",
+    "STR_WEIRDNESS",
+    "STR_WEIRDNESS_ZZZ",
+    "STR_GROG_BARREL",
+    "STR_CUNNING",
+    "STR_GOVT_AGENT",
+    "GOVT_ARMOR_P1",
+    "STR_SHADOWS",
+    "STR_ALIEN_ORIGINS",
+    "STR_CAPTAINS_RANK_02",
+    "STR_CAPTAINS_RANK_03",
+    "STR_CAPTAINS_RANK_04",
+    "STR_CLOAKING_DEVICE"
+  ],
+  "funds": 0,
+  "score": null,
+  "items": {
+    "STR_NEWSPAPER": 0,
+    "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE": 1,
+    "STR_GLAMOUR": 5
+  },
+  "targets": [
+    {
+      "id": "STR_HYPERWAVE_MYSTICISM",
+      "active": false,
+      "cost": 25,
+      "requires": [],
+      "dependencies": [
+        "STR_HYPERWAVES",
+        "STR_SHADOW_CHASING_DEP",
+        "STR_SOULSENSE",
+        "STR_ANUS",
+        "STR_SECTOWEED",
+        "STR_UK"
+      ],
+      "unlocks": [],
+      "needItem": false,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_HYPERWAVES",
+      "active": false,
+      "cost": 20,
+      "requires": [],
+      "dependencies": [
+        "STR_ENGINEER_PLUS_PREQ",
+        "STR_LARGE_RADAR_SYSTEM"
+      ],
+      "unlocks": [],
+      "needItem": false,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_SHADOW_CHASING_DEP",
+      "active": false,
+      "cost": 0,
+      "requires": [],
+      "dependencies": [
+        "STR_SHADOW_CHASING",
+        "STR_DARK_STAR"
+      ],
+      "unlocks": [],
+      "needItem": false,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_SOULSENSE",
+      "active": false,
+      "cost": 10,
+      "requires": [],
+      "dependencies": [
+        "STR_PSI_LAB",
+        "STR_MUTANT_ABILITIES"
+      ],
+      "unlocks": [],
+      "needItem": false,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_ANUS",
+      "active": false,
+      "cost": 6,
+      "requires": [],
+      "dependencies": [
+        "STR_PEASANT_MILITIA"
+      ],
+      "unlocks": [],
+      "needItem": false,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_SECTOWEED",
+      "active": false,
+      "cost": 5,
+      "requires": [],
+      "dependencies": [],
+      "unlocks": [],
+      "needItem": true,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [
+        {
+          "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+          "scripts": [
+            {
+              "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+              "verdict": {
+                "kind": "conditional",
+                "blocked": [],
+                "pending": [
+                  "실행 확률 50%의 무작위 통과 필요"
+                ],
+                "unknown": [
+                  "기지 지역 보유 상태 미확인: STR_SOUTH_AMERICA",
+                  "기지 국가 부재 상태 미확인: STR_BRAZIL",
+                  "기지 국가 부재 상태 미확인: STR_CHILE",
+                  "기지 국가 부재 상태 미확인: STR_VENEZUELA",
+                  "기지 국가 부재 상태 미확인: STR_LATIN_EMPIRE"
+                ],
+                "month": 5,
+                "weight": 100,
+                "totalWeight": 100,
+                "eligibleIfConditionsMet": true
+              }
+            }
+          ]
+        },
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "verdict": {
+                "kind": "conditional",
+                "blocked": [],
+                "pending": [
+                  "실행 확률 15%의 무작위 통과 필요",
+                  "월간 이벤트 가중치 추첨에서 선택되어야 함"
+                ],
+                "unknown": [],
+                "month": 5,
+                "weight": 150,
+                "totalWeight": 995,
+                "eligibleIfConditionsMet": true
+              }
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "verdict": {
+                "kind": "conditional",
+                "blocked": [],
+                "pending": [
+                  "실행 확률 15%의 무작위 통과 필요",
+                  "월간 이벤트 가중치 추첨에서 선택되어야 함"
+                ],
+                "unknown": [],
+                "month": 5,
+                "weight": 150,
+                "totalWeight": 995,
+                "eligibleIfConditionsMet": true
+              }
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "verdict": {
+                "kind": "conditional",
+                "blocked": [],
+                "pending": [
+                  "실행 확률 15%의 무작위 통과 필요",
+                  "월간 이벤트 가중치 추첨에서 선택되어야 함"
+                ],
+                "unknown": [],
+                "month": 5,
+                "weight": 150,
+                "totalWeight": 995,
+                "eligibleIfConditionsMet": true
+              }
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "verdict": {
+                "kind": "blocked",
+                "blocked": [
+                  "필수 연구 미완료: STR_DUMBASS_CBT_CHAMPION"
+                ],
+                "pending": [
+                  "월간 이벤트 가중치 추첨에서 선택되어야 함"
+                ],
+                "unknown": [],
+                "month": 5,
+                "weight": 100,
+                "totalWeight": 400,
+                "eligibleIfConditionsMet": false
+              }
+            }
+          ]
+        }
+      ],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_UK",
+      "active": false,
+      "cost": 0,
+      "requires": [],
+      "dependencies": [],
+      "unlocks": [],
+      "needItem": true,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_ENGINEER_PLUS_PREQ",
+      "active": false,
+      "cost": 0,
+      "requires": [],
+      "dependencies": [
+        "STR_SECTOID_ENGINEER",
+        "STR_ACADEMY_SCIENTIST",
+        "STR_MUTON_ENGINEER",
+        "STR_GUILD_ENGINEER",
+        "STR_SMUGGLER_ENGINEER",
+        "STR_RET_COMMANDO",
+        "STR_SKYFORGE_BOOK",
+        "STR_TECHNOCRACY_MEK_LEADER"
+      ],
+      "unlocks": [],
+      "needItem": false,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_LARGE_RADAR_SYSTEM",
+      "active": false,
+      "cost": 25,
+      "requires": [],
+      "dependencies": [
+        "STR_COMMUNICATIONS",
+        "STR_BASIC_ELECTRONICS",
+        "STR_SCHOOLING_1"
+      ],
+      "unlocks": [],
+      "needItem": false,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_SHADOW_CHASING",
+      "active": false,
+      "cost": 15,
+      "requires": [],
+      "dependencies": [
+        "STR_SHADOWTECH",
+        "STR_SHADOWS",
+        "STR_LOKNAR_RECRUITMENT",
+        "STR_LOKNAR_ORIGINS",
+        "STR_EMBRACE_THE_POWER"
+      ],
+      "unlocks": [
+        "STR_SHADOW_CHASING_DEP"
+      ],
+      "needItem": false,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_DARK_STAR",
+      "active": false,
+      "cost": 8,
+      "requires": [],
+      "dependencies": [
+        "STR_WASTELAND_PRIESTESS_4"
+      ],
+      "unlocks": [
+        "STR_SHADOW_CHASING_DEP"
+      ],
+      "needItem": false,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_SHADOWTECH",
+      "active": false,
+      "cost": 10,
+      "requires": [],
+      "dependencies": [
+        "STR_GOLDHAWK_PROCUREMENT",
+        "STR_SAKURABUS_PROCUREMENT",
+        "STR_WHITEWORM_PROCUREMENT",
+        "STR_SCARAB_PROCUREMENT",
+        "STR_MI2400_PROCUREMENT",
+        "STR_VERDANT_SNAKE_PROCUREMENT",
+        "STR_SAPPHIRE_JELLYFISH_PROCUREMENT",
+        "STR_SHADOWBAT_PROCUREMENT"
+      ],
+      "unlocks": [],
+      "needItem": false,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_LOKNAR_RECRUITMENT",
+      "active": false,
+      "cost": 10,
+      "requires": [],
+      "dependencies": [
+        "STR_PARTY_DEP",
+        "STR_CAMOUFLAGE",
+        "STR_VIOLENCE",
+        "STR_CAPTAINS_RANK_01"
+      ],
+      "unlocks": [
+        "STR_LOKNAR_ORIGINS",
+        "STR_TANKP_PREQ",
+        "STR_UNDERGROUND_MISSIONS"
+      ],
+      "needItem": false,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_LOKNAR_ORIGINS",
+      "active": false,
+      "cost": 10,
+      "requires": [],
+      "dependencies": [
+        "STR_LOKNAR_RECRUITMENT",
+        "STR_NARLOCK_SOLDIER",
+        "STR_NARLOCK_LEADER",
+        "STR_NINJA_GAL",
+        "STR_NINJA_WARRIOR",
+        "STR_NINJA_ASSAULT",
+        "STR_NINJA_MEDIC",
+        "STR_LOKNAR_SCRIPTURES"
+      ],
+      "unlocks": [],
+      "needItem": false,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_EMBRACE_THE_POWER",
+      "active": false,
+      "cost": 1,
+      "requires": [],
+      "dependencies": [
+        "STR_QUESTION_OF_DRILL"
+      ],
+      "unlocks": [],
+      "needItem": false,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_PSI_LAB",
+      "active": false,
+      "cost": 35,
+      "requires": [],
+      "dependencies": [
+        "STR_PSI_LAB_PREQ",
+        "STR_WEIRDNESS"
+      ],
+      "unlocks": [],
+      "needItem": false,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_MUTANT_ABILITIES",
+      "active": false,
+      "cost": 10,
+      "requires": [],
+      "dependencies": [
+        "STR_SURVIVAL",
+        "STR_WEIRDNESS"
+      ],
+      "unlocks": [],
+      "needItem": false,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_PEASANT_MILITIA",
+      "active": false,
+      "cost": 15,
+      "requires": [],
+      "dependencies": [
+        "STR_RECRUIT_PEASANTS",
+        "STR_TACTICS",
+        "STR_FARMING",
+        "STR_SMITHING"
+      ],
+      "unlocks": [
+        "STR_TANKP_PREQ"
+      ],
+      "needItem": false,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_GDX_001",
+      "active": false,
+      "cost": 1,
+      "requires": [],
+      "dependencies": [],
+      "unlocks": [
+        "STR_GDX_000"
+      ],
+      "needItem": true,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    },
+    {
+      "id": "STR_GDX_002",
+      "active": false,
+      "cost": 1,
+      "requires": [],
+      "dependencies": [],
+      "unlocks": [
+        "STR_GDX_000"
+      ],
+      "needItem": true,
+      "baseFunctions": [],
+      "stock": 0,
+      "unlocked": null,
+      "unlockedKeys": [],
+      "eventSources": [],
+      "mapRoutes": [],
+      "freeSources": []
+    }
+  ],
+  "missing": []
+}

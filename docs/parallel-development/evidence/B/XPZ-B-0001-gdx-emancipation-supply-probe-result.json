@@ -1,0 +1,385 @@
+{
+  "schema": "XPZ_B_EMANCIPATION_SUPPLY_V1",
+  "ledger": 51,
+  "priorSha": "337e037fde4464eb996178c21dbbe95449836dd265759775ecbcf7825490a831",
+  "source": {
+    "ruleSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "eventSha": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6",
+    "nativeSavedSha": "ea740bca12f3fc678f4122bedcb1c14c8c4f0f1ad3cb3494805723125d747bd5",
+    "nativeLines": [
+      1743,
+      1789
+    ],
+    "bypass": "void SavedGame::getAvailableResearchProjects(std::vector<RuleResearch *> &projects, const Mod *mod, Base *base, bool considerDebugMode) const\n{\n\t// This list is used for topics that can be researched even if *not all* dependencies have been discovered yet (e.g. STR_ALIEN_ORIGINS)\n\t// Note: all requirements of such topics *have to* be discovered though! This will be handled elsewhere.\n\tstd::vector<const RuleResearch *> unlocked;\n\tfor (const auto* research : _discovered)\n\t{\n\t\tfor (const auto* unl : research->getUnlocked())\n\t\t{\n\t\t\tunlocked.push_back(unl);\n\t\t}\n\t\tsortReserchVector(unlocked);\n\t}\n\n\t// Create a list of research topics available for research in the given base\n\tfor (const auto& pair : mod->getResearchMap())\n\t{\n\t\t// This research topic is permanently disabled, ignore it!\n\t\tif (isResearchRuleStatusDisabled(pair.first))\n\t\t{\n\t\t\tcontinue;\n\t\t}\n\n\t\tRuleResearch *research = pair.second;\n\n\t\tif ((considerDebugMode && _debug) || haveReserchVector(unlocked, research))\n\t\t{\n\t\t\t// Empty, these research topics are on the \"unlocked list\", *don't* check the dependencies!\n\t\t}\n\t\telse\n\t\t{\n\t\t\t// These items are not on the \"unlocked list\", we must check if \"dependencies\" are satisfied!\n\t\t\tif (!isResearched(research->getDependencies(), considerDebugMode))\n\t\t\t{\n\t\t\t\tcontinue;\n\t\t\t}\n\t\t}\n\n\t\t// Check if \"requires\" are satisfied\n\t\t// IMPORTANT: research topics with \"requires\" will NEVER be directly visible to the player anyway\n\t\t//   - there is an additional filter in NewResearchListState::fillProjectList(), see comments there for more info\n\t\t//   - there is an additional filter in NewPossibleResearchState::NewPossibleResearchState()\n\t\t//   - we do this check for other functionality using this method, namely SavedGame::addFinishedResearch()\n\t\t//     - Note: when called from there, parameter considerDebugMode = false\n\t\tif (!isResearched(research->getRequirements(), considerDebugMode))\n\t\t{\n\t\t\tcontinue;\n\t\t}",
+    "rawReject": "  - name: STR_REJECT_THE_POWER\n    cost: 1\n    points: 200\n    dependencies:\n      - STR_QUESTION_OF_DRILL\n    disables:\n      - STR_EMBRACE_THE_POWER\n      - STR_TINY_DRILL_INVESTIGATION\n    unlocks:\n      - STR_CINDERELLA_PROJECT_PREQ",
+    "rawPreq": "  - name: STR_CINDERELLA_PROJECT_PREQ\n    dependencies:\n      - STR_GNOME_TOME_3\n      - STR_GNOME_TOME_5\n      - STR_GNOME_TOME_6\n      - STR_GNOME_TOME_9\n      - STR_REJECT_THE_POWER\n      - STR_GNOME_TOME_13",
+    "rawTomes": [
+      "  - name: STR_GNOME_TOME_3\n    points: 200\n    needItem: true\n    unlocks:\n      - STR_CINDERELLA_PROJECT_PREQ",
+      "  - name: STR_GNOME_TOME_5\n    points: 200\n    needItem: true\n    unlocks:\n      - STR_CINDERELLA_PROJECT_PREQ",
+      "  - name: STR_GNOME_TOME_6\n    points: 200\n    needItem: true\n    unlocks:\n      - STR_CINDERELLA_PROJECT_PREQ",
+      "  - name: STR_GNOME_TOME_9\n    points: 200\n    needItem: true\n    unlocks:\n      - STR_CINDERELLA_PROJECT_PREQ",
+      "  - name: STR_GNOME_TOME_13\n    points: 200\n    needItem: true\n    unlocks:\n      - STR_CINDERELLA_PROJECT_PREQ"
+    ],
+    "rawSkill": "  - name: STR_SLAVE_SKILLED_TRAINING\n    requiresBaseFunc: [CULT, LIB, WORKS]\n    cost: 35\n    points: 100\n    dependencies:\n      - STR_SOLDIER_TYPE_SS\n      - STR_SLAVE_SKILLED\n      - STR_INDUSTRIAL_TOOLS"
+  },
+  "start": {
+    "actions": 2139,
+    "research": 1424
+  },
+  "end": {
+    "actions": 2153,
+    "research": 1430,
+    "month": 34,
+    "difficulty": 1
+  },
+  "added": [
+    "STR_ACADEMY_LEGACY",
+    "STR_MINING_SHIP_ADVANCE",
+    "STR_RAIL_DRIVER",
+    "STR_SLAVE_SKILLED",
+    "STR_SLAVE_SKILLED_TRAINING",
+    "STR_VESSEL_EXCAVATOR_BLUEPRINT"
+  ],
+  "lost": [],
+  "log": [
+    {
+      "a": {
+        "type": "repeatResearch",
+        "id": "STR_SMUGGLER_CAPTAIN",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_CAPTAIN",
+        "research": "STR_SLAVE_SKILLED",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_SLAVE_SKILLED"
+      ]
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_SLAVE_SKILLED_TRAINING"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_SLAVE_SKILLED_TRAINING"
+      ]
+    },
+    {
+      "a": {
+        "type": "repeatResearch",
+        "id": "STR_SECTOID_SOLDIER",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "freeResearch",
+        "source": "STR_SECTOID_SOLDIER",
+        "research": "STR_ACADEMY_LEGACY",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_ACADEMY_LEGACY"
+      ]
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_REJECT_THE_POWER"
+      },
+      "ok": false,
+      "reason": "비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_REJECT_THE_POWER",
+      "added": []
+    },
+    {
+      "a": {
+        "type": "repeatResearch",
+        "id": "STR_GUILD_ENGINEER",
+        "assumeAvailability": true
+      },
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_GUILD_ENGINEER",
+      "added": []
+    },
+    {
+      "a": {
+        "type": "eventItem",
+        "event": "STR_TROUBLESEEKING_ENEMY",
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ENEMY",
+        "sourceIndex": 2144,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "randomItem": "STR_GUILD_ENGINEER",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:91",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ENEMY",
+        "sourceIndex": 2144,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "randomItem": "STR_GUILD_ENGINEER",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:91",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "added": []
+    },
+    {
+      "a": {
+        "type": "repeatResearch",
+        "id": "STR_GUILD_ENGINEER",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "freeResearch",
+        "source": "STR_GUILD_ENGINEER",
+        "research": "STR_RAIL_DRIVER",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_RAIL_DRIVER"
+      ]
+    },
+    {
+      "a": {
+        "type": "eventItem",
+        "event": "STR_TROUBLESEEKING_ENEMY",
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ENEMY",
+        "sourceIndex": 2148,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "randomItem": "STR_GUILD_ENGINEER",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:92",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ENEMY",
+        "sourceIndex": 2148,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "randomItem": "STR_GUILD_ENGINEER",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:92",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "added": []
+    },
+    {
+      "a": {
+        "type": "repeatResearch",
+        "id": "STR_GUILD_ENGINEER",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "freeResearch",
+        "source": "STR_GUILD_ENGINEER",
+        "research": "STR_VESSEL_EXCAVATOR_BLUEPRINT",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_VESSEL_EXCAVATOR_BLUEPRINT"
+      ]
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_MINING_SHIP_ADVANCE"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_MINING_SHIP_ADVANCE"
+      ]
+    }
+  ],
+  "suffix": [
+    {
+      "type": "repeatResearch",
+      "id": "STR_SMUGGLER_CAPTAIN",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SMUGGLER_CAPTAIN",
+      "research": "STR_SLAVE_SKILLED",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_SLAVE_SKILLED_TRAINING"
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SECTOID_SOLDIER",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SECTOID_SOLDIER",
+      "research": "STR_ACADEMY_LEGACY",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ENEMY",
+      "sourceIndex": 2144,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "randomItem": "STR_GUILD_ENGINEER",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:91",
+      "assumeDelivery": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_GUILD_ENGINEER",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GUILD_ENGINEER",
+      "research": "STR_RAIL_DRIVER",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ENEMY",
+      "sourceIndex": 2148,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "randomItem": "STR_GUILD_ENGINEER",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:92",
+      "assumeDelivery": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_GUILD_ENGINEER",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GUILD_ENGINEER",
+      "research": "STR_VESSEL_EXCAVATOR_BLUEPRINT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_MINING_SHIP_ADVANCE"
+    }
+  ],
+  "remaining": [
+    "STR_GNOME_TOME_3",
+    "STR_GNOME_TOME_5",
+    "STR_GNOME_TOME_6",
+    "STR_GNOME_TOME_9",
+    "STR_REJECT_THE_POWER",
+    "STR_GNOME_TOME_13",
+    "STR_CINDERELLA_PROJECT_PREQ",
+    "STR_CONTACT_GNOME_MUSEUM",
+    "STR_PERSON_OF_CULTURE_TRAINING",
+    "STR_DIPLOMACY",
+    "STR_SCHOOLING_2_B",
+    "STR_STOP_SIGN",
+    "STR_BANDIT_RUFFIAN",
+    "STR_BANDIT_TROUBLEMAKER",
+    "STR_BANDIT_HIGHWAYMAN",
+    "STR_JUDICAL_EDUCATION",
+    "STR_SIMPLETON_TRAINING",
+    "STR_CIVILIZATION",
+    "STR_EMANCIPATION"
+  ],
+  "stocks": {
+    "STR_DOCTOR_X_A40": 1,
+    "STR_FOWLER_SWORD": 1,
+    "STR_GDX_LAB_BLUEPRINT": 1,
+    "STR_SMUGGLER_CAPTAIN": 0,
+    "STR_SECTOID_SOLDIER": 0,
+    "STR_GUILD_ENGINEER": 0
+  },
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "next": "A owns culture/diplomacy; share native Cinderella bypass. B resolve STOP_SIGN and bandit specimens then judicial/simpleton, civilization and emancipation after source-bound integration."
+}

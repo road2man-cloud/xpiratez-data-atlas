@@ -1,0 +1,1457 @@
+{
+  "schema": "XPZ_B_KNIGHT_ELECTRIC_SUPPLY_V1",
+  "ledger": 54,
+  "priorSha": "90fee0fbccfeaeca8678394f2aaebea35eb76aab622360751a67694b613b0989",
+  "ruleSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+  "nativeSavedSha": "ea740bca12f3fc678f4122bedcb1c14c8c4f0f1ad3cb3494805723125d747bd5",
+  "nativeFree": "const RuleResearch* SavedGame::selectGetOneFree(const RuleResearch* research)\n{\n\tif (!research->getGetOneFree().empty() || !research->getGetOneFreeProtected().empty())\n\t{\n\t\tstd::vector<const RuleResearch*> possibilities;\n\t\tfor (auto* free : research->getGetOneFree())\n\t\t{\n\t\t\tif (isResearchRuleStatusDisabled(free->getName()))\n\t\t\t{\n\t\t\t\tcontinue; // skip disabled topics\n\t\t\t}\n\t\t\tif (!isResearched(free, false))\n\t\t\t{\n\t\t\t\tpossibilities.push_back(free);\n\t\t\t}\n\t\t}\n\t\tfor (auto& pair : research->getGetOneFreeProtected())\n\t\t{\n\t\t\tif (isResearched(pair.first, false))\n\t\t\t{\n\t\t\t\tfor (auto* res : pair.second)\n\t\t\t\t{\n\t\t\t\t\tif (isResearchRuleStatusDisabled(res->getName()))\n\t\t\t\t\t{\n\t\t\t\t\t\tcontinue; // skip disabled topics\n\t\t\t\t\t}\n\t\t\t\t\tif (!isResearched(res, false))\n\t\t\t\t\t{\n\t\t\t\t\t\tpossibilities.push_back(res);\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tif (!possibilities.empty())\n\t\t{\n\t\t\tsize_t pick = 0;\n\t\t\tif (!research->sequentialGetOneFree())\n\t\t\t{\n\t\t\t\tpick = RNG::generate(0, possibilities.size() - 1);\n\t\t\t}\n\t\t\tauto* ret = possibilities.at(pick);\n\t\t\treturn ret;\n\t\t}\n\t}\n\treturn nullptr;\n}\n\n/*\n * Checks for and removes a research project from the \"already discovered\" list\n * @param research is the project we are checking for and removing, if necessary.\n */\nvoid SavedGame::removeDiscoveredResearch(const RuleResearch * research)",
+  "nativeRepeat": "\t\t\tcontinue;\n\t\t}\n\n\t\t// Remove the already researched topics from the list *UNLESS* they can still give you something more\n\t\tif (isResearched(research, false))\n\t\t{\n\t\t\tif (hasUndiscoveredGetOneFree(research, true))\n\t\t\t{\n\t\t\t\t// This research topic still has some more undiscovered non-disabled and *AVAILABLE* \"getOneFree\" topics, keep it!\n\t\t\t}\n\t\t\telse if (hasUndiscoveredProtectedUnlock(research))\n\t\t\t{\n\t\t\t\t// This research topic still has one or more undiscovered non-disabled \"protected unlocks\", keep it!\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\t// This topic can't give you anything else anymore, ignore it!\n\t\t\t\tcontinue;\n\t\t\t}\n\t\t}\n\n\t\tif (base)\n\t\t{\n\t\t\t// Check if this topic is already being researched in the given base\n\t\t\tbool found = false;\n\t\t\tfor (auto* ongoing : base->getResearch())\n\t\t\t{\n\t\t\t\tif (ongoing->getRules() == research)\n\t\t\t\t{\n\t\t\t\t\tfound = true;\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t}\n\t\t\tif (found)\n\t\t\t{\n\t\t\t\tcontinue;\n\t\t\t}\n\n\t\t\t// Check for needed item in the given base\n\t\t\tif (research->needItem() && base->getStorageItems()->getItem(research->getNeededItem()) == 0)\n\t\t\t{\n\t\t\t\tcontinue;\n\t\t\t}\n\n\t\t\t// Check for required buildings/functions in the given base\n\t\t\tif ((~base->getProvidedBaseFunc({}) & research->getRequireBaseFunc()).any())\n\t\t\t{\n\t\t\t\tcontinue;\n\t\t\t}\n\t\t}\n\t\telse\n\t\t{\n\t\t\t// Used in vanilla save converter only\n\t\t\tif (research->needItem() && research->getCost() == 0)\n\t\t\t{\n\t\t\t\tcontinue;\n\t\t\t}\n\t\t}\n\n\t\t// Hallelujah, all checks passed, add the research topic to the list\n\t\tprojects.push_back(research);\n\t}",
+  "diskRaw": "  - name: STR_DATA_DISK_B\n    cost: 2\n    needItem: true\n    destroyItem: true\n    points: 10\n    getOneFree:\n      - STR_SMALL_SCOUT_BLUEPRINT\n      - STR_MEDIUM_SCOUT_BLUEPRINT\n      - STR_LARGE_SCOUT_BLUEPRINT\n      - STR_HARVESTER_BLUEPRINT\n      - STR_SUPPLY_SHIP_BLUEPRINT\n      - STR_ABDUCTOR_BLUEPRINT\n      - STR_TERROR_SHIP_BLUEPRINT\n      - STR_BATTLESHIP_BLUEPRINT\n      - STR_VESSEL_BOARDING_TORPEDO_BLUEPRINT\n      - STR_VESSEL_BREAKER_BLUEPRINT\n      - STR_VESSEL_ASSAULT_TRANSPORT_BLUEPRINT\n      - STR_FRIGATE_BLUEPRINT\n      - STR_VESSEL_HOPPER_BLUEPRINT\n      - STR_VESSEL_EXCAVATOR_BLUEPRINT\n      - STR_VESSEL_COURIER_BLUEPRINT\n      - STR_VESSEL_MESSENGER\n      - STR_VESSEL_FREIGHTER_BLUEPRINT\n      - STR_VESSEL_GUNBOAT_BLUEPRINT\n      - STR_VESSEL_LIGHT_GUNBOAT_BLUEPRINT\n      - STR_VESSEL_MILITARY_TRANSPORT_BLUEPRINT\n      - STR_VESSEL_ESCORT_BLUEPRINT\n      - STR_VESSEL_GUNSHIP_BLUEPRINT\n      - STR_VESSEL_HEAVY_GUNSHIP_BLUEPRINT\n      - STR_VESSEL_CORVETTE_BLUEPRINT\n      - STR_VESSEL_DESTROYER_BLUEPRINT\n      - STR_VESSEL_SOTL_BLUEPRINT\n      - STR_VESSEL_BOMBER_BLUEPRINT\n      - STR_VESSEL_GOVSHIP\n      - STR_VESSEL_RAIDER\n      - STR_VESSEL_RAIDER_GUNSHIP\n      - STR_VESSEL_RAIDER_FIGHTER\n      - STR_VESSEL_SENTRY_BLUEPRINT\n      - STR_VESSEL_FIGHTER_BLUEPRINT\n      - STR_VESSEL_VIPER_FIGHTER_BLUEPRINT\n      - STR_VESSEL_SNAKEBOAT\n      - STR_VESSEL_HOTROD\n      - STR_VESSEL_PROBE\n      - STR_VESSEL_FOOT_PATROL\n      - STR_VESSEL_POL_PATROL\n      - STR_VESSEL_POL_CRUISER\n      - STR_VESSEL_POL_INTERCEPTOR\n      - STR_VESSEL_POL_DROPSHIP\n      - STR_ALIEN_RESEARCH\n      - STR_ALIEN_HARVEST\n      - STR_ALIEN_ABDUCTION\n      - STR_MISSION_SWAY_GOVT\n      - STR_ALIEN_BASE\n      - STR_ALIEN_TERROR\n      - STR_ALIEN_RETALIATION\n      - STR_ALIEN_SUPPLY\n      - STR_MISSION_FREIGHT\n      - STR_MISSION_GOLD_TRANSPORT\n      - STR_MISSION_MINING\n      - STR_MISSION_MILITARY_SUPPLY\n      - STR_MISSION_COURIER\n      - STR_MISSION_PASSENGER\n      - STR_ALIEN_INFILTRATION\n      - STR_MISSION_SURVEY\n      - STR_MISSION_DIPLOMACY\n      - STR_MISSION_CONVERSION\n      - STR_MISSION_SUPERVISION\n      - STR_MISSION_MERCENARY_ASSIGNMENT\n      - STR_MISSION_RAID\n      - STR_MISSION_SMUGGLING\n      - STR_HELLERIUM_ECONOMY\n      - STR_PARADISE_WORLDS\n      - STR_MARS_BACKGROUND\n      - STR_STARGOD_TIME\n      - STR_FROG_INTERCEPTOR\n      - STR_ECLIPSE_INTERCEPTOR\n      - STR_X35_INTERCEPTOR\n      - STR_MIG_INTERCEPTOR\n      - STR_RED_BARON_INTERCEPTOR\n      - STR_HURICANE_INTERCEPTOR\n      - PILLBOX_ARMOR\n      - FIELD_GUN_ARMOR\n      - TRUCK_TURRET_14MM_ARMOR\n      - STR_TURRET_MINIGUN_ARMOR\n      - MANHACK_ARMOR\n      - STR_CYBERDOG_TERRORIST\n      - STR_GECKO_SAM\n      - STR_VIPER_LAUNCHER_DAMAGED\n      - STR_CANNON_PARTS\n      - STR_MED_CANNON_PARTS\n      - STR_RPC_PARTS\n      - STR_GAUSS_CANNON_PARTS\n      - STR_GAT_LASCANNON_PARTS\n      - STR_PBA_CORPSE\n      - STR_HUMAN_CARAPACE_ARMOR\n      - STR_PEASANT_BONDAGE_GEAR_UC\n      - STR_STUN_BATON\n      - STR_CATTLE_PROD\n      - STR_WAKIZASHI\n      - STR_SLICER\n      - STR_KATANA\n      - STR_TECH_CLEAVER\n      - STR_CAT_PAWS\n      - STR_SWORD_MDV\n      - STR_SUPER_STAPLER\n      - STR_FLINTLOCK_BALLS_G\n      - STR_REVOLVER_POLICE\n      - STR_OLD_MAGNUM\n      - STR_GOVT_MAGNUM\n      - STR_MAGNUM\n      - STR_PISTOL\n      - STR_HEAVY_PISTOL\n      - STR_COMMANDO_PISTOL\n      - STR_MAUSER\n      - STR_SKORPION\n      - STR_SHOTGUN\n      - STR_SHOTGUN_POLICE\n      - STR_MINI_SMG\n      - STR_ASMG\n      - STR_MP\n      - STR_SMG_10MM\n      - STR_TOMMYGUN\n      - STR_RUGER\n      - STR_OLD_RIFLE\n      - STR_OLD_SNIPER_RIFLE\n      - STR_AUTO_RIFLE\n      - STR_RIFLE\n      - STR_RIFLE_ADV\n      - STR_BATTLE_RIFLE\n      - STR_INFANTRY_RIFLE\n      - STR_OMEGA_RIFLE\n      - STR_UAC_CARBINE\n      - STR_UAC_RIFLE\n      - STR_UAC_SHOTGUN\n      - STR_SAW\n      - STR_LMG\n      - STR_MACHINEGUN_LIGHT\n      - STR_SPARTAN_MG\n      - STR_HUNTING_RIFLE\n      - STR_SCOUT_RIFLE\n      - STR_DRAGOON_RIFLE\n      - STR_NITRO_EXPRESS\n      - STR_SNIPER_RIFLE\n      - STR_CAWS\n      - STR_LACC\n      - STR_MUTANT_MG\n      - STR_GRENADE_LAUNCHER\n      - STR_HEAVY_CANNON\n      - STR_AUTO_CANNON\n      - STR_MINIGUN\n      - STR_CHAINGUN\n      - STR_ATG_RIFLE\n      - STR_RECOILLESS_RIFLE\n      - STR_ROCKET_LAUNCHER\n      - STR_TOXIGUN\n      - STR_FLAMETHROWER_LR\n      - STR_HAND_FLAMER\n      - STR_LASER_PISTOL_MINI\n      - STR_LASER_PISTOL_LT\n      - STR_KRUGER\n      - STR_MPG\n      - STR_INFANTRY_LASER\n      - STR_HUNTING_LASER\n      - STR_HYDRA_LASER\n      - STR_WYVERN_PLASMA_GUN\n      - STR_RETICULAN_ELECTROGUN\n      - STR_RETICULAN_LASER_PISTOL\n      - STR_RETICULAN_LASER_GUN\n      - STR_RETICULAN_PLASMA_GUN\n      - STR_DURANDAL_CANNON\n      - STR_SSRL\n      - STR_SL_ACID\n      - STR_SL_EMP\n      - STR_SL_HELL\n      - STR_DYNAMITE\n      - STR_GAS_GRENADE\n      - STR_CRY_GRENADE\n      - STR_ACID_GRENADE\n      - STR_RIOT_GRENADE\n      - STR_PIR_ALIEN_GRENADE\n      - STR_GRENADE_BLOWFISHE\n      - STR_UAC_SPACE_SUIT\n      - STR_VODKA\n      - STR_BEER\n      - STR_APPLE\n      - STR_ORANGE\n      - STR_BOOM_FRUIT\n      - STR_SECFLOWER\n      - STR_SECTOWEED\n      - STR_SMALL_MEDIPACK\n      - STR_EVIL_GRASS\n      - STR_PINK_DESERTS\n      - STR_UNDERGROUND_ANOMALY\n      - STR_CYBERHEADS\n      - STR_GARLIC\n      - STR_SHROOM_BROWN\n      - STR_SHROOM_RED\n      - STR_SHROOM_WHITE\n      - STR_COMBAT_DRUGS\n      - STR_GOVT_CORPSE\n      - STR_RAIDER_CORPSE\n      - STR_GUILD_CORPSE\n      - STR_CHURCH_CORPSE\n      - STR_ACADEMY_CORPSE\n      - STR_SECURITY_CORPSE\n      - STR_CAR_CORPSE\n      - STR_TANK_CORPSE\n      - SECTOID_ARMOR_P9\n      - STR_MEGASCORPION_POISON\n      - STR_SPIDER_SILK\n      - STR_MONSTER_TEETH\n      - STR_MONSTER_EYE\n      - STR_LUXURY_FUR\n      - STR_MEIDO_OUTFIT\n      - STR_LINGERIE\n      - STR_SWIMSUIT\n      - STR_BIKINI\n      - STR_LAMIA_ENCLAVES\n      - REBEL_ARMOR_1\n      - REBEL_ARMOR_2\n      - REBEL_ARMOR_3\n      - REBEL_ARMOR_4\n      - REBEL_ARMOR_5\n      - STR_SC_WIRE\n      - STR_ELERIUM_115\n      - STR_ALIEN_ALLOYS\n      - STR_LIFTER\n      - STR_UFO_NAVIGATION\n      - STR_UFO_POWER_SOURCE\n      - STR_UFO_POWER_SOURCE_SMALL\n      - STR_ALIEN_FOOD\n      - STR_ALIEN_ENTERTAINMENT\n      - STR_ALIEN_HABITAT\n      - STR_ALIEN_REPRODUCTION\n      - STR_LIQUID_METALS\n      - STR_ADVANCED_WEAPONS\n      - STR_MUTANT_ORIGINS\n      - STR_ELECTRONIC_PIECES\n      - STR_MEDICAL_SUPPLIES\n      - STR_LONGEVITY_SERUM\n      - STR_SENSOSPHERE\n      - STR_CRACK\n      - STR_MEDALLION\n      - STR_RING\n      - STR_GOLDEN_HELM\n      - STR_YELLOW_GEM\n      - STR_BLUE_GEM\n      - STR_GREEN_GEM\n      - STR_RED_GEM\n      - STR_DIAMOND\n      - STR_SILVER_BAR\n      - STR_TREASURE_BAG\n      - STR_TREASURE_CHEST\n      - STR_NUCLEAR_MATERIALS\n      - STR_CASH_BAG\n      - STR_MONEY_PURSE\n      - STR_CONSUMER_GOODS\n      - STR_COINS\n      - STR_DOLLAR_BRIEFCASE\n      - STR_MERC_BIZCARD\n      - STR_UAC_BLUEPRINTS\n      - STR_BABY_NUKE_BLUEPRINTS\n      - STR_ARC_WELDER\n      - STR_PARTS_WEAPON_ADV\n      - STR_PARTS_WEAPON_MC\n      - STR_PARTS_HEAVY_COUPLINGS\n      - STR_PARTS_LASER_LENS\n      - STR_PARTS_LASER_CRYSTAL\n      - STR_PARTS_GAUSS_CAPACITOR\n      - STR_PARTS_GAUSS_COIL\n      - STR_PARTS_PLASMA_CHAMBER\n      - STR_PARTS_PLASMA_ACCELERATOR\n      - STR_PARTS_WEAPON_PSI\n      - STR_SMUGGLED_ELECTRONICS\n      - STR_ALIEN_ABDUCTION_PIR\n      - STR_INTERSTELLAR_TRAVEL_SUMMARY\n      - STR_ROBOT_MAID\n      - STR_LAPUTA\n      - STR_JILLSVILLE\n      - STR_GERMANY\n      - STR_NCR\n      - STR_CHINA\n      - STR_USA\n      - STR_BRAZIL\n      - STR_AUSTRALIA\n      - STR_RUSSIA\n      - STR_FRANCE\n      - STR_JAPAN\n      - STR_INDIA\n      - STR_NIGERIA\n      - STR_INDONESIA\n      - STR_UK\n      - STR_CANADA\n      - STR_LATIN_EMPIRE\n      - STR_SPAIN\n      - STR_VENEZUELA\n      - STR_SOUTH_AFRICA\n      - STR_ITALY\n      - STR_CHILE\n      - STR_TECHNOCRACY\n      - STR_EGYPT\n      - STR_TURAN\n      - STR_HUMANS\n      - STR_BEASTMEN\n      - STR_SHADOWS\n      - STR_DEEP_ONE\n      - STR_AQUATOID\n      - STR_DOOM_HUMAN_AUTOPSY\n      - STR_NEKOMIMI\n      - STR_ASTRONAUGHTS\n      - STR_BLOBBERS\n      - STR_CLICKORS\n      - STR_QUIRIANS\n      - STR_RODELHIA\n      - STR_RIMRIDERS\n      - STR_CEREBRALA\n      - STR_TOGUA\n      - STR_SHADOWSYNS\n      - STR_CHAOS_SYNS\n      - STR_PEREGRINES\n      - STR_ANIMATRONS\n      - STR_ERIDIAN\n      - STR_NUBIRAN\n      - STR_THE_SILENCE\n      - STR_SLAVE\n      - STR_SLAVE_MAID\n      - STR_SLAVE_BRUTE\n      - STR_ROBOTIC_SPIDERS\n      - STR_TROLLETARIAT\n      - STR_NUNITY\n      - STR_POSTRAPTURE\n      - STR_KOSCHEY_LEGENDS\n      - STR_MARS_TUNNELS\n      - STR_MARSEC_HYPERCUTTER\n      - STR_MARSEC_HYPERCORVETTE\n      - STR_STAR_GOD_MOTHERSHIP\n      - STR_REPORT_001\n      - STR_REPORT_002\n      - STR_REPORT_003\n      - STR_REPORT_005\n      - STR_REPORT_006\n      - STR_REPORT_007\n      - STR_REPORT_008\n      - STR_HISTORY_001\n      - STR_HISTORY_002\n      - STR_HISTORY_003\n      - STR_HISTORY_004\n      - STR_HISTORY_005\n      - STR_HISTORY_006\n      - STR_HISTORY_007\n      - STR_HISTORY_008\n      - STR_HISTORY_009\n      - STR_HISTORY_010\n      - STR_HISTORY_011\n      - STR_HISTORY_016\n      - STR_HISTORY_100\n      - STR_MISCLOG_001\n      - STR_SENSOVISION\n      - STR_GRAVBALL_LEAGUE\n      - STR_PINUP_002\n      - STR_PINUP_003\n      - STR_PINUP_004\n      - STR_PINUP_005\n      - STR_PINUP_006\n      - STR_PINUP_008\n      - STR_PINUP_009\n      - STR_PINUP_010\n      - STR_PINUP_011\n      - STR_PINUP_012\n      - STR_PINUP_013\n      - STR_PINUP_014\n      - STR_PINUP_015\n      - STR_PINUP_016\n      - STR_PINUP_018\n      - STR_PINUP_019\n      - STR_PINUP_020\n      - STR_PINUP_021\n      - STR_PINUP_023\n      - STR_PINUP_024\n      - STR_PINUP_025\n      - STR_PINUP_026\n      - STR_PINUP_027\n      - STR_PINUP_028\n      - STR_PINUP_029\n      - STR_PINUP_030\n      - STR_PINUP_031\n      - STR_PINUP_032\n      - STR_PINUP_033\n      - STR_PINUP_036\n      - STR_PINUP_037\n      - STR_PINUP_038\n      - STR_PINUP_039\n      - STR_PINUP_040\n      - STR_PINUP_041\n      - STR_PINUP_043\n      - STR_PINUP_044\n      - STR_PINUP_045\n      - STR_PINUP_046\n      - STR_PINUP_047\n      - STR_PINUP_048\n      - STR_PINUP_049\n      - STR_PINUP_050\n      - STR_PINUP_051\n      - STR_PINUP_052\n      - STR_PINUP_053\n      - STR_PINUP_054\n      - STR_PINUP_055\n      - STR_PINUP_056\n      - STR_PINUP_057\n      - STR_PINUP_059\n      - STR_PINUP_060\n      - STR_PINUP_063\n      - STR_PINUP_061\n      - STR_PINUP_062\n      - STR_PINUP_065\n      - STR_PINUP_066\n      - STR_PINUP_067\n      - STR_PINUP_068\n      - STR_PINUP_070\n      - STR_PINUP_071\n      - STR_PINUP_072\n      - STR_PINUP_073\n      - STR_PINUP_074\n      - STR_PINUP_075\n      - STR_PINUP_076\n      - STR_PINUP_077\n      - STR_PINUP_078\n      - STR_PINUP_079\n      - STR_PINUP_080\n      - STR_PINUP_081\n      - STR_PINUP_082\n      - STR_PINUP_083\n      - STR_PINUP_084\n      - STR_PINUP_085\n      - STR_PINUP_086\n      - STR_PINUP_087\n      - STR_PINUP_088\n      - STR_PINUP_089\n      - STR_PINUP_090\n      - STR_PINUP_091\n      - STR_PINUP_092\n      - STR_PINUP_093\n      - STR_PINUP_094\n      - STR_PINUP_095\n      - STR_PINUP_096\n      - STR_PINUP_097\n      - STR_PINUP_098\n      - STR_PINUP_099\n      - STR_PINUP_100\n      - STR_PINUP_101\n      - STR_PINUP_102\n      - STR_PINUP_103\n      - STR_PINUP_104\n      - STR_PINUP_105\n      - STR_PINUP_106\n      - STR_PINUP_107\n      - STR_PINUP_108\n      - STR_PINUP_109\n      - STR_PINUP_110\n      - STR_PINUP_111\n      - STR_PINUP_112\n      - STR_PINUP_113\n      - STR_PINUP_114\n      - STR_PINUP_115\n      - STR_PINUP_116\n      - STR_PINUP_117\n      - STR_PINUP_118\n      - STR_PINUP_119\n      - STR_PINUP_120\n      - STR_PINUP_121\n      - STR_PINUP_122\n      - STR_PINUP_123\n      - STR_PINUP_124\n      - STR_PINUP_125\n      - STR_PINUP_126\n      - STR_PINUP_127\n      - STR_PINUP_128\n      - STR_PINUP_129\n      - STR_PINUP_130\n      - STR_PINUP_131\n      - STR_PINUP_132\n      - STR_PINUP_133\n      - STR_PINUP_134\n      - STR_PINUP_135\n      - STR_PINUP_136\n      - STR_PINUP_137\n      - STR_PINUP_138\n      - STR_PINUP_139\n      - STR_PINUP_140\n      - STR_PINUP_141\n      - STR_PINUP_142\n      - STR_PINUP_143\n      - STR_PINUP_144\n      - STR_PINUP_145\n      - STR_PINUP_146\n      - STR_PINUP_147\n      - STR_PINUP_148\n      - STR_PINUP_149\n      - STR_PINUP_151\n      - STR_PINUP_152\n      - STR_PINUP_153\n      - STR_PINUP_154\n      - STR_PINUP_155\n      - STR_PINUP_156\n      - STR_PINUP_157\n      - STR_PINUP_158\n      - STR_PINUP_159\n      - STR_PINUP_160\n      - STR_PINUP_161\n      - STR_PINUP_162\n      - STR_PINUP_163\n      - STR_PINUP_164\n      - STR_PINUP_165\n      - STR_GODS_G1\n      - STR_GODS_G2\n      - STR_GODS_G3\n      - STR_GODS_G4\n      - STR_GODS_G5\n      - STR_GODS_G6\n      - STR_GODS_G7\n      - STR_GODS_G8\n      - STR_GODS_E1\n      - STR_GODS_E2\n      - STR_GODS_E3\n      - STR_GODS_E4\n      - STR_GODS_E5\n      - STR_GODS_E6\n      - STR_GODS_E7\n      - STR_GODS_E8\n      - STR_VIP_001\n      - STR_VIP_002\n      - STR_VIP_003\n      - STR_VIP_004\n      - STR_VIP_005\n      - STR_VIP_006\n      - STR_VIP_007\n      - STR_VIP_008\n      - STR_VIP_009\n      - STR_VIP_010\n      - STR_VIP_020",
+  "start": {
+    "actions": 2184,
+    "research": 1461
+  },
+  "end": {
+    "actions": 2189,
+    "research": 1466,
+    "month": 34,
+    "difficulty": 1
+  },
+  "added": [
+    "STR_CATTLE_PROD",
+    "STR_ELECTRIC_WEAPONS",
+    "STR_EP_MUNITIONS",
+    "STR_HC_I_AMMO",
+    "STR_TASER"
+  ],
+  "lost": [],
+  "tickets": [
+    {
+      "id": "STR_CATTLE_PROD",
+      "ticketCount": 1,
+      "totalTickets": 322,
+      "probability": 0.003105590062111801,
+      "conditional": true,
+      "sequential": false,
+      "provenanceKnown": true,
+      "direct": true,
+      "guards": []
+    },
+    {
+      "id": "STR_TASER",
+      "ticketCount": 1,
+      "totalTickets": 1,
+      "probability": 1,
+      "conditional": false,
+      "sequential": false,
+      "provenanceKnown": true,
+      "direct": true,
+      "guards": []
+    }
+  ],
+  "negative": [
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_CATTLE_PROD"
+      },
+      "reason": "필수 실물 미확인: STR_CATTLE_PROD"
+    },
+    {
+      "a": {
+        "type": "freeResearch",
+        "source": "STR_DATA_DISK_B",
+        "research": "STR_CATTLE_PROD",
+        "assumeOutcome": true
+      },
+      "reason": "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_DATA_DISK_B"
+    },
+    {
+      "a": {
+        "type": "repeatResearch",
+        "id": "STR_DATA_DISK_B",
+        "assumeAvailability": true
+      },
+      "reason": "필수 실물 미확인: STR_DATA_DISK_B"
+    },
+    {
+      "a": {
+        "type": "freeResearch",
+        "source": "STR_DATA_DISK_B",
+        "research": "STR_CATTLE_PROD",
+        "assumeOutcome": true
+      },
+      "reason": "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_DATA_DISK_B"
+    }
+  ],
+  "log": [
+    {
+      "a": {
+        "type": "repeatResearch",
+        "id": "STR_DATA_DISK_B",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "freeResearch",
+        "source": "STR_DATA_DISK_B",
+        "research": "STR_CATTLE_PROD",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_CATTLE_PROD"
+      ]
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_ELECTRIC_WEAPONS"
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "freeResearch",
+        "source": "STR_ELECTRIC_WEAPONS",
+        "research": "STR_TASER",
+        "assumeOutcome": false
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_ELECTRIC_WEAPONS",
+        "STR_TASER"
+      ]
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_EP_MUNITIONS"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_EP_MUNITIONS",
+        "STR_HC_I_AMMO"
+      ]
+    }
+  ],
+  "suffix": [
+    {
+      "type": "repeatResearch",
+      "id": "STR_DATA_DISK_B",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_DATA_DISK_B",
+      "research": "STR_CATTLE_PROD",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_ELECTRIC_WEAPONS"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_ELECTRIC_WEAPONS",
+      "research": "STR_TASER",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_EP_MUNITIONS"
+    }
+  ],
+  "remaining": [
+    "STR_LASER_PISTOL_PIR",
+    "STR_LASER_FIST",
+    "STR_GAUSS_CANNON",
+    "STR_ELECTRICS",
+    "STR_SHIELDS_ENERGY_CIRCUITS",
+    "STR_GLITTER_ARMOR",
+    "STR_ARMOR_DOCTOR_X_KNIGHT"
+  ],
+  "audit": [
+    {
+      "id": "STR_LASER_PISTOL_PIR",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [
+          "STR_ADVANCED_WEAPONS",
+          "STR_LASER_KNOWLEDGE"
+        ],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": true,
+        "returnsItem": false,
+        "neededItem": "STR_LASER_PISTOL_PIR",
+        "requiresBaseFunc": [],
+        "cost": 25
+      },
+      "raw": [
+        "  - name: STR_LASER_PISTOL_PIR\n    cost: 25\n    points: 100\n    needItem: true\n    destroyItem: true\n    unlocks:\n      - STR_ADVANCED_WEAPONS\n      - STR_LASER_KNOWLEDGE"
+      ],
+      "buy": {
+        "cost": 0,
+        "requires": [],
+        "missing": []
+      },
+      "manufacture": [],
+      "events": [],
+      "map": {
+        "sources": [
+          {
+            "terrain": "SEWERS",
+            "mapScript": "SEWERS",
+            "block": "CYBERWEBDIO_00",
+            "blockWidth": 20,
+            "blockLength": 20,
+            "blockSelection": "conditional",
+            "selectors": [
+              {
+                "step": 3,
+                "type": "addBlock",
+                "groups": null,
+                "size": 2,
+                "executions": 2,
+                "candidateCount": 6,
+                "soleCandidate": false
+              }
+            ],
+            "missionPaths": [
+              {
+                "deployment": "STR_LOC_SMUGGLER_LAIR",
+                "mission": "STR_LOC_SMUGGLER_LAIR",
+                "script": "technocracySmugglerLair",
+                "executionOdds": 50,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "researchPositive": [
+                  "STR_TEC_005"
+                ],
+                "researchNegative": [
+                  "STR_SMUGGLER_NEGOTIATOR"
+                ],
+                "itemPositive": [],
+                "itemNegative": [],
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 100
+                  }
+                ]
+              },
+              {
+                "deployment": "STR_LOC_SMUGGLER_LAIR",
+                "mission": "STR_LOC_SMUGGLER_LAIR",
+                "script": "technocracySmugglerLairLate",
+                "executionOdds": 20,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "researchPositive": [
+                  "STR_TEC_005",
+                  "STR_SMUGGLER_NEGOTIATOR"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 100
+                  }
+                ]
+              },
+              {
+                "deployment": "STR_LOC_GNOME_LAIR",
+                "mission": "STR_LOC_GNOME_LAIR",
+                "script": "gnomeLair",
+                "executionOdds": 23,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "researchPositive": [
+                  "STR_BOUNTY_HUNTING_B_PASS"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 100
+                  }
+                ]
+              },
+              {
+                "deployment": "STR_LOC_GNOME_LAIR",
+                "mission": "STR_LOC_GNOME_LAIR",
+                "script": "gnomeLairChallenge",
+                "executionOdds": 100,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "researchPositive": [
+                  "STR_BOUNTY_HUNTING_CHALLENGE_BANK"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 100
+                  }
+                ]
+              }
+            ],
+            "missionPathsTruncated": false,
+            "evidence": "terrain/mapBlock and faction alienDeployment/missionScript",
+            "recovery": "requires actual generated mission and extracted loot",
+            "placement": "randomOnBlock",
+            "draws": [
+              {
+                "positions": [
+                  8,
+                  8,
+                  1
+                ],
+                "itemDraws": 3,
+                "occurrences": 1,
+                "poolLength": 17,
+                "mixed": true
+              }
+            ]
+          }
+        ],
+        "sourceCount": 1,
+        "maxPerItem": 10,
+        "possiblyTruncated": false
+      },
+      "researchGrants": [],
+      "awards": [
+        {
+          "src": "STR_SECTOID_ENGINEER",
+          "active": true,
+          "stock": 0
+        },
+        {
+          "src": "STR_GUILD_ENGINEER",
+          "active": true,
+          "stock": 0
+        },
+        {
+          "src": "STR_ACADEMY_SCIENTIST",
+          "active": true,
+          "stock": 0
+        }
+      ]
+    },
+    {
+      "id": "STR_GAUSS_CANNON_PARTS",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [
+          "STR_CANNONS_ASSEMBLY_2_PREQ"
+        ],
+        "lookup": "STR_GAUSS_CANNON",
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": true,
+        "returnsItem": false,
+        "neededItem": "STR_GAUSS_CANNON_PARTS",
+        "requiresBaseFunc": [
+          "STUDY",
+          "WORKS"
+        ],
+        "cost": 25
+      },
+      "raw": [
+        "  - name: STR_GAUSS_CANNON_PARTS\n    cost: 25\n    points: 20\n    lookup: STR_GAUSS_CANNON\n    needItem: true\n    destroyItem: true\n    requiresBaseFunc: [STUDY, WORKS]\n    unlocks:\n      - STR_CANNONS_ASSEMBLY_2_PREQ"
+      ],
+      "buy": {
+        "cost": 0,
+        "requires": [],
+        "missing": []
+      },
+      "manufacture": [],
+      "events": [],
+      "map": {
+        "sources": [],
+        "sourceCount": 0,
+        "possiblyTruncated": false
+      },
+      "researchGrants": [],
+      "awards": [
+        {
+          "src": "STR_DATA_DISK_B",
+          "active": true,
+          "stock": 0
+        }
+      ]
+    },
+    {
+      "id": "STR_GAUSS_CANNON",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GAUSS_CANNON",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "raw": [
+        "  - name: STR_GAUSS_CANNON\n    needItem: true",
+        "  - name: STR_GAUSS_CANNON\n    category: STR_CRAFT_WEAPON\n    requires:\n      - STR_GAUSS_CANNON\n      - STR_RAILGUN\n    space: 0\n    time: 2400\n    cost: 70000\n    requiresBaseFunc: [WORKS]\n    requiredItems:\n      STR_PARTS_WEAPON_ADV: 10\n      STR_PARTS_GAUSS_COIL: 4\n      STR_PARTS_GAUSS_CAPACITOR: 4\n      STR_PARTS_HEAVY_COUPLINGS: 2\n      STR_ACADEMY_CORPSE: 3\n      STR_ALIEN_ALLOYS: 10\n    listOrder: 550"
+      ],
+      "buy": {
+        "cost": 0,
+        "requires": [],
+        "missing": []
+      },
+      "manufacture": [
+        {
+          "id": "STR_GAUSS_CANNON",
+          "quantity": 1,
+          "implicit": true,
+          "requires": [
+            "STR_GAUSS_CANNON",
+            "STR_RAILGUN"
+          ],
+          "requiresBaseFunc": [
+            "WORKS"
+          ],
+          "requiredItems": {
+            "STR_PARTS_WEAPON_ADV": 10,
+            "STR_PARTS_GAUSS_COIL": 4,
+            "STR_PARTS_GAUSS_CAPACITOR": 4,
+            "STR_PARTS_HEAVY_COUPLINGS": 2,
+            "STR_ACADEMY_CORPSE": 3,
+            "STR_ALIEN_ALLOYS": 10
+          },
+          "cost": 70000,
+          "missing": [
+            "STR_GAUSS_CANNON",
+            "STR_RAILGUN"
+          ],
+          "stock": {
+            "STR_PARTS_WEAPON_ADV": 0,
+            "STR_PARTS_GAUSS_COIL": 0,
+            "STR_PARTS_GAUSS_CAPACITOR": 0,
+            "STR_PARTS_HEAVY_COUPLINGS": 0,
+            "STR_ACADEMY_CORPSE": 3,
+            "STR_ALIEN_ALLOYS": 16
+          }
+        },
+        {
+          "id": "STR_GAUSS_CANNON_A",
+          "quantity": 1,
+          "implicit": false,
+          "requires": [
+            "STR_GAUSS_CANNON_PARTS",
+            "STR_CANNONS_ASSEMBLY_2"
+          ],
+          "requiresBaseFunc": [
+            "WORKS"
+          ],
+          "requiredItems": {
+            "STR_GAUSS_CANNON_PARTS": 3
+          },
+          "cost": 30000,
+          "missing": [
+            "STR_GAUSS_CANNON_PARTS"
+          ],
+          "stock": {
+            "STR_GAUSS_CANNON_PARTS": 0
+          }
+        }
+      ],
+      "events": [],
+      "map": {
+        "sources": [],
+        "sourceCount": 0,
+        "possiblyTruncated": false
+      },
+      "researchGrants": [],
+      "awards": []
+    },
+    {
+      "id": "STR_DATA_DISK",
+      "active": false,
+      "stock": 0,
+      "raw": [],
+      "buy": {
+        "cost": 0,
+        "requires": [],
+        "missing": []
+      },
+      "manufacture": [
+        {
+          "id": "STR_POLTERGEIST_EMBODIMENT",
+          "quantity": 1,
+          "implicit": false,
+          "requires": [
+            "STR_POLTERGEIST_EMBODIMENT"
+          ],
+          "requiresBaseFunc": [
+            "MED"
+          ],
+          "requiredItems": {
+            "STR_POLTERGEIST": 1,
+            "STR_ZOMBIE_STERILE_TERRORIST": 1,
+            "STR_GLAMOUR": 10,
+            "STR_ZOMBIE_ESSENCE": 5
+          },
+          "cost": 25000,
+          "missing": [
+            "STR_POLTERGEIST_EMBODIMENT"
+          ],
+          "stock": {
+            "STR_POLTERGEIST": 0,
+            "STR_ZOMBIE_STERILE_TERRORIST": 0,
+            "STR_GLAMOUR": 179,
+            "STR_ZOMBIE_ESSENCE": 0
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "STR_JACKLAZY_ALL_IS_ONE",
+          "grants": [
+            {
+              "mode": "everyMulti",
+              "count": 1
+            }
+          ],
+          "scriptIds": [
+            "STR_CAPTAIN_JACKLAZY_EVENTS_1",
+            "STR_CAPTAIN_JACKLAZY_EVENTS_2",
+            "STR_CAPTAIN_JACKLAZY_EVENTS_3"
+          ]
+        },
+        {
+          "event": "STR_FORTUNA_ANOMALY_EVENT",
+          "grants": [
+            {
+              "mode": "everyMulti",
+              "count": 7
+            }
+          ],
+          "scriptIds": [
+            "STR_FORTUNA_ANOMALY_EVENT"
+          ]
+        }
+      ],
+      "map": {
+        "sources": [
+          {
+            "terrain": "GDX_PRISON",
+            "mapScript": "GDX_PRISON",
+            "block": "ABASE_00",
+            "blockWidth": 20,
+            "blockLength": 20,
+            "blockSelection": "soleCandidateForAddBlock",
+            "selectors": [
+              {
+                "step": 1,
+                "type": "addBlock",
+                "groups": 1,
+                "size": 2,
+                "executions": 1,
+                "candidateCount": 1,
+                "soleCandidate": true
+              }
+            ],
+            "missionPaths": [
+              {
+                "deployment": "STR_LOC_GDX_PRISON",
+                "mission": "STR_LOC_GDX_PRISON",
+                "script": "gdxPrisonMission",
+                "executionOdds": 100,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "researchPositive": [
+                  "STR_GDX_004"
+                ],
+                "researchNegative": [
+                  "STR_LOC_GDX_PRISON_DONE"
+                ],
+                "itemPositive": [],
+                "itemNegative": [],
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 100
+                  }
+                ]
+              }
+            ],
+            "missionPathsTruncated": false,
+            "evidence": "terrain/mapBlock and faction alienDeployment/missionScript",
+            "recovery": "requires actual generated mission and extracted loot",
+            "placement": "fixedOnBlock",
+            "count": 1
+          },
+          {
+            "terrain": "GDX_PRISON",
+            "mapScript": "GDX_PRISON",
+            "block": "ABASE_02",
+            "blockWidth": 20,
+            "blockLength": 20,
+            "blockSelection": "soleCandidateForAddBlock",
+            "selectors": [
+              {
+                "step": 2,
+                "type": "addBlock",
+                "groups": 6,
+                "size": 2,
+                "executions": 1,
+                "candidateCount": 1,
+                "soleCandidate": true
+              }
+            ],
+            "missionPaths": [
+              {
+                "deployment": "STR_LOC_GDX_PRISON",
+                "mission": "STR_LOC_GDX_PRISON",
+                "script": "gdxPrisonMission",
+                "executionOdds": 100,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "researchPositive": [
+                  "STR_GDX_004"
+                ],
+                "researchNegative": [
+                  "STR_LOC_GDX_PRISON_DONE"
+                ],
+                "itemPositive": [],
+                "itemNegative": [],
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 100
+                  }
+                ]
+              }
+            ],
+            "missionPathsTruncated": false,
+            "evidence": "terrain/mapBlock and faction alienDeployment/missionScript",
+            "recovery": "requires actual generated mission and extracted loot",
+            "placement": "fixedOnBlock",
+            "count": 1
+          },
+          {
+            "terrain": "ORBIT_S1",
+            "mapScript": "ORBIT_S1",
+            "block": "STATION_01",
+            "blockWidth": 20,
+            "blockLength": 20,
+            "blockSelection": "soleCandidateForAddBlock",
+            "selectors": [
+              {
+                "step": 4,
+                "type": "addBlock",
+                "groups": 9,
+                "size": 2,
+                "executions": 1,
+                "candidateCount": 1,
+                "soleCandidate": true
+              }
+            ],
+            "missionPaths": [],
+            "missionPathsTruncated": false,
+            "evidence": "terrain/mapBlock and faction alienDeployment/missionScript",
+            "recovery": "requires actual generated mission and extracted loot",
+            "placement": "fixedOnBlock",
+            "count": 1
+          },
+          {
+            "terrain": "ORBIT_S1B",
+            "mapScript": "ORBIT_S1B",
+            "block": "SPACESTATION_02",
+            "blockWidth": 20,
+            "blockLength": 20,
+            "blockSelection": "soleCandidateForAddBlock",
+            "selectors": [
+              {
+                "step": 4,
+                "type": "addBlock",
+                "groups": 9,
+                "size": 2,
+                "executions": 1,
+                "candidateCount": 1,
+                "soleCandidate": true
+              }
+            ],
+            "missionPaths": [],
+            "missionPathsTruncated": false,
+            "evidence": "terrain/mapBlock and faction alienDeployment/missionScript",
+            "recovery": "requires actual generated mission and extracted loot",
+            "placement": "fixedOnBlock",
+            "count": 1
+          },
+          {
+            "terrain": "ORBIT_S1",
+            "mapScript": "ORBIT_S1",
+            "block": "STATION_01",
+            "blockWidth": 20,
+            "blockLength": 20,
+            "blockSelection": "soleCandidateForAddBlock",
+            "selectors": [
+              {
+                "step": 4,
+                "type": "addBlock",
+                "groups": 9,
+                "size": 2,
+                "executions": 1,
+                "candidateCount": 1,
+                "soleCandidate": true
+              }
+            ],
+            "missionPaths": [],
+            "missionPathsTruncated": false,
+            "evidence": "terrain/mapBlock and faction alienDeployment/missionScript",
+            "recovery": "requires actual generated mission and extracted loot",
+            "placement": "randomOnBlock",
+            "draws": [
+              {
+                "positions": [
+                  4,
+                  8,
+                  18
+                ],
+                "itemDraws": 1,
+                "occurrences": 1,
+                "poolLength": 8,
+                "mixed": true
+              }
+            ]
+          },
+          {
+            "terrain": "ORBIT_S1B",
+            "mapScript": "ORBIT_S1B",
+            "block": "SPACESTATION_02",
+            "blockWidth": 20,
+            "blockLength": 20,
+            "blockSelection": "soleCandidateForAddBlock",
+            "selectors": [
+              {
+                "step": 4,
+                "type": "addBlock",
+                "groups": 9,
+                "size": 2,
+                "executions": 1,
+                "candidateCount": 1,
+                "soleCandidate": true
+              }
+            ],
+            "missionPaths": [],
+            "missionPathsTruncated": false,
+            "evidence": "terrain/mapBlock and faction alienDeployment/missionScript",
+            "recovery": "requires actual generated mission and extracted loot",
+            "placement": "randomOnBlock",
+            "draws": [
+              {
+                "positions": [
+                  9,
+                  11,
+                  15
+                ],
+                "itemDraws": 1,
+                "occurrences": 1,
+                "poolLength": 8,
+                "mixed": true
+              }
+            ]
+          },
+          {
+            "terrain": "EMANSION",
+            "mapScript": "EMANSION",
+            "block": "EMANS02",
+            "blockWidth": 20,
+            "blockLength": 20,
+            "blockSelection": "conditional",
+            "selectors": [
+              {
+                "step": 2,
+                "type": "addBlock",
+                "groups": null,
+                "size": 2,
+                "executions": 3,
+                "candidateCount": 7,
+                "soleCandidate": false
+              }
+            ],
+            "missionPaths": [
+              {
+                "deployment": "STR_LOC_EMANSION",
+                "mission": "STR_LOC_EMANSION",
+                "script": "emansionRobbery",
+                "executionOdds": 13,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "researchPositive": [
+                  "STR_MISSION_PIR_EMANSION"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 100
+                  }
+                ]
+              },
+              {
+                "deployment": "STR_LOC_EMANSION",
+                "mission": "STR_LOC_EMANSION",
+                "script": "emansionRobbery1",
+                "executionOdds": 13,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "researchPositive": [
+                  "STR_MISSION_PIR_EMANSION"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 100
+                  }
+                ]
+              },
+              {
+                "deployment": "STR_LOC_EMANSION_GUILD_REP",
+                "mission": "STR_LOC_EMANSION_GUILD_REP",
+                "script": "emansionGuildRep",
+                "executionOdds": 35,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "researchPositive": [
+                  "STR_MISSION_PIR_EMANSION_GUILD_REP"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 100
+                  }
+                ]
+              }
+            ],
+            "missionPathsTruncated": false,
+            "evidence": "terrain/mapBlock and faction alienDeployment/missionScript",
+            "recovery": "requires actual generated mission and extracted loot",
+            "placement": "fixedOnBlock",
+            "count": 1
+          },
+          {
+            "terrain": "EMANSION",
+            "mapScript": "EMANSION",
+            "block": "EMANS09",
+            "blockWidth": 20,
+            "blockLength": 20,
+            "blockSelection": "conditional",
+            "selectors": [
+              {
+                "step": 2,
+                "type": "addBlock",
+                "groups": null,
+                "size": 2,
+                "executions": 3,
+                "candidateCount": 7,
+                "soleCandidate": false
+              }
+            ],
+            "missionPaths": [
+              {
+                "deployment": "STR_LOC_EMANSION",
+                "mission": "STR_LOC_EMANSION",
+                "script": "emansionRobbery",
+                "executionOdds": 13,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "researchPositive": [
+                  "STR_MISSION_PIR_EMANSION"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 100
+                  }
+                ]
+              },
+              {
+                "deployment": "STR_LOC_EMANSION",
+                "mission": "STR_LOC_EMANSION",
+                "script": "emansionRobbery1",
+                "executionOdds": 13,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "researchPositive": [
+                  "STR_MISSION_PIR_EMANSION"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 100
+                  }
+                ]
+              },
+              {
+                "deployment": "STR_LOC_EMANSION_GUILD_REP",
+                "mission": "STR_LOC_EMANSION_GUILD_REP",
+                "script": "emansionGuildRep",
+                "executionOdds": 35,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "researchPositive": [
+                  "STR_MISSION_PIR_EMANSION_GUILD_REP"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 100
+                  }
+                ]
+              }
+            ],
+            "missionPathsTruncated": false,
+            "evidence": "terrain/mapBlock and faction alienDeployment/missionScript",
+            "recovery": "requires actual generated mission and extracted loot",
+            "placement": "fixedOnBlock",
+            "count": 1
+          },
+          {
+            "terrain": "EMANSION",
+            "mapScript": "EMANSION",
+            "block": "EMANS09A",
+            "blockWidth": 20,
+            "blockLength": 20,
+            "blockSelection": "conditional",
+            "selectors": [
+              {
+                "step": 2,
+                "type": "addBlock",
+                "groups": null,
+                "size": 2,
+                "executions": 3,
+                "candidateCount": 7,
+                "soleCandidate": false
+              }
+            ],
+            "missionPaths": [
+              {
+                "deployment": "STR_LOC_EMANSION",
+                "mission": "STR_LOC_EMANSION",
+                "script": "emansionRobbery",
+                "executionOdds": 13,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "researchPositive": [
+                  "STR_MISSION_PIR_EMANSION"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 100
+                  }
+                ]
+              },
+              {
+                "deployment": "STR_LOC_EMANSION",
+                "mission": "STR_LOC_EMANSION",
+                "script": "emansionRobbery1",
+                "executionOdds": 13,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "researchPositive": [
+                  "STR_MISSION_PIR_EMANSION"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 100
+                  }
+                ]
+              },
+              {
+                "deployment": "STR_LOC_EMANSION_GUILD_REP",
+                "mission": "STR_LOC_EMANSION_GUILD_REP",
+                "script": "emansionGuildRep",
+                "executionOdds": 35,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "researchPositive": [
+                  "STR_MISSION_PIR_EMANSION_GUILD_REP"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 100
+                  }
+                ]
+              }
+            ],
+            "missionPathsTruncated": false,
+            "evidence": "terrain/mapBlock and faction alienDeployment/missionScript",
+            "recovery": "requires actual generated mission and extracted loot",
+            "placement": "fixedOnBlock",
+            "count": 1
+          },
+          {
+            "terrain": "SUNKURBAN",
+            "mapScript": "STANDARDROADS6",
+            "block": "URBANDIO05MYHOUSE",
+            "blockWidth": 30,
+            "blockLength": 30,
+            "blockSelection": "conditional",
+            "selectors": [],
+            "missionPaths": [
+              {
+                "deployment": "STR_SEA_SUNKEN_TOWN",
+                "mission": "STR_SEA_SUNKEN_TOWN",
+                "script": "underwaterAssets",
+                "executionOdds": 15,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "researchPositive": [
+                  "STR_BOUNTY_HUNTING_C_PASS",
+                  "STR_MISSION_SEA_ADVENTURE"
+                ],
+                "researchNegative": [],
+                "itemPositive": [],
+                "itemNegative": [],
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 100
+                  }
+                ]
+              },
+              {
+                "deployment": "STR_SEA_SUNKEN_TOWN",
+                "mission": "STR_SEA_SUNKEN_TOWN",
+                "script": "underwaterAssets1",
+                "executionOdds": 15,
+                "firstMonth": 0,
+                "lastMonth": null,
+                "researchPositive": [
+                  "STR_BOUNTY_HUNTING_C_PASS",
+                  "STR_MISSION_SEA_ADVENTURE"
+                ],
+                "researchNegative": [
+                  "STR_BOUNTY_HUNTING_A_PASS"
+                ],
+                "itemPositive": [],
+                "itemNegative": [],
+                "monthWeights": [
+                  {
+                    "month": 0,
+                    "weight": 100
+                  }
+                ]
+              }
+            ],
+            "missionPathsTruncated": false,
+            "evidence": "terrain/mapBlock and faction alienDeployment/missionScript",
+            "recovery": "requires actual generated mission and extracted loot",
+            "placement": "fixedOnBlock",
+            "count": 2
+          }
+        ],
+        "sourceCount": 21,
+        "maxPerItem": 10,
+        "possiblyTruncated": true
+      },
+      "researchGrants": [
+        {
+          "research": "STR_SCHOOLING_1",
+          "count": 1
+        }
+      ],
+      "awards": []
+    },
+    {
+      "id": "STR_GUILD_EXTERMINATOR",
+      "active": true,
+      "stock": 1,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [
+          "STR_ALIEN_ORIGINS",
+          "STR_FLOATER",
+          "STR_HELMET"
+        ],
+        "lookup": null,
+        "getOneFree": [
+          "STR_TOXIGUN",
+          "STR_WRENCH",
+          "STR_STUN_BATON",
+          "STR_CATTLE_PROD",
+          "STR_MARSEC",
+          "STR_PINUP_146",
+          "STR_PINUP_154",
+          "STR_POETRY_003"
+        ],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": true,
+        "returnsItem": false,
+        "neededItem": "STR_GUILD_EXTERMINATOR",
+        "requiresBaseFunc": [],
+        "cost": 10
+      },
+      "raw": [
+        "  - name: STR_GUILD_EXTERMINATOR\n    cost: 10\n    points: 25\n    needItem: true\n    destroyItem: true\n    unlocks:\n      - STR_ALIEN_ORIGINS\n      - STR_FLOATER\n      - STR_HELMET\n    getOneFree:\n      - STR_TOXIGUN\n      - STR_WRENCH\n      - STR_STUN_BATON\n      - STR_CATTLE_PROD\n      - STR_MARSEC\n      - STR_PINUP_146\n      - STR_PINUP_154\n      - STR_POETRY_003"
+      ],
+      "buy": {
+        "cost": 0,
+        "requires": [],
+        "missing": []
+      },
+      "manufacture": [],
+      "events": [
+        {
+          "event": "STR_TROUBLESEEKING_ENEMY",
+          "grants": [
+            {
+              "mode": "randomOneOf",
+              "choices": 73
+            }
+          ],
+          "scriptIds": [
+            "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+            "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+            "STR_CAPTAIN_JACKDUMB_EVENTS_3",
+            "STR_TROUBLESEEKING_2",
+            "STR_TROUBLESEEKING_3",
+            "STR_TROUBLESEEKING_4"
+          ],
+          "directResearchAwards": [],
+          "scriptRoutes": [
+            {
+              "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 50,
+                  "totalWeight": 1335
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_JACKDUMB"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_JACKDUMB_EVENTS_2",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 50,
+                  "totalWeight": 1335
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_JACKDUMB"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_JACKDUMB_EVENTS_3",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 50,
+                  "totalWeight": 1335
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 20,
+              "researchPositive": [
+                "STR_CAPTAIN_JACKDUMB"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_TROUBLESEEKING_2",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 50,
+                  "totalWeight": 525
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 1,
+              "lastMonth": null,
+              "executionOdds": 23,
+              "researchPositive": [
+                "STR_CAPTAINS_LOG_01",
+                "STR_CAPTAIN_JACKDUMB"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_TROUBLESEEKING_3",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 50,
+                  "totalWeight": 550
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 1,
+              "lastMonth": null,
+              "executionOdds": 23,
+              "researchPositive": [
+                "STR_CAPTAINS_LOG_01",
+                "STR_CAPTAIN_JACKDUMB"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_TROUBLESEEKING_4",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 50,
+                  "totalWeight": 675
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 1,
+              "lastMonth": null,
+              "executionOdds": 23,
+              "researchPositive": [
+                "STR_CAPTAINS_LOG_01",
+                "STR_CAPTAIN_DUMBASS",
+                "STR_CAPTAIN_SAINT"
+              ],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "map": {
+        "sources": [],
+        "sourceCount": 0,
+        "possiblyTruncated": false
+      },
+      "researchGrants": [],
+      "awards": []
+    },
+    {
+      "id": "STR_MARKET_OF_WISHING",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_OBSIDIAN_CRACK",
+          "STR_SUMMONING_CIRCLE",
+          "STR_SHADOWREALM",
+          "STR_BRUTE_ARMOR",
+          "STR_POWER_SUIT_MANUFACTURING",
+          "STR_BLITZ_ARMOR",
+          "STR_CIVILIZATION",
+          "STR_FUEL_CAPSULES",
+          "STR_CAPTAINS_RANK_12"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_MARKET_OF_WISHING",
+        "requiresBaseFunc": [],
+        "cost": 150
+      },
+      "raw": [
+        "  - name: STR_MARKET_OF_WISHING\n    cost: 150\n    points: 100\n    dependencies:\n      - STR_OBSIDIAN_CRACK\n      - STR_SUMMONING_CIRCLE\n      - STR_SHADOWREALM\n      - STR_BRUTE_ARMOR\n      - STR_POWER_SUIT_MANUFACTURING\n      - STR_BLITZ_ARMOR\n      - STR_CIVILIZATION\n      - STR_FUEL_CAPSULES\n      - STR_CAPTAINS_RANK_12"
+      ],
+      "awards": []
+    }
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "next": "Resolve laser pistol and gauss cannon parts via source-bound acquisition; preserve exterminator for grav material."
+}

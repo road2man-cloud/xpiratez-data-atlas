@@ -1,0 +1,206 @@
+{
+  "schema": "XPZ_B_A_PINNED_COMPATIBILITY_V1",
+  "refs": {
+    "A": "20e2eef844bfe93fde567cc867d083821c22bccd",
+    "B": "95bc8de134ef626ab6058bbfbdf9ac46641ffbfe",
+    "MAIN": "3fc950addc5760a9beef8e44ac138bcdeb4778a5"
+  },
+  "pins": {
+    "aSpec": "6f2ae904beb24ee695dd019720046d6cd178c873",
+    "bSpec": "09d50354f298399314a1948975908f3ba3ba3820",
+    "aDb": "261d3b4cc2c368590d428d691b14da043372bfcf",
+    "bDb": "ddb120b0c7def5a639116e9c085799013ae7a819",
+    "index": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+    "itemEvent": "fb087565c3620f78e597c61c772e563820966ea7",
+    "eventChronology": "5991b424aaa673e016cfae554d07ff4fd61207b4",
+    "receipt": "89361edd2fcedf1627da473719b6e9f06b3902dd"
+  },
+  "comparisons": [
+    {
+      "id": "prison_at_0",
+      "A": true,
+      "B": true,
+      "expectedA": true,
+      "expectedB": true,
+      "scope": "specimen helper"
+    },
+    {
+      "id": "prison_at_30",
+      "A": false,
+      "B": true,
+      "expectedA": false,
+      "expectedB": true,
+      "scope": "specimen helper"
+    },
+    {
+      "id": "prison_no_gate",
+      "A": false,
+      "B": false,
+      "expectedA": false,
+      "expectedB": false,
+      "scope": "specimen helper"
+    },
+    {
+      "id": "prison_closed",
+      "A": false,
+      "B": false,
+      "expectedA": false,
+      "expectedB": false,
+      "scope": "specimen helper"
+    },
+    {
+      "id": "prison_quantity_exceeds",
+      "A": false,
+      "B": false,
+      "expectedA": false,
+      "expectedB": false,
+      "scope": "specimen helper"
+    },
+    {
+      "id": "prison_cross_month_same_key",
+      "A": false,
+      "B": true,
+      "expectedA": false,
+      "expectedB": true,
+      "scope": "claim key only"
+    },
+    {
+      "id": "map_mixed_funds",
+      "A": true,
+      "B": false,
+      "expectedA": true,
+      "expectedB": false,
+      "scope": "specimen helper"
+    },
+    {
+      "id": "map_mixed_functions",
+      "A": true,
+      "B": false,
+      "expectedA": true,
+      "expectedB": false,
+      "scope": "specimen helper"
+    },
+    {
+      "id": "deployment_decoration_source_match",
+      "A": true,
+      "B": true,
+      "expectedA": true,
+      "expectedB": true,
+      "scope": "source equivalence"
+    },
+    {
+      "id": "deployment_decoration_same_key",
+      "A": false,
+      "B": true,
+      "expectedA": false,
+      "expectedB": true,
+      "scope": "claim key only"
+    },
+    {
+      "id": "bounded_script_alias_same_key",
+      "A": false,
+      "B": true,
+      "expectedA": false,
+      "expectedB": true,
+      "scope": "synthetic key collision check, not evidence of eligible alternate script"
+    },
+    {
+      "id": "red_indexed_route",
+      "A": false,
+      "B": true,
+      "expectedA": false,
+      "expectedB": true,
+      "scope": "actual pinned runtime restoration + item event index"
+    },
+    {
+      "id": "jacklazy_unprojected",
+      "A": false,
+      "B": false,
+      "expectedA": false,
+      "expectedB": false,
+      "scope": "actual pinned runtime restoration + item event index"
+    }
+  ],
+  "projectionTests": [
+    {
+      "id": "raw_pinned_projected_event",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "id": "missing_gate_denied",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "id": "unassumed_outcome_denied",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "id": "event_does_not_credit_stock",
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "fixed_receipt_accepted",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "id": "fixed_receipt_quantity",
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "id": "duplicate_receipt_denied",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "id": "receipt_without_event_denied",
+      "actual": false,
+      "expected": false
+    }
+  ],
+  "projection": {
+    "sourceSha": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6",
+    "priorSha": "40bb77dd28aafa9a78b5e07ea472e0d9b953073fe3a51da3da0f8afccd8d4478",
+    "route": {
+      "script": "STR_CAPTAIN_JACKLAZY_EVENTS_1",
+      "mode": "weighted",
+      "monthWeights": [
+        {
+          "month": 0,
+          "weight": 70,
+          "totalWeight": 1490
+        }
+      ],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 20,
+      "researchPositive": [
+        "STR_CAPTAIN_JACKLAZY"
+      ],
+      "researchNegative": [],
+      "itemPositive": [],
+      "itemNegative": [],
+      "facilityPositive": [],
+      "facilityNegative": [],
+      "otherConditions": {}
+    }
+  },
+  "candidate": {
+    "actions": 2211,
+    "research": 1480,
+    "month": 34,
+    "difficulty": 1,
+    "funds": 574981000,
+    "knight60": 1,
+    "resultSha": "80041db02f6b8df6b2aebb2fdff2580b664bafa6ea9e8437532e3480126f7dc5"
+  },
+  "scope": "Exact committed modules, raw index, isolated helpers and event receipts; not full route replay or proof of full-engine exploit. No changes to A/B production source.",
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "next": "A owner to merge source-bound B map guard and Red restoration without losing current changes; integrate Jacklazy source metadata, residence atomic bounty and common receipt handling; replay latest A and B candidates once engine changes. Preserve B evidence and month30 alternative."
+}

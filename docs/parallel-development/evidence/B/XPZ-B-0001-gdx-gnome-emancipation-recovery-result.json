@@ -1,0 +1,590 @@
+{
+  "schema": "XPZ_B_EMANCIPATION_GNOME_RECOVERY_V1",
+  "ledger": 54,
+  "priorSha": "8adf301f3ad09ebcf9ec7587dcd9e0820e2d7b9f5e3ea01a74f7c424040300f6",
+  "priorFailureSha": "677f6021c652abdda0acefca8244a0f3df000a9ac154b40c0d8286bdd629103e",
+  "source": {
+    "ruleSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "eventSha": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6",
+    "eventRaw": "  - name: STR_TROUBLESEEKING_ALLY\n    description: STR_TROUBLESEEKING_ALLY_DESCRIPTION\n    background: SMUG_CAP_BACKGROUND.SCR\n    music: GMMARS1\n    randomItemList: [STR_GNOME, CIVILIAN_YOUNG_UBER, CIVILIAN_YOUNG_UBER, CIVILIAN_YOUNG_UBER, STR_TURANIAN_UBER, STR_SISTER_VICTIM, STR_WANDERER_VICTIM, STR_BUGEYE_VICTIM, STR_DAMSEL_VICTIM, STR_DAMSEL_VICTIM, STR_DAMSEL_SACRIFICE, STR_APOSTATE_OF_APOCALYPSE, STR_ZONE_STALKER, STR_WILD_GIRL, STR_WASTELAND_GIRL, STR_WASTELAND_GIRL, STR_HALF_UBER_GIRL, STR_SNIPER_GIRL, STR_REVOLUTIONARY_GIRL, STR_JUNGLEFIGHTER_GIRL, STR_ROGUE_CLONE, STR_DAMSEL_OF_WAR, STR_WILD_GNOME, STR_HYBRID_OF_TWILIGHT]\n    timer: 60\n    timerRandom: 43400",
+    "scriptRaw": "  - type: STR_CAPTAIN_JACKDUMB_EVENTS_1\n    eventWeights: &JackdumbEvents\n      0:\n        STR_MAXIMUM_EXPLOITATION: 100\n        STR_A_LEAFLET: 60\n        STR_TROUBLESEEKING: 100\n        STR_TROUBLESEEKING_ALLY: 50\n        STR_TROUBLESEEKING_ENEMY: 50\n        STR_TROUBLESEEKING_FRIENDS: 100\n        STR_TROUBLESEEKING_LOOTBOX: 100\n        STR_TROUBLESEEKING_RAMPAGE: 40\n        STR_TROUBLESEEKING_FINE: 60\n        STR_JACKDUMB_SEDUCTION: 100\n        STR_JACKDUMB_LEWD_MOOD_HURTY: 100\n        STR_JACKDUMB_KNOW_WHEN_TO_HOLD_EM_NAKED_PARTY: 75\n        STR_JACKDUMB_PAINT_MY_WORLD: 50\n        STR_JACKDUMB_PIRATEZ: 100\n        STR_HYBRID_OF_TWILIGHT_EVENT: 25\n        STR_GOLD_SCORED: 75\n        STR_TRAIN_YOUR_BODY_EVENT: 100\n        STR_CAPTAIN_JACKDUMB_AMONG_US: 50\n    researchTriggers:\n       STR_CAPTAIN_JACKDUMB: true\n    executionOdds: 20",
+    "verdict": {
+      "kind": "conditional",
+      "blocked": [],
+      "pending": [
+        "실행 확률 20%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "month": 34,
+      "weight": 50,
+      "totalWeight": 1335,
+      "eligibleIfConditionsMet": true
+    },
+    "grant": [
+      {
+        "mode": "randomOneOf",
+        "choices": 24
+      }
+    ],
+    "relatedA": {
+      "run": 47851946756,
+      "artifact": 16073282827,
+      "ledger": 54,
+      "relationship": "Known culture route from A; B independently replays source-backed operations with new specimen receipt."
+    }
+  },
+  "start": {
+    "actions": 2169,
+    "research": 1444
+  },
+  "end": {
+    "actions": 2180,
+    "research": 1456,
+    "month": 34,
+    "difficulty": 1
+  },
+  "added": [
+    "STR_CINDERELLA_PROJECT_PREQ",
+    "STR_CIVILIZATION",
+    "STR_CONTACT_GNOME_MUSEUM",
+    "STR_CONTACT_RETICULANS_PREQ",
+    "STR_DIPLOMACY",
+    "STR_EMANCIPATION",
+    "STR_GDX_066",
+    "STR_GNOME_TOME_3",
+    "STR_PERSON_OF_CULTURE_TRAINING",
+    "STR_SCHOOLING_2_B",
+    "STR_ZERO_ZERO_PREQ2",
+    "STR_ZERO_ZERO_PREQ3"
+  ],
+  "lost": [],
+  "log": [
+    {
+      "a": {
+        "type": "repeatResearch",
+        "id": "STR_GNOME",
+        "assumeAvailability": true
+      },
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_GNOME",
+      "added": []
+    },
+    {
+      "a": {
+        "type": "eventItem",
+        "event": "STR_TROUBLESEEKING_ALLY",
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ALLY",
+        "sourceIndex": 2169,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "randomItem": "STR_GNOME",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ALLY:run:5",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ALLY",
+        "sourceIndex": 2169,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "randomItem": "STR_GNOME",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ALLY:run:5",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "added": []
+    },
+    {
+      "a": {
+        "type": "repeatResearch",
+        "id": "STR_GNOME",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "freeResearch",
+        "source": "STR_GNOME",
+        "research": "STR_GNOME_TOME_3",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_CINDERELLA_PROJECT_PREQ",
+        "STR_GNOME_TOME_3"
+      ]
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_CONTACT_GNOME_MUSEUM"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_CONTACT_GNOME_MUSEUM"
+      ]
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_PERSON_OF_CULTURE_TRAINING"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_PERSON_OF_CULTURE_TRAINING"
+      ]
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_DIPLOMACY"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_CONTACT_RETICULANS_PREQ",
+        "STR_DIPLOMACY",
+        "STR_ZERO_ZERO_PREQ2",
+        "STR_ZERO_ZERO_PREQ3"
+      ]
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_SCHOOLING_2_B"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_SCHOOLING_2_B"
+      ]
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_CIVILIZATION"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_CIVILIZATION"
+      ]
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_EMANCIPATION"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_EMANCIPATION"
+      ]
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_GDX_066"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDX_066"
+      ]
+    }
+  ],
+  "tickets": [
+    {
+      "id": "STR_GNOME_TOME_3",
+      "ticketCount": 1,
+      "totalTickets": 57,
+      "probability": 0.017543859649122806,
+      "conditional": true,
+      "sequential": false,
+      "provenanceKnown": true,
+      "direct": true,
+      "guards": []
+    }
+  ],
+  "suffix": [
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ALLY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ALLY",
+      "sourceIndex": 2169,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "randomItem": "STR_GNOME",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ALLY:run:5",
+      "assumeDelivery": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_GNOME",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GNOME",
+      "research": "STR_GNOME_TOME_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_CONTACT_GNOME_MUSEUM"
+    },
+    {
+      "type": "research",
+      "id": "STR_PERSON_OF_CULTURE_TRAINING"
+    },
+    {
+      "type": "research",
+      "id": "STR_DIPLOMACY"
+    },
+    {
+      "type": "research",
+      "id": "STR_SCHOOLING_2_B"
+    },
+    {
+      "type": "research",
+      "id": "STR_CIVILIZATION"
+    },
+    {
+      "type": "research",
+      "id": "STR_EMANCIPATION"
+    },
+    {
+      "type": "research",
+      "id": "STR_GDX_066"
+    }
+  ],
+  "goals": [
+    {
+      "id": "STR_CINDERELLA_PROJECT_PREQ",
+      "active": true,
+      "missing": [],
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_GNOME_TOME_3",
+          "STR_GNOME_TOME_5",
+          "STR_GNOME_TOME_6",
+          "STR_GNOME_TOME_9",
+          "STR_REJECT_THE_POWER",
+          "STR_GNOME_TOME_13"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_CINDERELLA_PROJECT_PREQ",
+        "requiresBaseFunc": [],
+        "cost": 0
+      }
+    },
+    {
+      "id": "STR_CONTACT_GNOME_MUSEUM",
+      "active": true,
+      "missing": [],
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_CAPTAINS_LOG_01",
+          "STR_SCHOOLING_1",
+          "STR_NO_CIVILIAN_TRAFFIC",
+          "STR_CINDERELLA_PROJECT_PREQ",
+          "STR_NEWSPAPER",
+          "STR_BIG_BONE",
+          "STR_AMPHORE",
+          "STR_OLD_BOOKS"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_CONTACT_GNOME_MUSEUM",
+        "requiresBaseFunc": [],
+        "cost": 10
+      }
+    },
+    {
+      "id": "STR_PERSON_OF_CULTURE_TRAINING",
+      "active": true,
+      "missing": [],
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_LIBRARY",
+          "STR_CHRONICLES_001",
+          "STR_CONTACT_GNOME_MUSEUM",
+          "STR_AMMO_MANUFACTURING_1",
+          "STR_METAL_ARMOR",
+          "STR_MOST_COMMON_POWER",
+          "STR_NEPOTISM",
+          "STR_SOCIALIZING",
+          "STR_LINGERIE",
+          "STR_BIKINI_PRODUCTION"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_PERSON_OF_CULTURE_TRAINING",
+        "requiresBaseFunc": [],
+        "cost": 10
+      }
+    },
+    {
+      "id": "STR_DIPLOMACY",
+      "active": true,
+      "missing": [],
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_CONTACT_SMUGGLERS",
+          "STR_CONTACT_DEALERS",
+          "STR_CONTACT_THEBAN",
+          "STR_CONTACT_ROMANICA",
+          "STR_PERSON_OF_CULTURE_TRAINING",
+          "STR_PLOTTING",
+          "STR_BEASTMEN",
+          "STR_HUMANS",
+          "STR_SCHOOLING_2",
+          "STR_CROWNING_UC",
+          "STR_ART_PIECE",
+          "STR_RECRUITMENT_DEP",
+          "STR_CAPTAINS_LOG_02",
+          "STR_CAPTAINS_RANK_06",
+          "STR_HELLERIUM_ECONOMY"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_DIPLOMACY",
+        "requiresBaseFunc": [],
+        "cost": 40
+      }
+    },
+    {
+      "id": "STR_SCHOOLING_2_B",
+      "active": true,
+      "missing": [],
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_SCHOOLING_2",
+          "STR_ANALYTICS",
+          "STR_OPTRONICS",
+          "STR_POWER_SOURCE_TWEAKING",
+          "STR_CHEMISTRY",
+          "STR_QUANTUM_MECHANICS",
+          "STR_SC_WIRE_USE",
+          "STR_MUTANT_PHYSIOLOGY",
+          "STR_HYPERWAVES",
+          "STR_ENGINEER_PLUS",
+          "STR_WINE",
+          "STR_CHOCOLATE",
+          "STR_MAGNETOHARMONICS",
+          "STR_DIPLOMACY",
+          "STR_EXOSUITS",
+          "STR_ADVANCED_WEAPONS",
+          "STR_SISTER_VICTIM_RECRUITMENT_BRAINER"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_SCHOOLING_2_B",
+        "requiresBaseFunc": [
+          "LIB",
+          "STUDY",
+          "ANAL"
+        ],
+        "cost": 500
+      }
+    },
+    {
+      "id": "STR_CIVILIZATION",
+      "active": true,
+      "missing": [],
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_SCHOOLING_2_B",
+          "STR_ANALYTICS",
+          "STR_LUXURY_SPA",
+          "STR_LINGERIE_SET",
+          "STR_INDUSTRIAL_PRINTER",
+          "STR_GOVT_HACKING",
+          "STR_MINING_SHIP_ADVANCE",
+          "STR_GLAMOUR_USE",
+          "STR_PIRATEY_LINGERIE",
+          "STR_GLADIATOR_TRAINING",
+          "STR_ACADEMY_LEGACY",
+          "STR_ARISTOCRACY",
+          "STR_PIRATE_HAT",
+          "STR_CIGAR",
+          "STR_CONTACT_GNOME_MUSEUM",
+          "STR_JUDICAL_EDUCATION",
+          "STR_SIMPLETON_TRAINING",
+          "STR_CAPTAINS_RANK_08"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_CIVILIZATION",
+        "requiresBaseFunc": [
+          "LIB",
+          "CULT",
+          "ANAL"
+        ],
+        "cost": 100
+      }
+    },
+    {
+      "id": "STR_EMANCIPATION",
+      "active": true,
+      "missing": [],
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_CIVILIZATION",
+          "STR_SLAVE_SKILLED_TRAINING",
+          "STR_CROWNING_UC"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_EMANCIPATION",
+        "requiresBaseFunc": [
+          "CULT"
+        ],
+        "cost": 20
+      }
+    },
+    {
+      "id": "STR_GDX_066",
+      "active": true,
+      "missing": [],
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_GDX_064",
+          "STR_DOCTOR_X_A40",
+          "STR_EMANCIPATION",
+          "STR_HONOR"
+        ],
+        "disables": [
+          "STR_GDX_065",
+          "STR_GDX_067",
+          "STR_TEC_081"
+        ],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GDX_066",
+        "requiresBaseFunc": [],
+        "cost": 3
+      }
+    }
+  ],
+  "stocks": {
+    "STR_DOCTOR_X_A40": 1,
+    "STR_FOWLER_SWORD": 1,
+    "STR_GDX_LAB_BLUEPRINT": 1,
+    "STR_GNOME": 1
+  },
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "next": "Trace knight level 50/60 manufacture and transformation on saved suffix; coordinate A shared engine admission."
+}
