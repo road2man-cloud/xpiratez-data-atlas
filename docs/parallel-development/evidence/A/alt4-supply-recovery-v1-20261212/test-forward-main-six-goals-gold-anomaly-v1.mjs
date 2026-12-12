@@ -44,8 +44,8 @@ const safe=()=>!q.current().pendingFree&&protectedAll.every(id=>active(q.current
 const drill='STR_TINY_DRILL',hull='STR_MENACING_HULL',dep='STR_TINY_DRILL_INVESTIGATION_DEP',id='STR_FUEGO_ANOMALY',recipeId='STR_USE_DRILL_GOLD';
 const raw=readFileSync((process.env.XPZ_RULESET_ROOT||'C:/Dioxine_XPiratez_o2.1/Dioxine_XPiratez/user/mods/Piratez/Ruleset')+'/Piratez.rul');
 assert.equal(sha(raw),'ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6');
-const ls=raw.toString('utf8').split(/\\r?\\n/),at=ls.indexOf('  - name: '+recipeId),rb=ls.slice(at,at+13),ri=ls.indexOf('  - name: '+id),researchBlock=ls.slice(ri,ri+7);
-assert(rb.includes('      STR_TINY_DRILL: 1')&&rb.includes('      STR_MENACING_HULL: 1')&&rb.includes('      STR_FUEGO_ANOMALY: 1')&&researchBlock.includes('      '+dep));
+const ls=raw.toString('utf8').split(/\\r?\\n/),at=ls.indexOf('  - name: '+recipeId),rb=ls.slice(at,at+13),ri=ls.indexOf('  - name: '+id),researchBlock=ls.slice(ri,ri+8);
+assert(rb.includes('      STR_TINY_DRILL: 1')&&rb.includes('      STR_MENACING_HULL: 1')&&rb.includes('      STR_FUEGO_ANOMALY: 1')&&researchBlock.includes('      - '+dep));
 const recipe={id:recipeId,requires:[dep,'STR_CHOOSE_GOLD_QUERY'],requiresBaseFunc:[],requiredItems:{[drill]:1,[hull]:1},cost:0,quantity:1,implicit:false};
 const old=pSpawn.itemSupply[id]??{},existing=(old.manufacture??[]).find(x=>x.id===recipeId);
 if(!existing)pSpawn={...pSpawn,itemSupply:{...pSpawn.itemSupply,[id]:{...old,exists:true,manufacture:[...(old.manufacture??[]),recipe]}}};
