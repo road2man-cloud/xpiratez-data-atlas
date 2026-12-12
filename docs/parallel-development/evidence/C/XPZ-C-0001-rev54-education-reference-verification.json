@@ -1,0 +1,161 @@
+{
+  "schema": "XPZ_C_REV54_EDUCATION_REFERENCE_EVIDENCE_V1",
+  "parent": "09dfb1ffbe938e6f7144b296f00637aa46cdec39",
+  "candidate": "730c255b772ea475f7198d810f8c8ad5cee875fa",
+  "tree": "1d46a7b761779391d2aaa7f365fea832ef5d923b",
+  "changes": {
+    "public/soldiers/modern/index.html": "3f52b522c01c9cbe35c1b9b5e4fd8b521a1fd894",
+    "public/soldiers/modern/comparison-main.js": "0cfb3aae4c480bb5af0007b64e57afadff3a154d",
+    "tools/check-soldier-modern-browser.mjs": "27cf19953bab89b0285c45684c1c3c8114d4ec23",
+    "public/soldiers/modern/education-reference.js": "18ae97e92709726b7ee9ce6af2a6c2a44de8465d",
+    "public/soldiers/modern/education-reference.css": "012f0a3078d73e57064439193051d2abb1c19695",
+    "tools/check-soldier-education-reference-contract.mjs": "906518d2ff395cc6f99f9779b09520d4f56fe94c",
+    "tools/check-soldier-education-source-contract.mjs": "f091cebf4b41fcf974156b8bfbe77d9c23d38acb"
+  },
+  "testBlob": "906518d2ff395cc6f99f9779b09520d4f56fe94c",
+  "moduleBlob": "18ae97e92709726b7ee9ce6af2a6c2a44de8465d",
+  "styleBlob": "012f0a3078d73e57064439193051d2abb1c19695",
+  "sourceAuditBlob": "7661f1cdc284c6d15f9cf3c602d76a7a165df669",
+  "browserResult": "77730829aaba088a67901f5589db29727ab74f80",
+  "sourceAssets": [
+    [
+      "package.json",
+      "29bdb1524150467cfc85a81a07793199a32c3af1"
+    ],
+    [
+      "tools/check-soldier-education-source-contract.mjs",
+      "f091cebf4b41fcf974156b8bfbe77d9c23d38acb"
+    ],
+    [
+      "tools/origin-report-codec.mjs",
+      "c93dc84ef0200e452470e7f3c1c465e9b4c6b049"
+    ],
+    [
+      "public/soldiers/modern/education-endgame.js",
+      "f149f8de5617244304f0b6646133508f1d9e1c2b"
+    ],
+    [
+      "public/soldiers/modern/score-12.js",
+      "8541541d7f74e81c1c3799b33ca08e67b30f748f"
+    ],
+    [
+      "public/soldiers/modern/eligibility.js",
+      "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc"
+    ],
+    [
+      "public/soldiers/modern/research-training-locks.js",
+      "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2"
+    ],
+    [
+      "public/research-methods-v173.js",
+      "60ef9f8577cbc082792aff9077ce2bf8b72b023a"
+    ],
+    [
+      "public/soldiers/modern/research-method-choice-v174.js",
+      "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1"
+    ],
+    [
+      "public/soldiers/modern/origin-witness.js",
+      "3db8ddf5ca508448048780c7b7bb28b022cd81e6"
+    ],
+    [
+      "public/soldiers/modern/facility-capability.js",
+      "dad53074154406139ce4c50f10885ff06eee7f4d"
+    ],
+    [
+      "public/soldiers/modern/specimen-supply.js",
+      "818530649330018a2731985ab25ea6b33bff9077"
+    ],
+    [
+      "public/soldiers/modern/campaign-proof.js",
+      "f556af4e6cc39ac8dd117e0c73a264809795b4ef"
+    ],
+    [
+      "public/soldiers/modern/event-chronology.js",
+      "5991b424aaa673e016cfae554d07ff4fd61207b4"
+    ],
+    [
+      "public/soldiers/modern/auto-zero-cascade.js",
+      "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc"
+    ],
+    [
+      "public/soldiers/modern/origin-campaign-context.js",
+      "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8"
+    ],
+    [
+      "public/soldiers/modern/item-only-event.js",
+      "fb087565c3620f78e597c61c772e563820966ea7"
+    ],
+    [
+      "public/soldiers/modern/score-growth-12.js",
+      "3ec1845d4b153a502bf9f0d970fbd2c5b89e0359"
+    ],
+    [
+      "public/soldiers/modern/stat-envelope.js",
+      "088919434006fae4bcf4b98a9cc0b63d04335a9c"
+    ],
+    [
+      "public/soldiers/modern/growth-envelope.js",
+      "2584e91c90e569d7429ae8007c90a4ff02c6b5fa"
+    ],
+    [
+      "public/data/soldiers-modern-index.json",
+      "270fd95ec03e1c8b64d6d538173afec6f86fb1ed"
+    ],
+    [
+      "public/data/soldier-source-catalog.json",
+      "4e761bbc46bfe65d1743d468dc3a44c696f809b7"
+    ],
+    [
+      "public/data/soldier-origin-candidates.json",
+      "05b5e10bb30f7b4366e5834d7fa044507d98dedb"
+    ]
+  ],
+  "stageResult": "d537ce2d9e5f43e2e2315bac26f4807d646e8d66",
+  "fixture": "1d57a1004d799e2eb2abd5be2a45f72e1fc6c30a",
+  "sourceFixture": "b0c2b25da39cdcffc60df76232ca8e2cc4926745",
+  "stageScript": "454ac2dba7b32f1a66d9e51c50ba403ce3280800",
+  "browser": {
+    "ok": true,
+    "origins": 72,
+    "choices": 216,
+    "eligible": 129,
+    "statCells": 6192,
+    "witnessLinks": 17,
+    "futurePaths": 72,
+    "ordinary": 4325,
+    "archived": 4386,
+    "mobile": {
+      "viewport": 390,
+      "page": 390,
+      "panel": 368,
+      "cards": 336
+    },
+    "negative": {
+      "ok": false,
+      "status": "rejected",
+      "cards": 0,
+      "message": "교육 근거 표시 중단: 출생·등록 원장 지문 불일치"
+    },
+    "errors": []
+  },
+  "requests": 108,
+  "verifiedAssets": 102,
+  "syntaxPassed": true,
+  "sourcePassed": true,
+  "browserPassed": true,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/c-0001": "c3dedd51c69c50965db938fbe3ef98821f995ef3",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "09dfb1ffbe938e6f7144b296f00637aa46cdec39"
+  },
+  "remaining": [
+    "Migrate retained historical score12, catalogMetric and per-origin detail growth/current/birth contracts; preserve source numbers separately from current chronological replay",
+    "Migrate acquisition-condition, research relationship and archived branch-tamper tests to current detail components; preserve historical conditions, fees, event scripts and closure timestamps",
+    "Migrate remaining route-specific Chort and other legacy modal interactions; education links are parameter-checked, not individually navigated",
+    "A adoption, full mandatory publication gate and operating Pages verification"
+  ]
+}

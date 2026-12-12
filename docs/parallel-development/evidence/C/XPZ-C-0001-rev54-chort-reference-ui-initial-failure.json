@@ -1,0 +1,40 @@
+{
+  "schema": "XPZ_C_REV54_CHORT_REFERENCE_CONTRACT_V1",
+  "candidate": "cec804b6f1075c9613b118d3c82a74847651d50f",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "gate": "95fa29e596cc96da9eeb1d8089d37508f909b6de",
+  "ok": false,
+  "scopeOnly": false,
+  "productionPublished": false,
+  "part": "ui",
+  "testBlob": "496ebe25ff33e010d5ec0db1736d0f6d81dc3012",
+  "module": "5d235aed33db109341f3083acbba9048fa83de36",
+  "style": "437bd21a19b961d42d7b3abcf394a835825c82b9",
+  "browser": "158.0.4370.33",
+  "sourceAuditBlob": "7f3f78bc6e1efd6ae7eedc13c1656ae132d6272d",
+  "error": "원본 검증 실패: 코르트 출생처 Psi 규칙·경로 집계·원본 식별 정보가 일치하지 않습니다.\n+ actual - expected\n\n+ 'failed'\n- 'validated'\n",
+  "serverErrors": [],
+  "httpErrors": [],
+  "requests": [
+    {
+      "p": "public/soldiers/modern/chort-readiness.html",
+      "query": "",
+      "blob": "437bd21a19b961d42d7b3abcf394a835825c82b9",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/chort-readiness.js",
+      "query": "?v=xpz-c-whole-candidate-54-10-chort1",
+      "blob": "5d235aed33db109341f3083acbba9048fa83de36",
+      "generated": false
+    },
+    {
+      "p": "public/data/soldier-chort-readiness.json",
+      "query": "",
+      "blob": "208c3c951238af1333713df5dbaed0a35f9bb3f4",
+      "generated": false
+    }
+  ],
+  "verifiedAssets": 4,
+  "finishedAt": "2026-12-10T07:08:29.714Z"
+}

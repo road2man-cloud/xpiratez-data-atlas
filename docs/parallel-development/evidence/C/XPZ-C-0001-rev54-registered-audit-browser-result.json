@@ -1,0 +1,356 @@
+{
+  "schema": "XPZ_C_REV54_REGISTERED_AUDIT_BROWSER_V1",
+  "candidate": "3cee666a60386c80a39c095973d9c1f7eb0c835b",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "gate": "95fa29e596cc96da9eeb1d8089d37508f909b6de",
+  "ok": true,
+  "scopeOnly": false,
+  "productionPublished": false,
+  "module": "4fd572685b12544f159a39ab5f4ef5f7682dda9d",
+  "app": "4ea3033a1b8091036f7c229db56586cf643c19ab",
+  "witness": {
+    "id": "1b3675f386acad4cb7d6",
+    "profile": "manufacture:STR_DAMSEL_RECRUITMENT",
+    "target": "STR_DAMSEL_RECRUITMENT",
+    "actions": 98,
+    "sourcePackCount": 144,
+    "sourcePackActions": 35162,
+    "originalStep": 3,
+    "forgedStep": 2,
+    "originalHash": "7c836cecbc3796934fa1eab3cc7a9dcd6ebf9f212afb88535bf420d1501ba52b",
+    "forgedHash": "f7bd8bac5d8a910f12abfb8abd17966d497887613a3e2529aa46ada69ff7e2af",
+    "actionHash": "1116aabca5fb793e34156c0b2517f2a0e2cd661c7f85226b1f01c1270dc626cd"
+  },
+  "browser": "158.0.4370.33",
+  "FULL_PACK_LOADED": {
+    "counts": {
+      "verified": 0,
+      "recomputed": 0,
+      "unresolved": 0,
+      "pending": 144
+    },
+    "hint": "영애 고용 · 저장 검색 단서 (미검증) · 전체 98행동 · 발견 시점 및 종료 상태 미확인전체 경로 독립 검증",
+    "options": 144
+  },
+  "GENUINE_VERIFIED": {
+    "counts": {
+      "verified": 1,
+      "recomputed": 0,
+      "unresolved": 0,
+      "pending": 143
+    },
+    "message": "독립 재생 완료: 영애 고용 · 저장 기록 일치 · 98단계",
+    "display": "영애 고용 · 3단계에서 첫 발견 · 마지막까지 활성 · 난이도 0/1/2/3/4 · 독립 재생 일치목표 연구까지 시작부터 재생"
+  },
+  "STALE_DIGEST_REJECTED": {
+    "message": "등록 경로 파일 거부: 등록 경로 단계 지문 불일치: 1b3675f386acad4cb7d6",
+    "priorIndexPreserved": true
+  },
+  "REHASHED_IMPORTED_HINT_ONLY": {
+    "counts": {
+      "verified": 0,
+      "recomputed": 0,
+      "unresolved": 0,
+      "pending": 1
+    },
+    "hint": "영애 고용 · 저장 검색 단서 (미검증) · 전체 98행동 · 발견 시점 및 종료 상태 미확인전체 경로 독립 검증"
+  },
+  "REHASHED_RECOMPUTED": {
+    "counts": {
+      "verified": 1,
+      "recomputed": 1,
+      "unresolved": 0,
+      "pending": 0
+    },
+    "message": "저장 기록 불일치: 영애 고용 · 연구 발견·폐쇄·재개방 시점 · 저장 주장은 제외하고 98단계 현재 재생으로 재계산",
+    "display": "영애 고용 · 3단계에서 첫 발견 · 마지막까지 활성 · 난이도 0/1/2/3/4 · 저장 불일치 · 현재 재생 재계산목표 연구까지 시작부터 재생"
+  },
+  "GUIDE_TARGET": {
+    "message": "목표 활성 상태 도달: 영애 고용 · STR_DAMSEL_RECRUITMENT · 3단계",
+    "actions": 3
+  },
+  "uiErrors": [],
+  "serverErrors": [],
+  "httpErrors": [],
+  "consoleErrors": [],
+  "requests": [
+    {
+      "p": "public/research-v2/forward/index.html",
+      "query": "",
+      "blob": "cc0e61783384c2d0905730ed645b2196ff3c1dd7",
+      "generated": false
+    },
+    {
+      "p": "public/items-v2/styles.css",
+      "query": "",
+      "blob": "501ab7550e1eda2c6217c47dbc1f52e0cd4dae78",
+      "generated": false
+    },
+    {
+      "p": "public/research-v2/forward/forward-app.js",
+      "query": "?v=xpz-c-whole-candidate-54-9",
+      "blob": "4ea3033a1b8091036f7c229db56586cf643c19ab",
+      "generated": false
+    },
+    {
+      "p": "public/research-v2/forward/forward.css",
+      "query": "",
+      "blob": "c2d7b19cec187475ae8cd6c71a2d6b206c540370",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/logical-research-route.js",
+      "query": "?v=xpz-c-whole-candidate-54-9",
+      "blob": "89b409816fca7c03cb6513900186e9f18e3aa190",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/research-completion-view-v6.js",
+      "query": "?v=20261202-primary-completion-2",
+      "blob": "7402588aff8513a9c6c3d309b7464323f9e01ddb",
+      "generated": false
+    },
+    {
+      "p": "public/research-v2/forward/registered-routes.js",
+      "query": "?v=xpz-c-whole-candidate-54-9",
+      "blob": "4fd572685b12544f159a39ab5f4ef5f7682dda9d",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/research-root-tree.mjs",
+      "query": "?v=20261201-free-tickets-1",
+      "blob": "36f414505e6c750eae0f514a4774bb829ffc14f6",
+      "generated": false
+    },
+    {
+      "p": "public/db-runtime.js",
+      "query": "?v=xpz-c-whole-candidate-54-9",
+      "blob": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "generated": false
+    },
+    {
+      "p": "public/research-v2/forward/forward-core.js",
+      "query": "?v=xpz-c-whole-candidate-54-9",
+      "blob": "a9f1b22e5b8f733e81dd2b80876a6ec605953c9b",
+      "generated": false
+    },
+    {
+      "p": "public/research-v2/forward/root-route-browser.mjs",
+      "query": "?v=xpz-c-whole-candidate-54-9",
+      "blob": "a7e00212cd7374a0793bd3f5fc6736d23b69e04c",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/start-geography.mjs",
+      "query": "",
+      "blob": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/facility-capability.js",
+      "query": "",
+      "blob": "dad53074154406139ce4c50f10885ff06eee7f4d",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/event-chronology.js",
+      "query": "",
+      "blob": "5991b424aaa673e016cfae554d07ff4fd61207b4",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/item-only-event.js",
+      "query": "?v=20261204-weighted-repeat",
+      "blob": "fb087565c3620f78e597c61c772e563820966ea7",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/specimen-event-route.js",
+      "query": "?v=20261204-gate-order-2",
+      "blob": "dd3e578e8370bce92c6f7e5190be1e5b93a5b4f5",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/seed-supply-upgrade.js",
+      "query": "?v=20261202-batch-compaction-1",
+      "blob": "a5f513d8510d83c44df9808bc32221a048dedda3",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/specimen-supply.js",
+      "query": "?v=xpz-c-whole-candidate-54-9",
+      "blob": "818530649330018a2731985ab25ea6b33bff9077",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+      "query": "?v=xpz-c-whole-candidate-54-9",
+      "blob": "2d818c0f7d36705b81a7cfa59361513e5868d8fd",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/research-seed-priority-prefixes.js",
+      "query": "?v=3",
+      "blob": "010a98af9a0e5726641b87a3aceeb01bb0c624ed",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/research-prefix-repair.js",
+      "query": "",
+      "blob": "1a667e8a52ad16c395bff77a71ad41c87f417f07",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=xpz-c-whole-candidate-54-9",
+      "blob": "9cf11de8dee00c5059db8a555011041212c68c21",
+      "generated": false
+    },
+    {
+      "p": "public/research-methods-v173.js",
+      "query": "",
+      "blob": "60ef9f8577cbc082792aff9077ce2bf8b72b023a",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/origin-campaign-context.js",
+      "query": "?v=20261130-item-event-1",
+      "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/campaign-proof.js",
+      "query": "?v=xpz-c-whole-candidate-54-9",
+      "blob": "711240156da591d260515c2e696a496d785ba5c2",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/eligibility.js",
+      "query": "",
+      "blob": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/career-context-step.js",
+      "query": "?v=xpz-c-whole-candidate-54-9",
+      "blob": "91a5c44e73fb1942c512446c0baaaa0b44d1d94e",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/origin-campaign-context.js",
+      "query": "",
+      "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+      "generated": false
+    },
+    {
+      "p": "public/research-v2/forward/incremental-lab-frontier.mjs",
+      "query": "?v=xpz-c-whole-candidate-54-9",
+      "blob": "35830376189b02e0aa208da8e9d68ddef79483ef",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/item-only-event.js",
+      "query": "?v=20261204-random-one",
+      "blob": "fb087565c3620f78e597c61c772e563820966ea7",
+      "generated": false
+    },
+    {
+      "p": "public/research-v2/forward/item-reward-replay.mjs",
+      "query": "?v=20261204-random-receipt",
+      "blob": "89361edd2fcedf1627da473719b6e9f06b3902dd",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/start-geography.mjs",
+      "query": "?v=20261130-item-event-1",
+      "blob": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/research-root-tree.mjs",
+      "query": "?v=20261202-candidate-browser-1",
+      "blob": "36f414505e6c750eae0f514a4774bb829ffc14f6",
+      "generated": false
+    },
+    {
+      "p": "public/research-v2/forward/unified-route-search.mjs",
+      "query": "",
+      "blob": "ef75ea3351483dfba9f2406598d417e03c7a1fe8",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/origin-campaign-context.js",
+      "query": "?v=20261105-campaign-context-1",
+      "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/item-only-event.js",
+      "query": "?v=20261130-item-event-1",
+      "blob": "fb087565c3620f78e597c61c772e563820966ea7",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/auto-zero-cascade.js",
+      "query": "",
+      "blob": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/research-training-locks.js",
+      "query": "",
+      "blob": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/research-method-choice-v174.js",
+      "query": "",
+      "blob": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1",
+      "generated": false
+    },
+    {
+      "p": "public/data/soldiers-modern-index.json.gz",
+      "query": "",
+      "blob": "256b053b36e95e8eb0c73038662e722bb8b6449a",
+      "generated": false
+    },
+    {
+      "p": "public/data/soldier-source-catalog.json.gz",
+      "query": "",
+      "blob": "9acbe7498bfafd67a21cd30e58a88f11d55d1b91",
+      "generated": true
+    },
+    {
+      "p": "public/data/manufacture-v2-index.json",
+      "query": "",
+      "blob": "9e7aa0d7bb6c6b5a456ddbaaec972c4be3939984",
+      "generated": false
+    },
+    {
+      "p": "public/data/items-v2-index.json",
+      "query": "",
+      "blob": "b1fe6010393b2a90e576bfbf8c6233921952d934",
+      "generated": false
+    },
+    {
+      "p": "public/data/research-v2-index.json",
+      "query": "",
+      "blob": "3469de6013a0e8ae963889fbbe83be84de4b6a5e",
+      "generated": false
+    },
+    {
+      "p": "public/data/items-v2-index.json",
+      "query": "",
+      "blob": "b1fe6010393b2a90e576bfbf8c6233921952d934",
+      "generated": false
+    },
+    {
+      "p": "public/research-v2/forward/registered-routes.json",
+      "query": "",
+      "blob": "1ab5cece900a6a609072aae6b2387caa1133fb0b",
+      "generated": false
+    }
+  ],
+  "verifiedAssets": 39,
+  "finishedAt": "2026-12-09T23:11:00.148Z"
+}

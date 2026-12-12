@@ -1,0 +1,27 @@
+{
+  "schema": "XPZ_C_REV54_ORIGIN_SCORE_STAGE_V1",
+  "old": "730c255b772ea475f7198d810f8c8ad5cee875fa",
+  "candidate": "e86e88b0c78e28ff599d3cfd7aa656f24562788c",
+  "tree": "ef0b0f5ddbc95a17e8e155db9de4d84ce016b049",
+  "changes": {
+    "public/soldiers/modern/index.html": "b1106ebe668296fb778d08a274da401621916869",
+    "public/soldiers/modern/comparison-main.js": "2ef1190525ccec6e5dacf101e698c30f3a028241",
+    "tools/check-soldier-modern-browser.mjs": "b7710cba29d5c7d5bbad828b519a1d49ea84ec3c",
+    "public/soldiers/modern/origin-score-reference.js": "a6ddb34da154c0c0d0b85aaeb6f843980a9b4e1a",
+    "public/soldiers/modern/origin-score-reference.css": "eced892b339912672d6cb426adf88bfa01a8b88d",
+    "tools/check-soldier-origin-score-reference-contract.mjs": "aca770fa3d38af25b2886650623afd9aab12b8e4",
+    "tools/check-soldier-origin-score-source-contract.mjs": "3b155dd50bb35f93cc5c2441cd0b36765c81294d"
+  },
+  "token": "xpz-c-whole-candidate-54-10-score1",
+  "syntaxPassed": true,
+  "sourcePassed": false,
+  "browserPassed": false,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "refs": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/c-0001": "437b5f4dc018a149e194875cecb6f0dcd22b5a5f",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "730c255b772ea475f7198d810f8c8ad5cee875fa"
+  }
+}

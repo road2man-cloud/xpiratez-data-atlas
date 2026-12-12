@@ -1,0 +1,186 @@
+{
+  "schema": "XPZ_C_REV48_BROWSER_CACHE_EVIDENCE_V1",
+  "status": "isolated_browser_cache_regression_passed",
+  "revision": 48,
+  "main": "74be2feef55da3bdafcc2f3f93237ee59eb54bdf",
+  "ledgerBlob": "fafadee4d34f32aa51b8dfef19060a2464e1bdc2",
+  "parent": "9f7c77bb1e9cf0bcafc61534a1027cdf15f87800",
+  "runtimeBase": "e1c3e6a34b4bbd9861f04f5c756fe265b5f8388b",
+  "proposalBlob": "3236dac8e093d8e27f8e482c24dc6f77b5bb888c",
+  "browser": "158.0.4370.33",
+  "forcedCacheControl": "public, max-age=3600",
+  "verifiedModuleBlobs": 20,
+  "verifiedMainImportEdges": 12,
+  "requestCount": 34,
+  "pageErrors": [],
+  "serverErrors": [],
+  "stages": [
+    {
+      "mode": "old",
+      "origin": {
+        "variants": 3,
+        "duplicateAccepted": true,
+        "stock": 2,
+        "claimKeys": 0
+      },
+      "forward": {
+        "variants": 2,
+        "duplicateAccepted": false,
+        "stock": 1,
+        "claimKeys": 0
+      },
+      "planners": {
+        "variants": 3,
+        "duplicateAccepted": true,
+        "stock": 2,
+        "claimKeys": 0
+      }
+    },
+    {
+      "mode": "unchanged-urls",
+      "origin": {
+        "variants": 3,
+        "duplicateAccepted": true,
+        "stock": 2,
+        "claimKeys": 0
+      },
+      "forward": {
+        "variants": 2,
+        "duplicateAccepted": false,
+        "stock": 1,
+        "claimKeys": 0
+      },
+      "planners": {
+        "variants": 3,
+        "duplicateAccepted": true,
+        "stock": 2,
+        "claimKeys": 0
+      }
+    },
+    {
+      "mode": "parent-only",
+      "forward": {
+        "variants": 1,
+        "duplicateAccepted": false,
+        "stock": 1,
+        "claimKeys": 0
+      }
+    },
+    {
+      "mode": "coordinated",
+      "origin": {
+        "variants": 1,
+        "duplicateAccepted": false,
+        "stock": 1,
+        "claimKeys": 1
+      },
+      "forward": {
+        "variants": 1,
+        "duplicateAccepted": false,
+        "stock": 1,
+        "claimKeys": 1
+      },
+      "planners": {
+        "variants": 3,
+        "duplicateAccepted": false,
+        "stock": 1,
+        "claimKeys": 1
+      }
+    }
+  ],
+  "proposalOriginRequests": [
+    {
+      "phase": "proposal",
+      "path": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=xpz-c-common-map-guard-1",
+      "blob": "3236dac8e093d8e27f8e482c24dc6f77b5bb888c"
+    }
+  ],
+  "mainEdges": [
+    [
+      "public/soldiers/modern/index.html",
+      "comparison-main.js?v=20261202-alt4-forward-10",
+      "c285490d4c06003f7394446cb279a61870c50f1f"
+    ],
+    [
+      "public/soldiers/modern/comparison-main.js",
+      "../../branch-soldier-atlas-career.js?v=20261202-alt4-forward-10",
+      "59215f36637e9f467b323ceaa01ba1f6bcde9a3e"
+    ],
+    [
+      "public/branch-soldier-atlas-career.js",
+      "./soldiers/modern/logical-research-route.js?v=20261202-primary-completion-2",
+      "2d13c0b0ce946b95eece768906acfaa9b75f997a"
+    ],
+    [
+      "public/soldiers/modern/logical-research-route.js",
+      "../../research-v2/forward/forward-core.js?v=20261201-coproduct-1",
+      "1cd4b19942f12500b2e052fcea279f6c9a8e9134"
+    ],
+    [
+      "public/soldiers/modern/logical-research-route.js",
+      "./origin-witness.js?v=20261201-coproduct-1",
+      "1cd4b19942f12500b2e052fcea279f6c9a8e9134"
+    ],
+    [
+      "public/research-v2/forward/index.html",
+      "./forward-app.js?v=20261202-candidate-browser-1",
+      "84f9ae3aa3250cd4914235d4f60bd6179a01ff90"
+    ],
+    [
+      "public/research-v2/forward/forward-app.js",
+      "./forward-core.js?v=20261201-map-condition-1",
+      "6d4352696769c3249680baf60da2f3f8449979db"
+    ],
+    [
+      "public/research-v2/forward/forward-core.js",
+      "../../soldiers/modern/origin-witness.js?v=20261201-coproduct-1",
+      "3d32a3dbab22f0d3fa310447eacb8254f699baf4"
+    ],
+    [
+      "public/soldiers/modern/app.js",
+      "./origin-witness.js?v=20261105-campaign-context-1",
+      "aca48b523d21fefb11c5988c82d7b893724e7900"
+    ],
+    [
+      "public/soldiers/modern/foundation-research-planner.js",
+      "./origin-witness.js",
+      "a791c585f5cb9731a1103aec114f802c3a7462cd"
+    ],
+    [
+      "public/soldiers/modern/foundation-research-planner-context-v2.js",
+      "./origin-witness.js",
+      "3821a96f06fced19147b261daf3127f90fbc6301"
+    ],
+    [
+      "public/soldiers/modern/foundation-research-planner-context-v3-branch.js",
+      "./origin-witness.js",
+      "c84382ed0f4b3e5e9a872f004b5a8d3f59c40a15"
+    ]
+  ],
+  "revisedParents": [
+    {
+      "path": "public/research-v2/forward/forward-core.js",
+      "blob": "6fcb87a6031265c118fa36262efddf52935b0569"
+    },
+    {
+      "path": "public/soldiers/modern/foundation-research-planner.js",
+      "blob": "4c143128fa2d2b1499000e8b673b3ab75ac43e4f"
+    },
+    {
+      "path": "public/soldiers/modern/foundation-research-planner-context-v2.js",
+      "blob": "56fb9590c0617eac29d2e2aafd31efc4b51f75ff"
+    },
+    {
+      "path": "public/soldiers/modern/foundation-research-planner-context-v3-branch.js",
+      "blob": "b693ea1ced23642cea247b720cde153dd5bb8c22"
+    }
+  ],
+  "actualProductionCachePolicyTested": false,
+  "fullUiTested": false,
+  "fullCallerEnumeration": false,
+  "productionChanged": false,
+  "actualGameCertified": false,
+  "finalAdmission": false,
+  "next": "A reviews and adopts only coordinated engine/asset-version changes after resolving shared ownership; enumerate remaining static/dynamic import consumers, propagate new URLs through logical-research-route/forward-app and ancestor HTML/module graph, verify actual browser UI under cold and warmed cache, compute fresh identity for changed bytes, and validate projected/new candidates only after A's own integration concludes. C should not re-run unchanged prior evidence or alter A/main/ledger; preserve all candidate artifacts and legacy action-ledger recovery requirements."
+}

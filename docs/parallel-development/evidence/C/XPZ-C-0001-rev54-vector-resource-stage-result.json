@@ -1,0 +1,86 @@
+{
+  "schema": "XPZ_C_REV54_VECTOR_RESOURCE_STAGE_V1",
+  "old": "86300056701983c4071971beab1e2883c6bbc2a4",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "c": "991ce9c5e6bb006578ae003c50c59cf6861a7ee1",
+  "pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+  "branch": "worker/c-0001-cache-rollout-54-4",
+  "oldToken": "xpz-c-whole-candidate-54-10-integrity1",
+  "token": "xpz-c-whole-candidate-54-10-resource1",
+  "checks": [
+    "two changed entry cache references, lazy reader link, all five scripts parse; unrelated legacy assertions preserved",
+    "exact staged tree, unchanged workflow and ledger, previous candidate parent, refs unchanged"
+  ],
+  "productionPublished": false,
+  "fullGatePassed": false,
+  "changes": [
+    {
+      "path": "public/soldiers/modern/comparison-main.js",
+      "from": "c49d69334c62ca35a9ec31c40b6693375589803e",
+      "to": "4b6bb4b39c52995f8909f8c5e3c6d150cfac2060",
+      "kind": "validated lazy registered resource panel",
+      "bytes": 14065
+    },
+    {
+      "path": "public/soldiers/modern/index.html",
+      "from": "e7f02141cae0db863b80e904e74e0176226cedb5",
+      "to": "fea1098e7bdb0e5cf7c35b78fba9adf72efd7d68",
+      "kind": "separate reference panel and entry cache version",
+      "bytes": 9438
+    },
+    {
+      "path": "public/branch-soldier-results.js",
+      "from": "664a9e9269c38ff3a57d73060bcfcd2e73462762",
+      "to": "6d4f1ef4b067af796eb464e52ccf6020cab70524",
+      "kind": "resource reader source binding and load state",
+      "bytes": 99654
+    },
+    {
+      "path": "public/captains/index.html",
+      "from": "9ee0fa6a5664a7ec08c06999132a0fdfd6cc94bf",
+      "to": "0d20d8bb02c9eefaae6e75b647e72f8537e31541",
+      "kind": "changed shared reader cache entry only",
+      "bytes": 14710
+    },
+    {
+      "path": "tools/check-soldier-modern-browser.mjs",
+      "from": "07ed26ade6e590fa852d8ca9d36e26271d778f04",
+      "to": "762e1c2b5b819ef6c0c80fc6e87f963f2e02c756",
+      "kind": "mandatory vector/resource migration, unrelated legacy checks retained",
+      "bytes": 44812
+    },
+    {
+      "path": "tools/check-soldier-current-vector-pair.mjs",
+      "from": null,
+      "to": "c44bebc20d5970680e13be785f156684dff6b8c1",
+      "kind": "exact executed current-vector browser contract",
+      "bytes": 5859
+    },
+    {
+      "path": "tools/check-soldier-resource-reference.mjs",
+      "from": null,
+      "to": "f68524f4c745130048186b58c716114cb3420791",
+      "kind": "actual restored resource controls contract",
+      "bytes": 5820
+    }
+  ],
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "0cf70e00a59f2672fc22382565d9ac40537cf06c",
+    "refs/heads/worker/c-0001": "991ce9c5e6bb006578ae003c50c59cf6861a7ee1",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "86300056701983c4071971beab1e2883c6bbc2a4"
+  },
+  "vectorEvidence": "8aebeefcf80dfec5366b7575ce393054714f99d1",
+  "commit": "d84b0f1319bc97a535faf4dedb4f469c90548c85",
+  "tree": "0435f4db4d927b8cd6da70848fa4751cd775493e",
+  "pairBlob": "c44bebc20d5970680e13be785f156684dff6b8c1",
+  "resourceBlob": "f68524f4c745130048186b58c716114cb3420791",
+  "appBlob": "4b6bb4b39c52995f8909f8c5e3c6d150cfac2060",
+  "readerBlob": "6d4f1ef4b067af796eb464e52ccf6020cab70524",
+  "wrapperBlob": "762e1c2b5b819ef6c0c80fc6e87f963f2e02c756",
+  "rewrites": 2,
+  "changed": 7,
+  "ok": true
+}

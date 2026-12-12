@@ -1,0 +1,1414 @@
+{
+  "schema": "XPZ_C_REV54_PLANNER_BROWSER_V1",
+  "base": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "c": "25eae10c26e7ba23a098f9c948fa07ab2c50f8ea",
+  "planBlob": "41288e13cbe807b52c52b7ccba39d08b63754f93",
+  "token": "xpz-c-residence-hardened-53-1",
+  "sourceRecipes": [
+    {
+      "id": "STR_GNOME_ARMORED_EXTRACTION",
+      "koName": "갑옷 입은 노움 벗기기",
+      "enName": "Strip Armored Gnome",
+      "sourceFiles": [
+        "Piratez.rul"
+      ],
+      "fields": {
+        "category": "STR_ROBBERY",
+        "requires": [
+          "STR_GNOME_ARMORED"
+        ],
+        "requiredItems": {
+          "STR_GNOME_ARMORED": 1
+        },
+        "producedItems": {
+          "STR_GNOME": 1,
+          "STR_GNOME_MINING_SUIT": 1
+        },
+        "time": 5,
+        "cost": 0,
+        "space": 0,
+        "refund": true
+      },
+      "links": {
+        "prerequisiteResearch": [
+          "STR_GNOME_ARMORED"
+        ],
+        "unlockedByResearch": [],
+        "requiredItems": [
+          "STR_GNOME_ARMORED"
+        ],
+        "producedItems": [
+          "STR_GNOME",
+          "STR_GNOME_MINING_SUIT"
+        ],
+        "unresolvedItemRefs": []
+      }
+    },
+    {
+      "id": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+      "koName": "분해: 노움 채광 의복",
+      "enName": "D/A: Gnome Mining Suit",
+      "sourceFiles": [
+        "Piratez.rul"
+      ],
+      "fields": {
+        "category": "STR_DISASSEMBLY",
+        "requires": [
+          "GNOME_ARMOR_X2"
+        ],
+        "requiresBaseFunc": [
+          "WORKS"
+        ],
+        "requiredItems": {
+          "STR_GNOME_MINING_SUIT": 1
+        },
+        "producedItems": {
+          "STR_PBA_CORPSE": 2,
+          "STR_SECURITY_CORPSE": 5,
+          "STR_ALIEN_ALLOYS": 5,
+          "STR_ELERIUM_115": 5,
+          "STR_ELECTRONIC_PIECES": 10
+        },
+        "time": 500,
+        "cost": 5000,
+        "space": 0
+      },
+      "links": {
+        "prerequisiteResearch": [
+          "GNOME_ARMOR_X2"
+        ],
+        "unlockedByResearch": [],
+        "requiredItems": [
+          "STR_GNOME_MINING_SUIT"
+        ],
+        "producedItems": [
+          "STR_PBA_CORPSE",
+          "STR_SECURITY_CORPSE",
+          "STR_ALIEN_ALLOYS",
+          "STR_ELERIUM_115",
+          "STR_ELECTRONIC_PIECES"
+        ],
+        "unresolvedItemRefs": []
+      }
+    }
+  ],
+  "checks": [
+    "old actual planner UI: two selected production stages and exact stock/funds deltas",
+    "hardened actual planner UI and exact replay proof equal old",
+    "all loaded affected URLs renewed with exact bytes; unaffected cache reused",
+    "no browser page or server errors"
+  ],
+  "cases": [
+    {
+      "phase": "old",
+      "detailDigest": "6e3ee49eeef7c249f779a6241e9de5787fd837c19f9689e525470f38c6778ccc",
+      "proofDigest": "1ae47cc9ed7b5ba580d576fcc3ed393e5ef1fb6e35db64b54e646dc7c592780e",
+      "status": "conditional-replayed",
+      "external": "assumed",
+      "actions": 5,
+      "milestones": [
+        {
+          "status": "ready",
+          "acquisition": "specimen-unresolved",
+          "text": "1단계 · 갑옷 입은 노움 벗기기 ×1 [STR_GNOME_ARMORED_EXTRACTION] · 갑옷 입은 노움 · 조건부 충족 · 앞선 실물 확보 가정 포함 · 행동 #1–3목표 시점 필요 실물: 갑옷 입은 노움 ×1 · 제조 직전 보유 및 소비 재생선택 제조: STR_GNOME_ARMORED_EXTRACTION ×1회 · 동일 원장 제조 실행 재생 (재료·자금 차감, 산출 반영)"
+        },
+        {
+          "status": "ready",
+          "acquisition": "specimen-unresolved",
+          "text": "2단계 · 분해: 노움 채광 의복 ×1 [STR_GNOME_MINING_SUIT_DISASSEMBLY] · 노움 동력 갑옷 · 조건부 충족 · 앞선 실물 확보 가정 포함 · 행동 #4–5목표 시점 필요 실물: 노움 채광 의복 ×1 · 제조 직전 보유 및 소비 재생선택 제조: STR_GNOME_MINING_SUIT_DISASSEMBLY ×1회 · 동일 원장 제조 실행 재생 (재료·자금 차감, 산출 반영)"
+        }
+      ],
+      "notice": "v.o2 · 동일 연구 상태에서 순차 처리 · 표본·시설·이벤트 획득은 조건부이며 실제 날짜는 별도 · 하위 제조식부터 선택 제조 횟수만큼 동일 원장에서 재생합니다. 초기 캠페인 기준이며 입력 재고·세이브를 가져오지 않습니다. 부족 재료의 별도 조달 및 추가 제조가 포함될 수 있고 시설·자금 등 외부 확보 가정, 실제 생산 시간은 별도입니다.",
+      "tree": "분해: 노움 채광 의복STR_GNOME_MINING_SUIT_DISASSEMBLY1회 · 제조비 5,000 · 시간 500선행 ID: GNOME_ARMOR_X2노움 채광 의복STR_GNOME_MINING_SUIT필요 1개 · 보유 재고 0개 · 생산 잉여 활용 1개 · 추가 필요 1개하위 제조식 확장하위 제조 1회 · 개당 산출 1 · 잉여 0갑옷 입은 노움 벗기기STR_GNOME_ARMORED_EXTRACTION1회 · 제조비 0 · 시간 5투입 재료 STR_GNOME_MINING_SUIT / 명시·가정 산출 1개/회선행 ID: STR_GNOME_ARMORED갑옷 입은 노움STR_GNOME_ARMORED필요 1개 · 보유 재고 0개 · 생산 잉여 활용 0개 · 추가 필요 1개외부 조달/미검증",
+      "summary": "제조식 총 실행 횟수2명시된 제조비 합5,000명시된 제조 시간 합505외부 조달 항목1종참고 구매가 일부 합0기존 재고 사용량0개남은 생산 산출물1개누락·주의 유형0개",
+      "proof": {
+        "stages": [
+          {
+            "recipeId": "STR_GNOME_ARMORED_EXTRACTION",
+            "label": "갑옷 입은 노움 벗기기",
+            "batches": 1,
+            "ids": [
+              "STR_GNOME_ARMORED"
+            ],
+            "production": {
+              "recipeId": "STR_GNOME_ARMORED_EXTRACTION",
+              "batches": 1,
+              "requiredItems": {
+                "STR_GNOME_ARMORED": 1
+              },
+              "outputs": {
+                "STR_GNOME": 1,
+                "STR_GNOME_MINING_SUIT": 1
+              },
+              "cost": 0,
+              "functions": []
+            }
+          },
+          {
+            "recipeId": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+            "label": "분해: 노움 채광 의복",
+            "batches": 1,
+            "ids": [
+              "GNOME_ARMOR_X2"
+            ],
+            "production": {
+              "recipeId": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+              "batches": 1,
+              "requiredItems": {
+                "STR_GNOME_MINING_SUIT": 1
+              },
+              "outputs": {
+                "STR_PBA_CORPSE": 2,
+                "STR_SECURITY_CORPSE": 5,
+                "STR_ALIEN_ALLOYS": 5,
+                "STR_ELERIUM_115": 5,
+                "STR_ELECTRONIC_PIECES": 10
+              },
+              "cost": 5000,
+              "functions": [
+                "WORKS"
+              ]
+            }
+          }
+        ],
+        "totals": {
+          "declaredCost": 5000,
+          "declaredTime": 505,
+          "batches": 2
+        },
+        "consolidated": [
+          {
+            "id": "STR_GNOME_ARMORED",
+            "name": "갑옷 입은 노움",
+            "demand": 1,
+            "initialUsed": 0,
+            "surplusUsed": 0,
+            "produced": 0,
+            "external": 1,
+            "remainingInventory": 0,
+            "remainingProduced": 0,
+            "listedUnitBuy": null
+          },
+          {
+            "id": "STR_GNOME",
+            "name": "노움",
+            "demand": 0,
+            "initialUsed": 0,
+            "surplusUsed": 0,
+            "produced": 1,
+            "external": 0,
+            "remainingInventory": 0,
+            "remainingProduced": 1,
+            "listedUnitBuy": null
+          },
+          {
+            "id": "STR_GNOME_MINING_SUIT",
+            "name": "노움 채광 의복",
+            "demand": 1,
+            "initialUsed": 0,
+            "surplusUsed": 1,
+            "produced": 1,
+            "external": 0,
+            "remainingInventory": 0,
+            "remainingProduced": 0,
+            "listedUnitBuy": null
+          }
+        ],
+        "extraOutputs": [
+          {
+            "id": "STR_GNOME",
+            "name": "노움",
+            "quantity": 1
+          }
+        ],
+        "groups": [
+          {
+            "label": "1단계 · 갑옷 입은 노움 벗기기 ×1 [STR_GNOME_ARMORED_EXTRACTION]",
+            "ids": [
+              "STR_GNOME_ARMORED"
+            ],
+            "production": {
+              "recipeId": "STR_GNOME_ARMORED_EXTRACTION",
+              "batches": 1,
+              "requiredItems": {
+                "STR_GNOME_ARMORED": 1
+              },
+              "outputs": {
+                "STR_GNOME": 1,
+                "STR_GNOME_MINING_SUIT": 1
+              },
+              "cost": 0,
+              "functions": []
+            }
+          },
+          {
+            "label": "2단계 · 분해: 노움 채광 의복 ×1 [STR_GNOME_MINING_SUIT_DISASSEMBLY]",
+            "ids": [
+              "GNOME_ARMOR_X2"
+            ],
+            "production": {
+              "recipeId": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+              "batches": 1,
+              "requiredItems": {
+                "STR_GNOME_MINING_SUIT": 1
+              },
+              "outputs": {
+                "STR_PBA_CORPSE": 2,
+                "STR_SECURITY_CORPSE": 5,
+                "STR_ALIEN_ALLOYS": 5,
+                "STR_ELERIUM_115": 5,
+                "STR_ELECTRONIC_PIECES": 10
+              },
+              "cost": 5000,
+              "functions": [
+                "WORKS"
+              ]
+            }
+          }
+        ],
+        "routed": {
+          "kind": "conditional-replayed",
+          "reason": null,
+          "stages": [
+            {
+              "label": "1단계 · 갑옷 입은 노움 벗기기 ×1 [STR_GNOME_ARMORED_EXTRACTION]",
+              "ids": [
+                "STR_GNOME_ARMORED"
+              ],
+              "blocked": [],
+              "eventWindow": null,
+              "items": {
+                "STR_GNOME_ARMORED": 1
+              },
+              "production": {
+                "recipeId": "STR_GNOME_ARMORED_EXTRACTION",
+                "batches": 1,
+                "outputs": {
+                  "STR_GNOME": 1,
+                  "STR_GNOME_MINING_SUIT": 1
+                },
+                "requiredItems": {
+                  "STR_GNOME_ARMORED": 1
+                },
+                "cost": 0,
+                "functions": []
+              },
+              "status": "ready",
+              "from": 0,
+              "to": 3,
+              "remaining": [],
+              "conflicts": [],
+              "closureRepair": [],
+              "windowCheck": null,
+              "missingItems": {},
+              "productionReplayed": true,
+              "orderCandidatesTried": 1,
+              "orderCandidatesAvailableAtLeast": 1,
+              "orderSearchTruncated": false
+            },
+            {
+              "label": "2단계 · 분해: 노움 채광 의복 ×1 [STR_GNOME_MINING_SUIT_DISASSEMBLY]",
+              "ids": [
+                "GNOME_ARMOR_X2"
+              ],
+              "blocked": [],
+              "eventWindow": null,
+              "items": {
+                "STR_GNOME_MINING_SUIT": 1
+              },
+              "production": {
+                "recipeId": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+                "batches": 1,
+                "outputs": {
+                  "STR_ALIEN_ALLOYS": 5,
+                  "STR_ELECTRONIC_PIECES": 10,
+                  "STR_ELERIUM_115": 5,
+                  "STR_PBA_CORPSE": 2,
+                  "STR_SECURITY_CORPSE": 5
+                },
+                "requiredItems": {
+                  "STR_GNOME_MINING_SUIT": 1
+                },
+                "cost": 5000,
+                "functions": [
+                  "WORKS"
+                ]
+              },
+              "status": "ready",
+              "from": 3,
+              "to": 5,
+              "remaining": [],
+              "conflicts": [],
+              "closureRepair": [],
+              "windowCheck": null,
+              "missingItems": {},
+              "productionReplayed": true,
+              "orderCandidatesTried": 1,
+              "orderCandidatesAvailableAtLeast": 1,
+              "orderSearchTruncated": false
+            }
+          ],
+          "steps": [
+            {
+              "type": "externalInputs",
+              "items": {
+                "STR_GNOME_ARMORED": 1
+              },
+              "functions": [],
+              "funds": 0,
+              "assumption": true,
+              "reason": "원본 필요 표본·기지 기능의 외부 확보 가정: STR_GNOME_ARMORED"
+            },
+            {
+              "type": "research",
+              "id": "STR_GNOME_ARMORED"
+            },
+            {
+              "type": "manufacture",
+              "item": "STR_GNOME",
+              "recipe": "STR_GNOME_ARMORED_EXTRACTION",
+              "count": 1
+            },
+            {
+              "type": "externalInputs",
+              "items": {},
+              "functions": [
+                "WORKS"
+              ],
+              "funds": 5000,
+              "assumption": true,
+              "reason": "선택 제조의 기지 기능·자금 가정: STR_GNOME_MINING_SUIT_DISASSEMBLY"
+            },
+            {
+              "type": "manufacture",
+              "item": "STR_ALIEN_ALLOYS",
+              "recipe": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+              "count": 1
+            }
+          ],
+          "activeResearch": [
+            "STR_GNOME_ARMORED",
+            "GNOME_ARMOR_X2"
+          ]
+        },
+        "changes": [
+          {
+            "index": 3,
+            "step": {
+              "type": "manufacture",
+              "item": "STR_GNOME",
+              "recipe": "STR_GNOME_ARMORED_EXTRACTION",
+              "count": 1
+            },
+            "before": {
+              "funds": 0,
+              "items": {
+                "STR_ALIEN_ALLOYS": 0,
+                "STR_ELECTRONIC_PIECES": 0,
+                "STR_ELERIUM_115": 0,
+                "STR_GNOME": 0,
+                "STR_GNOME_ARMORED": 1,
+                "STR_GNOME_MINING_SUIT": 0,
+                "STR_PBA_CORPSE": 0,
+                "STR_SECURITY_CORPSE": 0
+              }
+            },
+            "after": {
+              "funds": 0,
+              "items": {
+                "STR_ALIEN_ALLOYS": 0,
+                "STR_ELECTRONIC_PIECES": 0,
+                "STR_ELERIUM_115": 0,
+                "STR_GNOME": 1,
+                "STR_GNOME_ARMORED": 0,
+                "STR_GNOME_MINING_SUIT": 1,
+                "STR_PBA_CORPSE": 0,
+                "STR_SECURITY_CORPSE": 0
+              }
+            }
+          },
+          {
+            "index": 5,
+            "step": {
+              "type": "manufacture",
+              "item": "STR_ALIEN_ALLOYS",
+              "recipe": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+              "count": 1
+            },
+            "before": {
+              "funds": 5000,
+              "items": {
+                "STR_ALIEN_ALLOYS": 0,
+                "STR_ELECTRONIC_PIECES": 0,
+                "STR_ELERIUM_115": 0,
+                "STR_GNOME": 1,
+                "STR_GNOME_ARMORED": 0,
+                "STR_GNOME_MINING_SUIT": 1,
+                "STR_PBA_CORPSE": 0,
+                "STR_SECURITY_CORPSE": 0
+              }
+            },
+            "after": {
+              "funds": 0,
+              "items": {
+                "STR_ALIEN_ALLOYS": 5,
+                "STR_ELECTRONIC_PIECES": 10,
+                "STR_ELERIUM_115": 5,
+                "STR_GNOME": 1,
+                "STR_GNOME_ARMORED": 0,
+                "STR_GNOME_MINING_SUIT": 0,
+                "STR_PBA_CORPSE": 2,
+                "STR_SECURITY_CORPSE": 5
+              }
+            }
+          }
+        ],
+        "rejected": [],
+        "final": {
+          "funds": 0,
+          "items": {
+            "STR_ALIEN_ALLOYS": 5,
+            "STR_ELECTRONIC_PIECES": 10,
+            "STR_ELERIUM_115": 5,
+            "STR_GNOME": 1,
+            "STR_GNOME_ARMORED": 0,
+            "STR_GNOME_MINING_SUIT": 0,
+            "STR_PBA_CORPSE": 2,
+            "STR_SECURITY_CORPSE": 5
+          }
+        },
+        "pending": false,
+        "negative": [
+          {
+            "id": "STR_GNOME_ARMORED_EXTRACTION",
+            "verdict": {
+              "ok": false,
+              "reason": "제조 STR_GNOME_ARMORED_EXTRACTION · 고정 산출 원본과 공통 재생 색인 불일치"
+            }
+          },
+          {
+            "id": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+            "verdict": {
+              "ok": false,
+              "reason": "제조 STR_GNOME_MINING_SUIT_DISASSEMBLY · 고정 산출 원본과 공통 재생 색인 불일치"
+            }
+          }
+        ]
+      },
+      "affected": [
+        {
+          "p": "public/manufacture-v2/planner/planner-ui.mjs",
+          "query": "?v=20261202-primary-completion-2",
+          "transferSize": 30304
+        },
+        {
+          "p": "public/tech-research-chronology.js",
+          "query": "?v=20261202-primary-completion-2",
+          "transferSize": 16282
+        },
+        {
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "query": "?v=20261202-primary-completion-2",
+          "transferSize": 281770
+        },
+        {
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=20261204-logical-funding",
+          "transferSize": 17701
+        },
+        {
+          "p": "public/research-v2/forward/forward-core.js",
+          "query": "?v=20261201-coproduct-1",
+          "transferSize": 10640
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=20261201-coproduct-1",
+          "transferSize": 10934
+        },
+        {
+          "p": "public/soldiers/modern/campaign-proof.js",
+          "query": "?v=20261201-coproduct-1",
+          "transferSize": 32600
+        },
+        {
+          "p": "public/soldiers/modern/career-context-step.js",
+          "query": "?v=20261130-context-transform-1",
+          "transferSize": 9430
+        },
+        {
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=20261201-map-condition-1",
+          "transferSize": 17701
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=20261130-event-timeline-5",
+          "transferSize": 10934
+        }
+      ],
+      "cachedUnaffected": [
+        {
+          "p": "public/data/items-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/manufacture-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/research-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/items-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        }
+      ],
+      "otherVersionResources": []
+    },
+    {
+      "phase": "proposal",
+      "detailDigest": "6e3ee49eeef7c249f779a6241e9de5787fd837c19f9689e525470f38c6778ccc",
+      "proofDigest": "1ae47cc9ed7b5ba580d576fcc3ed393e5ef1fb6e35db64b54e646dc7c592780e",
+      "status": "conditional-replayed",
+      "external": "assumed",
+      "actions": 5,
+      "milestones": [
+        {
+          "status": "ready",
+          "acquisition": "specimen-unresolved",
+          "text": "1단계 · 갑옷 입은 노움 벗기기 ×1 [STR_GNOME_ARMORED_EXTRACTION] · 갑옷 입은 노움 · 조건부 충족 · 앞선 실물 확보 가정 포함 · 행동 #1–3목표 시점 필요 실물: 갑옷 입은 노움 ×1 · 제조 직전 보유 및 소비 재생선택 제조: STR_GNOME_ARMORED_EXTRACTION ×1회 · 동일 원장 제조 실행 재생 (재료·자금 차감, 산출 반영)"
+        },
+        {
+          "status": "ready",
+          "acquisition": "specimen-unresolved",
+          "text": "2단계 · 분해: 노움 채광 의복 ×1 [STR_GNOME_MINING_SUIT_DISASSEMBLY] · 노움 동력 갑옷 · 조건부 충족 · 앞선 실물 확보 가정 포함 · 행동 #4–5목표 시점 필요 실물: 노움 채광 의복 ×1 · 제조 직전 보유 및 소비 재생선택 제조: STR_GNOME_MINING_SUIT_DISASSEMBLY ×1회 · 동일 원장 제조 실행 재생 (재료·자금 차감, 산출 반영)"
+        }
+      ],
+      "notice": "v.o2 · 동일 연구 상태에서 순차 처리 · 표본·시설·이벤트 획득은 조건부이며 실제 날짜는 별도 · 하위 제조식부터 선택 제조 횟수만큼 동일 원장에서 재생합니다. 초기 캠페인 기준이며 입력 재고·세이브를 가져오지 않습니다. 부족 재료의 별도 조달 및 추가 제조가 포함될 수 있고 시설·자금 등 외부 확보 가정, 실제 생산 시간은 별도입니다.",
+      "tree": "분해: 노움 채광 의복STR_GNOME_MINING_SUIT_DISASSEMBLY1회 · 제조비 5,000 · 시간 500선행 ID: GNOME_ARMOR_X2노움 채광 의복STR_GNOME_MINING_SUIT필요 1개 · 보유 재고 0개 · 생산 잉여 활용 1개 · 추가 필요 1개하위 제조식 확장하위 제조 1회 · 개당 산출 1 · 잉여 0갑옷 입은 노움 벗기기STR_GNOME_ARMORED_EXTRACTION1회 · 제조비 0 · 시간 5투입 재료 STR_GNOME_MINING_SUIT / 명시·가정 산출 1개/회선행 ID: STR_GNOME_ARMORED갑옷 입은 노움STR_GNOME_ARMORED필요 1개 · 보유 재고 0개 · 생산 잉여 활용 0개 · 추가 필요 1개외부 조달/미검증",
+      "summary": "제조식 총 실행 횟수2명시된 제조비 합5,000명시된 제조 시간 합505외부 조달 항목1종참고 구매가 일부 합0기존 재고 사용량0개남은 생산 산출물1개누락·주의 유형0개",
+      "proof": {
+        "stages": [
+          {
+            "recipeId": "STR_GNOME_ARMORED_EXTRACTION",
+            "label": "갑옷 입은 노움 벗기기",
+            "batches": 1,
+            "ids": [
+              "STR_GNOME_ARMORED"
+            ],
+            "production": {
+              "recipeId": "STR_GNOME_ARMORED_EXTRACTION",
+              "batches": 1,
+              "requiredItems": {
+                "STR_GNOME_ARMORED": 1
+              },
+              "outputs": {
+                "STR_GNOME": 1,
+                "STR_GNOME_MINING_SUIT": 1
+              },
+              "cost": 0,
+              "functions": []
+            }
+          },
+          {
+            "recipeId": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+            "label": "분해: 노움 채광 의복",
+            "batches": 1,
+            "ids": [
+              "GNOME_ARMOR_X2"
+            ],
+            "production": {
+              "recipeId": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+              "batches": 1,
+              "requiredItems": {
+                "STR_GNOME_MINING_SUIT": 1
+              },
+              "outputs": {
+                "STR_PBA_CORPSE": 2,
+                "STR_SECURITY_CORPSE": 5,
+                "STR_ALIEN_ALLOYS": 5,
+                "STR_ELERIUM_115": 5,
+                "STR_ELECTRONIC_PIECES": 10
+              },
+              "cost": 5000,
+              "functions": [
+                "WORKS"
+              ]
+            }
+          }
+        ],
+        "totals": {
+          "declaredCost": 5000,
+          "declaredTime": 505,
+          "batches": 2
+        },
+        "consolidated": [
+          {
+            "id": "STR_GNOME_ARMORED",
+            "name": "갑옷 입은 노움",
+            "demand": 1,
+            "initialUsed": 0,
+            "surplusUsed": 0,
+            "produced": 0,
+            "external": 1,
+            "remainingInventory": 0,
+            "remainingProduced": 0,
+            "listedUnitBuy": null
+          },
+          {
+            "id": "STR_GNOME",
+            "name": "노움",
+            "demand": 0,
+            "initialUsed": 0,
+            "surplusUsed": 0,
+            "produced": 1,
+            "external": 0,
+            "remainingInventory": 0,
+            "remainingProduced": 1,
+            "listedUnitBuy": null
+          },
+          {
+            "id": "STR_GNOME_MINING_SUIT",
+            "name": "노움 채광 의복",
+            "demand": 1,
+            "initialUsed": 0,
+            "surplusUsed": 1,
+            "produced": 1,
+            "external": 0,
+            "remainingInventory": 0,
+            "remainingProduced": 0,
+            "listedUnitBuy": null
+          }
+        ],
+        "extraOutputs": [
+          {
+            "id": "STR_GNOME",
+            "name": "노움",
+            "quantity": 1
+          }
+        ],
+        "groups": [
+          {
+            "label": "1단계 · 갑옷 입은 노움 벗기기 ×1 [STR_GNOME_ARMORED_EXTRACTION]",
+            "ids": [
+              "STR_GNOME_ARMORED"
+            ],
+            "production": {
+              "recipeId": "STR_GNOME_ARMORED_EXTRACTION",
+              "batches": 1,
+              "requiredItems": {
+                "STR_GNOME_ARMORED": 1
+              },
+              "outputs": {
+                "STR_GNOME": 1,
+                "STR_GNOME_MINING_SUIT": 1
+              },
+              "cost": 0,
+              "functions": []
+            }
+          },
+          {
+            "label": "2단계 · 분해: 노움 채광 의복 ×1 [STR_GNOME_MINING_SUIT_DISASSEMBLY]",
+            "ids": [
+              "GNOME_ARMOR_X2"
+            ],
+            "production": {
+              "recipeId": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+              "batches": 1,
+              "requiredItems": {
+                "STR_GNOME_MINING_SUIT": 1
+              },
+              "outputs": {
+                "STR_PBA_CORPSE": 2,
+                "STR_SECURITY_CORPSE": 5,
+                "STR_ALIEN_ALLOYS": 5,
+                "STR_ELERIUM_115": 5,
+                "STR_ELECTRONIC_PIECES": 10
+              },
+              "cost": 5000,
+              "functions": [
+                "WORKS"
+              ]
+            }
+          }
+        ],
+        "routed": {
+          "kind": "conditional-replayed",
+          "reason": null,
+          "stages": [
+            {
+              "label": "1단계 · 갑옷 입은 노움 벗기기 ×1 [STR_GNOME_ARMORED_EXTRACTION]",
+              "ids": [
+                "STR_GNOME_ARMORED"
+              ],
+              "blocked": [],
+              "eventWindow": null,
+              "items": {
+                "STR_GNOME_ARMORED": 1
+              },
+              "production": {
+                "recipeId": "STR_GNOME_ARMORED_EXTRACTION",
+                "batches": 1,
+                "outputs": {
+                  "STR_GNOME": 1,
+                  "STR_GNOME_MINING_SUIT": 1
+                },
+                "requiredItems": {
+                  "STR_GNOME_ARMORED": 1
+                },
+                "cost": 0,
+                "functions": []
+              },
+              "status": "ready",
+              "from": 0,
+              "to": 3,
+              "remaining": [],
+              "conflicts": [],
+              "closureRepair": [],
+              "windowCheck": null,
+              "missingItems": {},
+              "productionReplayed": true,
+              "orderCandidatesTried": 1,
+              "orderCandidatesAvailableAtLeast": 1,
+              "orderSearchTruncated": false
+            },
+            {
+              "label": "2단계 · 분해: 노움 채광 의복 ×1 [STR_GNOME_MINING_SUIT_DISASSEMBLY]",
+              "ids": [
+                "GNOME_ARMOR_X2"
+              ],
+              "blocked": [],
+              "eventWindow": null,
+              "items": {
+                "STR_GNOME_MINING_SUIT": 1
+              },
+              "production": {
+                "recipeId": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+                "batches": 1,
+                "outputs": {
+                  "STR_ALIEN_ALLOYS": 5,
+                  "STR_ELECTRONIC_PIECES": 10,
+                  "STR_ELERIUM_115": 5,
+                  "STR_PBA_CORPSE": 2,
+                  "STR_SECURITY_CORPSE": 5
+                },
+                "requiredItems": {
+                  "STR_GNOME_MINING_SUIT": 1
+                },
+                "cost": 5000,
+                "functions": [
+                  "WORKS"
+                ]
+              },
+              "status": "ready",
+              "from": 3,
+              "to": 5,
+              "remaining": [],
+              "conflicts": [],
+              "closureRepair": [],
+              "windowCheck": null,
+              "missingItems": {},
+              "productionReplayed": true,
+              "orderCandidatesTried": 1,
+              "orderCandidatesAvailableAtLeast": 1,
+              "orderSearchTruncated": false
+            }
+          ],
+          "steps": [
+            {
+              "type": "externalInputs",
+              "items": {
+                "STR_GNOME_ARMORED": 1
+              },
+              "functions": [],
+              "funds": 0,
+              "assumption": true,
+              "reason": "원본 필요 표본·기지 기능의 외부 확보 가정: STR_GNOME_ARMORED"
+            },
+            {
+              "type": "research",
+              "id": "STR_GNOME_ARMORED"
+            },
+            {
+              "type": "manufacture",
+              "item": "STR_GNOME",
+              "recipe": "STR_GNOME_ARMORED_EXTRACTION",
+              "count": 1
+            },
+            {
+              "type": "externalInputs",
+              "items": {},
+              "functions": [
+                "WORKS"
+              ],
+              "funds": 5000,
+              "assumption": true,
+              "reason": "선택 제조의 기지 기능·자금 가정: STR_GNOME_MINING_SUIT_DISASSEMBLY"
+            },
+            {
+              "type": "manufacture",
+              "item": "STR_ALIEN_ALLOYS",
+              "recipe": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+              "count": 1
+            }
+          ],
+          "activeResearch": [
+            "STR_GNOME_ARMORED",
+            "GNOME_ARMOR_X2"
+          ]
+        },
+        "changes": [
+          {
+            "index": 3,
+            "step": {
+              "type": "manufacture",
+              "item": "STR_GNOME",
+              "recipe": "STR_GNOME_ARMORED_EXTRACTION",
+              "count": 1
+            },
+            "before": {
+              "funds": 0,
+              "items": {
+                "STR_ALIEN_ALLOYS": 0,
+                "STR_ELECTRONIC_PIECES": 0,
+                "STR_ELERIUM_115": 0,
+                "STR_GNOME": 0,
+                "STR_GNOME_ARMORED": 1,
+                "STR_GNOME_MINING_SUIT": 0,
+                "STR_PBA_CORPSE": 0,
+                "STR_SECURITY_CORPSE": 0
+              }
+            },
+            "after": {
+              "funds": 0,
+              "items": {
+                "STR_ALIEN_ALLOYS": 0,
+                "STR_ELECTRONIC_PIECES": 0,
+                "STR_ELERIUM_115": 0,
+                "STR_GNOME": 1,
+                "STR_GNOME_ARMORED": 0,
+                "STR_GNOME_MINING_SUIT": 1,
+                "STR_PBA_CORPSE": 0,
+                "STR_SECURITY_CORPSE": 0
+              }
+            }
+          },
+          {
+            "index": 5,
+            "step": {
+              "type": "manufacture",
+              "item": "STR_ALIEN_ALLOYS",
+              "recipe": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+              "count": 1
+            },
+            "before": {
+              "funds": 5000,
+              "items": {
+                "STR_ALIEN_ALLOYS": 0,
+                "STR_ELECTRONIC_PIECES": 0,
+                "STR_ELERIUM_115": 0,
+                "STR_GNOME": 1,
+                "STR_GNOME_ARMORED": 0,
+                "STR_GNOME_MINING_SUIT": 1,
+                "STR_PBA_CORPSE": 0,
+                "STR_SECURITY_CORPSE": 0
+              }
+            },
+            "after": {
+              "funds": 0,
+              "items": {
+                "STR_ALIEN_ALLOYS": 5,
+                "STR_ELECTRONIC_PIECES": 10,
+                "STR_ELERIUM_115": 5,
+                "STR_GNOME": 1,
+                "STR_GNOME_ARMORED": 0,
+                "STR_GNOME_MINING_SUIT": 0,
+                "STR_PBA_CORPSE": 2,
+                "STR_SECURITY_CORPSE": 5
+              }
+            }
+          }
+        ],
+        "rejected": [],
+        "final": {
+          "funds": 0,
+          "items": {
+            "STR_ALIEN_ALLOYS": 5,
+            "STR_ELECTRONIC_PIECES": 10,
+            "STR_ELERIUM_115": 5,
+            "STR_GNOME": 1,
+            "STR_GNOME_ARMORED": 0,
+            "STR_GNOME_MINING_SUIT": 0,
+            "STR_PBA_CORPSE": 2,
+            "STR_SECURITY_CORPSE": 5
+          }
+        },
+        "pending": false,
+        "negative": [
+          {
+            "id": "STR_GNOME_ARMORED_EXTRACTION",
+            "verdict": {
+              "ok": false,
+              "reason": "제조 STR_GNOME_ARMORED_EXTRACTION · 고정 산출 원본과 공통 재생 색인 불일치"
+            }
+          },
+          {
+            "id": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+            "verdict": {
+              "ok": false,
+              "reason": "제조 STR_GNOME_MINING_SUIT_DISASSEMBLY · 고정 산출 원본과 공통 재생 색인 불일치"
+            }
+          }
+        ]
+      },
+      "affected": [
+        {
+          "p": "public/manufacture-v2/planner/planner-ui.mjs",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 30304
+        },
+        {
+          "p": "public/tech-research-chronology.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 16282
+        },
+        {
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 281803
+        },
+        {
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 21053
+        },
+        {
+          "p": "public/research-v2/forward/forward-core.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 10655
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 11413
+        },
+        {
+          "p": "public/soldiers/modern/campaign-proof.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 34597
+        },
+        {
+          "p": "public/soldiers/modern/career-context-step.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 9434
+        }
+      ],
+      "cachedUnaffected": [
+        {
+          "p": "public/items-v2/styles.css",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/manufacture-v2/planner/planner.css",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/manufacture-v2/planner/planner-core.mjs",
+          "query": "?v=20261201-production-replay-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/manufacture-v2/planner/save-import-ui.mjs",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/manufacture-v2/planner/save-operations-core.mjs",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/manufacture-v2/planner/queue-ui.mjs",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/manufacture-v2/planner/base-comparison-ui.mjs",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/manufacture-v2/planner/save-import-core.mjs",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/manufacture-v2/planner/queue-core.mjs",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/manufacture-v2/planner/procurement-whatif-ui.mjs",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/manufacture-v2/planner/base-comparison-core.mjs",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/manufacture-v2/planner/procurement-whatif-core.mjs",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/manufacture-v2/planner/procurement-readiness-ui.mjs",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/manufacture-v2/planner/procurement-readiness-core.mjs",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/manufacture-v2/planner/procurement-actions-core.mjs",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research/legacy-free-order.js",
+          "query": "?v=20261201-legacy-prefix-state-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/db-runtime.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research/legacy-event-replay.js",
+          "query": "?v=20261201-legacy-event-source-2",
+          "transferSize": 0
+        },
+        {
+          "p": "public/items/acquisition-tech-adapter.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/facilities/legacy-acquisition-tech.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research/acquisition-tech-adapter.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/facility-capability.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/event-chronology.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261204-weighted-repeat",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/seed-supply-upgrade.js",
+          "query": "?v=20261202-batch-compaction-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/specimen-event-route.js",
+          "query": "?v=20261204-gate-order-2",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-seed-priority-prefixes.js",
+          "query": "?v=3",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+          "query": "?v=20",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-completion-view-v6.js",
+          "query": "?v=20261202-primary-completion-2",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-root-tree.mjs",
+          "query": "?v=20261201-free-tickets-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-prefix-repair.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research-methods-v173.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/origin-campaign-context.js",
+          "query": "?v=20261130-item-event-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/eligibility.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261130-item-event-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261204-random-one",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research-v2/forward/item-reward-replay.mjs",
+          "query": "?v=20261204-random-receipt",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/start-geography.mjs",
+          "query": "?v=20261130-item-event-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/origin-campaign-context.js",
+          "query": "?v=20261105-campaign-context-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-method-choice-v174.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-training-locks.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/auto-zero-cascade.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/soldiers-modern-index.json.gz",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/soldier-source-catalog.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/manufacture-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/items-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/research-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/items-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/manufacture-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/research-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/items-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        }
+      ],
+      "otherVersionResources": []
+    }
+  ],
+  "productionChanged": false,
+  "actualGameCertified": false,
+  "actualProductionCachePolicyTested": false,
+  "fullRouteRepeated": false,
+  "browser": "158.0.4370.33",
+  "ok": true,
+  "requests": 75,
+  "verifiedAssets": 93,
+  "notFound": [
+    {
+      "phase": "old",
+      "p": "public/data/soldier-source-catalog.json.gz"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/data/soldier-source-catalog.json.gz"
+    }
+  ],
+  "pageErrors": [],
+  "serverErrors": [],
+  "relevantRequests": [
+    {
+      "phase": "old",
+      "p": "public/manufacture-v2/planner/index.html",
+      "query": "?id=STR_GNOME_MINING_SUIT_DISASSEMBLY",
+      "blob": "978dbe15c784ed4e08f97fba32bc7f0a96fb8541"
+    },
+    {
+      "phase": "old",
+      "p": "public/manufacture-v2/planner/planner-ui.mjs",
+      "query": "?v=20261202-primary-completion-2",
+      "blob": "e96ebfe5bf54d8260cb72fce7befe81753b8528d"
+    },
+    {
+      "phase": "old",
+      "p": "public/tech-research-chronology.js",
+      "query": "?v=20261202-primary-completion-2",
+      "blob": "013ac0e3d0c2fa31cd998f1c7ec689e5a26d1f5e"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/logical-research-route.js",
+      "query": "?v=20261202-primary-completion-2",
+      "blob": "7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/specimen-supply.js",
+      "query": "?v=20261204-logical-funding",
+      "blob": "09d50354f298399314a1948975908f3ba3ba3820"
+    },
+    {
+      "phase": "old",
+      "p": "public/research-v2/forward/forward-core.js",
+      "query": "?v=20261201-coproduct-1",
+      "blob": "229444f907104e9767b6c16a2f77a59d1f44e639"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=20261201-coproduct-1",
+      "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/campaign-proof.js",
+      "query": "?v=20261201-coproduct-1",
+      "blob": "fe6849c5eb7802b8632f236510f6779b066fedb8"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/career-context-step.js",
+      "query": "?v=20261130-context-transform-1",
+      "blob": "c97aa665bd4c5d69220310f364f497d9a88fe3a7"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/specimen-supply.js",
+      "query": "?v=20261201-map-condition-1",
+      "blob": "09d50354f298399314a1948975908f3ba3ba3820"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=20261130-event-timeline-5",
+      "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/manufacture-v2/planner/index.html",
+      "query": "?id=STR_GNOME_MINING_SUIT_DISASSEMBLY",
+      "blob": "c0163bf04a2c6ab13e16334fa05e42d5f8ed90c1"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/manufacture-v2/planner/planner-ui.mjs",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "b24a6d34f43416b4689f9866460a44b8a4f62c05"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/tech-research-chronology.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "09833b29ffef1261dc196503cf6fc77cd0c0a9ad"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/logical-research-route.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "d27ae3c17daf57cd38a681e13780e74b048d0357"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/specimen-supply.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "818530649330018a2731985ab25ea6b33bff9077"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/research-v2/forward/forward-core.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "6a952f67d09e886340377a5d7703e0b6539b5c88"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "01b895411bd7bf0a25d13cc87c383e00b85b6417"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/campaign-proof.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "089ddec9f48519683aa55785507458805232fb18"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/career-context-step.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "f3db929dfcc72818d1f372bb4e9aa120f1ace0f0"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "XPZ_C_REV54_OGRE_RECRUITMENT_STAGE_V1",
+  "old": "67e825d0f34a8c0e2cfd6ecb56f93f175d8f41de",
+  "candidate": "83a061cf0fd14bb89bdd145f498a43c5ecc94043",
+  "tree": "8d3b5f018d796381ff2f8c29ce9720827ba3d74c",
+  "changes": {
+    "public/research-v2/index.html": "27715d592811043c971f5769b3defea0ec5d3db5",
+    "public/manufacture-v2/index.html": "f842b6b6cd8625f4dde7cce65a510bb5b9959833",
+    "public/tech-v2.js": "cff3ec4f1dd5174e8fdc13166e7b10d955aa62d1",
+    "tools/check-soldier-modern-browser.mjs": "4c2febf327a9214cc7aaaf369e4694ebf7b6df01",
+    "public/research-v2-recruitment.js": "344671b5f73d0e6065e99cd0691243545b7da561",
+    "tools/check-ogre-recruitment-contract.mjs": "7e7df670b01b663b9e7488db0d357b4257b12b56"
+  },
+  "token": "xpz-c-whole-candidate-54-10-recruitment1",
+  "syntaxPassed": true,
+  "browserPassed": false,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "refs": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/c-0001": "c3059fb3bc52c3f2b3c2d318246c8ecce93c2d6c",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "67e825d0f34a8c0e2cfd6ecb56f93f175d8f41de"
+  }
+}
