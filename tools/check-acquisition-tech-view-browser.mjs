@@ -9,12 +9,9 @@ import {chromium} from 'playwright-core';
 
 const root=path.resolve('public');
 const pageHtml=await fsp.readFile(path.join(root,'soldiers/modern/index.html'),'utf8');
-const appSource=await fsp.readFile(path.join(root,'soldiers/modern/app.js'),'utf8');
-const keys=[pageHtml.match(/src="app\.js\?v=([^"]+)"/)?.[1],
-  pageHtml.match(/href="acquisition-tech-view\.css\?v=([^"]+)"/)?.[1],
-  appSource.match(/acquisition-tech-view\.js\?v=([^']+)'/)?.[1]];
-assert(keys.every(Boolean)&&new Set(keys).size===1,
-  'Entry script, tech viewer JS and CSS must share a fresh cache key: '+JSON.stringify(keys));
+const appSource=await fsp.readFile(path.join(root,'soldiers/modern/comparison-main.js'),'utf8');
+const careerSource=await fsp.readFile(path.join(root,'branch-soldier-atlas-career.js'),'utf8');
+assert(pageHtml.includes('comparison-main.js?v=')&&pageHtml.includes('acquisition-tech-view.css?v=')&&appSource.includes('branch-soldier-atlas-career.js?v=')&&careerSource.includes('acquisition-tech-view.js?v='),'Current graph entry and stylesheet must have explicit cache keys');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8',
   '.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8',
   '.gz':'application/gzip'};
@@ -48,10 +45,14 @@ try{
   const errors=[];
   mobile.on('pageerror',e=>errors.push(e.message));
   mobile.on('crash',()=>errors.push('Browser page crashed'));
-  await mobile.goto(base+'/soldiers/modern/?profile=manufacture%3ASTR_THEBAN_ASSAULT_CLONE',
+  await mobile.goto(base+'/soldiers/modern/?routeStatus=birth&origin=manufacture%3ASTR_THEBAN_ASSAULT_CLONE',
     {waitUntil:'domcontentloaded'});
   await mobile.locator('#originMaxima[data-validation="validated"]').waitFor({timeout:70000});
-  const graph=mobile.locator('#originDetails .tech-viewer');
+  await mobile.locator('#rowCount[data-route-status="loaded"]').waitFor({timeout:90000});
+  const dialog=mobile.locator('#routeResearchDialog'),birth=mobile.locator('#originTable tbody tr[data-career-status="birth"]');
+  const entry=birth.locator('details').filter({has:mobile.locator('[data-acquisition-graph-button]')});
+  await entry.locator(':scope > summary').click();await entry.locator('[data-acquisition-graph-button]').click();
+  const graph=dialog.locator('.tech-viewer[data-tech-viewer="manufacture:STR_THEBAN_ASSAULT_CLONE"]');
   await graph.waitFor();
   const scroll=graph.locator('.tech-viewport');
   assert.equal(await graph.locator('.tech-original').evaluate(el=>el.open),false);
@@ -195,40 +196,23 @@ try{
   assert.equal(geometry.scrollWidth,geometry.client,
     'The reset two-column graph must not retain scroll width from a much larger old graph');
   assert.equal(await graph.locator('.tech-legend').count(),1);
-  await mobile.locator('#researchReference > summary').click();
-  await mobile.locator('#researchSearch').fill('STR_OGRE_RECRUITMENT');
-  const hit=mobile.locator('#researchMatches [data-research-node="STR_OGRE_RECRUITMENT"]');
-  await hit.waitFor();
-  await hit.click();
-  const researchDialog=mobile.locator('#researchDialog');
-  assert.equal(await researchDialog.evaluate(el=>el.open),true);
-  await researchDialog.locator('[data-trace-research-root]').click();
-  const traceDialog=mobile.locator('#acquisitionTraceDialog');
-  assert.equal(await traceDialog.evaluate(el=>el.open),true,
-    'Research details must launch the common horizontal tech viewer');
-  assert.equal(await researchDialog.evaluate(el=>el.open),false,
-    'Opening research trace must close the old modal instead of stacking dialogs');
-  const chronology=traceDialog.locator('[data-logical-research-status="conditional-replayed"]');
-  await chronology.waitFor({timeout:30000});
-  assert((await chronology.innerText()).includes('STR_OGRE_RECRUITMENT'));
-  assert((await chronology.innerText()).includes('무료 연구 지급'));
-  assert.equal(await traceDialog.locator('.tech-node').count(),0,'The research dialog must show a replay, not the dependency graph');
-  await traceDialog.locator('#acquisitionTraceClose').click();
-  // A soldier required by another route must expose all of its independent
-  // birth sources, not just the first eight or a merged prerequisite list.
-  await mobile.evaluate(async()=>{
-    const data=await (await fetch('/data/soldiers-modern-index.json')).json();
-    const catalog=await (await fetch('/data/soldier-source-catalog.json')).json();
-    const {mountAcquisitionTechViewer}=await import('/soldiers/modern/acquisition-tech-view.js');
-    for(const [fixture,body] of [['bodySourceFixture','STR_SOLDIER_PEASANT'],
-      ['eventBodyFixture','STR_SOLDIER_GNOME']]){
-      const host=document.createElement('div');host.id=fixture;
-      document.querySelector('#originDetails').append(host);
-      mountAcquisitionTechViewer(host,{data,catalog,kind:'soldier-body',id:body,
-        name:id=>catalog.names[id]||id});
-    }
-  });
-  const body=mobile.locator('#bodySourceFixture .tech-viewer');
+  if(process.env.ATLAS_TECH_SCREENSHOT==='1')await graph.screenshot({path:path.join(os.tmpdir(),'xpiratez-tech-desktop.png')});
+  await mobile.locator('#routeResearchClose').click();
+  await mobile.goto(base+'/research-v2/?id=STR_OGRE_RECRUITMENT',{waitUntil:'domcontentloaded'});
+  await mobile.locator('#detail:not([hidden])').waitFor({timeout:90000});
+  const chronology=mobile.locator('#detail-links [aria-label="공통 시간순 연구경로"] [data-logical-research-status="conditional-replayed"]');
+  await chronology.waitFor({timeout:90000});
+  assert((await chronology.textContent()).includes('STR_OGRE_RECRUITMENT'));assert((await chronology.textContent()).includes('무료 연구 지급'));assert.equal(await chronology.locator('.tech-node').count(),0);
+  // Open actual body source controls in the current birth table, not injected DOM fixtures.
+  const openBody=async id=>{
+    await mobile.goto(base+'/soldiers/modern/?'+new URLSearchParams({routeStatus:'birth',body:id}),{waitUntil:'domcontentloaded'});
+    await mobile.locator('#rowCount[data-route-status="loaded"]').waitFor({timeout:90000});
+    const row=mobile.locator('#originTable tbody tr[data-career-status="birth"]').first();
+    const details=row.locator('details').filter({has:mobile.locator('[data-acquisition-body-button="'+id+'"]')});
+    await details.locator(':scope > summary').click();await details.locator('[data-acquisition-body-button="'+id+'"]').click();
+    const g=dialog.locator('.tech-viewer[data-tech-viewer="soldier-body:'+id+'"]');await g.waitFor();return g;
+  };
+  await mobile.setViewportSize({width:390,height:844});const body=await openBody('STR_SOLDIER_PEASANT');
   await body.locator('.tech-node[data-tech-stage="1"]').click();
   assert.equal(await body.locator('.tech-node[data-tech-stage="2"]').count(),9,
     'All nine peasant birth sources must be reachable, including direct recruitment');
@@ -256,7 +240,7 @@ try{
     'Theban clone source must retain its distinct license requirement');
   assert(cloneGates.some(x=>/10,?000/.test(x)),
     'Theban clone recruitment cost must not be replaced by direct recruitment cost');
-  const eventBody=mobile.locator('#eventBodyFixture .tech-viewer');
+  await mobile.locator('#routeResearchClose').click();const eventBody=await openBody('STR_SOLDIER_GNOME');
   await eventBody.locator('.tech-node[data-tech-stage="1"]').click();
   const eventSource=eventBody.locator('.tech-node[data-tech-stage="2"]').filter({hasText:'이벤트 출생'}).first();
   assert.equal(await eventSource.count(),1,'Gnome starting event birth must be selectable');
@@ -270,10 +254,7 @@ try{
     'Source-specific event birth conditions must open in the same horizontal tech viewer');
   assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,
     'Deep body-source traces must not expand the mobile document');
-  if(process.env.ATLAS_TECH_SCREENSHOT==='1'){
-    await graph.screenshot({path:path.join(os.tmpdir(),'xpiratez-tech-desktop.png')});
-    console.log('Tech-viewer preview saved in '+os.tmpdir());
-  }
+  if(process.env.ATLAS_TECH_SCREENSHOT==='1')console.log('Tech-viewer previews saved in '+os.tmpdir());
   assert.deepEqual(errors,[],'Browser JavaScript errors');
   console.log('PASS horizontal tech map: mobile 390px + desktop 1280px, 3 license methods, 4 scripts, source AND/OR wires, store gates, pan, zoom, reset, lazy original evidence');
 }finally{

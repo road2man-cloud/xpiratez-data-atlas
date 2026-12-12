@@ -1,0 +1,24 @@
+{
+  "schema": "XPZ_C_REV54_SOURCE_INTEGRITY_BROWSER_V1",
+  "candidate": "86300056701983c4071971beab1e2883c6bbc2a4",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "gate": "95fa29e596cc96da9eeb1d8089d37508f909b6de",
+  "ok": false,
+  "scopeOnly": false,
+  "productionPublished": false,
+  "part": "full",
+  "testBlob": "dbccf1123d40fc5a1f5dc9627f07c764a3d3e5ef",
+  "appBlob": "c49d69334c62ca35a9ec31c40b6693375589803e",
+  "browser": "158.0.4370.33",
+  "tests": [
+    {
+      "id": "full",
+      "validation": "validated",
+      "counts": {
+        "candidates": 4386,
+        "projected": 4386
+      },
+      "birthRows": 72
+    }
+  ]
+}

@@ -1,0 +1,622 @@
+{
+  "schema": "XPZ_C_REV54_REVIEW_INTEGRATION_V1",
+  "main": "4b4e668da24c60fdc54f6c3c8888642372994d4c",
+  "base": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "candidate": "859e5b21f6f927d86bd527aff97a818d725e35be",
+  "evidence": "d9eadb4fbbabb56ce211c27119cf62e3ffa5dcc1",
+  "aWorkflowSource": "20e2eef844bfe93fde567cc867d083821c22bccd",
+  "bSnapshot": "2582a7d2a28faba49be8bc817e8c0882d54950de",
+  "pr170": "59a2291c970a02b970b0cf0e56088da81c8da0fb",
+  "pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+  "branch": "refs/heads/worker/c-0001-integration-ready-54",
+  "mainPaths": [
+    {
+      "path": "public/data/soldier-career-normalized-v1-direct.js",
+      "entry": "100644 blob 642e8c62249df25afe9d561a80f9ae0ff1a8a0a3",
+      "matchesA": false
+    },
+    {
+      "path": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+      "entry": "100644 blob 6337513c2456cbaaa8dc4a95f227a0779cf5b6b8",
+      "matchesA": false
+    }
+  ],
+  "candidatePaths": [
+    {
+      "path": "public/all-origin-cap-frontier.js",
+      "entry": "100644 blob 89f76246f75f0510fa471dec0ea1704dd13ab102"
+    },
+    {
+      "path": "public/branch-soldier-atlas-branch-compare-core.js",
+      "entry": "100644 blob 64abdb01fa4f4c33133e5d2a774d4e189b428aa3"
+    },
+    {
+      "path": "public/branch-soldier-atlas-branch-compare.js",
+      "entry": "100644 blob 4edd2c431f4a21ce9ab3ace176aa6b4b9b2022ae"
+    },
+    {
+      "path": "public/branch-soldier-atlas-career-core.js",
+      "entry": "100644 blob 94af6c2cf7e17215b3ea3b5091d253ffd10f598e"
+    },
+    {
+      "path": "public/branch-soldier-atlas-career.js",
+      "entry": "100644 blob 11cf63164a156247990d858e885246450f83a5fe"
+    },
+    {
+      "path": "public/branch-soldier-atlas-role-core.js",
+      "entry": "100644 blob 1d2fa7aa918d5a93e2493b2f7f7160f580631bb9"
+    },
+    {
+      "path": "public/branch-soldier-atlas-role.js",
+      "entry": "100644 blob 56c58d70b7b4b67a40fe78602fc55910d1ad8a8c"
+    },
+    {
+      "path": "public/branch-soldier-atlas-route-filter.js",
+      "entry": "100644 blob de30c84a20d733b49e1c08c73f0c9d903d9367b2"
+    },
+    {
+      "path": "public/branch-soldier-atlas-table-core.js",
+      "entry": "100644 blob 03636da1d5eb7ecf1d12526fe960eecd3ba2ecb6"
+    },
+    {
+      "path": "public/branch-soldier-atlas-table.css",
+      "entry": "100644 blob 52b434cd505e8de71334e434827416934ad642f1"
+    },
+    {
+      "path": "public/branch-soldier-results.js",
+      "entry": "100644 blob e5a712cd42333e99b090985e3ee51b525ea0f7bd"
+    },
+    {
+      "path": "public/captain-origin-proof.js",
+      "entry": "100644 blob 4e03f77cac3cbe503a1e87f2f1ca1c001d4f23e6"
+    },
+    {
+      "path": "public/captains/index.html",
+      "entry": "100644 blob 89ff0f82461c801da7b3a7aafe80686f50c93912"
+    },
+    {
+      "path": "public/crafts/app.js",
+      "entry": "100644 blob ca4cca9ed0a0298534d2b5746629b67ed3605445"
+    },
+    {
+      "path": "public/crafts/index.html",
+      "entry": "100644 blob 240f027cc86c327497db015d01bd8911b3a183ed"
+    },
+    {
+      "path": "public/data/soldier-chort-readiness.json",
+      "entry": "100644 blob 4a9a8cb348abf5e65aee011ec5488abf95b8a52d"
+    },
+    {
+      "path": "public/db-runtime.js",
+      "entry": "100644 blob ddb120b0c7def5a639116e9c085799013ae7a819"
+    },
+    {
+      "path": "public/facilities/app.js",
+      "entry": "100644 blob 43d9c64bdc0fe439ac84cb8bb3b05289019bd7b2"
+    },
+    {
+      "path": "public/facilities/index.html",
+      "entry": "100644 blob 78746d82df131e0ff1bf4d94f884281b686fa905"
+    },
+    {
+      "path": "public/items-v2/app.js",
+      "entry": "100644 blob b64402099e1f825ee3899d1c62839732726c5717"
+    },
+    {
+      "path": "public/items-v2/index.html",
+      "entry": "100644 blob 72f711ee93cec72236abccdb2a6ceafc30bf7734"
+    },
+    {
+      "path": "public/items/app.js",
+      "entry": "100644 blob b6459947f3779928b32da34ba2d68a839e21c7ef"
+    },
+    {
+      "path": "public/items/index.html",
+      "entry": "100644 blob d56042f0d3fb05d1d60a5f08ac935245c1e8d8da"
+    },
+    {
+      "path": "public/manufacture-v2/index.html",
+      "entry": "100644 blob f842b6b6cd8625f4dde7cce65a510bb5b9959833"
+    },
+    {
+      "path": "public/manufacture-v2/planner/index.html",
+      "entry": "100644 blob d2723b11052bb5847f4f1ea3371fba07d38a76e8"
+    },
+    {
+      "path": "public/manufacture-v2/planner/planner-ui.mjs",
+      "entry": "100644 blob 134ef14145587da5d0a1c2d169b0cda81f8da833"
+    },
+    {
+      "path": "public/manufacture/app.js",
+      "entry": "100644 blob 75a176bbcba2ce7692a7bf13a79f7807a8c695f7"
+    },
+    {
+      "path": "public/manufacture/index.html",
+      "entry": "100644 blob f77244a03e2ee4eb705fe3bc9766891e530edb89"
+    },
+    {
+      "path": "public/research-v2-recruitment.js",
+      "entry": "100644 blob 344671b5f73d0e6065e99cd0691243545b7da561"
+    },
+    {
+      "path": "public/research-v2-relations.css",
+      "entry": "100644 blob e67fc97c145be4302c4faf41f0d28b49636b9277"
+    },
+    {
+      "path": "public/research-v2-relations.js",
+      "entry": "100644 blob 6e3430c509a362b88a81027d505078c952f3f988"
+    },
+    {
+      "path": "public/research-v2/forward/forward-app.js",
+      "entry": "100644 blob a6c7475d64e492ea3ec85ca2228f7e96bdbc8e1e"
+    },
+    {
+      "path": "public/research-v2/forward/forward-core.js",
+      "entry": "100644 blob 27544d34146e362f6e23da5f42954e21b92356bc"
+    },
+    {
+      "path": "public/research-v2/forward/incremental-lab-frontier.mjs",
+      "entry": "100644 blob 35830376189b02e0aa208da8e9d68ddef79483ef"
+    },
+    {
+      "path": "public/research-v2/forward/index.html",
+      "entry": "100644 blob cd64f640122fc2abb8bb4e4fea2b33f461957372"
+    },
+    {
+      "path": "public/research-v2/forward/registered-routes.js",
+      "entry": "100644 blob bf992292db626bb6a248717e08a88c80dc3fe57c"
+    },
+    {
+      "path": "public/research-v2/forward/reward-chain-producer.mjs",
+      "entry": "100644 blob ed668d5cc27ea772f3e2b8972e52d488366fe498"
+    },
+    {
+      "path": "public/research-v2/forward/reward-route-producer.mjs",
+      "entry": "100644 blob 14e30c99d1034ec163197abe7d745ecf3ea35041"
+    },
+    {
+      "path": "public/research-v2/forward/root-route-browser.mjs",
+      "entry": "100644 blob f9c417c0d7ada6c441b55a1c83d8b18d5f56841c"
+    },
+    {
+      "path": "public/research-v2/forward/specimen-route-producer.mjs",
+      "entry": "100644 blob 08cbf42fd13f1afef5adb7cb49775e6f4727e338"
+    },
+    {
+      "path": "public/research-v2/index.html",
+      "entry": "100644 blob 27715d592811043c971f5769b3defea0ec5d3db5"
+    },
+    {
+      "path": "public/research/index.html",
+      "entry": "100644 blob 4ebe39185255d7f14ffa8627009365b0313c7641"
+    },
+    {
+      "path": "public/soldiers/index.html",
+      "entry": "100644 blob 03dddc8962e7b8702d3e57bc9ba0d1ec13f99d8e"
+    },
+    {
+      "path": "public/soldiers/modern/acquisition-paths.js",
+      "entry": "100644 blob 796d94a5cfb4bb41ebdbcc9d34835a4f29a49f2f"
+    },
+    {
+      "path": "public/soldiers/modern/acquisition-tech-view.js",
+      "entry": "100644 blob ade52e4be55f0e40765f465e1285b810e7fa66e9"
+    },
+    {
+      "path": "public/soldiers/modern/app.js",
+      "entry": "100644 blob a062e389c2d27575d2a184df0d9550234b11db86"
+    },
+    {
+      "path": "public/soldiers/modern/archived-branch-proof.js",
+      "entry": "100644 blob 44a29498de763a6adbd0f7035e7534a556f55344"
+    },
+    {
+      "path": "public/soldiers/modern/body-maxima-reference.css",
+      "entry": "100644 blob 643d109402f3eb58d961b5b9b40c7e7801afa410"
+    },
+    {
+      "path": "public/soldiers/modern/body-maxima-reference.js",
+      "entry": "100644 blob 655da7d26c3a90b88ce3203eb5d8981514b2437a"
+    },
+    {
+      "path": "public/soldiers/modern/campaign-proof.js",
+      "entry": "100644 blob f556af4e6cc39ac8dd117e0c73a264809795b4ef"
+    },
+    {
+      "path": "public/soldiers/modern/canonical-rules-v170.js",
+      "entry": "100644 blob 1ff39d3df6044dc98de68fc3b5b67202ecb3fdca"
+    },
+    {
+      "path": "public/soldiers/modern/career-context-step.js",
+      "entry": "100644 blob 5671e2c19b9bfbbe03ef47a0c7dc198ccc97ec87"
+    },
+    {
+      "path": "public/soldiers/modern/chort-archive-reference.js",
+      "entry": "100644 blob b31d1a486b245a453236bb799b6e36bdd03bc69a"
+    },
+    {
+      "path": "public/soldiers/modern/chort-readiness.html",
+      "entry": "100644 blob fefcee74ac4fd34b6952e01167c1e0bee63011f5"
+    },
+    {
+      "path": "public/soldiers/modern/chort-readiness.js",
+      "entry": "100644 blob e3130fcf8dba670723c3b20d29dff7d1842d5a55"
+    },
+    {
+      "path": "public/soldiers/modern/comparison-main.js",
+      "entry": "100644 blob 6f6692edcdd323f6d08c2e01675d9db20489b37f"
+    },
+    {
+      "path": "public/soldiers/modern/education-endgame.js",
+      "entry": "100644 blob f149f8de5617244304f0b6646133508f1d9e1c2b"
+    },
+    {
+      "path": "public/soldiers/modern/education-reference.css",
+      "entry": "100644 blob 012f0a3078d73e57064439193051d2abb1c19695"
+    },
+    {
+      "path": "public/soldiers/modern/education-reference.js",
+      "entry": "100644 blob 18ae97e92709726b7ee9ce6af2a6c2a44de8465d"
+    },
+    {
+      "path": "public/soldiers/modern/foundation-research-planner-context-v2.js",
+      "entry": "100644 blob d2e5324ed4c8b6170a2b3f3c66ecce2cef701c34"
+    },
+    {
+      "path": "public/soldiers/modern/foundation-research-planner-context-v3-branch.js",
+      "entry": "100644 blob 42a11a521135164c553a1b8f7fd3f2d55622adff"
+    },
+    {
+      "path": "public/soldiers/modern/foundation-research-planner.js",
+      "entry": "100644 blob 60697f9ab1451b42f43b9fc83f9a3ed8433c64ac"
+    },
+    {
+      "path": "public/soldiers/modern/index.html",
+      "entry": "100644 blob 5e1e7865fd96c1fede387d8dc0e18ba6aaaa1fc6"
+    },
+    {
+      "path": "public/soldiers/modern/logical-research-route.js",
+      "entry": "100644 blob 45ba2b64bc4b5adc238e130e049d1b2e490a13b4"
+    },
+    {
+      "path": "public/soldiers/modern/normalized-career-browser-transport.js",
+      "entry": "100644 blob 0e902bbaa1e449777c42b34c7e0f1c4e6db85933"
+    },
+    {
+      "path": "public/soldiers/modern/origin-depth-reference.css",
+      "entry": "100644 blob 96e51992723933b890c890ccfa3fd04967d4fc95"
+    },
+    {
+      "path": "public/soldiers/modern/origin-depth-reference.js",
+      "entry": "100644 blob 560c171c86cc377952da1665e2b39d59f8e2b906"
+    },
+    {
+      "path": "public/soldiers/modern/origin-route-tiebreak.js",
+      "entry": "100644 blob b78c53a4a34cdbc136f085deef43dfad57e6e051"
+    },
+    {
+      "path": "public/soldiers/modern/origin-score-reference.css",
+      "entry": "100644 blob 1f613cbaef410196dce1b61ee156a130e8fb43a5"
+    },
+    {
+      "path": "public/soldiers/modern/origin-score-reference.js",
+      "entry": "100644 blob d98dc4ba41ca52d16114ac3aca619f420be8a830"
+    },
+    {
+      "path": "public/soldiers/modern/origin-witness.js",
+      "entry": "100644 blob 3db8ddf5ca508448048780c7b7bb28b022cd81e6"
+    },
+    {
+      "path": "public/soldiers/modern/route-finder.js",
+      "entry": "100644 blob 0494bda1547d190d3809d481b19dd8111172e4f6"
+    },
+    {
+      "path": "public/soldiers/modern/route-pruning-evidence.js",
+      "entry": "100644 blob 20cda6b8432a02ed2d13854d48259a56a7ca624c"
+    },
+    {
+      "path": "public/soldiers/modern/score-12.js",
+      "entry": "100644 blob 8541541d7f74e81c1c3799b33ca08e67b30f748f"
+    },
+    {
+      "path": "public/soldiers/modern/score-growth-12.js",
+      "entry": "100644 blob 3ec1845d4b153a502bf9f0d970fbd2c5b89e0359"
+    },
+    {
+      "path": "public/soldiers/modern/specimen-supply.js",
+      "entry": "100644 blob 818530649330018a2731985ab25ea6b33bff9077"
+    },
+    {
+      "path": "public/soldiers/modern/structural-routes-view-v175.js",
+      "entry": "100644 blob 5318618687d57769a26e19e5da9fb9d61fa0b5e1"
+    },
+    {
+      "path": "public/soldiers/modern/terminal-career-details.js",
+      "entry": "100644 blob d4a139f640bfc40a77ff1bde8ea30870b5ff0398"
+    },
+    {
+      "path": "public/tech-research-chronology.js",
+      "entry": "100644 blob 6904550b0c2c8ee37d43860f3562707a3505a89f"
+    },
+    {
+      "path": "public/tech-v2.js",
+      "entry": "100644 blob cff3ec4f1dd5174e8fdc13166e7b10d955aa62d1"
+    },
+    {
+      "path": "public/trainings/index.html",
+      "entry": "100644 blob 82d10b41b9e51422b01c2a421bc15902a0c1f06c"
+    },
+    {
+      "path": "tools/build-soldier-chort-readiness.mjs",
+      "entry": "100644 blob b1e371ea314a1be25bc0957883d30be29adf6c8e"
+    },
+    {
+      "path": "tools/check-acquisition-graph-contract.mjs",
+      "entry": "100644 blob 9de0b724be3b65f08b9002ffe14581d99ad35ce7"
+    },
+    {
+      "path": "tools/check-acquisition-tech-view-browser.mjs",
+      "entry": "100644 blob 4f408df96a29ab104306070c04c3a91857d9052d"
+    },
+    {
+      "path": "tools/check-assault-acquisition-contract.mjs",
+      "entry": "100644 blob 66b7c7a55e4bdc6f98d5edf409cf52a47b850aa1"
+    },
+    {
+      "path": "tools/check-atlas-completion-browser.mjs",
+      "entry": "100644 blob 95fa29e596cc96da9eeb1d8089d37508f909b6de"
+    },
+    {
+      "path": "tools/check-atlas-reader-guide-browser.mjs",
+      "entry": "100644 blob 4e2c03b0f3bb0a18c7646dec5da8d11a05cd952d"
+    },
+    {
+      "path": "tools/check-chort-alternatives-contract.mjs",
+      "entry": "100644 blob a7a6bcccfadcbd1771297921dc99f9c20f7dfdff"
+    },
+    {
+      "path": "tools/check-chort-pruning-link-contract.mjs",
+      "entry": "100644 blob d4c5ab99882ba74a41defaa9209038dacc0afa99"
+    },
+    {
+      "path": "tools/check-clone-route-reference-contract.mjs",
+      "entry": "100644 blob 086b290b4cba363d9cfdb057e611340dc56b12e3"
+    },
+    {
+      "path": "tools/check-item-acquisition-tech-browser.mjs",
+      "entry": "100644 blob 0b2a036060c297841c189a6df0d7d474f6d28123"
+    },
+    {
+      "path": "tools/check-ogre-recruitment-contract.mjs",
+      "entry": "100644 blob 7e7df670b01b663b9e7488db0d357b4257b12b56"
+    },
+    {
+      "path": "tools/check-origin-complete-condition-tree-browser.mjs",
+      "entry": "100644 blob 85c1966891488a5539ac0a27d66ffc765afd86fa"
+    },
+    {
+      "path": "tools/check-poltergeist-route-contract.mjs",
+      "entry": "100644 blob 70dba94d30ce27b7b61e6a099bd7c3c5440cc770"
+    },
+    {
+      "path": "tools/check-research-tech-browser.mjs",
+      "entry": "100644 blob c4a664b96070980949b111bfff37b573a0a31f12"
+    },
+    {
+      "path": "tools/check-research-v2-relations-contract.mjs",
+      "entry": "100644 blob 589a721f09637efebf35b28961cb72ef6c468356"
+    },
+    {
+      "path": "tools/check-site-functional.mjs",
+      "entry": "100644 blob 1b5fb13bb5e6197f4d06de6d1ceb7cfe21544c32"
+    },
+    {
+      "path": "tools/check-site-progressive-reader.mjs",
+      "entry": "100644 blob 02a571086e49e267c5476712bc93f35bb3d0f4a8"
+    },
+    {
+      "path": "tools/check-soldier-body-reference-contract.mjs",
+      "entry": "100644 blob 478683ad9f22208ea724040990a57406283cf30e"
+    },
+    {
+      "path": "tools/check-soldier-chort-readiness-browser.mjs",
+      "entry": "100644 blob f70fdd5f728ee482cae0dbe723248240cb74a05a"
+    },
+    {
+      "path": "tools/check-soldier-chort-reference-contract.mjs",
+      "entry": "100644 blob a21c8eddd87e5b04067768ce7c5107177f8ad2bb"
+    },
+    {
+      "path": "tools/check-soldier-chort-source-contract.mjs",
+      "entry": "100644 blob 3c99bffa2edf5fa8029f02ad12e7f110d42bdd34"
+    },
+    {
+      "path": "tools/check-soldier-current-vector-pair.mjs",
+      "entry": "100644 blob c44bebc20d5970680e13be785f156684dff6b8c1"
+    },
+    {
+      "path": "tools/check-soldier-education-reference-contract.mjs",
+      "entry": "100644 blob 906518d2ff395cc6f99f9779b09520d4f56fe94c"
+    },
+    {
+      "path": "tools/check-soldier-education-source-contract.mjs",
+      "entry": "100644 blob f091cebf4b41fcf974156b8bfbe77d9c23d38acb"
+    },
+    {
+      "path": "tools/check-soldier-modern-browser.mjs",
+      "entry": "100644 blob b4860e6ac4fb437b50fbfef4ec8e8c8974ca23d0"
+    },
+    {
+      "path": "tools/check-soldier-modern-comparison-contract.mjs",
+      "entry": "100644 blob e420aca467b90918fe582a496fcea6bd80136dfa"
+    },
+    {
+      "path": "tools/check-soldier-origin-chronology-contract.mjs",
+      "entry": "100644 blob 493d0b0cb0c88c25b81adb19a942aea2f2a334a3"
+    },
+    {
+      "path": "tools/check-soldier-origin-reference-contract.mjs",
+      "entry": "100644 blob a41170febf0479665d97983136cceacf971abec8"
+    },
+    {
+      "path": "tools/check-soldier-origin-score-reference-contract.mjs",
+      "entry": "100644 blob 474d6ac6e212d7fd0f866b30da2d944e16e34154"
+    },
+    {
+      "path": "tools/check-soldier-origin-score-source-contract.mjs",
+      "entry": "100644 blob 3b155dd50bb35f93cc5c2441cd0b36765c81294d"
+    },
+    {
+      "path": "tools/check-soldier-pruning-contract.mjs",
+      "entry": "100644 blob 8398e171dfed06c6c84cdec4915b036b103b30b8"
+    },
+    {
+      "path": "tools/check-soldier-resource-reference.mjs",
+      "entry": "100644 blob fa7e8bb4fe93dac5baff2ea08e20e74180efc77b"
+    },
+    {
+      "path": "tools/check-soldier-scope-contract.mjs",
+      "entry": "100644 blob b6894ca229b77e7daa9e02d75e2de69dd2a56dc2"
+    },
+    {
+      "path": "tools/check-soldier-source-integrity.mjs",
+      "entry": "100644 blob dbccf1123d40fc5a1f5dc9627f07c764a3d3e5ef"
+    }
+  ],
+  "evidenceFiles": 446,
+  "workflow": {
+    "path": ".github/workflows/large-db-performance.yml",
+    "blob": "8d7bcc0d04ce5e359c964e71a0aa8d054a583d93",
+    "adoptedFromExistingA": true,
+    "executed": false
+  },
+  "aOverlap": [
+    {
+      "path": "public/branch-soldier-atlas-career-core.js",
+      "main": "100644 blob 7e1115af92c7bb6180ecacbb371116db5200be64",
+      "candidate": "100644 blob 94af6c2cf7e17215b3ea3b5091d253ffd10f598e",
+      "other": "100644 blob 94af6c2cf7e17215b3ea3b5091d253ffd10f598e",
+      "same": true
+    },
+    {
+      "path": "public/branch-soldier-atlas-table.css",
+      "main": "100644 blob 3c86c59d7bbb9863bdc18729df0d727dd07767bb",
+      "candidate": "100644 blob 52b434cd505e8de71334e434827416934ad642f1",
+      "other": "100644 blob 42b94f1876b2d431dc6a4a9e874e845697f8989e",
+      "same": false
+    },
+    {
+      "path": "public/soldiers/index.html",
+      "main": "100644 blob ce8131b0a9db5453a8479257e8e68004ad414a4f",
+      "candidate": "100644 blob 03dddc8962e7b8702d3e57bc9ba0d1ec13f99d8e",
+      "other": "100644 blob 03dddc8962e7b8702d3e57bc9ba0d1ec13f99d8e",
+      "same": true
+    },
+    {
+      "path": "public/soldiers/modern/acquisition-tech-view.js",
+      "main": "100644 blob e9e95fb1bf68f8ddb70329ca8400efb04f73e13c",
+      "candidate": "100644 blob ade52e4be55f0e40765f465e1285b810e7fa66e9",
+      "other": "100644 blob 8042e7653800f3bad8e212a272ac6c2f2ec81d6c",
+      "same": false
+    },
+    {
+      "path": "public/soldiers/modern/app.js",
+      "main": "100644 blob aca48b523d21fefb11c5988c82d7b893724e7900",
+      "candidate": "100644 blob a062e389c2d27575d2a184df0d9550234b11db86",
+      "other": "100644 blob 68e4d765e84c402ae43f7cf498235b7f8b41ee4c",
+      "same": false
+    },
+    {
+      "path": "public/soldiers/modern/comparison-main.js",
+      "main": "100644 blob 59215f36637e9f467b323ceaa01ba1f6bcde9a3e",
+      "candidate": "100644 blob 6f6692edcdd323f6d08c2e01675d9db20489b37f",
+      "other": "100644 blob 347d6874c7e37cc5612fe1f9efafba740d7a50e7",
+      "same": false
+    },
+    {
+      "path": "public/soldiers/modern/index.html",
+      "main": "100644 blob c285490d4c06003f7394446cb279a61870c50f1f",
+      "candidate": "100644 blob 5e1e7865fd96c1fede387d8dc0e18ba6aaaa1fc6",
+      "other": "100644 blob ab2469db422e2d061c8cad656467e6a99675c783",
+      "same": false
+    },
+    {
+      "path": "public/soldiers/modern/normalized-career-browser-transport.js",
+      "main": null,
+      "candidate": "100644 blob 0e902bbaa1e449777c42b34c7e0f1c4e6db85933",
+      "other": "100644 blob 0e902bbaa1e449777c42b34c7e0f1c4e6db85933",
+      "same": true
+    },
+    {
+      "path": "public/soldiers/modern/terminal-career-details.js",
+      "main": null,
+      "candidate": "100644 blob d4a139f640bfc40a77ff1bde8ea30870b5ff0398",
+      "other": "100644 blob d4a139f640bfc40a77ff1bde8ea30870b5ff0398",
+      "same": true
+    },
+    {
+      "path": "public/trainings/index.html",
+      "main": "100644 blob a3488cb8c5febba2be57bd82a23fb86c83ca6424",
+      "candidate": "100644 blob 82d10b41b9e51422b01c2a421bc15902a0c1f06c",
+      "other": "100644 blob 82d10b41b9e51422b01c2a421bc15902a0c1f06c",
+      "same": true
+    },
+    {
+      "path": "tools/check-atlas-completion-browser.mjs",
+      "main": "100644 blob 9074c59e71e7f509ffc8784ed43ea7cc277ae41b",
+      "candidate": "100644 blob 95fa29e596cc96da9eeb1d8089d37508f909b6de",
+      "other": "100644 blob 95fa29e596cc96da9eeb1d8089d37508f909b6de",
+      "same": true
+    },
+    {
+      "path": "tools/check-site-functional.mjs",
+      "main": "100644 blob 6c59b704fb1ba8a0f6e6b4f0e227767d142a2d9c",
+      "candidate": "100644 blob 1b5fb13bb5e6197f4d06de6d1ceb7cfe21544c32",
+      "other": "100644 blob 2637ea5b113740f0cca3ff911f2f2e93b6b546d9",
+      "same": false
+    },
+    {
+      "path": "tools/check-soldier-chort-readiness-browser.mjs",
+      "main": "100644 blob 224b9ce938bd1e0d36935f51828f3908d54b7f7e",
+      "candidate": "100644 blob f70fdd5f728ee482cae0dbe723248240cb74a05a",
+      "other": "100644 blob 7261aef5549e005a4c62fd9b216eebf82b46d91d",
+      "same": false
+    },
+    {
+      "path": "tools/check-soldier-modern-browser.mjs",
+      "main": "100644 blob e0bc5e691e9eca615dc2df3de3de5be402962175",
+      "candidate": "100644 blob b4860e6ac4fb437b50fbfef4ec8e8c8974ca23d0",
+      "other": "100644 blob 0374eaddce94d8501a0714bf3ecf8dbdb0a4dbd2",
+      "same": false
+    }
+  ],
+  "bOverlap": [
+    {
+      "path": "public/db-runtime.js",
+      "main": "100644 blob 261d3b4cc2c368590d428d691b14da043372bfcf",
+      "candidate": "100644 blob ddb120b0c7def5a639116e9c085799013ae7a819",
+      "other": "100644 blob ddb120b0c7def5a639116e9c085799013ae7a819",
+      "same": true
+    },
+    {
+      "path": "public/soldiers/modern/specimen-supply.js",
+      "main": "100644 blob 6f2ae904beb24ee695dd019720046d6cd178c873",
+      "candidate": "100644 blob 818530649330018a2731985ab25ea6b33bff9077",
+      "other": "100644 blob 09d50354f298399314a1948975908f3ba3ba3820",
+      "same": false
+    }
+  ],
+  "overlapMethod": "Conservative main-relative tree comparison, not merge conflict proof; local histories lack merge base for A/B snapshots. A/B whole trees not merged.",
+  "activeAtStage": [],
+  "checks": {
+    "treeOnly": true,
+    "browser": false,
+    "fullGate": false,
+    "production": false
+  },
+  "next": [
+    "A reconcile listed A/B divergent paths, especially archive transport/comparison-main and engine, with this isolated review candidate; preserve A and B work and source identity.",
+    "Use existing corrected install-before-check CI from A on integrated head; do not dispatch stale PR170.",
+    "Run final integrated gate once including deferred empty-origin, direct chronology, captain, graph; then A-only main/Pages adoption and published witness verification."
+  ]
+}

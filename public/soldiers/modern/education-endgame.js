@@ -1,7 +1,7 @@
 // X-Piratez v.o2 education-choice audit, separate from signed research witnesses.
 // A cap-reference comparison is a conditional snapshot, NOT a new executable route.
 // It must never be mixed with another candidate's proven transformations.
-import {DISPLAY_STATS} from './score-12.js';
+import {DISPLAY_STATS} from './score-12.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
 
 export const EDUCATION_IDS=Object.freeze([
   'STR_PERSON_OF_CULTURE_TRAINING',

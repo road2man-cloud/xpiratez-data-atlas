@@ -1,0 +1,14 @@
+# XPZ-C-0001 rev54 Ogre recruitment recovery and candidate publication
+
+- Candidate 83a061cf0fd14bb89bdd145f498a43c5ecc94043, parent 67e825d0f34a8c0e2cfd6ecb56f93f175d8f41de, tree 8d3b5f018d796381ff2f8c29ce9720827ba3d74c. The interrupted prior session had already built and browser-tested this exact candidate. Resumed without repeating implementation or the successful test.
+- Browser retest: 162 HTTP requests, 112 verified assets, zero browser/HTTP/server errors, three entry points, four actions with identical ledger and completion hashes. All 161 non-generated request blob records match the Git tree; 1 generated gzip records match their exact source. Initial failure caused by trying the recruitment button in a closed details element; retest opens the details and clicks the actual button.
+- Source-backed direct-research profile linkage is lazy and rejects mismatched provenance. Ogre direct hire 75000, research cost 20, points 50; three dependencies. Direct research requirement is not actual recruitment certification. External specimen assumption remains and acquisition status is specimen-unresolved.
+- Six changed blobs match stage record. Unchanged source, engine, ledger and official workflow pins verified. Existing focused contracts preserved. Mandatory wrapper invokes Ogre contract and removes only superseded legacy Ogre UI selectors.
+- Main advanced to 4b4e668da24c60fdc54f6c3c8888642372994d4c, including normalized direct rows and precomputed seed data. No automatic adoption/merge of these independent inputs; the passed browser result is for the C candidate only. Performance CI 48518230346 on previous C evidence head completed with failure. It is not a successful mandatory or release gate. No active CI at pre-publication check. No main/gh-pages write or full-gate certification.
+- Atomic candidate/evidence push requested only after the local pins and remote heads match. Inspect the actual remote refs to verify publication; this note alone does not prove it.
+
+## Next
+1. Migrate the retained Assault Clone acquisition selectors to the current birth-row recruitment cell and source-backed condition tree. Verify explicit research, manufacturing, license quantity/cost 125000, four separate event scripts and their positive/negative requirements, facility/time/funds, no merging alternatives; keep cross-origin navigation and training condition semantics.
+2. Investigate failed performance run 48518230346 and latest main data adoption separately; do not mark old performance or full Pages gate passed. Do not rerun the unchanged Ogre/relation/chronology/score/education tests except for changed inputs or integrated final gate.
+3. Remaining mandatory legacy contracts, actual positive reopening, full integrated browser checks, A adoption, official Pages and live site verification remain incomplete. No production publication.
+

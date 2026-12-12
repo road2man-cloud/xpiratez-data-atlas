@@ -1,0 +1,368 @@
+{
+  "schema": "XPZ_C_REV54_MRSHAN_REALM_CONTROL_V1",
+  "main": "01b9136bc4235d8a04a375acca15a5b1ef0d057c",
+  "a": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "fast": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+  "c": "8bb8b82ce1087a145369e5ad0ccf91b1f058ce4a",
+  "pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "01b9136bc4235d8a04a375acca15a5b1ef0d057c",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "8bb8b82ce1087a145369e5ad0ccf91b1f058ce4a"
+  },
+  "corrected": true,
+  "checks": [
+    "realm clone control isolated",
+    "all five required researches present before recruit; only incompatible clone realm creates false missing gate",
+    "rerun only affected three sequences with repaired harness; preserve actual replay classifications"
+  ],
+  "productionChanged": false,
+  "actualGameCertified": false,
+  "finalAdmission": false,
+  "realmProbe": {
+    "original": true,
+    "cloned": true,
+    "has": true,
+    "mapClone": true
+  },
+  "action91": {
+    "action": {
+      "type": "recruit",
+      "profile": "event:STR_MRSHAN_FIGHTER_EVENT",
+      "soldier": "origin",
+      "band": "min",
+      "script": "STR_MRSHAN_FIGHTER_EVENT",
+      "assumeOutcome": true
+    },
+    "event": "STR_MRSHAN_FIGHTER_EVENT",
+    "script": "STR_MRSHAN_FIGHTER_EVENT",
+    "needed": [
+      {
+        "id": "STR_CONTACT_SMUGGLERS",
+        "researched": true,
+        "disabled": false,
+        "firstAdded": 63
+      },
+      {
+        "id": "STR_NEKOMIMI",
+        "researched": true,
+        "disabled": false,
+        "firstAdded": 56
+      },
+      {
+        "id": "STR_CHRONICLES_001",
+        "researched": true,
+        "disabled": false,
+        "firstAdded": 68
+      },
+      {
+        "id": "STR_HYPERWAVES",
+        "researched": true,
+        "disabled": false,
+        "firstAdded": 74
+      },
+      {
+        "id": "STR_CONTACT_NEKOMIMI",
+        "researched": true,
+        "disabled": false,
+        "firstAdded": 89
+      }
+    ],
+    "worldResearchCount": 127,
+    "verdict": {
+      "kind": "conditional",
+      "blocked": [],
+      "pending": [
+        "실행 확률 3%의 무작위 통과 필요",
+        "일회성 이벤트 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "month": 12,
+      "weight": null,
+      "totalWeight": null,
+      "eligibleIfConditionsMet": true
+    },
+    "cloneVerdict": {
+      "kind": "conditional",
+      "blocked": [],
+      "pending": [
+        "실행 확률 3%의 무작위 통과 필요",
+        "일회성 이벤트 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "month": 12,
+      "weight": null,
+      "totalWeight": null,
+      "eligibleIfConditionsMet": true
+    },
+    "attempt": {
+      "ok": true,
+      "reason": null
+    },
+    "worldRealmSet": true,
+    "clonedRealmSet": true,
+    "historyHash": "1d41df01fbb1b0b7d65d14de239f03fed418701e3a2c979ca47e09bfcbf00d42"
+  },
+  "correctedReplay": {
+    "cases": [
+      {
+        "name": "original",
+        "actions": 166,
+        "kind": "conditional-replayed",
+        "failedAt": null,
+        "reason": null,
+        "historyLength": 166,
+        "projection": {
+          "body": "STR_SOLDIER_CHORT",
+          "current": [
+            95,
+            250,
+            350,
+            110,
+            80,
+            65,
+            65,
+            110,
+            48,
+            0,
+            100,
+            150
+          ],
+          "cap": [
+            100,
+            500,
+            500,
+            110,
+            80,
+            120,
+            90,
+            150,
+            65,
+            20,
+            150,
+            200
+          ],
+          "capTotal": 2085
+        },
+        "historyHash": "50161ed87664c86bc9c7276b19adad7a7ccfe6fdcc27bbcfd665e7f4c9f3dffd"
+      },
+      {
+        "name": "one-training",
+        "actions": 163,
+        "kind": "conditional-replayed",
+        "failedAt": null,
+        "reason": null,
+        "historyLength": 163,
+        "projection": {
+          "body": "STR_SOLDIER_CHORT",
+          "current": [
+            85,
+            250,
+            350,
+            110,
+            80,
+            65,
+            60,
+            110,
+            48,
+            0,
+            80,
+            150
+          ],
+          "cap": [
+            100,
+            500,
+            500,
+            110,
+            80,
+            120,
+            90,
+            150,
+            65,
+            20,
+            150,
+            200
+          ],
+          "capTotal": 2085
+        },
+        "historyHash": "2dce059819c1314315c1223e8d68625ae6fc61001e8352041f083edff11c4ead"
+      },
+      {
+        "name": "two-training",
+        "actions": 161,
+        "kind": "conditional-replayed",
+        "failedAt": null,
+        "reason": null,
+        "historyLength": 161,
+        "projection": {
+          "body": "STR_SOLDIER_CHORT",
+          "current": [
+            85,
+            250,
+            350,
+            110,
+            80,
+            65,
+            60,
+            110,
+            48,
+            0,
+            80,
+            150
+          ],
+          "cap": [
+            100,
+            500,
+            500,
+            110,
+            80,
+            120,
+            90,
+            150,
+            65,
+            20,
+            150,
+            200
+          ],
+          "capTotal": 2085
+        },
+        "historyHash": "9b7e6d291302842820ac2130a1d4b62a22c017e73079c5477a1a1a4fb1c5a1aa"
+      }
+    ],
+    "both": true,
+    "sameBody": true,
+    "sameCurrent": false,
+    "sameCap": true,
+    "archivedCap": 2133
+  },
+  "ok": true,
+  "refsAfter": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "01b9136bc4235d8a04a375acca15a5b1ef0d057c",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "8bb8b82ce1087a145369e5ad0ccf91b1f058ce4a"
+  },
+  "refsUnchanged": true,
+  "objectsVerified": 29,
+  "inputPins": [
+    {
+      "path": "public/data/soldiers-modern-index.json",
+      "blob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed"
+    },
+    {
+      "path": "public/data/soldier-source-catalog.json",
+      "blob": "4e761bbc46bfe65d1743d468dc3a44c696f809b7"
+    },
+    {
+      "path": "public/data/soldier-origin-candidates.json",
+      "blob": "05b5e10bb30f7b4366e5834d7fa044507d98dedb"
+    },
+    {
+      "path": "public/soldiers/modern/origin-witness.js",
+      "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+    },
+    {
+      "path": "public/soldiers/modern/facility-capability.js",
+      "blob": "dad53074154406139ce4c50f10885ff06eee7f4d"
+    },
+    {
+      "path": "public/soldiers/modern/specimen-supply.js",
+      "blob": "09d50354f298399314a1948975908f3ba3ba3820"
+    },
+    {
+      "path": "public/soldiers/modern/campaign-proof.js",
+      "blob": "fe6849c5eb7802b8632f236510f6779b066fedb8"
+    },
+    {
+      "path": "public/soldiers/modern/eligibility.js",
+      "blob": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc"
+    },
+    {
+      "path": "public/soldiers/modern/event-chronology.js",
+      "blob": "5991b424aaa673e016cfae554d07ff4fd61207b4"
+    },
+    {
+      "path": "public/soldiers/modern/origin-campaign-context.js",
+      "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8"
+    },
+    {
+      "path": "public/soldiers/modern/auto-zero-cascade.js",
+      "blob": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc"
+    },
+    {
+      "path": "public/soldiers/modern/research-training-locks.js",
+      "blob": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2"
+    },
+    {
+      "path": "public/research-methods-v173.js",
+      "blob": "60ef9f8577cbc082792aff9077ce2bf8b72b023a"
+    },
+    {
+      "path": "public/soldiers/modern/research-method-choice-v174.js",
+      "blob": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1"
+    },
+    {
+      "path": "public/soldiers/modern/item-only-event.js",
+      "blob": "fb087565c3620f78e597c61c772e563820966ea7"
+    },
+    {
+      "path": "public/research-v2/forward/forward-core.js",
+      "blob": "229444f907104e9767b6c16a2f77a59d1f44e639"
+    },
+    {
+      "path": "public/research-v2/forward/item-reward-replay.mjs",
+      "blob": "89361edd2fcedf1627da473719b6e9f06b3902dd"
+    },
+    {
+      "path": "public/soldiers/modern/start-geography.mjs",
+      "blob": "890748bb27001bad2063c11eeb5831525d9bd2a7"
+    },
+    {
+      "path": "public/soldiers/modern/career-context-step.js",
+      "blob": "c97aa665bd4c5d69220310f364f497d9a88fe3a7"
+    },
+    {
+      "path": "public/data/soldier-route-dependency-audit.json",
+      "blob": "3c22f4ca997f61cd2a3c0f17606fbb4551d60688"
+    },
+    {
+      "path": "public/data/soldier-route-iterative-audit.json",
+      "blob": "638761f89309cf2e02645e8fbeb4026111fa22c0"
+    },
+    {
+      "path": "public/soldiers/modern/logical-research-route.js",
+      "blob": "7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7"
+    },
+    {
+      "path": "public/soldiers/modern/specimen-event-route.js",
+      "blob": "dd3e578e8370bce92c6f7e5190be1e5b93a5b4f5"
+    },
+    {
+      "path": "public/soldiers/modern/seed-supply-upgrade.js",
+      "blob": "a5f513d8510d83c44df9808bc32221a048dedda3"
+    },
+    {
+      "path": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+      "blob": "d3e0e001e9ea2ead5fe92a8847875b93d8b9146d"
+    },
+    {
+      "path": "public/soldiers/modern/research-seed-priority-prefixes.js",
+      "blob": "010a98af9a0e5726641b87a3aceeb01bb0c624ed"
+    },
+    {
+      "path": "public/soldiers/modern/research-root-tree.mjs",
+      "blob": "36f414505e6c750eae0f514a4774bb829ffc14f6"
+    },
+    {
+      "path": "public/soldiers/modern/research-completion-view-v6.js",
+      "blob": "7402588aff8513a9c6c3d309b7464323f9e01ddb"
+    },
+    {
+      "path": "public/soldiers/modern/research-prefix-repair.js",
+      "blob": "1a667e8a52ad16c395bff77a71ad41c87f417f07"
+    }
+  ]
+}

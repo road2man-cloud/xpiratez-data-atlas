@@ -1,0 +1,88 @@
+{
+  "schema": "XPZ_C_REV54_ASSAULT_VERIFICATION_V1",
+  "candidate": "acf48345506f3842897070908b41866ea7189445",
+  "tree": "5581b669630b178fe3284509561b3d51ec3eb244",
+  "changed": {
+    "public/branch-soldier-atlas-career.js": "9e073b6dcec2b6777bd158fec00ac0494eec3d6c",
+    "public/soldiers/modern/acquisition-paths.js": "796d94a5cfb4bb41ebdbcc9d34835a4f29a49f2f",
+    "public/soldiers/modern/comparison-main.js": "9f87d5c59a8939c6f04dde239b14d4f7fefc937b",
+    "public/soldiers/modern/index.html": "1fc4fd91cc0dc0418a786b9bdddf88d22dda39af",
+    "tools/check-assault-acquisition-contract.mjs": "66b7c7a55e4bdc6f98d5edf409cf52a47b850aa1",
+    "tools/check-soldier-modern-browser.mjs": "010c65de98a6db43aec6e801c510dad0677819ca"
+  },
+  "exactRequests": 217,
+  "generatedRequests": 0,
+  "distinctRequestBlobs": 102,
+  "verifiedAssets": 103,
+  "testFinishedAt": "2026-12-10T18:13:48.790Z",
+  "test": {
+    "ok": true,
+    "profile": "manufacture:STR_THEBAN_ASSAULT_CLONE",
+    "cost": 10000,
+    "time": 1,
+    "researchCost": 3,
+    "buyCost": 125000,
+    "egypt": 12,
+    "speech": 3,
+    "scripts": [
+      {
+        "id": "STR_PROPAGANDA_1",
+        "ids": [
+          "STR_PEASANT_REVOLUTION",
+          "STR_THE_GREAT_CAUSE"
+        ],
+        "facility": [],
+        "odds": 23
+      },
+      {
+        "id": "STR_PROPAGANDA_2",
+        "ids": [
+          "STR_PROPAGANDA"
+        ],
+        "facility": [],
+        "odds": 23
+      },
+      {
+        "id": "STR_PROPAGANDA_3",
+        "ids": [
+          "STR_PROPAGANDA"
+        ],
+        "facility": [
+          "STR_WAR_BARRACKS"
+        ],
+        "odds": 23
+      },
+      {
+        "id": "STR_PROPAGANDA_4",
+        "ids": [
+          "STR_PROPAGANDA",
+          "STR_PERSUASION"
+        ],
+        "facility": [],
+        "odds": 23
+      }
+    ],
+    "geometry": {
+      "viewport": 390,
+      "document": 390,
+      "dialog": 372,
+      "panel": 342,
+      "client": 342
+    },
+    "navigation": "manufacture:STR_ROGUE_CLONE_RECRUITMENT",
+    "errors": []
+  },
+  "initialFailure": {
+    "candidate": "467d217fc8ad0befe6532c5b856a1f5589d1d2bb",
+    "error": "locator.innerText: Error: strict mode violation: locator('#routeResearchContent .origin-acquisition').locator('[data-required-item=\"STR_THEBAN_ASSAULT_CLONE_LICENSE\"]').locator('summary') resolved to 8 elements:\n    1) <summary>…</summary> aka getByText('돌격 클론 면허 ×1 · 확인된 물품 공급 경로 3종')\n    2) <summary>…</summary> aka getByText('이벤트: 이집트 시작 이벤트 — 12개 고정')\n    3) <summary>…</summary> aka getByText('방법 1 · 0~0개월필수 조건 1종 · 실행 판정')\n    4) <summary>…</summary> aka getByText('이벤트: 테베 혁명 연설 — 3개 고정')\n    5) <summary>…</summary> aka getByText('방법 1 · 0~제한 없음개월필수 조건 1')\n    6) <summary>…</summary> aka getByText('방법 2 · 0~제한 없음개월필수 조건 1')\n    7) <summary>…</summary> aka getByText('방법 3 · 0~제한 없음개월필수 조건 2')\n    8) <summary>…</summary> aka getByText('방법 4 · 0~제한 없음개월필수 조건 2')\n\nCall log:\n\u001b[2m  - waiting for locator('#routeResearchContent .origin-acquisition').locator('[data-required-item=\"STR_THEBAN_ASSAULT_CLONE_LICENSE\"]').locator('summary')\u001b[22m\n"
+  },
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "4b4e668da24c60fdc54f6c3c8888642372994d4c",
+    "refs/heads/worker/c-0001": "fb823f1a5fe572b9f942676ec50416ee86184cc4",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "83a061cf0fd14bb89bdd145f498a43c5ecc94043"
+  },
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "verifiedAt": "2026-12-10T18:15:15.838Z"
+}

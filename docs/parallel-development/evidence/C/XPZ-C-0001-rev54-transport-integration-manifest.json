@@ -1,0 +1,82 @@
+{
+  "schema": "XPZ_C_REV54_TRANSPORT_INTEGRATION_V1",
+  "old": "74336ab9ab7990b671e09e02bfd33c069cfdd77d",
+  "main": "4b4e668da24c60fdc54f6c3c8888642372994d4c",
+  "a": "20e2eef844bfe93fde567cc867d083821c22bccd",
+  "b": "2582a7d2a28faba49be8bc817e8c0882d54950de",
+  "adopted": [
+    {
+      "path": "tools/normalized-career-transport.mjs",
+      "previous": null,
+      "source": "100644 blob 8fad1f4590e607815df6f793d5ecbc186ce7f257"
+    },
+    {
+      "path": "tools/normalized-career-git-transport.mjs",
+      "previous": null,
+      "source": "100644 blob 6009ff6164cab2b34c1777027afc3054f8252791"
+    },
+    {
+      "path": "tools/normalized-career-pages-transport.mjs",
+      "previous": null,
+      "source": "100644 blob f082bd03dc30a3344904622cf706713e951f317b"
+    },
+    {
+      "path": "tools/test-parallel-XPZ-A-0003.mjs",
+      "previous": null,
+      "source": "100644 blob d86ca2a64f57af70349f1643a1874252eb9123ff"
+    },
+    {
+      "path": "tools/test-parallel-XPZ-A-0003-git.mjs",
+      "previous": null,
+      "source": "100644 blob 2ca55b358309605d52f4a0b8c913e40224340e1b"
+    },
+    {
+      "path": "tools/test-parallel-XPZ-A-0003-browser.mjs",
+      "previous": null,
+      "source": "100644 blob 55c93c60644daafb11c5cd4fd09bb7a2d61dcbc1"
+    },
+    {
+      "path": "tools/test-parallel-XPZ-A-0003-pages.mjs",
+      "previous": null,
+      "source": "100644 blob 7cea05a1ac29fb7ddd3c03ffc8759c940c4b2d8b"
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "previous": "100644 blob 214599a3d322130ef1168f8114fd294e560f54a6",
+      "source": "100644 blob 4a7febc0766ca928dd00df32a56275efa29cb363"
+    },
+    {
+      "path": ".github/workflows/produce-soldier-chronology.yml",
+      "previous": "100644 blob 89c1bd6a47f9185f9a7d83590fb6144cc28ef690",
+      "source": "100644 blob f55199fb6fa50b7fcb317aa95cd28ad61bd91b83"
+    }
+  ],
+  "unchanged": {
+    "browserTransport": "0e902bbaa1e449777c42b34c7e0f1c4e6db85933",
+    "specimenSupply": "818530649330018a2731985ab25ea6b33bff9077",
+    "campaignProof": "f556af4e6cc39ac8dd117e0c73a264809795b4ef",
+    "latestMainSeed": "6337513c2456cbaaa8dc4a95f227a0779cf5b6b8",
+    "latestMainDirect": "642e8c62249df25afe9d561a80f9ae0ff1a8a0a3",
+    "gzipBuilder": "c6d93a36c684958806f7217e756a4e86a7171bbc"
+  },
+  "activeAtStage": [],
+  "checks": {
+    "moduleSyntax": 7,
+    "existingWorkflowMainTriggers": true,
+    "transportTestsExecuted": false,
+    "browser": false,
+    "fullGate": false,
+    "production": false
+  },
+  "blocker": {
+    "id": "B35_EFFECTIVE_PROJECTION_NOT_CONNECTED",
+    "observed": "Raw modern index has no b35Residence, house reward has empty scripts and null startingCondition, book mapLoot absent. Runtime and forward-core contain no b35Residence overlay; existing strict specimen/campaign admission therefore needs the exact approved effective package.",
+    "priorEvidence": "XPZ-C-0001-rev52-residence-projection-admission.md / XPZ-C-0001-rev52-residence-identity-review.md",
+    "reasonDeferred": "Existing B proposal is for pinned A and a different projection shape. Do not apply it blindly or mutate source-signed raw archive input. A owns effective input identity and admission; prior replay must not be duplicated."
+  },
+  "next": [
+    "Connect exact reviewed B35 effective projection only after raw origin source verification and with producer/browser effective input identity parity; preserve original signed data and latest main seeds. Reuse recorded package/identity evidence and preserve B bounded prison and C guards. No unverified new month or receipt.",
+    "A review transport integration, existing split-persistence hold, newer generated checkpoints and scoped effective input identity. Do not dispatch production workflow from this branch.",
+    "Single integrated mandatory gate after all source changes; A-only main and Pages publication. No repeated focused checks."
+  ]
+}

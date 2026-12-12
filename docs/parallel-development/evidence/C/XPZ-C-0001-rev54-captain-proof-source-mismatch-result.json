@@ -1,0 +1,448 @@
+{
+  "schema": "XPZ_C_REV54_CAPTAIN_PROOF_BROWSER_V1",
+  "candidate": "9a79925949952e69f786417b49abe43842498062",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "gate": "95fa29e596cc96da9eeb1d8089d37508f909b6de",
+  "ok": true,
+  "scopeOnly": false,
+  "productionPublished": false,
+  "part": "source-mismatch",
+  "module": "4e03f77cac3cbe503a1e87f2f1ca1c001d4f23e6",
+  "app": "89f76246f75f0510fa471dec0ea1704dd13ab102",
+  "witness": {
+    "pid": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+    "cid": "65291e577f5ec6f51904",
+    "mid": "OC12:251208d1d633d162ab2c2758",
+    "wid": "ORIGINCAP12:a6f7998cb7d81fe5db4090a1",
+    "scope": "full-route",
+    "actions": 15,
+    "sourceModels": 75,
+    "actionSHA256": "c919a6b3bd333a6014ccf726852077863963ffa94c556d5462d4472a385a254c",
+    "archiveSHA256": "d7ea7f36753effde623bdf549cf98f1d62ab5c68961474f4a951e98fe120b0c2",
+    "sourceEvidenceCount": 4386,
+    "originalChoices": [
+      {
+        "id": "STR_CAPTAIN_PUSSY",
+        "at": 2,
+        "excludes": [
+          "STR_CAPTAIN_JACKASS",
+          "STR_CAPTAIN_DUMBASS",
+          "STR_CAPTAIN_LAZYASS",
+          "STR_CAPTAIN_SOREASS",
+          "STR_BULK_EXCAVATION",
+          "STR_DUNGEON_MASTER",
+          "STR_TACTICAL_CENTER",
+          "STR_HOTEL"
+        ]
+      },
+      {
+        "id": "STR_CAPTAIN_PRIEST",
+        "at": 4,
+        "excludes": [
+          "STR_CAPTAIN_THIEF",
+          "STR_CAPTAIN_MAGE",
+          "STR_CAPTAIN_RULER",
+          "STR_CAPTAIN_UNCLASSED_UP"
+        ]
+      },
+      {
+        "id": "STR_CAPTAIN_RED",
+        "at": 4,
+        "excludes": [
+          "STR_NONPROFIT_LAB"
+        ]
+      }
+    ]
+  },
+  "fixture": {
+    "kind": "single real model/route and linked witness subset, exact production DOM module",
+    "witnesses": 14,
+    "choices": [
+      {
+        "id": "STR_CAPTAIN_PUSSY",
+        "at": 2,
+        "excludes": [
+          "STR_CAPTAIN_JACKASS",
+          "STR_CAPTAIN_DUMBASS",
+          "STR_CAPTAIN_LAZYASS",
+          "STR_CAPTAIN_SOREASS",
+          "STR_BULK_EXCAVATION",
+          "STR_DUNGEON_MASTER",
+          "STR_TACTICAL_CENTER",
+          "STR_HOTEL"
+        ]
+      },
+      {
+        "id": "STR_CAPTAIN_PRIEST",
+        "at": 4,
+        "excludes": [
+          "STR_CAPTAIN_THIEF",
+          "STR_CAPTAIN_MAGE",
+          "STR_CAPTAIN_RULER",
+          "STR_CAPTAIN_UNCLASSED_UP"
+        ]
+      },
+      {
+        "id": "STR_CAPTAIN_RED",
+        "at": 4,
+        "excludes": [
+          "STR_NONPROFIT_LAB"
+        ]
+      }
+    ],
+    "archiveSHA256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "browser": "158.0.4370.33",
+  "INITIAL": {
+    "origin": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+    "disabled": true,
+    "unverified": true,
+    "count": "1개 표시 벡터 / 1개 등록 벡터 · 1개 출생처. 기존 경로 삭제 없음."
+  },
+  "SOURCE_STATUS": {
+    "ocProofStatus": "",
+    "status": "rejected",
+    "linked": "0",
+    "corrected": "0",
+    "rejected": "0",
+    "replayed": "0",
+    "text": "원본 선장 기록 표시 중단: 등록 모델과 원본 출생 원장 파일 지문 불일치"
+  },
+  "uiErrors": [],
+  "serverErrors": [],
+  "httpErrors": [],
+  "consoleErrors": [],
+  "requests": [
+    {
+      "p": "public/captains/proof-fixture.html",
+      "query": "",
+      "blob": "f4f06def1082730f95f6b777e3589cb2db5d4f63",
+      "generated": false,
+      "fixture": true
+    },
+    {
+      "p": "public/branch-soldier-results.css",
+      "query": "",
+      "blob": "c24ce49d970c378d60cc3fa5a45a26929e1ce014",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/all-origin-cap-frontier.js",
+      "query": "?v=xpz-c-whole-candidate-54-10",
+      "blob": "89f76246f75f0510fa471dec0ea1704dd13ab102",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/branch-soldier-catalog.js",
+      "query": "?v=20261124-all-origin-4324-fix1",
+      "blob": "fe72dd6ba8db15346fdba64f21003bae4f7a005c",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/branch-soldier-origin-cap.js",
+      "query": "?v=20261124-all-origin-4324-fix1",
+      "blob": "7f21b5d8e6f6dda001bdef940cd94bbd9b71786b",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/branch-soldier-origin-baseline.js",
+      "query": "?v=20261124-population-1",
+      "blob": "ac09e78ebabce842fbe8991083415e84614c513b",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/branch-soldier-origin-cap.js",
+      "query": "?v=20261124-origin-extension-1",
+      "blob": "7f21b5d8e6f6dda001bdef940cd94bbd9b71786b",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/branch-soldier-research-path-codec.js",
+      "query": "",
+      "blob": "607ad08aade21be5889f72382c00ae5b45431d6c",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/branch-soldier-economy-detail-codec.js",
+      "query": "?v=108",
+      "blob": "b7596f2fbbc749fca2ee59ca36a0316b5a2e377e",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/origin-gzip-compat.js",
+      "query": "",
+      "blob": "9f0a98aa5d0310f3b83eb2529f127a1e4a50d597",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/branch-soldier-query.js",
+      "query": "?v=20261124-unified-maxima-1",
+      "blob": "5ac8ce93c84e0febe03ddfec4094d32abee36d4e",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/branch-soldier-maxima.js",
+      "query": "?v=20261125-pop-v17",
+      "blob": "17b4812ba25fabb437651f2d31a6ec9a7f34d0bd",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/branch-soldier-registry-shared.js",
+      "query": "",
+      "blob": "c3f494ad10564c48dd6587a6bd27698609dc7a8d",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/data/branch-soldier-results.json.gz",
+      "query": "",
+      "blob": "9434ee6434fb57b1df3f8bdeac807d1e3ba88059",
+      "generated": false,
+      "fixture": true
+    },
+    {
+      "p": "public/captain-origin-proof.js",
+      "query": "?v=xpz-c-whole-candidate-54-10",
+      "blob": "4e03f77cac3cbe503a1e87f2f1ca1c001d4f23e6",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/db-runtime.js",
+      "query": "?v=xpz-c-whole-candidate-54-10",
+      "blob": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/research-v2/forward/registered-routes.js",
+      "query": "?v=xpz-c-whole-candidate-54-10",
+      "blob": "bf992292db626bb6a248717e08a88c80dc3fe57c",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/archived-branch-proof.js",
+      "query": "?v=xpz-c-whole-candidate-54-10",
+      "blob": "ed55b6426b60fa00a5126e63b447e027920cfc30",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/origin-campaign-context.js",
+      "query": "",
+      "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/research-v2/forward/forward-core.js",
+      "query": "?v=xpz-c-whole-candidate-54-10",
+      "blob": "27544d34146e362f6e23da5f42954e21b92356bc",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=xpz-c-whole-candidate-54-10",
+      "blob": "3db8ddf5ca508448048780c7b7bb28b022cd81e6",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/origin-branch-evidence.js",
+      "query": "?v=xpz-c-whole-candidate-54-10",
+      "blob": "1084787a7587496dfe5267b126efc652b9063847",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/item-only-event.js",
+      "query": "?v=20261130-item-event-1",
+      "blob": "fb087565c3620f78e597c61c772e563820966ea7",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/research-v2/forward/incremental-lab-frontier.mjs",
+      "query": "?v=xpz-c-whole-candidate-54-10",
+      "blob": "35830376189b02e0aa208da8e9d68ddef79483ef",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/item-only-event.js",
+      "query": "?v=20261204-random-one",
+      "blob": "fb087565c3620f78e597c61c772e563820966ea7",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/specimen-supply.js",
+      "query": "?v=xpz-c-whole-candidate-54-10",
+      "blob": "818530649330018a2731985ab25ea6b33bff9077",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/event-chronology.js",
+      "query": "",
+      "blob": "5991b424aaa673e016cfae554d07ff4fd61207b4",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/origin-campaign-context.js",
+      "query": "?v=20261130-item-event-1",
+      "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/research-v2/forward/item-reward-replay.mjs",
+      "query": "?v=20261204-random-receipt",
+      "blob": "89361edd2fcedf1627da473719b6e9f06b3902dd",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/start-geography.mjs",
+      "query": "?v=20261130-item-event-1",
+      "blob": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/career-context-step.js",
+      "query": "?v=xpz-c-whole-candidate-54-10",
+      "blob": "5671e2c19b9bfbbe03ef47a0c7dc198ccc97ec87",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/facility-capability.js",
+      "query": "",
+      "blob": "dad53074154406139ce4c50f10885ff06eee7f4d",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/campaign-proof.js",
+      "query": "?v=xpz-c-whole-candidate-54-10",
+      "blob": "f556af4e6cc39ac8dd117e0c73a264809795b4ef",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/eligibility.js",
+      "query": "",
+      "blob": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/origin-campaign-context.js",
+      "query": "?v=20261105-campaign-context-1",
+      "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/item-only-event.js",
+      "query": "?v=20261204-weighted-repeat",
+      "blob": "fb087565c3620f78e597c61c772e563820966ea7",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/auto-zero-cascade.js",
+      "query": "",
+      "blob": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/research-training-locks.js",
+      "query": "",
+      "blob": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/research-methods-v173.js",
+      "query": "",
+      "blob": "60ef9f8577cbc082792aff9077ce2bf8b72b023a",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/soldiers/modern/research-method-choice-v174.js",
+      "query": "",
+      "blob": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/data/soldiers-modern-index.json.gz",
+      "query": "",
+      "blob": "256b053b36e95e8eb0c73038662e722bb8b6449a",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/data/soldier-source-catalog.json",
+      "query": "",
+      "blob": "4e761bbc46bfe65d1743d468dc3a44c696f809b7",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/data/soldier-origin-candidates.json",
+      "query": "",
+      "blob": "05b5e10bb30f7b4366e5834d7fa044507d98dedb",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/data/manufacture-v2-index.json",
+      "query": "",
+      "blob": "9e7aa0d7bb6c6b5a456ddbaaec972c4be3939984",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/data/items-v2-index.json",
+      "query": "",
+      "blob": "b1fe6010393b2a90e576bfbf8c6233921952d934",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/data/research-v2-index.json",
+      "query": "",
+      "blob": "3469de6013a0e8ae963889fbbe83be84de4b6a5e",
+      "generated": false,
+      "fixture": false
+    },
+    {
+      "p": "public/data/items-v2-index.json",
+      "query": "",
+      "blob": "b1fe6010393b2a90e576bfbf8c6233921952d934",
+      "generated": false,
+      "fixture": false
+    }
+  ],
+  "verifiedAssets": 40,
+  "finishedAt": "2026-12-09T23:29:44.428Z"
+}
