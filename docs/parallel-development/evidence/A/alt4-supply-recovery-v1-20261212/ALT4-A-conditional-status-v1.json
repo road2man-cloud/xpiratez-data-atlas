@@ -1,0 +1,74 @@
+{
+  "schema": "XPZ_ALT4_A_CONDITIONAL_STATUS_V1",
+  "asOf": "2026-12-14",
+  "baseline": {
+    "research": 2797,
+    "actions": 3807
+  },
+  "bestConditional": {
+    "research": 2805,
+    "actions": 3819,
+    "month": 59,
+    "funds": 815800,
+    "goals": [
+      "STR_CYDONIA_OR_BUST",
+      "STR_BASIC_INTERCEPTOR",
+      "STR_MARS_CAPSULE",
+      "STR_TEC_190",
+      "STR_ZAN_01",
+      "STR_DOCTOR_X_KNIGHT_60"
+    ],
+    "lostProtectedResearch": 0,
+    "worldDigest": "a9c58d7dc714fa5113000dc1c111b762fa8270aa4e432be94d84a96d6be01558",
+    "independentReplay": true,
+    "actualGameCertified": false,
+    "productionChanged": false,
+    "finalAdmission": false
+  },
+  "a40": {
+    "status": "achieved_in_existing_conditional_route",
+    "resultFile": "forward-main-six-goals-a40-supply-v6-result.json",
+    "resultSha256": "3345d56f9c337a053e37692c316f1481274a9660b03e21d93e6ec7012a13196c",
+    "supplyProofFile": "a40-supply-proof-v1.json",
+    "supplyProofSha256": "25043ad1d0bc063e633acfa96329c5f77714282d07aee84949fcc371b15ed225",
+    "manufactureStep": 2104,
+    "researchStep": 2105,
+    "consumedByMarriageStep": 3229,
+    "secondA35Source": "not_established"
+  },
+  "fuegoSalvage": {
+    "status": "executed_noop_no_incremental_research",
+    "resultFile": "forward-main-six-goals-fuego-salvage-v1-result.json",
+    "resultSha256": "6fd8a5d1a37a960dbafbfc0b51c7fabfc1b11848dfeea39f8a9d89f70b33263f",
+    "topLevelIndependentReplay": true,
+    "salvageSubproofIndependentReplay": false,
+    "addedBySalvage": 0,
+    "resourceDelta": {
+      "goldBar": 0,
+      "spaceSuit": 0,
+      "funds": 0
+    },
+    "reason": "all output research already active or unavailable; preserve resources",
+    "addedByReplayedEventBranch": [
+      "STR_ANOMALY_DEP",
+      "STR_ANOMALY_DEP2"
+    ]
+  },
+  "completed": [
+    "Fuego events and collapse route",
+    "A40 manufacture and research in conditional route",
+    "A40 subsequent marriage manufacture",
+    "Fuego salvage exploration run and no-op decision",
+    "A40 source-bound supply evidence"
+  ],
+  "open": [
+    "conditional branch formal admission",
+    "starting-base and campaign-scenario compatibility",
+    "workshop space 70",
+    "manufacture time and facility capacity",
+    "event timing/delay validation",
+    "actual game execution certification",
+    "production/service rollout"
+  ],
+  "interpretation": "2805 is a conditional independently replayed model result, not an actual-game-certified or production-admitted result."
+}\n
