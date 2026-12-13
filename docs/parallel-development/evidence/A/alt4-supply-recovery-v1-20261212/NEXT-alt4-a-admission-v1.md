@@ -1,0 +1,10 @@
+# ALT4-A next task: conditional branch admission
+As of 2026-12-14, the best conditional model branch remains 2805 research / 3819 actions / month 59 / funds 815800 / 6 of 6 goals / zero protected losses / digest a9c58d7dc714fa5113000dc1c111b762fa8270aa4e432be94d84a96d6be01558. Top-level independent replay is true. It is NOT actual-game-certified and NOT admitted to production.
+
+## Newly closed
+- A40 supply is already achieved in the existing route: `STR_APPEASE_DR_X` manufacture at step 2104, A40 research at 2105, A40 then consumed by `STR_MARRY_DR_X` at 3229. See `a40-supply-proof-v1.json`, source result SHA256 3345d56f9c337a053e37692c316f1481274a9660b03e21d93e6ec7012a13196c, proof SHA256 25043ad1d0bc063e633acfa96329c5f77714282d07aee84949fcc371b15ed225. A35 comes from one-time GDX013 receipt; no second source established.
+- Fuego Salvage V1 was run with warmed cache. Top-level route independently replayed, but salvage subproof is a no-op: all output research active or unavailable; no gold, spacesuit, or funds consumed; no research gained from salvage. Result SHA256 6fd8a5d1a37a960dbafbfc0b51c7fabfc1b11848dfeea39f8a9d89f70b33263f. Do not rerun unchanged salvage.
+- Event branch added STR_ANOMALY_DEP and STR_ANOMALY_DEP2 while restoring the 2805 route. This is already included in the best result.
+
+## Next priority: formal admission evidence
+Do not repeat A40, Salvage, Fuego events, or Collapse. Build one concise admission audit using the pinned original rules and current branch evidence. Resolve or explicitly mark: (1) actual start-base and scenario compatibility, (2) workshop space 70, (3) 24,000/400/2,000-hour manufacture timing and real facility capacity, (4) event schedule and delays, (5) actual game executable/save replay, (6) production/service deployment. Use original rules and save/game evidence; never infer these from the model replay. If actual game runtime is available, conduct a separate disposable-copy validation and preserve original save. Do not alter main branch or existing evidence. Publish audit and next handoff. Keep 2797/3807 formal baseline distinct from 2805/3819 conditional branch.
