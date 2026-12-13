@@ -1,0 +1,9 @@
+{
+  "schema": "ALT4_PINNED_BATCH_WARM_V1",
+  "base": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "selected": 80,
+  "batches": 3,
+  "written": 80,
+  "bytes": 40186140,
+  "missing": []
+}
