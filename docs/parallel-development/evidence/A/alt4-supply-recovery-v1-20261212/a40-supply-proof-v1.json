@@ -1,0 +1,174 @@
+{
+  "schema": "XPZ_ALT4_A40_SUPPLY_PROOF_V1",
+  "sourceResultSha256": "3345d56f9c337a053e37692c316f1481274a9660b03e21d93e6ec7012a13196c",
+  "sourceResultIndependentReplay": true,
+  "sourceRulesSha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+  "baseline": {
+    "research": 2797,
+    "actions": 3807
+  },
+  "conditionalFinal": {
+    "priorActions": 3819,
+    "priorResearch": 2805,
+    "actions": 3819,
+    "research": 2805,
+    "added": [],
+    "lost": [],
+    "goals": [
+      "STR_CYDONIA_OR_BUST",
+      "STR_BASIC_INTERCEPTOR",
+      "STR_MARS_CAPSULE",
+      "STR_TEC_190",
+      "STR_ZAN_01",
+      "STR_DOCTOR_X_KNIGHT_60"
+    ],
+    "month": 59,
+    "funds": 815800,
+    "finalWorldDigest": "a9c58d7dc714fa5113000dc1c111b762fa8270aa4e432be94d84a96d6be01558",
+    "actualGameCertified": false,
+    "productionChanged": false,
+    "finalAdmission": false
+  },
+  "materialSequence": {
+    "goggleResearch": {
+      "index": 365,
+      "type": "research",
+      "id": "STR_AY_GOGGLES"
+    },
+    "couponSpins": [
+      {
+        "index": 1409,
+        "type": "manufacture",
+        "item": "STR_CASINO_KUPON_2",
+        "recipe": "STR_SPIN_THE_WHEEL",
+        "count": 1,
+        "assumeOutcome": true
+      },
+      {
+        "index": 1660,
+        "type": "manufacture",
+        "item": "STR_CASINO_KUPON_2",
+        "recipe": "STR_SPIN_THE_WHEEL",
+        "count": 1,
+        "assumeOutcome": true
+      }
+    ],
+    "gogglesRecovery": {
+      "index": 1722,
+      "type": "manufacture",
+      "item": "STR_AY_GOGGLES",
+      "recipe": "STR_CASINO_KUPON_2_RECLAIM",
+      "count": 1,
+      "assumeOutcome": true
+    },
+    "ocularRecovery": {
+      "index": 2056,
+      "type": "externalInputs",
+      "items": {
+        "STR_OCCULAR": 1
+      },
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+      "mapLootEvidence": {
+        "item": "STR_OCCULAR",
+        "placement": "deploymentItemSet",
+        "deployment": "STR_LOC_GDX_DUEL",
+        "deploymentRow": 1,
+        "mission": "STR_LOC_GDX_DUEL",
+        "script": "gdxDuelMission",
+        "race": "STR_RACE_QUEST",
+        "wave": 1,
+        "oncePerCampaign": true,
+        "month": 30
+      }
+    },
+    "ocularResearch": {
+      "index": 2100,
+      "type": "research",
+      "id": "STR_OCCULAR"
+    },
+    "a35Research": {
+      "index": 2102,
+      "type": "research",
+      "id": "STR_GDX_013"
+    },
+    "a35Receipt": {
+      "index": 2103,
+      "type": "collectItemReward",
+      "sourceType": "research",
+      "source": "STR_GDX_013",
+      "sourceIndex": 2102,
+      "receiptKey": "research:STR_GDX_013",
+      "assumeDelivery": true
+    },
+    "a40Manufacture": {
+      "index": 2104,
+      "type": "manufacture",
+      "item": "STR_DOCTOR_X_A40",
+      "recipe": "STR_APPEASE_DR_X",
+      "count": 1
+    },
+    "a40Research": {
+      "index": 2105,
+      "type": "research",
+      "id": "STR_DOCTOR_X_A40"
+    },
+    "marriageManufacture": {
+      "index": 3229,
+      "type": "manufacture",
+      "item": "STR_DOCTOR_X_A60",
+      "recipe": "STR_MARRY_DR_X",
+      "count": 1
+    }
+  },
+  "recipes": {
+    "appease": [
+      "  - name: STR_APPEASE_DR_X",
+      "    category: STR_SPECIAL_PROJECT",
+      "    requires:",
+      "      - STR_GDX_030",
+      "    space: 0",
+      "    time: 400",
+      "    cost: 0",
+      "    requiredItems:",
+      "      STR_DOCTOR_X_A35: 1",
+      "      STR_OCCULAR: 1",
+      "      STR_ACADEMY_CORPSE: 1",
+      "      STR_AY_GOGGLES: 1",
+      "      STR_LINGERIE: 2",
+      "    producedItems:",
+      "      STR_DOCTOR_X_A40: 1",
+      "    refund: true"
+    ],
+    "marry": [
+      "  - name: STR_MARRY_DR_X",
+      "    category: STR_SPECIAL_PROJECT",
+      "    requiresBaseFunc: [CULT]",
+      "    requires:",
+      "      - STR_GDX_065",
+      "    space: 0",
+      "    time: 2000",
+      "    cost: 100000",
+      "    requiredItems:",
+      "      STR_DOCTOR_X_A40: 1",
+      "      STR_RING: 1",
+      "    producedItems:",
+      "      STR_DOCTOR_X_A60: 1",
+      "      STR_LAND_DEED: 1",
+      "      STR_GLAMOUR: 100",
+      "    refund: true"
+    ]
+  },
+  "interpretation": {
+    "a35": "STR_GDX_013 one-time research receipt",
+    "ocular": "conditional source-bound GDX duel recovery",
+    "goggles": "conditional casino spin/reclaim outcome",
+    "academyCorpse": "route stock validated by successful manufacture replay",
+    "lingerie": "route stock validated by successful manufacture replay",
+    "a40": "manufactured and researched in the replayed campaign; subsequently consumed by STR_MARRY_DR_X to produce STR_DOCTOR_X_A60",
+    "repeatability": "A35 is a one-time spawned research reward; no second A35 source was established in this run.",
+    "actualGameCertified": false
+  }
+}
