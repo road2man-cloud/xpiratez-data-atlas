@@ -1,0 +1,206 @@
+{
+  "schema": "XPZ_C_REV49_TECH_DYNAMIC_UI_EVIDENCE_V1",
+  "status": "targeted_research_manufacture_ui_pass",
+  "revision": 49,
+  "observedMain": "94bc606d83c0628e7adfbaeedac50f0d6a894e5a",
+  "ledgerBlob": "1c46afc468a3091321b80d54749d06730d6ea31c",
+  "pinnedGraphMain": "74be2feef55da3bdafcc2f3f93237ee59eb54bdf",
+  "parent": "04ff9f5ebdbbc302dd0ab35f5c5a905109e834c8",
+  "candidateBase": "3969fe3e73635f7ec152d485ff8a6bb2a1f12035",
+  "a40AtSave": "fad3f9efa190ec3a3f4f257970ef52bb3807aa7b",
+  "bAtSave": "46c7d06b9b18536c4d72e919a211efe0e70b841f",
+  "priorGraphBlob": "42581774d55cc17c8d76079b1942e8854b6c2673",
+  "priorSoldierUiBlob": "ff32992b5f30074d05fdf28892831f3611e78c8d",
+  "scriptBlob": "e79836b3d139ff7e2b8cbe370c26efbc889c8cd9",
+  "proposalBlob": "3236dac8e093d8e27f8e482c24dc6f77b5bb888c",
+  "token": "xpz-c-common-map-guard-1",
+  "overlay": {
+    "files": 42,
+    "rewrites": 66,
+    "allPinnedHashesMatch": true,
+    "inventoryRescan": false
+  },
+  "browser": "158.0.4370.33",
+  "forcedCacheControl": "public, max-age=3600; HTML no-store",
+  "ok": true,
+  "checks": [
+    "old actual research detail opens and replays selected source gates",
+    "old actual manufacture detail opens and replays selected source gates",
+    "proposed actual research detail preserves full chronological text, source fields and gate status; new module URLs verified",
+    "proposed actual manufacture detail preserves full chronological text, source fields and gate status; new module URLs verified",
+    "actual classic-script dynamic import chain fetched exact proposed bytes through warmed cache"
+  ],
+  "cases": [
+    {
+      "kind": "research",
+      "id": "STR_RECRUITMENT",
+      "name": "고용",
+      "indexBlob": "3469de6013a0e8ae963889fbbe83be84de4b6a5e",
+      "entryCount": 4629,
+      "fields": {
+        "cost": 5,
+        "points": 50,
+        "dependencies": [
+          "STR_JACKSTOWN_SCOUTING",
+          "STR_LOOT_DISTRIBUTION"
+        ],
+        "getOneFree": [
+          "STR_DIVERGING_PATHS"
+        ]
+      },
+      "status": "conditional-replayed",
+      "external": "no-external-item-injection",
+      "acquisition": "no-external-item-injection",
+      "actions": 14,
+      "milestones": [],
+      "baselineDigest": "44164ca4b73f3e92f1db65ff25b32cdc6526c6a8c9df1e92184aa7a9e62090f8",
+      "proposalDigest": "44164ca4b73f3e92f1db65ff25b32cdc6526c6a8c9df1e92184aa7a9e62090f8",
+      "deepEqual": true,
+      "resources": [
+        {
+          "p": "public/tech-v2.js",
+          "query": "?v=xpz-c-common-map-guard-1"
+        },
+        {
+          "p": "public/tech-research-chronology.js",
+          "query": "?v=xpz-c-common-map-guard-1"
+        },
+        {
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "query": "?v=xpz-c-common-map-guard-1"
+        },
+        {
+          "p": "public/research-v2/forward/forward-core.js",
+          "query": "?v=xpz-c-common-map-guard-1"
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=xpz-c-common-map-guard-1"
+        },
+        {
+          "p": "public/soldiers/modern/career-context-step.js",
+          "query": "?v=xpz-c-common-map-guard-1"
+        }
+      ]
+    },
+    {
+      "kind": "manufacture",
+      "id": "STR_BANDIT_BOY_ROBBERY",
+      "name": "강탈: 양아치(0/0/2)",
+      "indexBlob": "9e7aa0d7bb6c6b5a456ddbaaec972c4be3939984",
+      "entryCount": 2175,
+      "fields": {
+        "category": "STR_ROBBERY",
+        "requires": [
+          "STR_BANDIT_BOY"
+        ],
+        "requiredItems": {
+          "STR_BANDIT_BOY": 1
+        },
+        "producedItems": {
+          "STR_BANDAGE": 2,
+          "STR_CREDIT_CHIP_M": 1
+        },
+        "time": 5,
+        "cost": 0,
+        "space": 0,
+        "refund": true
+      },
+      "status": "conditional-replayed",
+      "external": "no-external-item-injection",
+      "acquisition": "no-external-item-injection",
+      "actions": 8,
+      "milestones": [
+        {
+          "status": "ready",
+          "acquisition": "no-external-item-injection",
+          "text": "제조식 동시 활성 연구 요구 · 양아치 · 연구·명시 재료 충족 (조건부 재생) · 행동 #1–8목표 시점 필요 실물: 양아치 ×1 · 동시 보유 조건 충족 (목표 제조·소비 미실행)"
+        }
+      ],
+      "baselineDigest": "2ac8d83495d0766ec6f4f3725350843d03f56a3d517c509d664e2952481fde9c",
+      "proposalDigest": "2ac8d83495d0766ec6f4f3725350843d03f56a3d517c509d664e2952481fde9c",
+      "deepEqual": true,
+      "resources": [
+        {
+          "p": "public/tech-v2.js",
+          "query": "?v=xpz-c-common-map-guard-1"
+        },
+        {
+          "p": "public/tech-research-chronology.js",
+          "query": "?v=xpz-c-common-map-guard-1"
+        },
+        {
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "query": "?v=xpz-c-common-map-guard-1"
+        },
+        {
+          "p": "public/research-v2/forward/forward-core.js",
+          "query": "?v=xpz-c-common-map-guard-1"
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=xpz-c-common-map-guard-1"
+        },
+        {
+          "p": "public/soldiers/modern/career-context-step.js",
+          "query": "?v=xpz-c-common-map-guard-1"
+        }
+      ]
+    }
+  ],
+  "requests": 59,
+  "verifiedExtraAssets": 35,
+  "proposalDynamicRequests": [
+    {
+      "phase": "proposal",
+      "p": "public/tech-v2.js",
+      "query": "?v=xpz-c-common-map-guard-1",
+      "blob": "0d0c90eeafac1c817d612a8ebe0ed80d2fc22fc7"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/tech-research-chronology.js",
+      "query": "?v=xpz-c-common-map-guard-1",
+      "blob": "caf2080966dd788c15df33bd550cc9d42ee69abc"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/logical-research-route.js",
+      "query": "?v=xpz-c-common-map-guard-1",
+      "blob": "eb73b5905bf11cb4b3f9839e853a68078682316c"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=xpz-c-common-map-guard-1",
+      "blob": "3236dac8e093d8e27f8e482c24dc6f77b5bb888c"
+    }
+  ],
+  "notFound": [
+    {
+      "phase": "old",
+      "p": "public/data/soldier-source-catalog.json.gz"
+    },
+    {
+      "phase": "old",
+      "p": "public/data/soldier-source-catalog.json.gz"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/data/soldier-source-catalog.json.gz"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/data/soldier-source-catalog.json.gz"
+    }
+  ],
+  "pageErrors": [],
+  "serverErrors": [],
+  "initialInspectionFailure": "local worktree research-v2-index.json absent (ENOENT); exact object-store/GitHub blob reads verified both pinned index hashes and selected rows before the actual browser run",
+  "fullUiSuite": false,
+  "actualProductionCachePolicyTested": false,
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "finalAdmission": false,
+  "next": "Remain C review_pending. Four of 11 HTML entrypoints in the 42-file common-only closure have targeted browser PASS (forward, soldier modern, research-v2, manufacture-v2). Reuse exact prior overlay, inspect and execute remaining seven distinct entrypoints: captains, facilities, items-v2, items, manufacture, manufacture-v2/planner, legacy research. Prioritize cross-version v.o1.1.1 legacy Research/Facilities chronology and v.o2 item general/purchase gates, since the shared engine also serves old rules and must not cross-contaminate versions. Compare pinned old/new outputs and warnings, distinguish preexisting failures from regressions; do not repeat the four passed pages absent changed inputs. A owns integration/admission and now handles exact A40/B suffix; no duplication. 55-file full-candidate rollout is only an impact plan. Recompute production identity only for exact adopted source bytes. No main/ledger edits or actual game certification."
+}

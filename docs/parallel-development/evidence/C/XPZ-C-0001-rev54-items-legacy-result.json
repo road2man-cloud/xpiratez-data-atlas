@@ -1,0 +1,434 @@
+{
+  "schema": "XPZ_C_REV54_ITEMS_BROWSER_V1",
+  "mode": "legacy",
+  "base": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "c": "2821b86f8a3d264788cdba8c5e05df94ba9e7605",
+  "planBlob": "41288e13cbe807b52c52b7ccba39d08b63754f93",
+  "token": "xpz-c-residence-hardened-53-1",
+  "checks": [
+    "old item UI exercised, exact original assets served with 3600s cache",
+    "new item UI exactly equals baseline detail and path, uses only new affected URLs and exact bytes",
+    "no browser page or server errors"
+  ],
+  "cases": [
+    {
+      "phase": "old",
+      "detailDigest": "7519cc4dd564db9f3eecc5166c330f9d89359112b56e7a3590f951c9b6259b88",
+      "detail": {
+        "id": "STR_BILLHOOK",
+        "buy": {
+          "status": "conditional-replayed",
+          "external": "no-external-item-injection",
+          "acquisition": "no-external-item-injection",
+          "text": "원본 규칙 순방향 재생 · 외부 실물 주입 없음 (시설·자금·이벤트 등의 가정 및 실제 게임 미인증)구버전 동일 출처 이벤트 연결: 연구 지급 1627건 · 고정 물품 지급 656건 (조건부 재생)구매 일반·전용 동시 활성 연구 요구 · 근처 마을 방문 · 요구 연구 충족 (논리 재생) · 행동 #1–2연구 완료 순서기록된 완료 7회 · 현재 재생에서 기록된 순서 · 실제 게임 인증 아님이 경로 검색  완료 순서 확인 완료된 연구의 앞뒤 순서를 확인합니다. 중간 연구가 있어도 일치하며, 정확한 비교는 내부 ID를 사용하세요.8/8개 완료·상태 항목 · 2/2개 행동 · 기록된 완료 7회완료 아님 · 무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 (STR_JACKSTOWN_SCOUTING)행동 #1 근거완료 #1 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 (CIV_ARMOR_LOKNAR_1) ← 근처 마을 방문행동 #2 근거완료 #2 · 자동 연구 완료 · 사이버디스크 잔해 조사결과 (STR_CYBERDISC_AUTOPSY) ← 로크'나르 주민 조사결과 · 조건부행동 #2 근거완료 #3 · 자동 연구 완료 · 우주 신의 물건 (STR_ETHEREAL_AUTOPSY) ← 로크'나르 주민 조사결과 · 조건부행동 #2 근거완료 #4 · 자동 연구 완료 · 합성근육 (STR_MUTON_AUTOPSY) ← 로크'나르 주민 조사결과 · 조건부행동 #2 근거완료 #5 · 자동 연구 완료 · 스마트 장치 (STR_SECTOID_AUTOPSY) ← 로크'나르 주민 조사결과 · 조건부행동 #2 근거완료 #6 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 (STR_JACKSTOWN_SCOUTING) ← 로크'나르 주민 조사결과행동 #2 근거완료 #7 · 자동 연구 완료 · 근처 마을(연관) (STR_JACKSTOWN_ZZZ) ← 근처 마을 방문 · 조건부행동 #2 근거시간순 연구 완료·행동 원장행동 번호와 연구 완료 번호는 다릅니다. 실제 완료 순서는 각 행동 아래의 기록 완료 번호를 따릅니다. 무료 지급 대기는 완료가 아니며 한 행동에서 여러 연구가 순차 완료될 수 있습니다.행동 #1 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1행동 #2 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부기록 완료 #1 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 ← 근처 마을 방문지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #2 · 자동 연구 완료 · 사이버디스크 잔해 조사결과 · STR_CYBERDISC_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #3 · 자동 연구 완료 · 우주 신의 물건 · STR_ETHEREAL_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #4 · 자동 연구 완료 · 합성근육 · STR_MUTON_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #5 · 자동 연구 완료 · 스마트 장치 · STR_SECTOID_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #6 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING ← 로크'나르 주민 조사결과기록 완료 #7 · 자동 연구 완료 · 근처 마을(연관) · STR_JACKSTOWN_ZZZ ← 근처 마을 방문 · 조건부큐 등록 원천: 근처 마을 방문 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 로크'나르 주민 조사결과 · 사이버디스크 잔해 조사결과 · 우주 신의 물건 · 근처 마을 방문 · 근처 마을(연관) · 합성근육 · 스마트 장치처리 근거 및 조건 (7)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_CYBERDISC_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_ETHEREAL_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_MUTON_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_SECTOID_AUTOPSY ← CIV_ARMOR_LOKNAR_1가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_JACKSTOWN_ZZZ ← STR_JACKSTOWN_SCOUTING",
+          "ledger": [
+            "행동 #1 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1",
+            "행동 #2 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부기록 완료 #1 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 ← 근처 마을 방문지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #2 · 자동 연구 완료 · 사이버디스크 잔해 조사결과 · STR_CYBERDISC_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #3 · 자동 연구 완료 · 우주 신의 물건 · STR_ETHEREAL_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #4 · 자동 연구 완료 · 합성근육 · STR_MUTON_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #5 · 자동 연구 완료 · 스마트 장치 · STR_SECTOID_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #6 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING ← 로크'나르 주민 조사결과기록 완료 #7 · 자동 연구 완료 · 근처 마을(연관) · STR_JACKSTOWN_ZZZ ← 근처 마을 방문 · 조건부큐 등록 원천: 근처 마을 방문 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 로크'나르 주민 조사결과 · 사이버디스크 잔해 조사결과 · 우주 신의 물건 · 근처 마을 방문 · 근처 마을(연관) · 합성근육 · 스마트 장치처리 근거 및 조건 (7)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_CYBERDISC_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_ETHEREAL_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_MUTON_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_SECTOID_AUTOPSY ← CIV_ARMOR_LOKNAR_1가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_JACKSTOWN_ZZZ ← STR_JACKSTOWN_SCOUTING"
+          ],
+          "milestones": [
+            {
+              "status": "ready",
+              "text": "구매 일반·전용 동시 활성 연구 요구 · 근처 마을 방문 · 요구 연구 충족 (논리 재생) · 행동 #1–2"
+            }
+          ]
+        },
+        "blocked": "현재 입력에서 막힌 구매 조건충족 1 · 미충족 1 · 미확인 3입력한 현재 상태에서는 구매 조건 중 충족되지 않은 항목이 있습니다.먼저 확인할 조건미충족(입력)근처 마을 방문원본 requiresBuy · 명시적으로 완료 여부를 입력해야 판정 가능미확인구매 메뉴에 상품이 표시되는지 확인하세요사용자가 직접 확인한 구매 메뉴 관찰 · 원본 엔진/상점의 독립 검증과 다름미확인선택한 기지의 남은 창고 공간을 확인하세요1개당 점유 0.2 · 요청 필요 0.2 · 입력한 여유 미확인 · 다른 구매 예약분/도착 예정분 차감 여부도 확인추가 확인 항목 1개는 아래 전체 근거에 있습니다.모든 조건·근거 5개 보기충족(입력) · 이번에 구매할 수량요청한 구매 수량 1개미충족(입력) · 근처 마을 방문원본 requiresBuy · 명시적으로 완료 여부를 입력해야 판정 가능미확인 · 구매 메뉴에 상품 표시사용자가 직접 확인한 구매 메뉴 관찰 · 원본 엔진/상점의 독립 검증과 다름미확인 · 선택 기지 창고 공간1개당 점유 0.2 · 요청 필요 0.2 · 입력한 여유 미확인 · 다른 구매 예약분/도착 예정분 차감 여부도 확인미확인 · 현재 자금과 요청 수량의 총 결제액원본 기본가 175 · 현재 자금 미입력 · 실제 구매 메뉴 표시가 미입력(기본가로 결제 판정 금지)이 목록은 입력 시나리오의 판정 근거입니다. 원본 ID와 게임 규칙은 아래 좌우 테크뷰어의 원본 상세에서 확인할 수 있습니다.",
+        "unknown": "현재 구매 가능 여부 미확인충족 2 · 미충족 0 · 미확인 3확인되지 않은 조건이 있어 현재 구매 가능 여부를 판정할 수 없습니다.먼저 확인할 조건미확인구매 메뉴에 상품이 표시되는지 확인하세요사용자가 직접 확인한 구매 메뉴 관찰 · 원본 엔진/상점의 독립 검증과 다름미확인선택한 기지의 남은 창고 공간을 확인하세요1개당 점유 0.2 · 요청 필요 0.2 · 입력한 여유 미확인 · 다른 구매 예약분/도착 예정분 차감 여부도 확인미확인실제 상점 단가와 현재 자금을 확인하세요원본 기본가 175 · 현재 자금 미입력 · 실제 구매 메뉴 표시가 미입력(기본가로 결제 판정 금지)모든 조건·근거 5개 보기충족(입력) · 이번에 구매할 수량요청한 구매 수량 1개충족(입력) · 근처 마을 방문원본 requiresBuy · 명시적으로 완료 여부를 입력해야 판정 가능미확인 · 구매 메뉴에 상품 표시사용자가 직접 확인한 구매 메뉴 관찰 · 원본 엔진/상점의 독립 검증과 다름미확인 · 선택 기지 창고 공간1개당 점유 0.2 · 요청 필요 0.2 · 입력한 여유 미확인 · 다른 구매 예약분/도착 예정분 차감 여부도 확인미확인 · 현재 자금과 요청 수량의 총 결제액원본 기본가 175 · 현재 자금 미입력 · 실제 구매 메뉴 표시가 미입력(기본가로 결제 판정 금지)이 목록은 입력 시나리오의 판정 근거입니다. 원본 ID와 게임 규칙은 아래 좌우 테크뷰어의 원본 상세에서 확인할 수 있습니다.",
+        "specimenAdapter": {
+          "ids": [
+            "STR_RETICULAN_ELECTROGUN",
+            "STR_CONTACT_RETICULANS"
+          ],
+          "nodes": [
+            {
+              "id": "STR_RETICULAN_ELECTROGUN",
+              "kind": "research",
+              "description": {
+                "label": "레티큘란 일렉트로건",
+                "category": "research",
+                "badge": "구매 필수 연구",
+                "detail": "일반 아이템 해금(requires) · 상점 상품 표시 전 완료 필수. 원본 연구량 15"
+              }
+            },
+            {
+              "id": "STR_CONTACT_RETICULANS",
+              "kind": "research",
+              "description": {
+                "label": "접촉: 레티큘란",
+                "category": "research",
+                "badge": "구매 필수 연구",
+                "detail": "구매 전용 해금(requiresBuy) · 상점 상품 표시 전 완료 필수. 원본 연구량 25"
+              }
+            },
+            {
+              "id": "DELIVERY:STR_RETICULAN_ELECTROGUN",
+              "kind": "condition",
+              "description": {
+                "label": "구매 후 배송 시간",
+                "category": "condition",
+                "badge": "조건 확인",
+                "detail": "구매 후 수송 시간 원본 96 · 물품 확보 시점과 별도"
+              }
+            },
+            {
+              "id": "BUY_SPECIMEN_CYCLE:STR_RETICULAN_ELECTROGUN",
+              "kind": "warning",
+              "description": {
+                "label": "연구 표본을 먼저 확보해야 할 수 있음",
+                "category": "warning",
+                "badge": "미검증",
+                "detail": "첫 획득 경로 순환 주의: 구매 선행 연구 레티큘란 일렉트로건의 연구실 경로에 이 아이템 실물 표본이 필요함 · 구매만으로 최초 표본을 마련할 수 있다는 증거가 없음 · 색인된 제조/이벤트 대체 후보 없음 · 노획·임무·무료 연구 등 미확인 대체 경로가 있을 수 있으므로 불가능 확정 아님"
+              }
+            },
+            {
+              "id": "PRICE:STR_RETICULAN_ELECTROGUN",
+              "kind": "funds",
+              "description": {
+                "label": "기본 구매가와 실제 결제액",
+                "category": "funds",
+                "badge": "비용 조건",
+                "detail": "원본 기본 구매가 90,000 · 엔진 결제 가격 조정(getBuyCostAdjusted) 가능 · 실제 자금 및 재고 미검증"
+              }
+            },
+            {
+              "id": "STOCK:STR_RETICULAN_ELECTROGUN",
+              "kind": "warning",
+              "description": {
+                "label": "상점 출현·재고 미검증",
+                "category": "warning",
+                "badge": "미검증",
+                "detail": "판정: 구매 후보(가격 + 일반 해금 + 구매 전용 해금) · 공개 엔진 소스의 구매 필터와 대조했지만 정확한 OXCE 8.6 실행/현재 세이브의 상점 출현 및 재고 미검증 · 구매 확정 금지"
+              }
+            }
+          ],
+          "needItem": true,
+          "destroyItem": true
+        }
+      },
+      "affected": [
+        {
+          "p": "public/items/app.js",
+          "query": "?v=20261201-shared-manufacture-stock-1",
+          "transferSize": 78801
+        },
+        {
+          "p": "public/soldiers/modern/acquisition-tech-view.js",
+          "query": "?v=20261201-shared-manufacture-stock-1",
+          "transferSize": 48748
+        },
+        {
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "query": "?v=20261202-primary-completion-2",
+          "transferSize": 281770
+        },
+        {
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=20261204-logical-funding",
+          "transferSize": 17701
+        },
+        {
+          "p": "public/research-v2/forward/forward-core.js",
+          "query": "?v=20261201-coproduct-1",
+          "transferSize": 10640
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=20261201-coproduct-1",
+          "transferSize": 10934
+        },
+        {
+          "p": "public/soldiers/modern/campaign-proof.js",
+          "query": "?v=20261201-coproduct-1",
+          "transferSize": 32600
+        },
+        {
+          "p": "public/soldiers/modern/career-context-step.js",
+          "query": "?v=20261130-context-transform-1",
+          "transferSize": 9430
+        },
+        {
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=20261201-map-condition-1",
+          "transferSize": 17701
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=20261130-event-timeline-5",
+          "transferSize": 10934
+        }
+      ],
+      "otherVersionResources": []
+    },
+    {
+      "phase": "proposal",
+      "detailDigest": "7519cc4dd564db9f3eecc5166c330f9d89359112b56e7a3590f951c9b6259b88",
+      "detail": {
+        "id": "STR_BILLHOOK",
+        "buy": {
+          "status": "conditional-replayed",
+          "external": "no-external-item-injection",
+          "acquisition": "no-external-item-injection",
+          "text": "원본 규칙 순방향 재생 · 외부 실물 주입 없음 (시설·자금·이벤트 등의 가정 및 실제 게임 미인증)구버전 동일 출처 이벤트 연결: 연구 지급 1627건 · 고정 물품 지급 656건 (조건부 재생)구매 일반·전용 동시 활성 연구 요구 · 근처 마을 방문 · 요구 연구 충족 (논리 재생) · 행동 #1–2연구 완료 순서기록된 완료 7회 · 현재 재생에서 기록된 순서 · 실제 게임 인증 아님이 경로 검색  완료 순서 확인 완료된 연구의 앞뒤 순서를 확인합니다. 중간 연구가 있어도 일치하며, 정확한 비교는 내부 ID를 사용하세요.8/8개 완료·상태 항목 · 2/2개 행동 · 기록된 완료 7회완료 아님 · 무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 (STR_JACKSTOWN_SCOUTING)행동 #1 근거완료 #1 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 (CIV_ARMOR_LOKNAR_1) ← 근처 마을 방문행동 #2 근거완료 #2 · 자동 연구 완료 · 사이버디스크 잔해 조사결과 (STR_CYBERDISC_AUTOPSY) ← 로크'나르 주민 조사결과 · 조건부행동 #2 근거완료 #3 · 자동 연구 완료 · 우주 신의 물건 (STR_ETHEREAL_AUTOPSY) ← 로크'나르 주민 조사결과 · 조건부행동 #2 근거완료 #4 · 자동 연구 완료 · 합성근육 (STR_MUTON_AUTOPSY) ← 로크'나르 주민 조사결과 · 조건부행동 #2 근거완료 #5 · 자동 연구 완료 · 스마트 장치 (STR_SECTOID_AUTOPSY) ← 로크'나르 주민 조사결과 · 조건부행동 #2 근거완료 #6 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 (STR_JACKSTOWN_SCOUTING) ← 로크'나르 주민 조사결과행동 #2 근거완료 #7 · 자동 연구 완료 · 근처 마을(연관) (STR_JACKSTOWN_ZZZ) ← 근처 마을 방문 · 조건부행동 #2 근거시간순 연구 완료·행동 원장행동 번호와 연구 완료 번호는 다릅니다. 실제 완료 순서는 각 행동 아래의 기록 완료 번호를 따릅니다. 무료 지급 대기는 완료가 아니며 한 행동에서 여러 연구가 순차 완료될 수 있습니다.행동 #1 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1행동 #2 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부기록 완료 #1 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 ← 근처 마을 방문지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #2 · 자동 연구 완료 · 사이버디스크 잔해 조사결과 · STR_CYBERDISC_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #3 · 자동 연구 완료 · 우주 신의 물건 · STR_ETHEREAL_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #4 · 자동 연구 완료 · 합성근육 · STR_MUTON_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #5 · 자동 연구 완료 · 스마트 장치 · STR_SECTOID_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #6 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING ← 로크'나르 주민 조사결과기록 완료 #7 · 자동 연구 완료 · 근처 마을(연관) · STR_JACKSTOWN_ZZZ ← 근처 마을 방문 · 조건부큐 등록 원천: 근처 마을 방문 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 로크'나르 주민 조사결과 · 사이버디스크 잔해 조사결과 · 우주 신의 물건 · 근처 마을 방문 · 근처 마을(연관) · 합성근육 · 스마트 장치처리 근거 및 조건 (7)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_CYBERDISC_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_ETHEREAL_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_MUTON_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_SECTOID_AUTOPSY ← CIV_ARMOR_LOKNAR_1가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_JACKSTOWN_ZZZ ← STR_JACKSTOWN_SCOUTING",
+          "ledger": [
+            "행동 #1 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1",
+            "행동 #2 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부기록 완료 #1 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 ← 근처 마을 방문지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #2 · 자동 연구 완료 · 사이버디스크 잔해 조사결과 · STR_CYBERDISC_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #3 · 자동 연구 완료 · 우주 신의 물건 · STR_ETHEREAL_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #4 · 자동 연구 완료 · 합성근육 · STR_MUTON_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #5 · 자동 연구 완료 · 스마트 장치 · STR_SECTOID_AUTOPSY ← 로크'나르 주민 조사결과 · 조건부큐 등록 원천: 로크'나르 주민 조사결과 · 등록 시점 조건 (처리 시점 재판정 아님)기록 완료 #6 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING ← 로크'나르 주민 조사결과기록 완료 #7 · 자동 연구 완료 · 근처 마을(연관) · STR_JACKSTOWN_ZZZ ← 근처 마을 방문 · 조건부큐 등록 원천: 근처 마을 방문 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 로크'나르 주민 조사결과 · 사이버디스크 잔해 조사결과 · 우주 신의 물건 · 근처 마을 방문 · 근처 마을(연관) · 합성근육 · 스마트 장치처리 근거 및 조건 (7)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_CYBERDISC_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_ETHEREAL_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_MUTON_AUTOPSY ← CIV_ARMOR_LOKNAR_1조건부 자동 연구 큐(엔진 실행 미검증): STR_SECTOID_AUTOPSY ← CIV_ARMOR_LOKNAR_1가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_JACKSTOWN_ZZZ ← STR_JACKSTOWN_SCOUTING"
+          ],
+          "milestones": [
+            {
+              "status": "ready",
+              "text": "구매 일반·전용 동시 활성 연구 요구 · 근처 마을 방문 · 요구 연구 충족 (논리 재생) · 행동 #1–2"
+            }
+          ]
+        },
+        "blocked": "현재 입력에서 막힌 구매 조건충족 1 · 미충족 1 · 미확인 3입력한 현재 상태에서는 구매 조건 중 충족되지 않은 항목이 있습니다.먼저 확인할 조건미충족(입력)근처 마을 방문원본 requiresBuy · 명시적으로 완료 여부를 입력해야 판정 가능미확인구매 메뉴에 상품이 표시되는지 확인하세요사용자가 직접 확인한 구매 메뉴 관찰 · 원본 엔진/상점의 독립 검증과 다름미확인선택한 기지의 남은 창고 공간을 확인하세요1개당 점유 0.2 · 요청 필요 0.2 · 입력한 여유 미확인 · 다른 구매 예약분/도착 예정분 차감 여부도 확인추가 확인 항목 1개는 아래 전체 근거에 있습니다.모든 조건·근거 5개 보기충족(입력) · 이번에 구매할 수량요청한 구매 수량 1개미충족(입력) · 근처 마을 방문원본 requiresBuy · 명시적으로 완료 여부를 입력해야 판정 가능미확인 · 구매 메뉴에 상품 표시사용자가 직접 확인한 구매 메뉴 관찰 · 원본 엔진/상점의 독립 검증과 다름미확인 · 선택 기지 창고 공간1개당 점유 0.2 · 요청 필요 0.2 · 입력한 여유 미확인 · 다른 구매 예약분/도착 예정분 차감 여부도 확인미확인 · 현재 자금과 요청 수량의 총 결제액원본 기본가 175 · 현재 자금 미입력 · 실제 구매 메뉴 표시가 미입력(기본가로 결제 판정 금지)이 목록은 입력 시나리오의 판정 근거입니다. 원본 ID와 게임 규칙은 아래 좌우 테크뷰어의 원본 상세에서 확인할 수 있습니다.",
+        "unknown": "현재 구매 가능 여부 미확인충족 2 · 미충족 0 · 미확인 3확인되지 않은 조건이 있어 현재 구매 가능 여부를 판정할 수 없습니다.먼저 확인할 조건미확인구매 메뉴에 상품이 표시되는지 확인하세요사용자가 직접 확인한 구매 메뉴 관찰 · 원본 엔진/상점의 독립 검증과 다름미확인선택한 기지의 남은 창고 공간을 확인하세요1개당 점유 0.2 · 요청 필요 0.2 · 입력한 여유 미확인 · 다른 구매 예약분/도착 예정분 차감 여부도 확인미확인실제 상점 단가와 현재 자금을 확인하세요원본 기본가 175 · 현재 자금 미입력 · 실제 구매 메뉴 표시가 미입력(기본가로 결제 판정 금지)모든 조건·근거 5개 보기충족(입력) · 이번에 구매할 수량요청한 구매 수량 1개충족(입력) · 근처 마을 방문원본 requiresBuy · 명시적으로 완료 여부를 입력해야 판정 가능미확인 · 구매 메뉴에 상품 표시사용자가 직접 확인한 구매 메뉴 관찰 · 원본 엔진/상점의 독립 검증과 다름미확인 · 선택 기지 창고 공간1개당 점유 0.2 · 요청 필요 0.2 · 입력한 여유 미확인 · 다른 구매 예약분/도착 예정분 차감 여부도 확인미확인 · 현재 자금과 요청 수량의 총 결제액원본 기본가 175 · 현재 자금 미입력 · 실제 구매 메뉴 표시가 미입력(기본가로 결제 판정 금지)이 목록은 입력 시나리오의 판정 근거입니다. 원본 ID와 게임 규칙은 아래 좌우 테크뷰어의 원본 상세에서 확인할 수 있습니다.",
+        "specimenAdapter": {
+          "ids": [
+            "STR_RETICULAN_ELECTROGUN",
+            "STR_CONTACT_RETICULANS"
+          ],
+          "nodes": [
+            {
+              "id": "STR_RETICULAN_ELECTROGUN",
+              "kind": "research",
+              "description": {
+                "label": "레티큘란 일렉트로건",
+                "category": "research",
+                "badge": "구매 필수 연구",
+                "detail": "일반 아이템 해금(requires) · 상점 상품 표시 전 완료 필수. 원본 연구량 15"
+              }
+            },
+            {
+              "id": "STR_CONTACT_RETICULANS",
+              "kind": "research",
+              "description": {
+                "label": "접촉: 레티큘란",
+                "category": "research",
+                "badge": "구매 필수 연구",
+                "detail": "구매 전용 해금(requiresBuy) · 상점 상품 표시 전 완료 필수. 원본 연구량 25"
+              }
+            },
+            {
+              "id": "DELIVERY:STR_RETICULAN_ELECTROGUN",
+              "kind": "condition",
+              "description": {
+                "label": "구매 후 배송 시간",
+                "category": "condition",
+                "badge": "조건 확인",
+                "detail": "구매 후 수송 시간 원본 96 · 물품 확보 시점과 별도"
+              }
+            },
+            {
+              "id": "BUY_SPECIMEN_CYCLE:STR_RETICULAN_ELECTROGUN",
+              "kind": "warning",
+              "description": {
+                "label": "연구 표본을 먼저 확보해야 할 수 있음",
+                "category": "warning",
+                "badge": "미검증",
+                "detail": "첫 획득 경로 순환 주의: 구매 선행 연구 레티큘란 일렉트로건의 연구실 경로에 이 아이템 실물 표본이 필요함 · 구매만으로 최초 표본을 마련할 수 있다는 증거가 없음 · 색인된 제조/이벤트 대체 후보 없음 · 노획·임무·무료 연구 등 미확인 대체 경로가 있을 수 있으므로 불가능 확정 아님"
+              }
+            },
+            {
+              "id": "PRICE:STR_RETICULAN_ELECTROGUN",
+              "kind": "funds",
+              "description": {
+                "label": "기본 구매가와 실제 결제액",
+                "category": "funds",
+                "badge": "비용 조건",
+                "detail": "원본 기본 구매가 90,000 · 엔진 결제 가격 조정(getBuyCostAdjusted) 가능 · 실제 자금 및 재고 미검증"
+              }
+            },
+            {
+              "id": "STOCK:STR_RETICULAN_ELECTROGUN",
+              "kind": "warning",
+              "description": {
+                "label": "상점 출현·재고 미검증",
+                "category": "warning",
+                "badge": "미검증",
+                "detail": "판정: 구매 후보(가격 + 일반 해금 + 구매 전용 해금) · 공개 엔진 소스의 구매 필터와 대조했지만 정확한 OXCE 8.6 실행/현재 세이브의 상점 출현 및 재고 미검증 · 구매 확정 금지"
+              }
+            }
+          ],
+          "needItem": true,
+          "destroyItem": true
+        }
+      },
+      "affected": [
+        {
+          "p": "public/items/app.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 78789
+        },
+        {
+          "p": "public/soldiers/modern/acquisition-tech-view.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 48748
+        },
+        {
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 281803
+        },
+        {
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 21053
+        },
+        {
+          "p": "public/research-v2/forward/forward-core.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 10655
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 11413
+        },
+        {
+          "p": "public/soldiers/modern/campaign-proof.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 34597
+        },
+        {
+          "p": "public/soldiers/modern/career-context-step.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 9434
+        }
+      ],
+      "otherVersionResources": []
+    }
+  ],
+  "productionChanged": false,
+  "actualGameCertified": false,
+  "actualProductionCachePolicyTested": false,
+  "fullRouteRepeated": false,
+  "browser": "158.0.4370.33",
+  "ok": true,
+  "requests": 94,
+  "verifiedAssets": 118,
+  "notFound": [],
+  "pageErrors": [],
+  "serverErrors": [],
+  "relevantRequests": [
+    {
+      "phase": "old",
+      "p": "public/items/index.html",
+      "query": "",
+      "blob": "08bbba88674a4cdd8a349527eb762473f6fea795"
+    },
+    {
+      "phase": "old",
+      "p": "public/items/app.js",
+      "query": "?v=20261201-shared-manufacture-stock-1",
+      "blob": "030cb1d83178da52147c1a2c7866e696aca2df42"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/acquisition-tech-view.js",
+      "query": "?v=20261201-shared-manufacture-stock-1",
+      "blob": "8042e7653800f3bad8e212a272ac6c2f2ec81d6c"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/logical-research-route.js",
+      "query": "?v=20261202-primary-completion-2",
+      "blob": "7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/specimen-supply.js",
+      "query": "?v=20261204-logical-funding",
+      "blob": "09d50354f298399314a1948975908f3ba3ba3820"
+    },
+    {
+      "phase": "old",
+      "p": "public/research-v2/forward/forward-core.js",
+      "query": "?v=20261201-coproduct-1",
+      "blob": "229444f907104e9767b6c16a2f77a59d1f44e639"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=20261201-coproduct-1",
+      "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/campaign-proof.js",
+      "query": "?v=20261201-coproduct-1",
+      "blob": "fe6849c5eb7802b8632f236510f6779b066fedb8"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/career-context-step.js",
+      "query": "?v=20261130-context-transform-1",
+      "blob": "c97aa665bd4c5d69220310f364f497d9a88fe3a7"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/specimen-supply.js",
+      "query": "?v=20261201-map-condition-1",
+      "blob": "09d50354f298399314a1948975908f3ba3ba3820"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=20261130-event-timeline-5",
+      "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/items/index.html",
+      "query": "",
+      "blob": "40587a870a8689b9c00166bc17606501aa84d398"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/items/app.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "58ba5ad7e1347a208629cde4dc5ab8c6f9aaa8de"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/acquisition-tech-view.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "ac7f0853d32929f3de6699881637ac4ab3ce1a81"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/logical-research-route.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "d27ae3c17daf57cd38a681e13780e74b048d0357"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/specimen-supply.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "818530649330018a2731985ab25ea6b33bff9077"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/research-v2/forward/forward-core.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "6a952f67d09e886340377a5d7703e0b6539b5c88"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "01b895411bd7bf0a25d13cc87c383e00b85b6417"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/campaign-proof.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "089ddec9f48519683aa55785507458805232fb18"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/career-context-step.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "f3db929dfcc72818d1f372bb4e9aa120f1ace0f0"
+    }
+  ]
+}

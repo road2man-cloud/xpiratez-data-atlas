@@ -1,0 +1,46 @@
+{
+  "schema": "XPZ_C_REV54_BRANCH_PROOF_BROWSER_V1",
+  "candidate": "3d79be6a3187350010b0b39ba74c83676bb91e73",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "gate": "95fa29e596cc96da9eeb1d8089d37508f909b6de",
+  "ok": false,
+  "scopeOnly": false,
+  "productionPublished": false,
+  "part": "rehash",
+  "module": "eb036eb182246e55ec7ca423a5fce77cf6a51977",
+  "witness": {
+    "id": "1a3b122f27b82bd2b4b8",
+    "profile": "direct:STR_SOLDIER_PEASANT",
+    "actions": 17,
+    "originalHash": "9a3af7dc2261d2b4479e35727050a85cafb99cc59a11240135ce64d8f2543610",
+    "originalActionHash": "0d805c2be28ceabb3f26b5c6e66475cd3603c962a244ab7c15e7f7620b81981b",
+    "storedFirstClosure": 4,
+    "fixtureHash": "f373191b085c9fcdfb7769f0a6a1a4ecfba2bf94d6a71fd0878f0550f9b72431"
+  },
+  "fixture": {
+    "sourceHash": "79093a2dc9711c262afdd31ba78eb9797ff2be07e87d7a7f66223d8de2a07168",
+    "profiles": 72,
+    "candidateCount": 1,
+    "envelopeSha256": "ab69fb652da5ea752dacda847e41eddd29320a0250a562519cb8ecce88892f27",
+    "modifiedClosure": true
+  },
+  "browser": "158.0.4370.33",
+  "ROW_REACHED": {
+    "key": "origin-archive:direct:STR_SOLDIER_PEASANT:1a3b122f27b82bd2b4b8",
+    "url": "http://127.0.0.1:7266/soldiers/modern/?routeStatus=all&q=origin-archive%3Adirect%3ASTR_SOLDIER_PEASANT%3A1a3b122f27b82bd2b4b8&origin=direct%3ASTR_SOLDIER_PEASANT&careerClass=ordinary&metric=birthMin",
+    "status": "conditional",
+    "body": "STR_SOLDIER_PEASANT",
+    "class": "ordinary"
+  },
+  "LIVE_REPLAY": {
+    "status": "conditional-replayed",
+    "actions": 17,
+    "hash": "f0f1a05aa7247042cdf96e7e0c66676c374bd6ee4444be4e5dd4d1f221469115",
+    "line5": "행동 #5 · 연구실 처리 · 완료 기록 있음 · ?위와는 다른 선장? · STR_CAPTAIN_PUSSY · 조건부기록 완료 #4 · 연구 완료 · ?위와는 다른 선장? · STR_CAPTAIN_PUSSY충족된 선행 연구: 어떤 선장?폐쇄 규칙: ?무모한 선장? · ?멍청한 선장? · ?게으른 선장? · ?소심한 선장? · 덩어리 캐내기 · 지하감옥 마스터 · 전술 센터 · 호텔직접 해금 (완료 아님): 검사가 1에서 끝남 · 비영리 연구실(선행)기록 완료 #5 · 자동 연구 완료 · 검사가 1에서 끝남 · STR_CAPTAIN_PERSONALITY_TEST_DONE ← ?위와는 다른 선장? · 조건부큐 등록 원천: ?위와는 다른 선장? · 등록 시점 조건 (처리 시점 재판정 아님)직접 해금 원천: ?위와는 다른 선장?기록 완료 #6 · 자동 연구 완료 · 비영리 연구실(선행) · STR_NONPROFIT_LAB_PREQ ← ?위와는 다른 선장? · 조건부큐 등록 원천: ?위와는 "
+  },
+  "ARCHIVE_PROOF": {
+    "status": "rejected",
+    "choices": 0,
+    "message": "저장된 연구 분기·폐쇄 시점 검증 (원본 감사)\n\n저장 분기 증거 표시 차단: 저장 분기 기록과 원본 행동 재생의 폐쇄·재개방 증거 불일치\n\n저장 분기 기록은 승인하지 않았습니다. 별도 현재 엔진 재생 결과만 참고하세요."
+  }
+}

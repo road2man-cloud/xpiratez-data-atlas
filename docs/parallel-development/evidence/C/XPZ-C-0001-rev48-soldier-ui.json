@@ -1,0 +1,282 @@
+{
+  "schema": "XPZ_C_REV48_SOLDIER_UI_EVIDENCE_V1",
+  "status": "targeted_soldier_ui_pass",
+  "revision": 48,
+  "main": "74be2feef55da3bdafcc2f3f93237ee59eb54bdf",
+  "ledgerBlob": "fafadee4d34f32aa51b8dfef19060a2464e1bdc2",
+  "parent": "a6b68beee04373e5f4732153f4fe24285dbc950e",
+  "candidateBase": "3969fe3e73635f7ec152d485ff8a6bb2a1f12035",
+  "a40AtSave": "fad3f9efa190ec3a3f4f257970ef52bb3807aa7b",
+  "a40ChangedFiles": [
+    ".github/workflows/validate-a-0003-a40-integration.yml",
+    "docs/parallel-development/evidence/A/XPZ-A-0003-a40-integration.md",
+    "tools/test-parallel-XPZ-A-0003-a40-integration.mjs"
+  ],
+  "bAtSave": "121d95468eb789778943dd152792ececa036c287",
+  "priorReportBlob": "42581774d55cc17c8d76079b1942e8854b6c2673",
+  "scriptBlob": "3ef48497fb85f8d1defef7c930f0938fcf26ef21",
+  "proposalBlob": "3236dac8e093d8e27f8e482c24dc6f77b5bb888c",
+  "token": "xpz-c-common-map-guard-1",
+  "overlay": {
+    "files": 42,
+    "rewrites": 66,
+    "allPinnedHashesMatch": true,
+    "inventoryRescan": false
+  },
+  "browser": "158.0.4370.33",
+  "ok": true,
+  "checks": [
+    "actual old soldier screen validates source and renders 72 independent birth rows",
+    "actual proposed soldier screen preserves all 72 birth rows and displayed numeric columns",
+    "actual ALT4 detail displays all 2110 chronological actions and 19 indexed map receipt notes, without game certification",
+    "chronological ledger opens and closes through actual user controls",
+    "actual soldier HTML loads only new URLs for observed affected modules"
+  ],
+  "birth": {
+    "count": 72,
+    "validation": "validated",
+    "headers": [
+      "선택",
+      "출생처",
+      "최종 병종",
+      "경로 상태",
+      "TU",
+      "기력",
+      "체력",
+      "용기",
+      "반응",
+      "사격",
+      "투척",
+      "근력",
+      "Psi 강도",
+      "Psi 기술",
+      "근접",
+      "Mana",
+      "합계 ▼",
+      "한정품 소비",
+      "선장",
+      "분기",
+      "진로",
+      "대의",
+      "여왕",
+      "코덱스",
+      "시술 횟수",
+      "시술 순서",
+      "특성 수",
+      "보유 특성",
+      "연구 이력",
+      "차단 연구",
+      "모집 조건",
+      "난이도",
+      "계급",
+      "요구 훈장 (능력치 제외)",
+      "원장·상세"
+    ],
+    "first": {
+      "origin": "direct:STR_SOLDIER_BLOODOGE",
+      "body": "STR_SOLDIER_BLOODOGE",
+      "stats": [
+        "95",
+        "100",
+        "65",
+        "100",
+        "60",
+        "0",
+        "30",
+        "65",
+        "30",
+        "0",
+        "90",
+        "100",
+        "735",
+        "0",
+        "—"
+      ]
+    },
+    "baselineDigest": "f373c41227f922ff002ae47e1604248f7384524352ae237edefc9aa5c4b1cf4e",
+    "proposalDigest": "f373c41227f922ff002ae47e1604248f7384524352ae237edefc9aa5c4b1cf4e",
+    "deepEqual": true
+  },
+  "route": {
+    "key": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0",
+    "sourceHash": "3932186a8055f5ea5cb55e53a3f9f7eabd363ffcbdb79148d59ecfeb08fc2fbc",
+    "directBlob": "6d30b4a4bbacb5c06d3b6226ce26136eb4ccb89c",
+    "origin": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+    "body": "STR_SOLDIER_SLAVE",
+    "kind": "conditional-replayed",
+    "external": "assumed",
+    "acquisition": "specimen-unresolved",
+    "title": "국가: 히든 익스팬스 · 시간순 연구·육성 경로",
+    "actions": 2110,
+    "mapReceiptCount": 19,
+    "receiptIndicesAndItems": [
+      {
+        "action": 1637,
+        "item": "STR_NEWSPAPER",
+        "placement": "deploymentItemSet"
+      },
+      {
+        "action": 1795,
+        "item": "STR_CHURCH_COMMANDER",
+        "placement": "deploymentLiveCapture"
+      },
+      {
+        "action": 1815,
+        "item": "STR_GUILD_COMMANDER",
+        "placement": "deploymentLiveCapture"
+      },
+      {
+        "action": 1826,
+        "item": "STR_BOGEYMAN_TERRORIST",
+        "placement": "deploymentLiveCapture"
+      },
+      {
+        "action": 1842,
+        "item": "STR_DREAM_ECHO",
+        "placement": "randomOnBlock"
+      },
+      {
+        "action": 1881,
+        "item": "STR_ETHEREAL_NOVICE",
+        "placement": "deploymentLiveCapture"
+      },
+      {
+        "action": 1884,
+        "item": "STR_ETHEREAL_SOLDIER",
+        "placement": "deploymentLiveCapture"
+      },
+      {
+        "action": 1886,
+        "item": "STR_ETHEREAL_LEADER",
+        "placement": "deploymentLiveCapture"
+      },
+      {
+        "action": 1889,
+        "item": "STR_ETHEREAL_COMMANDER",
+        "placement": "deploymentLiveCapture"
+      },
+      {
+        "action": 1941,
+        "item": "STR_MUTON_COMMANDER",
+        "placement": "deploymentLiveCapture"
+      },
+      {
+        "action": 1944,
+        "item": "STR_DREAM_ECHO",
+        "placement": "randomOnBlock"
+      },
+      {
+        "action": 1946,
+        "item": "STR_ETHEREAL_NOVICE",
+        "placement": "deploymentLiveCapture"
+      },
+      {
+        "action": 1953,
+        "item": "STR_ACADEMY_PIONEER",
+        "placement": "deploymentLiveCapture"
+      },
+      {
+        "action": 1962,
+        "item": "STR_ETHEREAL_COMMANDER",
+        "placement": "deploymentLiveCapture"
+      },
+      {
+        "action": 1965,
+        "item": "STR_ETHEREAL_LEADER",
+        "placement": "deploymentLiveCapture"
+      },
+      {
+        "action": 1970,
+        "item": "STR_ETHEREAL_SOLDIER",
+        "placement": "deploymentLiveCapture"
+      },
+      {
+        "action": 1977,
+        "item": "STR_BANDIT_PMC",
+        "placement": "deploymentLiveCapture"
+      },
+      {
+        "action": 2054,
+        "item": "STR_CHURCH_ELITE",
+        "placement": "deploymentLiveCapture"
+      },
+      {
+        "action": 2062,
+        "item": "STR_TROPHY_TARGET_75_MUTANT_ALLIANCE",
+        "placement": "deploymentItemSet"
+      }
+    ],
+    "sourceIndicesAndItemsManuallyCrossChecked": true,
+    "first": "행동 #1 · 모집 · event:STR_START_COUNTRY_NIGERIA_EVENT",
+    "last": "행동 #2110 · 무료 연구 지급 · 원 연구 완료 전 처리 · 스트릭스 좀비 시체 · STR_ZOMBIE_SADAKO_CORPSE · 조건부기록 완료 #1425",
+    "warningPresent": true,
+    "warningPrefix": "실물 표본·재료 확보 미해결",
+    "lastCompletionOrdinal": 1425,
+    "uniqueResearchCountMeasuredInUi": false
+  },
+  "affectedBrowserResources": [
+    {
+      "p": "public/soldiers/modern/comparison-main.js",
+      "query": "?v=xpz-c-common-map-guard-1"
+    },
+    {
+      "p": "public/branch-soldier-atlas-career.js",
+      "query": "?v=xpz-c-common-map-guard-1"
+    },
+    {
+      "p": "public/soldiers/modern/score-12.js",
+      "query": "?v=xpz-c-common-map-guard-1"
+    },
+    {
+      "p": "public/soldiers/modern/score-growth-12.js",
+      "query": "?v=xpz-c-common-map-guard-1"
+    },
+    {
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=xpz-c-common-map-guard-1"
+    },
+    {
+      "p": "public/soldiers/modern/logical-research-route.js",
+      "query": "?v=xpz-c-common-map-guard-1"
+    },
+    {
+      "p": "public/soldiers/modern/acquisition-tech-view.js",
+      "query": "?v=xpz-c-common-map-guard-1"
+    },
+    {
+      "p": "public/soldiers/modern/canonical-rules-v170.js",
+      "query": "?v=xpz-c-common-map-guard-1"
+    },
+    {
+      "p": "public/soldiers/modern/structural-routes-view-v175.js",
+      "query": "?v=xpz-c-common-map-guard-1"
+    },
+    {
+      "p": "public/research-v2/forward/forward-core.js",
+      "query": "?v=xpz-c-common-map-guard-1"
+    },
+    {
+      "p": "public/soldiers/modern/career-context-step.js",
+      "query": "?v=xpz-c-common-map-guard-1"
+    }
+  ],
+  "requests": 137,
+  "verifiedExtraAssets": 84,
+  "newOriginRequests": [
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=xpz-c-common-map-guard-1",
+      "blob": "3236dac8e093d8e27f8e482c24dc6f77b5bb888c"
+    }
+  ],
+  "notFound": [],
+  "pageErrors": [],
+  "serverErrors": [],
+  "actualGameCertified": false,
+  "actualProductionCachePolicyTested": false,
+  "fullUiSuite": false,
+  "productionChanged": false,
+  "finalAdmission": false,
+  "next": "A40 branch advanced during this test to fad3f9e; its commit lists workflow/test/evidence changes only, and common origin blob remains unchanged. Do not duplicate A's active A40 integration or B work. Reuse exact 42-file overlay hashes and verify remaining actual research/manufacture-v2 dynamic chronology pages (not the already-passed forward/soldier pages), prioritizing one explicit selected row and verifying real new module requests through tech-v2.js. Then check other affected HTML entrypoints as needed; keep the 55-file whole-candidate impact plan distinct. Recompute acquisitionVersion/stateKey only from actual final accepted sources; coordinate production acceptance with A; no main/ledger edits."
+}

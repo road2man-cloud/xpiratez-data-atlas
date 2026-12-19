@@ -1,0 +1,439 @@
+{
+  "schema": "XPZ_C_REV54_ITEMS_BROWSER_V1",
+  "mode": "modern",
+  "base": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "c": "2821b86f8a3d264788cdba8c5e05df94ba9e7605",
+  "planBlob": "41288e13cbe807b52c52b7ccba39d08b63754f93",
+  "token": "xpz-c-residence-hardened-53-1",
+  "checks": [
+    "old item UI exercised, exact original assets served with 3600s cache",
+    "new item UI exactly equals baseline detail and path, uses only new affected URLs and exact bytes",
+    "no browser page or server errors"
+  ],
+  "cases": [
+    {
+      "phase": "old",
+      "detailDigest": "ab96e3b2d8017c347bc10413c6dae49b3f49b58e4535b66e3b92216efa247e62",
+      "detail": {
+        "id": "STR_BILLHOOK",
+        "options": [
+          "일반 연구 요구 (requires)",
+          "구매 연구 요구 (requires + requiresBuy)"
+        ],
+        "buy": {
+          "status": "conditional-replayed",
+          "external": "no-external-item-injection",
+          "acquisition": "no-external-item-injection",
+          "text": "원본 규칙 순방향 재생 · 외부 실물 주입 없음 (시설·자금·이벤트 등의 가정 및 실제 게임 미인증)아이템 일반·구매 동시 활성 연구 요구 · 근처 마을 방문 · 요구 연구 충족 (논리 재생) · 행동 #1–2연구 완료 순서기록된 완료 3회 · 현재 재생에서 기록된 순서 · 실제 게임 인증 아님이 경로 검색  완료 순서 확인 완료된 연구의 앞뒤 순서를 확인합니다. 중간 연구가 있어도 일치하며, 정확한 비교는 내부 ID를 사용하세요.4/4개 완료·상태 항목 · 2/2개 행동 · 기록된 완료 3회완료 아님 · 무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 (STR_JACKSTOWN_SCOUTING)행동 #1 근거완료 #1 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 (CIV_ARMOR_LOKNAR_1) ← 근처 마을 방문행동 #2 근거완료 #2 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 (STR_JACKSTOWN_SCOUTING) ← 로크'나르 주민 조사결과행동 #2 근거완료 #3 · 자동 연구 완료 · 근처 마을(연관) (STR_JACKSTOWN_ZZZ) ← 근처 마을 방문 · 조건부행동 #2 근거시간순 연구 완료·행동 원장행동 번호와 연구 완료 번호는 다릅니다. 실제 완료 순서는 각 행동 아래의 기록 완료 번호를 따릅니다. 무료 지급 대기는 완료가 아니며 한 행동에서 여러 연구가 순차 완료될 수 있습니다.행동 #1 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1행동 #2 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부기록 완료 #1 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 ← 근처 마을 방문지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #2 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING ← 로크'나르 주민 조사결과기록 완료 #3 · 자동 연구 완료 · 근처 마을(연관) · STR_JACKSTOWN_ZZZ ← 근처 마을 방문 · 조건부큐 등록 원천: 근처 마을 방문 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 로크'나르 주민 조사결과 · 근처 마을 방문 · 근처 마을(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_JACKSTOWN_ZZZ ← STR_JACKSTOWN_SCOUTING초기 연구별 분기 보기 (시간순 아님)초기 4개 연구에서 시작하는 연구경로게임 시작 → 초기 연구 4개. 아래 분기는 승인된 원장의 기록입니다. #번호는 완료 순서입니다. 무료 지급 대기는 완료로 세지 않습니다. 표본·이벤트 독립 출발은 별도로 표시합니다.기계류 조사 · 이 경로 미완료근처 마을 방문 · 완료 기록 있음지역 농부 고용 · 이 경로 미완료회의 소집 · 이 경로 미완료기계류 조사 · STR_INSPECT_MACHINERY필요 기지 기능: SHOP현재 경로에서는 완료되지 않았습니다.근처 마을 방문 · STR_JACKSTOWN_SCOUTING무료 지급 대기 (완료 전) 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 행동 #1 · 조건부연구 완료 플래그를 기록하기 전 무료 지급을 먼저 처리해야 합니다.#1 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 행동 #2 · 조건부직접 처리 원천: 무료 지급 대기 (완료 전) 근처 마을 방문지급 추첨권 1/1 · 100.0% (해당 추첨 시점)#2 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 행동 #2 · 조건부이전 연구 실행: 무료 지급 대기 (완료 전) 근처 마을 방문직접 처리 원천: #1 로크'나르 주민 조사결과#3 근처 마을(연관) · STR_JACKSTOWN_ZZZ · 행동 #2 · 조건부필수 연구 조건 (AND): #2 근처 마을 방문자동 큐 등록을 발생시킨 처리 (필수 선행과 별개): #2 근처 마을 방문지역 농부 고용 · STR_RECRUIT_PEASANTS현재 경로에서는 완료되지 않았습니다.회의 소집 · STR_WAT_DO현재 경로에서는 완료되지 않았습니다.",
+          "ledger": [
+            "행동 #1 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1",
+            "행동 #2 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부기록 완료 #1 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 ← 근처 마을 방문지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #2 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING ← 로크'나르 주민 조사결과기록 완료 #3 · 자동 연구 완료 · 근처 마을(연관) · STR_JACKSTOWN_ZZZ ← 근처 마을 방문 · 조건부큐 등록 원천: 근처 마을 방문 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 로크'나르 주민 조사결과 · 근처 마을 방문 · 근처 마을(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_JACKSTOWN_ZZZ ← STR_JACKSTOWN_SCOUTING"
+          ],
+          "milestones": [
+            {
+              "status": "ready",
+              "text": "아이템 일반·구매 동시 활성 연구 요구 · 근처 마을 방문 · 요구 연구 충족 (논리 재생) · 행동 #1–2"
+            }
+          ]
+        },
+        "general": {
+          "status": "no-research-required",
+          "external": null,
+          "acquisition": null,
+          "text": "2.1 아이템 색인에 명시된 직접 요구 연구 없음 · 실제 구매/사용 가능 여부는 별도입니다.",
+          "ledger": [],
+          "milestones": []
+        },
+        "fields": [
+          "battleType3",
+          "categories[\n  \"STR_BAT_CAT_ONE_HANDED\",\n  \"STR_BAT_CAT_0G\",\n  \"STR_BAT_CAT_EXO\",\n  \"STR_BAT_CAT_MOSTLY_HARMLESS\"\n]",
+          "size0.2",
+          "weight8",
+          "costBuy175",
+          "costSell125",
+          "power40",
+          "damageType7",
+          "damageBonus{\n  \"strength\": 0.3,\n  \"bravery\": 0.3\n}",
+          "damageAlter{\n  \"RandomType\": 2,\n  \"ToMorale\": 10,\n  \"ArmorEffectiveness\": 1.24,\n  \"ToTile\": 0.3\n}",
+          "armor60",
+          "clipSize-1",
+          "accuracyMelee85",
+          "costMelee{\n  \"time\": 15,\n  \"energy\": 5\n}",
+          "costThrow{\n  \"energy\": 16,\n  \"time\": 40\n}",
+          "requiresBuy[\n  \"STR_JACKSTOWN_SCOUTING\"\n]",
+          "supportedInventorySections[\n  \"STR_RIGHT_HAND\",\n  \"STR_LEFT_HAND\",\n  \"STR_BELT\",\n  \"STR_RIGHT_LEG\",\n  \"STR_LEFT_LEG\",\n  \"STR_RIGHT_SHOULDER\",\n  \"STR_LEFT_SHOULDER\",\n  \"STR_BACK_PACK\",\n  \"STR_QD_SLOT\"\n]",
+          "invWidth1",
+          "invHeight3"
+        ],
+        "meta": "ID: STR_BILLHOOK · 영문: Billhook · 규칙 출처: Piratez.rul",
+        "apiCases": [
+          {
+            "id": "STR_RETICULAN_ELECTROGUN",
+            "options": [
+              {
+                "kind": "item-general",
+                "label": "일반 연구 요구 (requires)",
+                "ids": [
+                  "STR_RETICULAN_ELECTROGUN"
+                ],
+                "error": null
+              },
+              {
+                "kind": "item-buy",
+                "label": "구매 연구 요구 (requires + requiresBuy)",
+                "ids": [
+                  "STR_RETICULAN_ELECTROGUN",
+                  "STR_CONTACT_RETICULANS"
+                ],
+                "error": null
+              }
+            ]
+          },
+          {
+            "id": "STR_BANDAGE",
+            "options": [
+              {
+                "kind": "item-general",
+                "label": "일반·구매 명시 연구 요구 동일",
+                "ids": [],
+                "error": null,
+                "sharedPurchase": true
+              }
+            ]
+          }
+        ]
+      },
+      "affected": [
+        {
+          "p": "public/items-v2/app.js",
+          "query": "?v=20261202-primary-completion-2",
+          "transferSize": 9921
+        },
+        {
+          "p": "public/tech-research-chronology.js",
+          "query": "?v=20261202-primary-completion-2",
+          "transferSize": 16282
+        },
+        {
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "query": "?v=20261202-primary-completion-2",
+          "transferSize": 281770
+        },
+        {
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=20261204-logical-funding",
+          "transferSize": 17701
+        },
+        {
+          "p": "public/research-v2/forward/forward-core.js",
+          "query": "?v=20261201-coproduct-1",
+          "transferSize": 10640
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=20261201-coproduct-1",
+          "transferSize": 10934
+        },
+        {
+          "p": "public/soldiers/modern/campaign-proof.js",
+          "query": "?v=20261201-coproduct-1",
+          "transferSize": 32600
+        },
+        {
+          "p": "public/soldiers/modern/career-context-step.js",
+          "query": "?v=20261130-context-transform-1",
+          "transferSize": 9430
+        },
+        {
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=20261201-map-condition-1",
+          "transferSize": 17701
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=20261130-event-timeline-5",
+          "transferSize": 10934
+        }
+      ],
+      "otherVersionResources": []
+    },
+    {
+      "phase": "proposal",
+      "detailDigest": "ab96e3b2d8017c347bc10413c6dae49b3f49b58e4535b66e3b92216efa247e62",
+      "detail": {
+        "id": "STR_BILLHOOK",
+        "options": [
+          "일반 연구 요구 (requires)",
+          "구매 연구 요구 (requires + requiresBuy)"
+        ],
+        "buy": {
+          "status": "conditional-replayed",
+          "external": "no-external-item-injection",
+          "acquisition": "no-external-item-injection",
+          "text": "원본 규칙 순방향 재생 · 외부 실물 주입 없음 (시설·자금·이벤트 등의 가정 및 실제 게임 미인증)아이템 일반·구매 동시 활성 연구 요구 · 근처 마을 방문 · 요구 연구 충족 (논리 재생) · 행동 #1–2연구 완료 순서기록된 완료 3회 · 현재 재생에서 기록된 순서 · 실제 게임 인증 아님이 경로 검색  완료 순서 확인 완료된 연구의 앞뒤 순서를 확인합니다. 중간 연구가 있어도 일치하며, 정확한 비교는 내부 ID를 사용하세요.4/4개 완료·상태 항목 · 2/2개 행동 · 기록된 완료 3회완료 아님 · 무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 (STR_JACKSTOWN_SCOUTING)행동 #1 근거완료 #1 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 (CIV_ARMOR_LOKNAR_1) ← 근처 마을 방문행동 #2 근거완료 #2 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 (STR_JACKSTOWN_SCOUTING) ← 로크'나르 주민 조사결과행동 #2 근거완료 #3 · 자동 연구 완료 · 근처 마을(연관) (STR_JACKSTOWN_ZZZ) ← 근처 마을 방문 · 조건부행동 #2 근거시간순 연구 완료·행동 원장행동 번호와 연구 완료 번호는 다릅니다. 실제 완료 순서는 각 행동 아래의 기록 완료 번호를 따릅니다. 무료 지급 대기는 완료가 아니며 한 행동에서 여러 연구가 순차 완료될 수 있습니다.행동 #1 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1행동 #2 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부기록 완료 #1 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 ← 근처 마을 방문지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #2 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING ← 로크'나르 주민 조사결과기록 완료 #3 · 자동 연구 완료 · 근처 마을(연관) · STR_JACKSTOWN_ZZZ ← 근처 마을 방문 · 조건부큐 등록 원천: 근처 마을 방문 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 로크'나르 주민 조사결과 · 근처 마을 방문 · 근처 마을(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_JACKSTOWN_ZZZ ← STR_JACKSTOWN_SCOUTING초기 연구별 분기 보기 (시간순 아님)초기 4개 연구에서 시작하는 연구경로게임 시작 → 초기 연구 4개. 아래 분기는 승인된 원장의 기록입니다. #번호는 완료 순서입니다. 무료 지급 대기는 완료로 세지 않습니다. 표본·이벤트 독립 출발은 별도로 표시합니다.기계류 조사 · 이 경로 미완료근처 마을 방문 · 완료 기록 있음지역 농부 고용 · 이 경로 미완료회의 소집 · 이 경로 미완료기계류 조사 · STR_INSPECT_MACHINERY필요 기지 기능: SHOP현재 경로에서는 완료되지 않았습니다.근처 마을 방문 · STR_JACKSTOWN_SCOUTING무료 지급 대기 (완료 전) 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 행동 #1 · 조건부연구 완료 플래그를 기록하기 전 무료 지급을 먼저 처리해야 합니다.#1 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 행동 #2 · 조건부직접 처리 원천: 무료 지급 대기 (완료 전) 근처 마을 방문지급 추첨권 1/1 · 100.0% (해당 추첨 시점)#2 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 행동 #2 · 조건부이전 연구 실행: 무료 지급 대기 (완료 전) 근처 마을 방문직접 처리 원천: #1 로크'나르 주민 조사결과#3 근처 마을(연관) · STR_JACKSTOWN_ZZZ · 행동 #2 · 조건부필수 연구 조건 (AND): #2 근처 마을 방문자동 큐 등록을 발생시킨 처리 (필수 선행과 별개): #2 근처 마을 방문지역 농부 고용 · STR_RECRUIT_PEASANTS현재 경로에서는 완료되지 않았습니다.회의 소집 · STR_WAT_DO현재 경로에서는 완료되지 않았습니다.",
+          "ledger": [
+            "행동 #1 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1",
+            "행동 #2 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부기록 완료 #1 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 ← 근처 마을 방문지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #2 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING ← 로크'나르 주민 조사결과기록 완료 #3 · 자동 연구 완료 · 근처 마을(연관) · STR_JACKSTOWN_ZZZ ← 근처 마을 방문 · 조건부큐 등록 원천: 근처 마을 방문 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 로크'나르 주민 조사결과 · 근처 마을 방문 · 근처 마을(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_JACKSTOWN_ZZZ ← STR_JACKSTOWN_SCOUTING"
+          ],
+          "milestones": [
+            {
+              "status": "ready",
+              "text": "아이템 일반·구매 동시 활성 연구 요구 · 근처 마을 방문 · 요구 연구 충족 (논리 재생) · 행동 #1–2"
+            }
+          ]
+        },
+        "general": {
+          "status": "no-research-required",
+          "external": null,
+          "acquisition": null,
+          "text": "2.1 아이템 색인에 명시된 직접 요구 연구 없음 · 실제 구매/사용 가능 여부는 별도입니다.",
+          "ledger": [],
+          "milestones": []
+        },
+        "fields": [
+          "battleType3",
+          "categories[\n  \"STR_BAT_CAT_ONE_HANDED\",\n  \"STR_BAT_CAT_0G\",\n  \"STR_BAT_CAT_EXO\",\n  \"STR_BAT_CAT_MOSTLY_HARMLESS\"\n]",
+          "size0.2",
+          "weight8",
+          "costBuy175",
+          "costSell125",
+          "power40",
+          "damageType7",
+          "damageBonus{\n  \"strength\": 0.3,\n  \"bravery\": 0.3\n}",
+          "damageAlter{\n  \"RandomType\": 2,\n  \"ToMorale\": 10,\n  \"ArmorEffectiveness\": 1.24,\n  \"ToTile\": 0.3\n}",
+          "armor60",
+          "clipSize-1",
+          "accuracyMelee85",
+          "costMelee{\n  \"time\": 15,\n  \"energy\": 5\n}",
+          "costThrow{\n  \"energy\": 16,\n  \"time\": 40\n}",
+          "requiresBuy[\n  \"STR_JACKSTOWN_SCOUTING\"\n]",
+          "supportedInventorySections[\n  \"STR_RIGHT_HAND\",\n  \"STR_LEFT_HAND\",\n  \"STR_BELT\",\n  \"STR_RIGHT_LEG\",\n  \"STR_LEFT_LEG\",\n  \"STR_RIGHT_SHOULDER\",\n  \"STR_LEFT_SHOULDER\",\n  \"STR_BACK_PACK\",\n  \"STR_QD_SLOT\"\n]",
+          "invWidth1",
+          "invHeight3"
+        ],
+        "meta": "ID: STR_BILLHOOK · 영문: Billhook · 규칙 출처: Piratez.rul",
+        "apiCases": [
+          {
+            "id": "STR_RETICULAN_ELECTROGUN",
+            "options": [
+              {
+                "kind": "item-general",
+                "label": "일반 연구 요구 (requires)",
+                "ids": [
+                  "STR_RETICULAN_ELECTROGUN"
+                ],
+                "error": null
+              },
+              {
+                "kind": "item-buy",
+                "label": "구매 연구 요구 (requires + requiresBuy)",
+                "ids": [
+                  "STR_RETICULAN_ELECTROGUN",
+                  "STR_CONTACT_RETICULANS"
+                ],
+                "error": null
+              }
+            ]
+          },
+          {
+            "id": "STR_BANDAGE",
+            "options": [
+              {
+                "kind": "item-general",
+                "label": "일반·구매 명시 연구 요구 동일",
+                "ids": [],
+                "error": null,
+                "sharedPurchase": true
+              }
+            ]
+          }
+        ]
+      },
+      "affected": [
+        {
+          "p": "public/items-v2/app.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 9921
+        },
+        {
+          "p": "public/tech-research-chronology.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 16282
+        },
+        {
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 281803
+        },
+        {
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 21053
+        },
+        {
+          "p": "public/research-v2/forward/forward-core.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 10655
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 11413
+        },
+        {
+          "p": "public/soldiers/modern/campaign-proof.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 34597
+        },
+        {
+          "p": "public/soldiers/modern/career-context-step.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 9434
+        }
+      ],
+      "otherVersionResources": []
+    }
+  ],
+  "productionChanged": false,
+  "actualGameCertified": false,
+  "actualProductionCachePolicyTested": false,
+  "fullRouteRepeated": false,
+  "browser": "158.0.4370.33",
+  "ok": true,
+  "requests": 56,
+  "verifiedAssets": 80,
+  "notFound": [
+    {
+      "phase": "old",
+      "p": "public/data/soldier-source-catalog.json.gz"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/data/soldier-source-catalog.json.gz"
+    }
+  ],
+  "pageErrors": [],
+  "serverErrors": [],
+  "relevantRequests": [
+    {
+      "phase": "old",
+      "p": "public/items-v2/index.html",
+      "query": "",
+      "blob": "2ee11c4b01ff6494cd4044f4e315fa0961902878"
+    },
+    {
+      "phase": "old",
+      "p": "public/items-v2/app.js",
+      "query": "?v=20261202-primary-completion-2",
+      "blob": "6bca440a82a793d14e777ef9688f9470c2282137"
+    },
+    {
+      "phase": "old",
+      "p": "public/tech-research-chronology.js",
+      "query": "?v=20261202-primary-completion-2",
+      "blob": "013ac0e3d0c2fa31cd998f1c7ec689e5a26d1f5e"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/logical-research-route.js",
+      "query": "?v=20261202-primary-completion-2",
+      "blob": "7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/specimen-supply.js",
+      "query": "?v=20261204-logical-funding",
+      "blob": "09d50354f298399314a1948975908f3ba3ba3820"
+    },
+    {
+      "phase": "old",
+      "p": "public/research-v2/forward/forward-core.js",
+      "query": "?v=20261201-coproduct-1",
+      "blob": "229444f907104e9767b6c16a2f77a59d1f44e639"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=20261201-coproduct-1",
+      "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/campaign-proof.js",
+      "query": "?v=20261201-coproduct-1",
+      "blob": "fe6849c5eb7802b8632f236510f6779b066fedb8"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/career-context-step.js",
+      "query": "?v=20261130-context-transform-1",
+      "blob": "c97aa665bd4c5d69220310f364f497d9a88fe3a7"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/specimen-supply.js",
+      "query": "?v=20261201-map-condition-1",
+      "blob": "09d50354f298399314a1948975908f3ba3ba3820"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=20261130-event-timeline-5",
+      "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/items-v2/index.html",
+      "query": "",
+      "blob": "a636f24d4d768f5c42ac445458e9e83a82bc6e6e"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/items-v2/app.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "7e83c6720c60612a9eb515da2663c94186257af1"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/tech-research-chronology.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "09833b29ffef1261dc196503cf6fc77cd0c0a9ad"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/logical-research-route.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "d27ae3c17daf57cd38a681e13780e74b048d0357"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/specimen-supply.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "818530649330018a2731985ab25ea6b33bff9077"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/research-v2/forward/forward-core.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "6a952f67d09e886340377a5d7703e0b6539b5c88"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "01b895411bd7bf0a25d13cc87c383e00b85b6417"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/campaign-proof.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "089ddec9f48519683aa55785507458805232fb18"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/career-context-step.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "f3db929dfcc72818d1f372bb4e9aa120f1ace0f0"
+    }
+  ]
+}

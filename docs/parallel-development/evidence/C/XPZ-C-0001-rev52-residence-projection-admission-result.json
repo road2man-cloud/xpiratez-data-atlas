@@ -1,0 +1,954 @@
+{
+  "schema": "XPZ_C_REV52_RESIDENCE_PROJECTION_ADMISSION_V1",
+  "ok": true,
+  "observedMain": "e9fdaf74d337ea7e832b636bd5a256fa8d0ea60d",
+  "ledgerRevision": 52,
+  "B": "46c7d06b9b18536c4d72e919a211efe0e70b841f",
+  "reportBlob": "7b6de4c255e9fb712990fb8ffc92467cb2b8fb12",
+  "priorC": "2a04f4baf92a07fe54dc333ef622424e0964b10d",
+  "base": "e1c3e6a34b4bbd9861f04f5c756fe265b5f8388b",
+  "commonOriginBlob": "3236dac8e093d8e27f8e482c24dc6f77b5bb888c",
+  "priorSupplyBlob": "24a4dd4aea710f5053cfe985ef149e1667488972",
+  "priorCampaignBlob": "98891782f16e3c7723ac2e585fa6f93ccd525268",
+  "hardenedSupplyBlob": "818530649330018a2731985ab25ea6b33bff9077",
+  "hardenedCampaignBlob": "dd18606f2102e564cfbafb52052210cdafbded6c",
+  "projectionDigest": "d5841d464b4525352566112c15bc5b67c0a7ad1e46c3ea0b28a5a250d9eea3d6",
+  "projectionIdentity": {
+    "bounty": {
+      "initialDeployment": "STR_LOC_GDX_CANYON_OF_DEATH",
+      "secondStage": "STR_LOC_GDX_HOUSE",
+      "script": "gdxResidenceMission",
+      "trigger": "STR_GDX_104",
+      "successResearch": "STR_LOC_GDX_HOUSE_DONE",
+      "bounty": "STR_FOWLER_SWORD",
+      "count": 1,
+      "book": "STR_BOOK_OF_SORCERY"
+    },
+    "mission": [
+      {
+        "deployment": "STR_LOC_GDX_HOUSE",
+        "reward": "mission-success",
+        "startingCondition": "STR_STARCON_NOLANDTANKS",
+        "scripts": [
+          {
+            "script": "gdxResidenceMission",
+            "firstMonth": 0,
+            "lastMonth": null,
+            "executionOdds": 100,
+            "researchPositive": [
+              "STR_GDX_104"
+            ],
+            "researchNegative": [
+              "STR_LOC_GDX_HOUSE_DONE"
+            ],
+            "itemPositive": [],
+            "itemNegative": [],
+            "facilityPositive": [],
+            "facilityNegative": [],
+            "otherConditions": {},
+            "initialDeployment": "STR_LOC_GDX_CANYON_OF_DEATH",
+            "nextStages": [
+              "STR_LOC_GDX_HOUSE"
+            ]
+          }
+        ]
+      }
+    ],
+    "map": {
+      "sourceCount": 1,
+      "sources": [
+        {
+          "placement": "fixedOnBlock",
+          "terrain": "GDX_HOUSE",
+          "block": "GDX_HOUSE",
+          "mapScript": "MONOBLOCK_3",
+          "blockWidth": 30,
+          "blockLength": 30,
+          "count": 1,
+          "blockSelection": "soleCandidateForAddBlock",
+          "missionPathsTruncated": false,
+          "missionPaths": [
+            {
+              "script": "gdxResidenceMission",
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 100,
+              "researchPositive": [
+                "STR_GDX_104"
+              ],
+              "researchNegative": [
+                "STR_LOC_GDX_HOUSE_DONE"
+              ],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "otherConditions": {},
+              "initialDeployment": "STR_LOC_GDX_CANYON_OF_DEATH",
+              "nextStages": [
+                "STR_LOC_GDX_HOUSE"
+              ],
+              "deployment": "STR_LOC_GDX_HOUSE",
+              "mission": "STR_LOC_GDX_CANYON_OF_DEATH",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 100
+                },
+                {
+                  "month": 34,
+                  "weight": 100
+                },
+                {
+                  "month": 35,
+                  "weight": 100
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "possiblyTruncated": false
+    }
+  },
+  "rawPins": {
+    "Piratez.rul": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "Piratez_Factions.rul": "c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95",
+    "Piratez_Planet.rul": "8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a",
+    "Piratez_Mapscripts.rul": "3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b"
+  },
+  "nativePins": {
+    "Battlescape/BattlescapeGenerator.cpp": "74c9ba9aebfb88b402204bb569f94ae4a75f98c1cc9acc06c68c0a24fe264db3",
+    "Battlescape/BattlescapeState.cpp": "e2ea102720e88cf5302d03f152cfdfffd353c814f71fe994a0cbec206acc4923",
+    "Battlescape/DebriefingState.cpp": "1232e938abaa18746b09529f5e3581b9b8ef17ea2acfd3bb87f133db0f55326a",
+    "Mod/AlienDeployment.cpp": "c7552863d9939448317832cab340b6bc2c337cf8911f869e0be252ba426d419e",
+    "Mod/RuleItem.cpp": "25c974ee085dc4481f97d1780f27534892d0b732d31ba36e7c5af54be8aab0d5"
+  },
+  "checks": [
+    "17 missing or mismatched projection packages rejected by both direct and forward paths",
+    "prior shared engine really accepts incomplete mission package without bounty",
+    "prior shared engine really accepts inflated indexed quantity",
+    "prior shared engine permits unverified alias without native bounty; hardened rejects",
+    "non-boolean success assumption cannot certify staged mission",
+    "exact valid projection remains accepted with same book/sword world and no generic bounty",
+    "projection equality tolerates object key ordering; no extra month extrapolation",
+    "saved route import with same source hashes but incomplete projection is rejected",
+    "unrelated no-projection fixture and ordinary research action unchanged"
+  ],
+  "outcomes": [
+    {
+      "label": "missing bounty descriptor",
+      "prior": {
+        "book": {
+          "accepted": true,
+          "reason": null,
+          "book": 1,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": false
+        },
+        "victory": {
+          "accepted": true,
+          "reason": null,
+          "book": 0,
+          "sword": 0,
+          "completed": true,
+          "houseResearch": true,
+          "unchangedOnReject": false
+        }
+      },
+      "next": {
+        "book": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      }
+    },
+    {
+      "label": "null bounty descriptor",
+      "prior": {
+        "book": {
+          "accepted": true,
+          "reason": null,
+          "book": 1,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": false
+        },
+        "victory": {
+          "accepted": true,
+          "reason": null,
+          "book": 0,
+          "sword": 0,
+          "completed": true,
+          "houseResearch": true,
+          "unchangedOnReject": false
+        }
+      },
+      "next": {
+        "book": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      }
+    },
+    {
+      "label": "missing book projection",
+      "prior": {
+        "book": {
+          "accepted": false,
+          "reason": "지도 표본 출처·수량·임무 연구/아이템 조건 미충족",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        },
+        "victory": {
+          "accepted": true,
+          "reason": null,
+          "book": 0,
+          "sword": 1,
+          "completed": true,
+          "houseResearch": true,
+          "unchangedOnReject": false
+        }
+      },
+      "next": {
+        "book": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      }
+    },
+    {
+      "label": "wrong source metadata",
+      "prior": {
+        "book": {
+          "accepted": true,
+          "reason": null,
+          "book": 1,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": false
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence bounty provenance mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      },
+      "next": {
+        "book": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      }
+    },
+    {
+      "label": "wrong source version",
+      "prior": {
+        "book": {
+          "accepted": true,
+          "reason": null,
+          "book": 1,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": false
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence bounty provenance mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      },
+      "next": {
+        "book": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      }
+    },
+    {
+      "label": "missing sword catalog entry",
+      "prior": {
+        "book": {
+          "accepted": true,
+          "reason": null,
+          "book": 1,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": false
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence bounty provenance mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      },
+      "next": {
+        "book": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      }
+    },
+    {
+      "label": "missing book catalog entry",
+      "prior": {
+        "book": {
+          "accepted": true,
+          "reason": null,
+          "book": 1,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": false
+        },
+        "victory": {
+          "accepted": true,
+          "reason": null,
+          "book": 0,
+          "sword": 1,
+          "completed": true,
+          "houseResearch": true,
+          "unchangedOnReject": false
+        }
+      },
+      "next": {
+        "book": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      }
+    },
+    {
+      "label": "wrong map quantity",
+      "prior": {
+        "book": {
+          "accepted": true,
+          "reason": null,
+          "book": 1,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": false
+        },
+        "victory": {
+          "accepted": true,
+          "reason": null,
+          "book": 0,
+          "sword": 1,
+          "completed": true,
+          "houseResearch": true,
+          "unchangedOnReject": false
+        }
+      },
+      "next": {
+        "book": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      }
+    },
+    {
+      "label": "wrong map dimensions",
+      "prior": {
+        "book": {
+          "accepted": true,
+          "reason": null,
+          "book": 1,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": false
+        },
+        "victory": {
+          "accepted": true,
+          "reason": null,
+          "book": 0,
+          "sword": 1,
+          "completed": true,
+          "houseResearch": true,
+          "unchangedOnReject": false
+        }
+      },
+      "next": {
+        "book": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      }
+    },
+    {
+      "label": "wrong map script",
+      "prior": {
+        "book": {
+          "accepted": true,
+          "reason": null,
+          "book": 1,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": false
+        },
+        "victory": {
+          "accepted": true,
+          "reason": null,
+          "book": 0,
+          "sword": 1,
+          "completed": true,
+          "houseResearch": true,
+          "unchangedOnReject": false
+        }
+      },
+      "next": {
+        "book": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      }
+    },
+    {
+      "label": "missing map negative trigger",
+      "prior": {
+        "book": {
+          "accepted": true,
+          "reason": null,
+          "book": 1,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": false
+        },
+        "victory": {
+          "accepted": true,
+          "reason": null,
+          "book": 0,
+          "sword": 1,
+          "completed": true,
+          "houseResearch": true,
+          "unchangedOnReject": false
+        }
+      },
+      "next": {
+        "book": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      }
+    },
+    {
+      "label": "extra map month not in scoped projection",
+      "prior": {
+        "book": {
+          "accepted": true,
+          "reason": null,
+          "book": 1,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": false
+        },
+        "victory": {
+          "accepted": true,
+          "reason": null,
+          "book": 0,
+          "sword": 1,
+          "completed": true,
+          "houseResearch": true,
+          "unchangedOnReject": false
+        }
+      },
+      "next": {
+        "book": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      }
+    },
+    {
+      "label": "wrong starting condition",
+      "prior": {
+        "book": {
+          "accepted": true,
+          "reason": null,
+          "book": 1,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": false
+        },
+        "victory": {
+          "accepted": true,
+          "reason": null,
+          "book": 0,
+          "sword": 1,
+          "completed": true,
+          "houseResearch": true,
+          "unchangedOnReject": false
+        }
+      },
+      "next": {
+        "book": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      }
+    },
+    {
+      "label": "wrong mission execution odds",
+      "prior": {
+        "book": {
+          "accepted": true,
+          "reason": null,
+          "book": 1,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": false
+        },
+        "victory": {
+          "accepted": true,
+          "reason": null,
+          "book": 0,
+          "sword": 1,
+          "completed": true,
+          "houseResearch": true,
+          "unchangedOnReject": false
+        }
+      },
+      "next": {
+        "book": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      }
+    },
+    {
+      "label": "unexpected mission script alias",
+      "prior": {
+        "book": {
+          "accepted": true,
+          "reason": null,
+          "book": 1,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": false
+        },
+        "victory": {
+          "accepted": true,
+          "reason": null,
+          "book": 0,
+          "sword": 1,
+          "completed": true,
+          "houseResearch": true,
+          "unchangedOnReject": false
+        }
+      },
+      "next": {
+        "book": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      }
+    },
+    {
+      "label": "wrong mission stage sequence",
+      "prior": {
+        "book": {
+          "accepted": true,
+          "reason": null,
+          "book": 1,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": false
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence bounty provenance mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      },
+      "next": {
+        "book": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      }
+    },
+    {
+      "label": "wrong bounty item",
+      "prior": {
+        "book": {
+          "accepted": true,
+          "reason": null,
+          "book": 1,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": false
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence bounty provenance mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      },
+      "next": {
+        "book": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        },
+        "victory": {
+          "accepted": false,
+          "reason": "residence projection package mismatch",
+          "book": 0,
+          "sword": 0,
+          "completed": false,
+          "houseResearch": false,
+          "unchangedOnReject": true
+        }
+      }
+    }
+  ],
+  "mutationCount": 17,
+  "operationChecks": 34,
+  "priorAccepted": 28,
+  "hardenedAccepted": 0,
+  "details": {
+    "missingBounty": {
+      "accepted": true,
+      "reason": null,
+      "book": 0,
+      "sword": 0,
+      "completed": true,
+      "houseResearch": true,
+      "unchangedOnReject": false
+    },
+    "inflatedBook": {
+      "old": {
+        "accepted": true,
+        "reason": null,
+        "book": 2,
+        "sword": 0,
+        "completed": false,
+        "houseResearch": false,
+        "unchangedOnReject": false
+      },
+      "next": {
+        "accepted": false,
+        "reason": "residence projection package mismatch",
+        "book": 0,
+        "sword": 0,
+        "completed": false,
+        "houseResearch": false,
+        "unchangedOnReject": true
+      }
+    },
+    "alias": {
+      "old": {
+        "accepted": true,
+        "reason": null,
+        "book": 0,
+        "sword": 0,
+        "completed": true,
+        "houseResearch": true,
+        "unchangedOnReject": false
+      },
+      "next": {
+        "accepted": false,
+        "reason": "residence projection package mismatch",
+        "book": 0,
+        "sword": 0,
+        "completed": false,
+        "houseResearch": false,
+        "unchangedOnReject": true
+      }
+    },
+    "truthyAssumption": {
+      "oldAccepted": true,
+      "newAccepted": false
+    }
+  },
+  "verifiedModules": {
+    "public/soldiers/modern/origin-witness.js": "ec0c405197f3ecdf476c0b046d04297541a4ef43",
+    "public/research-v2/forward/forward-core.js": "229444f907104e9767b6c16a2f77a59d1f44e639",
+    "public/soldiers/modern/campaign-proof.js": "fe6849c5eb7802b8632f236510f6779b066fedb8",
+    "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+    "public/soldiers/modern/facility-capability.js": "dad53074154406139ce4c50f10885ff06eee7f4d",
+    "public/soldiers/modern/event-chronology.js": "5991b424aaa673e016cfae554d07ff4fd61207b4",
+    "public/soldiers/modern/auto-zero-cascade.js": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc",
+    "public/soldiers/modern/eligibility.js": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc",
+    "public/soldiers/modern/research-training-locks.js": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
+    "public/research-methods-v173.js": "60ef9f8577cbc082792aff9077ce2bf8b72b023a",
+    "public/soldiers/modern/research-method-choice-v174.js": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1",
+    "public/soldiers/modern/origin-campaign-context.js": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+    "public/soldiers/modern/item-only-event.js": "fb087565c3620f78e597c61c772e563820966ea7",
+    "public/research-v2/forward/item-reward-replay.mjs": "89361edd2fcedf1627da473719b6e9f06b3902dd",
+    "public/soldiers/modern/start-geography.mjs": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+    "public/soldiers/modern/career-context-step.js": "c97aa665bd4c5d69220310f364f497d9a88fe3a7",
+    "public/data/soldier-source-catalog.json": "4e761bbc46bfe65d1743d468dc3a44c696f809b7"
+  },
+  "fixture": "exact B map and mission projection, actual book/house/sword rules, isolated trigger and LIB preconditions; not whole campaign",
+  "productionChanged": false,
+  "fullCandidateReplay": false,
+  "actualGameCertified": false,
+  "finalAdmission": false
+}

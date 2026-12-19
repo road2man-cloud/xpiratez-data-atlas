@@ -1,0 +1,266 @@
+{
+  "schema": "XPZ_C_REV54_LATEST_DATA_BROWSER_V1",
+  "mode": "coverage",
+  "base": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "c": "8b2334527147460bf1d197001192337554bf8742",
+  "main": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+  "oldPlanBlob": "41288e13cbe807b52c52b7ccba39d08b63754f93",
+  "planBlob": "63e2ebc7ae6f68bf1ab2ed87df58ed65f2dea6a3",
+  "expected": {
+    "old": {
+      "seed": {
+        "digest": "eb369dfb6c21fbf8c6aed05d4c8b57d1c8c4091e3f794e235aa6e71aa446af26",
+        "rows": 463,
+        "rowDigest": "fda79201175692f7f07562db1458db4a651a8b53dde91e4c8d64e00b659dec8c",
+        "targetsDigest": "286a8c061ae30cc998247812e53a36399c034c63fb837c25ad50ea03b56de5b5",
+        "prefixDigest": "8859deb4603e5f19d1da5c6ce67dfe9aa49963366dbaad04a38188f9b245fe4e",
+        "metadata": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+        "seedExpansion": "43e594a9ab747a2d6e9c5aa9c483e34b3c386109eef0ebc3b4931d5a8a87e72b",
+        "careerResearchScan": "f0098e5275f168999da70fe4abf8496ee2a1a2570c9d702f059bae62942537eb"
+      },
+      "direct": {
+        "digest": "356042e3d3f78e875975abfc0e1df93c9ecd7987732d3a9314551403468c4642",
+        "metadata": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+        "key": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0",
+        "hash": "3932186a8055f5ea5cb55e53a3f9f7eabd363ffcbdb79148d59ecfeb08fc2fbc",
+        "origin": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+        "body": "STR_SOLDIER_SLAVE",
+        "order": [
+          "STR_BASIC_FIREARMS_TRAINING",
+          "STR_PROUD_WARRIOR",
+          "STR_GLADIATOR_TRAINING",
+          "STR_ASSIGN_STASIS_POD"
+        ],
+        "kind": "repaired",
+        "actions": 2110,
+        "actionsDigest": "fad6cec3e8dbb57bc7c5ef4114df36df1860a38901e15ed9ce11f925f5fd1ba0",
+        "repairDigest": "8e43be6a21fc4c3dc392e69e0ef651f03f7bf15b832f927eec71915def69db5e",
+        "cloudAttempts": "3b80d4d02230a222ecbd1f6fdeb5b4aa2681e0bf6dc3257dbdb2f7cff2337791",
+        "actualGameCertified": false,
+        "finalAdmission": false
+      }
+    },
+    "proposal": {
+      "seed": {
+        "digest": "d51accf251de8415c7af581420e18b1cc46e542c3dfedafdcbbf89070264f18e",
+        "rows": 463,
+        "rowDigest": "fda79201175692f7f07562db1458db4a651a8b53dde91e4c8d64e00b659dec8c",
+        "targetsDigest": "286a8c061ae30cc998247812e53a36399c034c63fb837c25ad50ea03b56de5b5",
+        "prefixDigest": "8859deb4603e5f19d1da5c6ce67dfe9aa49963366dbaad04a38188f9b245fe4e",
+        "metadata": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+        "seedExpansion": "6ce838bdb85455b18ab31dae304e00feee0b6a0ef86db35e7ebd5b12d202624c",
+        "careerResearchScan": "9bc59fdf5812fbd19dda910570ef760964a53fd4109639f4a3dddfe5970eab8d"
+      },
+      "direct": {
+        "digest": "0b99068111028ddb01adc9925e6859db248391c7723b208c4aa659181b4196a2",
+        "metadata": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+        "key": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0",
+        "hash": "3932186a8055f5ea5cb55e53a3f9f7eabd363ffcbdb79148d59ecfeb08fc2fbc",
+        "origin": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+        "body": "STR_SOLDIER_SLAVE",
+        "order": [
+          "STR_BASIC_FIREARMS_TRAINING",
+          "STR_PROUD_WARRIOR",
+          "STR_GLADIATOR_TRAINING",
+          "STR_ASSIGN_STASIS_POD"
+        ],
+        "kind": "repaired",
+        "actions": 2110,
+        "actionsDigest": "fad6cec3e8dbb57bc7c5ef4114df36df1860a38901e15ed9ce11f925f5fd1ba0",
+        "repairDigest": "8e43be6a21fc4c3dc392e69e0ef651f03f7bf15b832f927eec71915def69db5e",
+        "cloudAttempts": "5ca2736528dfd8a369bb29216f41c6143f78b1d3cecaab44ec641fb16fad40ba",
+        "actualGameCertified": false,
+        "finalAdmission": false
+      }
+    }
+  },
+  "checks": [
+    "old hardened real page loaded pinned modules and exports",
+    "new real page loaded exact latest module URLs and exports, old cache preserved",
+    "unchanged visible scoped UI and action data; updated progress metadata actually delivered",
+    "no browser page or server errors"
+  ],
+  "cases": [
+    {
+      "phase": "old",
+      "ui": {
+        "status": "2.1 연구 1개 / 전체 4,629개 · 1개 표시 · 저장 경로 2239/4628개 · 미확보 2389개 · 대상 외 1개 (현재 재생·게임 인증 아님)",
+        "row": "근처 마을 방문STR_JACKSTOWN_SCOUTING330—Piratez.rul확보 · 2행동 · 외부 아이템 가정 0개공통 시간순 재생",
+        "filterDisabled": false,
+        "detailHidden": true
+      },
+      "checked": [
+        {
+          "p": "public/tech-v2.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 11847
+        },
+        {
+          "p": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+          "query": "?v=20",
+          "transferSize": 4186555
+        }
+      ],
+      "initiators": [
+        {
+          "p": "public/tech-v2.js",
+          "url": "http://127.0.0.1:1193/tech-v2.js?v=xpz-c-residence-hardened-53-1",
+          "type": "parser",
+          "initiatorUrl": "http://127.0.0.1:1193/research-v2/"
+        },
+        {
+          "p": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+          "url": "http://127.0.0.1:1193/soldiers/modern/precomputed-research-seeds-v10.js?v=20",
+          "type": "script",
+          "initiatorUrl": "http://127.0.0.1:1193/tech-v2.js?v=xpz-c-residence-hardened-53-1"
+        }
+      ],
+      "exports": {
+        "seed": {
+          "digest": "eb369dfb6c21fbf8c6aed05d4c8b57d1c8c4091e3f794e235aa6e71aa446af26",
+          "rows": 463,
+          "rowDigest": "fda79201175692f7f07562db1458db4a651a8b53dde91e4c8d64e00b659dec8c",
+          "targetsDigest": "286a8c061ae30cc998247812e53a36399c034c63fb837c25ad50ea03b56de5b5",
+          "prefixDigest": "8859deb4603e5f19d1da5c6ce67dfe9aa49963366dbaad04a38188f9b245fe4e",
+          "metadata": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+          "seedExpansion": "43e594a9ab747a2d6e9c5aa9c483e34b3c386109eef0ebc3b4931d5a8a87e72b",
+          "careerResearchScan": "f0098e5275f168999da70fe4abf8496ee2a1a2570c9d702f059bae62942537eb"
+        }
+      },
+      "cachedUnaffected": [],
+      "actual": [
+        {
+          "p": "public/tech-v2.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 11847
+        },
+        {
+          "p": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+          "query": "?v=20",
+          "transferSize": 4186555
+        }
+      ],
+      "requests": [
+        {
+          "phase": "old",
+          "p": "public/tech-v2.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "blob": "af0ecf129a83c0100bf85f05fc552b961df0b2c8"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+          "query": "?v=20",
+          "blob": "d3e0e001e9ea2ead5fe92a8847875b93d8b9146d"
+        }
+      ]
+    },
+    {
+      "phase": "proposal",
+      "ui": {
+        "status": "2.1 연구 1개 / 전체 4,629개 · 1개 표시 · 저장 경로 2239/4628개 · 미확보 2389개 · 대상 외 1개 (현재 재생·게임 인증 아님)",
+        "row": "근처 마을 방문STR_JACKSTOWN_SCOUTING330—Piratez.rul확보 · 2행동 · 외부 아이템 가정 0개공통 시간순 재생",
+        "filterDisabled": false,
+        "detailHidden": true
+      },
+      "checked": [
+        {
+          "p": "public/tech-v2.js",
+          "query": "?v=xpz-c-residence-main-54-1",
+          "transferSize": 11866
+        },
+        {
+          "p": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+          "query": "?v=xpz-c-residence-main-54-1",
+          "transferSize": 4186555
+        }
+      ],
+      "initiators": [
+        {
+          "p": "public/tech-v2.js",
+          "url": "http://127.0.0.1:1193/tech-v2.js?v=xpz-c-residence-main-54-1",
+          "type": "parser",
+          "initiatorUrl": "http://127.0.0.1:1193/research-v2/"
+        },
+        {
+          "p": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+          "url": "http://127.0.0.1:1193/soldiers/modern/precomputed-research-seeds-v10.js?v=xpz-c-residence-main-54-1",
+          "type": "script",
+          "initiatorUrl": "http://127.0.0.1:1193/tech-v2.js?v=xpz-c-residence-main-54-1"
+        }
+      ],
+      "exports": {
+        "seed": {
+          "digest": "d51accf251de8415c7af581420e18b1cc46e542c3dfedafdcbbf89070264f18e",
+          "rows": 463,
+          "rowDigest": "fda79201175692f7f07562db1458db4a651a8b53dde91e4c8d64e00b659dec8c",
+          "targetsDigest": "286a8c061ae30cc998247812e53a36399c034c63fb837c25ad50ea03b56de5b5",
+          "prefixDigest": "8859deb4603e5f19d1da5c6ce67dfe9aa49963366dbaad04a38188f9b245fe4e",
+          "metadata": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+          "seedExpansion": "6ce838bdb85455b18ab31dae304e00feee0b6a0ef86db35e7ebd5b12d202624c",
+          "careerResearchScan": "9bc59fdf5812fbd19dda910570ef760964a53fd4109639f4a3dddfe5970eab8d"
+        }
+      },
+      "cachedUnaffected": [
+        {
+          "p": "public/items-v2/styles.css",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/tech-v2.css",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-unified-nav.css",
+          "query": "?v=28",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-unified-nav.js",
+          "query": "?v=34",
+          "transferSize": 0
+        }
+      ],
+      "actual": [
+        {
+          "p": "public/tech-v2.js",
+          "query": "?v=xpz-c-residence-main-54-1",
+          "transferSize": 11866
+        },
+        {
+          "p": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+          "query": "?v=xpz-c-residence-main-54-1",
+          "transferSize": 4186555
+        }
+      ],
+      "requests": [
+        {
+          "phase": "proposal",
+          "p": "public/tech-v2.js",
+          "query": "?v=xpz-c-residence-main-54-1",
+          "blob": "b0af5c2d676c3b4dd0c6d330dfd37162e781f7a4"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+          "query": "?v=xpz-c-residence-main-54-1",
+          "blob": "595a4259a34bb02660f344a68ba9612ab08d75f3"
+        }
+      ]
+    }
+  ],
+  "productionChanged": false,
+  "actualGameCertified": false,
+  "actualProductionCachePolicyTested": false,
+  "fullRouteRepeated": false,
+  "recordAdmissionReplayed": false,
+  "browser": "158.0.4370.33",
+  "ok": true,
+  "requests": 12,
+  "verifiedAssets": 57,
+  "notFound": [],
+  "pageErrors": [],
+  "serverErrors": []
+}
