@@ -1,0 +1,15 @@
+/* Historical reference only. Never change the live route table's layout. */
+#historicalBodyMaxima{min-width:0;max-width:100%}
+#historicalBodyMaxima .historical-body-scroll{max-width:100%;overflow:auto;max-height:65vh;border:1px solid #405573;border-radius:5px}
+#historicalBodyMaximaTable{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;table-layout:auto;font-size:.82rem;font-variant-numeric:tabular-nums}
+#historicalBodyMaximaTable th,#historicalBodyMaximaTable td{display:table-cell;position:static;padding:6px 8px;border-bottom:1px solid #2b3c56;border-right:1px solid #2b3c56;text-align:left;vertical-align:top;min-width:65px;max-width:270px;overflow-wrap:anywhere;background:#142238}
+#historicalBodyMaximaTable th{position:sticky;top:0;z-index:2;background:#223550;color:#deebff;white-space:nowrap}
+#historicalBodyMaximaTable th:first-child,#historicalBodyMaximaTable td:first-child{position:sticky;left:0;min-width:108px;max-width:135px;z-index:1}
+#historicalBodyMaximaTable th:first-child{z-index:3}
+#historicalBodyMaximaTable td:nth-child(2){min-width:145px}
+#historicalBodyMaximaTable td:nth-child(n+16){min-width:150px;max-width:270px}
+#historicalBodyMaximaTable td.body-reference-number{text-align:right;white-space:nowrap;min-width:62px}
+#historicalBodyMaximaTable small{display:block;color:#9fb5d2;font-size:.73rem;white-space:normal}
+#historicalBodyMaximaTable a{color:#a8caff}
+#historicalBodyMaximaTable button{border:0;background:none;padding:0;color:inherit;font:inherit;white-space:nowrap}
+#historicalBodyMaximaTable th[aria-sort=descending]{background:#344e70}

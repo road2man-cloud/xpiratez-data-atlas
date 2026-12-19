@@ -52,7 +52,49 @@ function restoreScavengingEventRoutes(data){
 // roots. Evidence: event-chunks/2.json.gz (STR_TROUBLESEEKING_ENEMY)
 // and event-chunks/d.json.gz (STR_DUMBASS_SPONSORS), v.o2. These are
 // occurrences with conditional item receipts, never inventory grants.
+// Red wandering monsters: event-chunks/7.json.gz, exact v.o2 projection.
+// Both fixed co-products must agree before any route is restored. No stock,
+// score, event occurrence, timing or research flag is granted by this repair.
+export function restoreRedWanderingItemEventRoutes(data){
+  const event='STR_RED_WANDERING_MONSTERS',gate='STR_CAPTAIN_RED';
+  if(data.meta?.mod?.version!=='v.o2'||
+     data.meta?.source?.metadataSha256!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e'||
+     !data.researchRules?.[gate]||
+     Object.values(data.eventResearchSources||{}).concat(Object.values(data.researchEventSources||{}))
+       .some(xs=>Array.isArray(xs)&&xs.some(x=>x.event===event)))return 0;
+  const counts={STR_MUTANT_BLESSINGS:5,STR_MUTANT_COMPLAINT:3};
+  const ids=[1,2,3].map(n=>'STR_CAPTAIN_RED_EVENTS_'+n);
+  const routes=ids.map(script=>({script,mode:'weighted',monthWeights:[{month:0,weight:100,totalWeight:800}],
+    oneTimeEarlier:[],oneTimeWeight:null,oneTimeTotal:null,firstMonth:0,lastMonth:null,executionOdds:15,
+    researchPositive:[gate],researchNegative:[],itemPositive:[],itemNegative:[],facilityPositive:[],facilityNegative:[],
+    soldierTypePositive:[],soldierTypeNegative:[],regionPositive:[],regionNegative:[],countryPositive:[],countryNegative:[],
+    pactPositive:[],pactNegative:[],otherConditions:{}}));
+  const stable=x=>Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;
+  const same=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
+  const all=Object.entries(data.itemSupply||{}).flatMap(([item,supply])=>
+    (Array.isArray(supply?.eventGrants)?supply.eventGrants:[]).filter(g=>g?.event===event).map(grant=>({item,supply,grant})));
+  if(all.length!==2||!Object.keys(counts).every(id=>all.filter(x=>x.item===id).length===1))return 0;
+  for(const {item,supply,grant} of all){
+    if(!supply.exists||!same(grant.grants,[{mode:'everyMulti',count:counts[item]}])||
+       !Array.isArray(grant.scriptIds)||!same([...grant.scriptIds].sort(),[...ids].sort())||
+       (grant.directResearchAwards!=null&&(!Array.isArray(grant.directResearchAwards)||grant.directResearchAwards.length)))return 0;
+    const old=grant.scriptRoutes;
+    if(old!=null&&(!Array.isArray(old)||new Set(old.map(r=>r?.script)).size!==old.length||
+       old.some(r=>!routes.some(expected=>same(r,expected)))))return 0;
+  }
+  // Validate the entire pair and every existing script before mutating either.
+  let added=0;
+  for(const {grant} of all){
+    const old=grant.scriptRoutes||[];
+    const missing=routes.filter(r=>!old.some(x=>x.script===r.script));
+    added+=missing.length;
+    grant.directResearchAwards=[];
+    grant.scriptRoutes=[...old,...missing];
+  }
+  return added;
+}
 function restoreBlockerItemEventRoutes(data){
+  restoreRedWanderingItemEventRoutes(data);
   if(data.meta?.source?.metadataSha256!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e')return;
   const specs=[
     {event:'STR_TROUBLESEEKING_ENEMY',mode:'randomOneOf',choices:73,routes:[

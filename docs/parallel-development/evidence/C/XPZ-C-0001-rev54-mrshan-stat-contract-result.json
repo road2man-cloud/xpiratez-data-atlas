@@ -1,0 +1,1872 @@
+{
+  "schema": "XPZ_C_REV54_MRSHAN_STAT_CONTRACT_V1",
+  "main": "01b9136bc4235d8a04a375acca15a5b1ef0d057c",
+  "a": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "fast": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+  "c": "655b1af4bf3d70d354631d58ccf95d68c4b144a0",
+  "pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "01b9136bc4235d8a04a375acca15a5b1ef0d057c",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "655b1af4bf3d70d354631d58ccf95d68c4b144a0"
+  },
+  "checks": [
+    "exact legacy growth projection and current projection on independently replayed witnesses match stored evidence; 48-point delta entirely raw, not bonus",
+    "legacy original differs from first omission; dependency/iterative proofs compare to already reduced baseline, confirmed exact raw/bonus/stat equality thereafter",
+    "executed exact legacy growth code with only pre-transform growth suppressed; partitioned difference from final-body scalar policy"
+  ],
+  "productionChanged": false,
+  "forwardReplayRepeated": false,
+  "actualGameCertified": false,
+  "finalAdmission": false,
+  "records": [
+    {
+      "name": "original",
+      "actions": 166,
+      "removed": [],
+      "transforms": [
+        "STR_PROUD_WARRIOR",
+        "STR_HONORED_WARRIOR_TRAINING",
+        "STR_GLADIATOR_TRAINING",
+        "STR_CHORT_SUMMONING"
+      ],
+      "legacyGrowth": {
+        "kind": "conditional-upper-envelope",
+        "raw": {
+          "tu": 110,
+          "stamina": 501,
+          "health": 501,
+          "bravery": 110,
+          "reactions": 80,
+          "firing": 130,
+          "throwing": 95,
+          "strength": 151,
+          "psiStrength": 70,
+          "psiSkill": 25,
+          "melee": 155,
+          "mana": 205
+        },
+        "bonus": {
+          "tu": 0,
+          "stamina": 0,
+          "health": 0,
+          "bravery": 0,
+          "reactions": 0,
+          "firing": 0,
+          "throwing": 0,
+          "strength": 0,
+          "psiStrength": 0,
+          "psiSkill": 0,
+          "melee": 0,
+          "mana": 0
+        },
+        "stats": {
+          "tu": 110,
+          "stamina": 501,
+          "health": 501,
+          "bravery": 110,
+          "reactions": 80,
+          "firing": 130,
+          "throwing": 95,
+          "strength": 151,
+          "psiStrength": 70,
+          "psiSkill": 25,
+          "melee": 155,
+          "mana": 205
+        },
+        "total": 2133,
+        "finalSoldierType": "STR_SOLDIER_CHORT",
+        "stages": [
+          {
+            "trainingId": "STR_PROUD_WARRIOR",
+            "beforeBody": "STR_SOLDIER_NEKOMIMI_W",
+            "afterBody": "STR_SOLDIER_NEKOMIMI_W"
+          },
+          {
+            "trainingId": "STR_HONORED_WARRIOR_TRAINING",
+            "beforeBody": "STR_SOLDIER_NEKOMIMI_W",
+            "afterBody": "STR_SOLDIER_NEKOMIMI_W"
+          },
+          {
+            "trainingId": "STR_GLADIATOR_TRAINING",
+            "beforeBody": "STR_SOLDIER_NEKOMIMI_W",
+            "afterBody": "STR_SOLDIER_NEKOMIMI_W"
+          },
+          {
+            "trainingId": "STR_CHORT_SUMMONING",
+            "beforeBody": "STR_SOLDIER_NEKOMIMI_W",
+            "afterBody": "STR_SOLDIER_CHORT"
+          }
+        ],
+        "caveat": "전투·체력훈련을 충분히 반복한다는 조건부 상한 투사. 출생 RNG, 훈련 자격의 성장 전후 변화, 동시 달성, 훈장·장비 추가 효과, 연구 공급, 실제 게임 실행 및 전역 최적성은 증명되지 않았습니다."
+      },
+      "legacyReplay": {
+        "ok": true,
+        "raw": {
+          "tu": 95,
+          "stamina": 250,
+          "health": 350,
+          "bravery": 110,
+          "reactions": 80,
+          "firing": 65,
+          "throwing": 65,
+          "strength": 110,
+          "psiStrength": 48,
+          "psiSkill": 0,
+          "melee": 100
+        },
+        "bonus": {},
+        "stats": {
+          "tu": 95,
+          "stamina": 250,
+          "health": 350,
+          "bravery": 110,
+          "reactions": 80,
+          "firing": 65,
+          "throwing": 65,
+          "strength": 110,
+          "psiStrength": 48,
+          "psiSkill": 0,
+          "melee": 100
+        },
+        "total": 1273,
+        "exact": true
+      },
+      "member": {
+        "rank": 2,
+        "commendations": {},
+        "bonusIds": [],
+        "history": [
+          [
+            "STR_CHORT_SUMMONING",
+            1
+          ]
+        ]
+      },
+      "projection": {
+        "body": "STR_SOLDIER_CHORT",
+        "current": [
+          95,
+          250,
+          350,
+          110,
+          80,
+          65,
+          65,
+          110,
+          48,
+          0,
+          100,
+          150
+        ],
+        "cap": [
+          100,
+          500,
+          500,
+          110,
+          80,
+          120,
+          90,
+          150,
+          65,
+          20,
+          150,
+          200
+        ],
+        "raw": [
+          95,
+          250,
+          350,
+          110,
+          80,
+          65,
+          65,
+          110,
+          48,
+          0,
+          100,
+          150
+        ],
+        "capRaw": [
+          100,
+          500,
+          500,
+          110,
+          80,
+          120,
+          90,
+          150,
+          65,
+          20,
+          150,
+          200
+        ],
+        "permanent": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rows": [
+        {
+          "key": "tu",
+          "bodyCap": 100,
+          "legacyRaw": 110,
+          "legacyBonus": 0,
+          "legacyCap": 110,
+          "currentRaw": 95,
+          "currentBonus": 0,
+          "currentCapRaw": 100,
+          "currentCap": 100,
+          "current": 95,
+          "delta": 10,
+          "rawDelta": 10,
+          "bonusDelta": 0
+        },
+        {
+          "key": "stamina",
+          "bodyCap": 500,
+          "legacyRaw": 501,
+          "legacyBonus": 0,
+          "legacyCap": 501,
+          "currentRaw": 250,
+          "currentBonus": 0,
+          "currentCapRaw": 500,
+          "currentCap": 500,
+          "current": 250,
+          "delta": 1,
+          "rawDelta": 1,
+          "bonusDelta": 0
+        },
+        {
+          "key": "health",
+          "bodyCap": 500,
+          "legacyRaw": 501,
+          "legacyBonus": 0,
+          "legacyCap": 501,
+          "currentRaw": 350,
+          "currentBonus": 0,
+          "currentCapRaw": 500,
+          "currentCap": 500,
+          "current": 350,
+          "delta": 1,
+          "rawDelta": 1,
+          "bonusDelta": 0
+        },
+        {
+          "key": "bravery",
+          "bodyCap": 110,
+          "legacyRaw": 110,
+          "legacyBonus": 0,
+          "legacyCap": 110,
+          "currentRaw": 110,
+          "currentBonus": 0,
+          "currentCapRaw": 110,
+          "currentCap": 110,
+          "current": 110,
+          "delta": 0,
+          "rawDelta": 0,
+          "bonusDelta": 0
+        },
+        {
+          "key": "reactions",
+          "bodyCap": 80,
+          "legacyRaw": 80,
+          "legacyBonus": 0,
+          "legacyCap": 80,
+          "currentRaw": 80,
+          "currentBonus": 0,
+          "currentCapRaw": 80,
+          "currentCap": 80,
+          "current": 80,
+          "delta": 0,
+          "rawDelta": 0,
+          "bonusDelta": 0
+        },
+        {
+          "key": "firing",
+          "bodyCap": 120,
+          "legacyRaw": 130,
+          "legacyBonus": 0,
+          "legacyCap": 130,
+          "currentRaw": 65,
+          "currentBonus": 0,
+          "currentCapRaw": 120,
+          "currentCap": 120,
+          "current": 65,
+          "delta": 10,
+          "rawDelta": 10,
+          "bonusDelta": 0
+        },
+        {
+          "key": "throwing",
+          "bodyCap": 90,
+          "legacyRaw": 95,
+          "legacyBonus": 0,
+          "legacyCap": 95,
+          "currentRaw": 65,
+          "currentBonus": 0,
+          "currentCapRaw": 90,
+          "currentCap": 90,
+          "current": 65,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        },
+        {
+          "key": "strength",
+          "bodyCap": 150,
+          "legacyRaw": 151,
+          "legacyBonus": 0,
+          "legacyCap": 151,
+          "currentRaw": 110,
+          "currentBonus": 0,
+          "currentCapRaw": 150,
+          "currentCap": 150,
+          "current": 110,
+          "delta": 1,
+          "rawDelta": 1,
+          "bonusDelta": 0
+        },
+        {
+          "key": "psiStrength",
+          "bodyCap": 65,
+          "legacyRaw": 70,
+          "legacyBonus": 0,
+          "legacyCap": 70,
+          "currentRaw": 48,
+          "currentBonus": 0,
+          "currentCapRaw": 65,
+          "currentCap": 65,
+          "current": 48,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        },
+        {
+          "key": "psiSkill",
+          "bodyCap": 20,
+          "legacyRaw": 25,
+          "legacyBonus": 0,
+          "legacyCap": 25,
+          "currentRaw": 0,
+          "currentBonus": 0,
+          "currentCapRaw": 20,
+          "currentCap": 20,
+          "current": 0,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        },
+        {
+          "key": "melee",
+          "bodyCap": 150,
+          "legacyRaw": 155,
+          "legacyBonus": 0,
+          "legacyCap": 155,
+          "currentRaw": 100,
+          "currentBonus": 0,
+          "currentCapRaw": 150,
+          "currentCap": 150,
+          "current": 100,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        },
+        {
+          "key": "mana",
+          "bodyCap": 200,
+          "legacyRaw": 205,
+          "legacyBonus": 0,
+          "legacyCap": 205,
+          "currentRaw": 150,
+          "currentBonus": 0,
+          "currentCapRaw": 200,
+          "currentCap": 200,
+          "current": 150,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        }
+      ]
+    },
+    {
+      "name": "first-training-only",
+      "actions": 165,
+      "removed": [
+        160
+      ],
+      "transforms": [
+        "STR_PROUD_WARRIOR",
+        "STR_HONORED_WARRIOR_TRAINING",
+        "STR_CHORT_SUMMONING"
+      ],
+      "legacyGrowth": {
+        "kind": "conditional-upper-envelope",
+        "raw": {
+          "tu": 110,
+          "stamina": 501,
+          "health": 501,
+          "bravery": 110,
+          "reactions": 80,
+          "firing": 130,
+          "throwing": 95,
+          "strength": 151,
+          "psiStrength": 70,
+          "psiSkill": 25,
+          "melee": 155,
+          "mana": 205
+        },
+        "bonus": {
+          "tu": 0,
+          "stamina": 0,
+          "health": 0,
+          "bravery": 0,
+          "reactions": 0,
+          "firing": 0,
+          "throwing": 0,
+          "strength": 0,
+          "psiStrength": 0,
+          "psiSkill": 0,
+          "melee": 0,
+          "mana": 0
+        },
+        "stats": {
+          "tu": 110,
+          "stamina": 501,
+          "health": 501,
+          "bravery": 110,
+          "reactions": 80,
+          "firing": 130,
+          "throwing": 95,
+          "strength": 151,
+          "psiStrength": 70,
+          "psiSkill": 25,
+          "melee": 155,
+          "mana": 205
+        },
+        "total": 2133,
+        "finalSoldierType": "STR_SOLDIER_CHORT",
+        "stages": [
+          {
+            "trainingId": "STR_PROUD_WARRIOR",
+            "beforeBody": "STR_SOLDIER_NEKOMIMI_W",
+            "afterBody": "STR_SOLDIER_NEKOMIMI_W"
+          },
+          {
+            "trainingId": "STR_HONORED_WARRIOR_TRAINING",
+            "beforeBody": "STR_SOLDIER_NEKOMIMI_W",
+            "afterBody": "STR_SOLDIER_NEKOMIMI_W"
+          },
+          {
+            "trainingId": "STR_CHORT_SUMMONING",
+            "beforeBody": "STR_SOLDIER_NEKOMIMI_W",
+            "afterBody": "STR_SOLDIER_CHORT"
+          }
+        ],
+        "caveat": "전투·체력훈련을 충분히 반복한다는 조건부 상한 투사. 출생 RNG, 훈련 자격의 성장 전후 변화, 동시 달성, 훈장·장비 추가 효과, 연구 공급, 실제 게임 실행 및 전역 최적성은 증명되지 않았습니다."
+      },
+      "legacyReplay": {
+        "ok": true,
+        "raw": {
+          "tu": 85,
+          "stamina": 250,
+          "health": 350,
+          "bravery": 110,
+          "reactions": 80,
+          "firing": 65,
+          "throwing": 60,
+          "strength": 110,
+          "psiStrength": 48,
+          "psiSkill": 0,
+          "melee": 80
+        },
+        "bonus": {},
+        "stats": {
+          "tu": 85,
+          "stamina": 250,
+          "health": 350,
+          "bravery": 110,
+          "reactions": 80,
+          "firing": 65,
+          "throwing": 60,
+          "strength": 110,
+          "psiStrength": 48,
+          "psiSkill": 0,
+          "melee": 80
+        },
+        "total": 1238,
+        "exact": true
+      },
+      "member": {
+        "rank": 2,
+        "commendations": {},
+        "bonusIds": [],
+        "history": [
+          [
+            "STR_CHORT_SUMMONING",
+            1
+          ]
+        ]
+      },
+      "projection": {
+        "body": "STR_SOLDIER_CHORT",
+        "current": [
+          85,
+          250,
+          350,
+          110,
+          80,
+          65,
+          60,
+          110,
+          48,
+          0,
+          80,
+          150
+        ],
+        "cap": [
+          100,
+          500,
+          500,
+          110,
+          80,
+          120,
+          90,
+          150,
+          65,
+          20,
+          150,
+          200
+        ],
+        "raw": [
+          85,
+          250,
+          350,
+          110,
+          80,
+          65,
+          60,
+          110,
+          48,
+          0,
+          80,
+          150
+        ],
+        "capRaw": [
+          100,
+          500,
+          500,
+          110,
+          80,
+          120,
+          90,
+          150,
+          65,
+          20,
+          150,
+          200
+        ],
+        "permanent": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rows": [
+        {
+          "key": "tu",
+          "bodyCap": 100,
+          "legacyRaw": 110,
+          "legacyBonus": 0,
+          "legacyCap": 110,
+          "currentRaw": 85,
+          "currentBonus": 0,
+          "currentCapRaw": 100,
+          "currentCap": 100,
+          "current": 85,
+          "delta": 10,
+          "rawDelta": 10,
+          "bonusDelta": 0
+        },
+        {
+          "key": "stamina",
+          "bodyCap": 500,
+          "legacyRaw": 501,
+          "legacyBonus": 0,
+          "legacyCap": 501,
+          "currentRaw": 250,
+          "currentBonus": 0,
+          "currentCapRaw": 500,
+          "currentCap": 500,
+          "current": 250,
+          "delta": 1,
+          "rawDelta": 1,
+          "bonusDelta": 0
+        },
+        {
+          "key": "health",
+          "bodyCap": 500,
+          "legacyRaw": 501,
+          "legacyBonus": 0,
+          "legacyCap": 501,
+          "currentRaw": 350,
+          "currentBonus": 0,
+          "currentCapRaw": 500,
+          "currentCap": 500,
+          "current": 350,
+          "delta": 1,
+          "rawDelta": 1,
+          "bonusDelta": 0
+        },
+        {
+          "key": "bravery",
+          "bodyCap": 110,
+          "legacyRaw": 110,
+          "legacyBonus": 0,
+          "legacyCap": 110,
+          "currentRaw": 110,
+          "currentBonus": 0,
+          "currentCapRaw": 110,
+          "currentCap": 110,
+          "current": 110,
+          "delta": 0,
+          "rawDelta": 0,
+          "bonusDelta": 0
+        },
+        {
+          "key": "reactions",
+          "bodyCap": 80,
+          "legacyRaw": 80,
+          "legacyBonus": 0,
+          "legacyCap": 80,
+          "currentRaw": 80,
+          "currentBonus": 0,
+          "currentCapRaw": 80,
+          "currentCap": 80,
+          "current": 80,
+          "delta": 0,
+          "rawDelta": 0,
+          "bonusDelta": 0
+        },
+        {
+          "key": "firing",
+          "bodyCap": 120,
+          "legacyRaw": 130,
+          "legacyBonus": 0,
+          "legacyCap": 130,
+          "currentRaw": 65,
+          "currentBonus": 0,
+          "currentCapRaw": 120,
+          "currentCap": 120,
+          "current": 65,
+          "delta": 10,
+          "rawDelta": 10,
+          "bonusDelta": 0
+        },
+        {
+          "key": "throwing",
+          "bodyCap": 90,
+          "legacyRaw": 95,
+          "legacyBonus": 0,
+          "legacyCap": 95,
+          "currentRaw": 60,
+          "currentBonus": 0,
+          "currentCapRaw": 90,
+          "currentCap": 90,
+          "current": 60,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        },
+        {
+          "key": "strength",
+          "bodyCap": 150,
+          "legacyRaw": 151,
+          "legacyBonus": 0,
+          "legacyCap": 151,
+          "currentRaw": 110,
+          "currentBonus": 0,
+          "currentCapRaw": 150,
+          "currentCap": 150,
+          "current": 110,
+          "delta": 1,
+          "rawDelta": 1,
+          "bonusDelta": 0
+        },
+        {
+          "key": "psiStrength",
+          "bodyCap": 65,
+          "legacyRaw": 70,
+          "legacyBonus": 0,
+          "legacyCap": 70,
+          "currentRaw": 48,
+          "currentBonus": 0,
+          "currentCapRaw": 65,
+          "currentCap": 65,
+          "current": 48,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        },
+        {
+          "key": "psiSkill",
+          "bodyCap": 20,
+          "legacyRaw": 25,
+          "legacyBonus": 0,
+          "legacyCap": 25,
+          "currentRaw": 0,
+          "currentBonus": 0,
+          "currentCapRaw": 20,
+          "currentCap": 20,
+          "current": 0,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        },
+        {
+          "key": "melee",
+          "bodyCap": 150,
+          "legacyRaw": 155,
+          "legacyBonus": 0,
+          "legacyCap": 155,
+          "currentRaw": 80,
+          "currentBonus": 0,
+          "currentCapRaw": 150,
+          "currentCap": 150,
+          "current": 80,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        },
+        {
+          "key": "mana",
+          "bodyCap": 200,
+          "legacyRaw": 205,
+          "legacyBonus": 0,
+          "legacyCap": 205,
+          "currentRaw": 150,
+          "currentBonus": 0,
+          "currentCapRaw": 200,
+          "currentCap": 200,
+          "current": 150,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        }
+      ]
+    },
+    {
+      "name": "one-training",
+      "actions": 163,
+      "removed": [
+        158,
+        159,
+        160
+      ],
+      "transforms": [
+        "STR_PROUD_WARRIOR",
+        "STR_HONORED_WARRIOR_TRAINING",
+        "STR_CHORT_SUMMONING"
+      ],
+      "legacyGrowth": {
+        "kind": "conditional-upper-envelope",
+        "raw": {
+          "tu": 110,
+          "stamina": 501,
+          "health": 501,
+          "bravery": 110,
+          "reactions": 80,
+          "firing": 130,
+          "throwing": 95,
+          "strength": 151,
+          "psiStrength": 70,
+          "psiSkill": 25,
+          "melee": 155,
+          "mana": 205
+        },
+        "bonus": {
+          "tu": 0,
+          "stamina": 0,
+          "health": 0,
+          "bravery": 0,
+          "reactions": 0,
+          "firing": 0,
+          "throwing": 0,
+          "strength": 0,
+          "psiStrength": 0,
+          "psiSkill": 0,
+          "melee": 0,
+          "mana": 0
+        },
+        "stats": {
+          "tu": 110,
+          "stamina": 501,
+          "health": 501,
+          "bravery": 110,
+          "reactions": 80,
+          "firing": 130,
+          "throwing": 95,
+          "strength": 151,
+          "psiStrength": 70,
+          "psiSkill": 25,
+          "melee": 155,
+          "mana": 205
+        },
+        "total": 2133,
+        "finalSoldierType": "STR_SOLDIER_CHORT",
+        "stages": [
+          {
+            "trainingId": "STR_PROUD_WARRIOR",
+            "beforeBody": "STR_SOLDIER_NEKOMIMI_W",
+            "afterBody": "STR_SOLDIER_NEKOMIMI_W"
+          },
+          {
+            "trainingId": "STR_HONORED_WARRIOR_TRAINING",
+            "beforeBody": "STR_SOLDIER_NEKOMIMI_W",
+            "afterBody": "STR_SOLDIER_NEKOMIMI_W"
+          },
+          {
+            "trainingId": "STR_CHORT_SUMMONING",
+            "beforeBody": "STR_SOLDIER_NEKOMIMI_W",
+            "afterBody": "STR_SOLDIER_CHORT"
+          }
+        ],
+        "caveat": "전투·체력훈련을 충분히 반복한다는 조건부 상한 투사. 출생 RNG, 훈련 자격의 성장 전후 변화, 동시 달성, 훈장·장비 추가 효과, 연구 공급, 실제 게임 실행 및 전역 최적성은 증명되지 않았습니다."
+      },
+      "legacyReplay": {
+        "ok": true,
+        "raw": {
+          "tu": 85,
+          "stamina": 250,
+          "health": 350,
+          "bravery": 110,
+          "reactions": 80,
+          "firing": 65,
+          "throwing": 60,
+          "strength": 110,
+          "psiStrength": 48,
+          "psiSkill": 0,
+          "melee": 80
+        },
+        "bonus": {},
+        "stats": {
+          "tu": 85,
+          "stamina": 250,
+          "health": 350,
+          "bravery": 110,
+          "reactions": 80,
+          "firing": 65,
+          "throwing": 60,
+          "strength": 110,
+          "psiStrength": 48,
+          "psiSkill": 0,
+          "melee": 80
+        },
+        "total": 1238,
+        "exact": true
+      },
+      "member": {
+        "rank": 2,
+        "commendations": {},
+        "bonusIds": [],
+        "history": [
+          [
+            "STR_CHORT_SUMMONING",
+            1
+          ]
+        ]
+      },
+      "projection": {
+        "body": "STR_SOLDIER_CHORT",
+        "current": [
+          85,
+          250,
+          350,
+          110,
+          80,
+          65,
+          60,
+          110,
+          48,
+          0,
+          80,
+          150
+        ],
+        "cap": [
+          100,
+          500,
+          500,
+          110,
+          80,
+          120,
+          90,
+          150,
+          65,
+          20,
+          150,
+          200
+        ],
+        "raw": [
+          85,
+          250,
+          350,
+          110,
+          80,
+          65,
+          60,
+          110,
+          48,
+          0,
+          80,
+          150
+        ],
+        "capRaw": [
+          100,
+          500,
+          500,
+          110,
+          80,
+          120,
+          90,
+          150,
+          65,
+          20,
+          150,
+          200
+        ],
+        "permanent": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rows": [
+        {
+          "key": "tu",
+          "bodyCap": 100,
+          "legacyRaw": 110,
+          "legacyBonus": 0,
+          "legacyCap": 110,
+          "currentRaw": 85,
+          "currentBonus": 0,
+          "currentCapRaw": 100,
+          "currentCap": 100,
+          "current": 85,
+          "delta": 10,
+          "rawDelta": 10,
+          "bonusDelta": 0
+        },
+        {
+          "key": "stamina",
+          "bodyCap": 500,
+          "legacyRaw": 501,
+          "legacyBonus": 0,
+          "legacyCap": 501,
+          "currentRaw": 250,
+          "currentBonus": 0,
+          "currentCapRaw": 500,
+          "currentCap": 500,
+          "current": 250,
+          "delta": 1,
+          "rawDelta": 1,
+          "bonusDelta": 0
+        },
+        {
+          "key": "health",
+          "bodyCap": 500,
+          "legacyRaw": 501,
+          "legacyBonus": 0,
+          "legacyCap": 501,
+          "currentRaw": 350,
+          "currentBonus": 0,
+          "currentCapRaw": 500,
+          "currentCap": 500,
+          "current": 350,
+          "delta": 1,
+          "rawDelta": 1,
+          "bonusDelta": 0
+        },
+        {
+          "key": "bravery",
+          "bodyCap": 110,
+          "legacyRaw": 110,
+          "legacyBonus": 0,
+          "legacyCap": 110,
+          "currentRaw": 110,
+          "currentBonus": 0,
+          "currentCapRaw": 110,
+          "currentCap": 110,
+          "current": 110,
+          "delta": 0,
+          "rawDelta": 0,
+          "bonusDelta": 0
+        },
+        {
+          "key": "reactions",
+          "bodyCap": 80,
+          "legacyRaw": 80,
+          "legacyBonus": 0,
+          "legacyCap": 80,
+          "currentRaw": 80,
+          "currentBonus": 0,
+          "currentCapRaw": 80,
+          "currentCap": 80,
+          "current": 80,
+          "delta": 0,
+          "rawDelta": 0,
+          "bonusDelta": 0
+        },
+        {
+          "key": "firing",
+          "bodyCap": 120,
+          "legacyRaw": 130,
+          "legacyBonus": 0,
+          "legacyCap": 130,
+          "currentRaw": 65,
+          "currentBonus": 0,
+          "currentCapRaw": 120,
+          "currentCap": 120,
+          "current": 65,
+          "delta": 10,
+          "rawDelta": 10,
+          "bonusDelta": 0
+        },
+        {
+          "key": "throwing",
+          "bodyCap": 90,
+          "legacyRaw": 95,
+          "legacyBonus": 0,
+          "legacyCap": 95,
+          "currentRaw": 60,
+          "currentBonus": 0,
+          "currentCapRaw": 90,
+          "currentCap": 90,
+          "current": 60,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        },
+        {
+          "key": "strength",
+          "bodyCap": 150,
+          "legacyRaw": 151,
+          "legacyBonus": 0,
+          "legacyCap": 151,
+          "currentRaw": 110,
+          "currentBonus": 0,
+          "currentCapRaw": 150,
+          "currentCap": 150,
+          "current": 110,
+          "delta": 1,
+          "rawDelta": 1,
+          "bonusDelta": 0
+        },
+        {
+          "key": "psiStrength",
+          "bodyCap": 65,
+          "legacyRaw": 70,
+          "legacyBonus": 0,
+          "legacyCap": 70,
+          "currentRaw": 48,
+          "currentBonus": 0,
+          "currentCapRaw": 65,
+          "currentCap": 65,
+          "current": 48,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        },
+        {
+          "key": "psiSkill",
+          "bodyCap": 20,
+          "legacyRaw": 25,
+          "legacyBonus": 0,
+          "legacyCap": 25,
+          "currentRaw": 0,
+          "currentBonus": 0,
+          "currentCapRaw": 20,
+          "currentCap": 20,
+          "current": 0,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        },
+        {
+          "key": "melee",
+          "bodyCap": 150,
+          "legacyRaw": 155,
+          "legacyBonus": 0,
+          "legacyCap": 155,
+          "currentRaw": 80,
+          "currentBonus": 0,
+          "currentCapRaw": 150,
+          "currentCap": 150,
+          "current": 80,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        },
+        {
+          "key": "mana",
+          "bodyCap": 200,
+          "legacyRaw": 205,
+          "legacyBonus": 0,
+          "legacyCap": 205,
+          "currentRaw": 150,
+          "currentBonus": 0,
+          "currentCapRaw": 200,
+          "currentCap": 200,
+          "current": 150,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        }
+      ]
+    },
+    {
+      "name": "two-training",
+      "actions": 161,
+      "removed": [
+        115,
+        116,
+        158,
+        159,
+        160
+      ],
+      "transforms": [
+        "STR_PROUD_WARRIOR",
+        "STR_CHORT_SUMMONING"
+      ],
+      "legacyGrowth": {
+        "kind": "conditional-upper-envelope",
+        "raw": {
+          "tu": 110,
+          "stamina": 501,
+          "health": 501,
+          "bravery": 110,
+          "reactions": 80,
+          "firing": 130,
+          "throwing": 95,
+          "strength": 151,
+          "psiStrength": 70,
+          "psiSkill": 25,
+          "melee": 155,
+          "mana": 205
+        },
+        "bonus": {
+          "tu": 0,
+          "stamina": 0,
+          "health": 0,
+          "bravery": 0,
+          "reactions": 0,
+          "firing": 0,
+          "throwing": 0,
+          "strength": 0,
+          "psiStrength": 0,
+          "psiSkill": 0,
+          "melee": 0,
+          "mana": 0
+        },
+        "stats": {
+          "tu": 110,
+          "stamina": 501,
+          "health": 501,
+          "bravery": 110,
+          "reactions": 80,
+          "firing": 130,
+          "throwing": 95,
+          "strength": 151,
+          "psiStrength": 70,
+          "psiSkill": 25,
+          "melee": 155,
+          "mana": 205
+        },
+        "total": 2133,
+        "finalSoldierType": "STR_SOLDIER_CHORT",
+        "stages": [
+          {
+            "trainingId": "STR_PROUD_WARRIOR",
+            "beforeBody": "STR_SOLDIER_NEKOMIMI_W",
+            "afterBody": "STR_SOLDIER_NEKOMIMI_W"
+          },
+          {
+            "trainingId": "STR_CHORT_SUMMONING",
+            "beforeBody": "STR_SOLDIER_NEKOMIMI_W",
+            "afterBody": "STR_SOLDIER_CHORT"
+          }
+        ],
+        "caveat": "전투·체력훈련을 충분히 반복한다는 조건부 상한 투사. 출생 RNG, 훈련 자격의 성장 전후 변화, 동시 달성, 훈장·장비 추가 효과, 연구 공급, 실제 게임 실행 및 전역 최적성은 증명되지 않았습니다."
+      },
+      "legacyReplay": {
+        "ok": true,
+        "raw": {
+          "tu": 85,
+          "stamina": 250,
+          "health": 350,
+          "bravery": 110,
+          "reactions": 80,
+          "firing": 65,
+          "throwing": 60,
+          "strength": 110,
+          "psiStrength": 48,
+          "psiSkill": 0,
+          "melee": 80
+        },
+        "bonus": {},
+        "stats": {
+          "tu": 85,
+          "stamina": 250,
+          "health": 350,
+          "bravery": 110,
+          "reactions": 80,
+          "firing": 65,
+          "throwing": 60,
+          "strength": 110,
+          "psiStrength": 48,
+          "psiSkill": 0,
+          "melee": 80
+        },
+        "total": 1238,
+        "exact": true
+      },
+      "member": {
+        "rank": 2,
+        "commendations": {},
+        "bonusIds": [],
+        "history": [
+          [
+            "STR_CHORT_SUMMONING",
+            1
+          ]
+        ]
+      },
+      "projection": {
+        "body": "STR_SOLDIER_CHORT",
+        "current": [
+          85,
+          250,
+          350,
+          110,
+          80,
+          65,
+          60,
+          110,
+          48,
+          0,
+          80,
+          150
+        ],
+        "cap": [
+          100,
+          500,
+          500,
+          110,
+          80,
+          120,
+          90,
+          150,
+          65,
+          20,
+          150,
+          200
+        ],
+        "raw": [
+          85,
+          250,
+          350,
+          110,
+          80,
+          65,
+          60,
+          110,
+          48,
+          0,
+          80,
+          150
+        ],
+        "capRaw": [
+          100,
+          500,
+          500,
+          110,
+          80,
+          120,
+          90,
+          150,
+          65,
+          20,
+          150,
+          200
+        ],
+        "permanent": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rows": [
+        {
+          "key": "tu",
+          "bodyCap": 100,
+          "legacyRaw": 110,
+          "legacyBonus": 0,
+          "legacyCap": 110,
+          "currentRaw": 85,
+          "currentBonus": 0,
+          "currentCapRaw": 100,
+          "currentCap": 100,
+          "current": 85,
+          "delta": 10,
+          "rawDelta": 10,
+          "bonusDelta": 0
+        },
+        {
+          "key": "stamina",
+          "bodyCap": 500,
+          "legacyRaw": 501,
+          "legacyBonus": 0,
+          "legacyCap": 501,
+          "currentRaw": 250,
+          "currentBonus": 0,
+          "currentCapRaw": 500,
+          "currentCap": 500,
+          "current": 250,
+          "delta": 1,
+          "rawDelta": 1,
+          "bonusDelta": 0
+        },
+        {
+          "key": "health",
+          "bodyCap": 500,
+          "legacyRaw": 501,
+          "legacyBonus": 0,
+          "legacyCap": 501,
+          "currentRaw": 350,
+          "currentBonus": 0,
+          "currentCapRaw": 500,
+          "currentCap": 500,
+          "current": 350,
+          "delta": 1,
+          "rawDelta": 1,
+          "bonusDelta": 0
+        },
+        {
+          "key": "bravery",
+          "bodyCap": 110,
+          "legacyRaw": 110,
+          "legacyBonus": 0,
+          "legacyCap": 110,
+          "currentRaw": 110,
+          "currentBonus": 0,
+          "currentCapRaw": 110,
+          "currentCap": 110,
+          "current": 110,
+          "delta": 0,
+          "rawDelta": 0,
+          "bonusDelta": 0
+        },
+        {
+          "key": "reactions",
+          "bodyCap": 80,
+          "legacyRaw": 80,
+          "legacyBonus": 0,
+          "legacyCap": 80,
+          "currentRaw": 80,
+          "currentBonus": 0,
+          "currentCapRaw": 80,
+          "currentCap": 80,
+          "current": 80,
+          "delta": 0,
+          "rawDelta": 0,
+          "bonusDelta": 0
+        },
+        {
+          "key": "firing",
+          "bodyCap": 120,
+          "legacyRaw": 130,
+          "legacyBonus": 0,
+          "legacyCap": 130,
+          "currentRaw": 65,
+          "currentBonus": 0,
+          "currentCapRaw": 120,
+          "currentCap": 120,
+          "current": 65,
+          "delta": 10,
+          "rawDelta": 10,
+          "bonusDelta": 0
+        },
+        {
+          "key": "throwing",
+          "bodyCap": 90,
+          "legacyRaw": 95,
+          "legacyBonus": 0,
+          "legacyCap": 95,
+          "currentRaw": 60,
+          "currentBonus": 0,
+          "currentCapRaw": 90,
+          "currentCap": 90,
+          "current": 60,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        },
+        {
+          "key": "strength",
+          "bodyCap": 150,
+          "legacyRaw": 151,
+          "legacyBonus": 0,
+          "legacyCap": 151,
+          "currentRaw": 110,
+          "currentBonus": 0,
+          "currentCapRaw": 150,
+          "currentCap": 150,
+          "current": 110,
+          "delta": 1,
+          "rawDelta": 1,
+          "bonusDelta": 0
+        },
+        {
+          "key": "psiStrength",
+          "bodyCap": 65,
+          "legacyRaw": 70,
+          "legacyBonus": 0,
+          "legacyCap": 70,
+          "currentRaw": 48,
+          "currentBonus": 0,
+          "currentCapRaw": 65,
+          "currentCap": 65,
+          "current": 48,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        },
+        {
+          "key": "psiSkill",
+          "bodyCap": 20,
+          "legacyRaw": 25,
+          "legacyBonus": 0,
+          "legacyCap": 25,
+          "currentRaw": 0,
+          "currentBonus": 0,
+          "currentCapRaw": 20,
+          "currentCap": 20,
+          "current": 0,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        },
+        {
+          "key": "melee",
+          "bodyCap": 150,
+          "legacyRaw": 155,
+          "legacyBonus": 0,
+          "legacyCap": 155,
+          "currentRaw": 80,
+          "currentBonus": 0,
+          "currentCapRaw": 150,
+          "currentCap": 150,
+          "current": 80,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        },
+        {
+          "key": "mana",
+          "bodyCap": 200,
+          "legacyRaw": 205,
+          "legacyBonus": 0,
+          "legacyCap": 205,
+          "currentRaw": 150,
+          "currentBonus": 0,
+          "currentCapRaw": 200,
+          "currentCap": 200,
+          "current": 150,
+          "delta": 5,
+          "rawDelta": 5,
+          "bonusDelta": 0
+        }
+      ]
+    }
+  ],
+  "keys": [
+    "tu",
+    "stamina",
+    "health",
+    "bravery",
+    "reactions",
+    "firing",
+    "throwing",
+    "strength",
+    "psiStrength",
+    "psiSkill",
+    "melee",
+    "mana"
+  ],
+  "bodyCap": {
+    "tu": 100,
+    "stamina": 500,
+    "health": 500,
+    "bravery": 110,
+    "reactions": 80,
+    "firing": 120,
+    "throwing": 90,
+    "strength": 150,
+    "psiStrength": 65,
+    "psiSkill": 20,
+    "melee": 150,
+    "mana": 200
+  },
+  "growthRules": {
+    "manaPrimary": true,
+    "manaSecondary": true,
+    "maxTaggedArmorSecondaryPercent": 20
+  },
+  "ungrownDelta": [
+    {
+      "key": "tu",
+      "original": 95,
+      "reduced": 85,
+      "loss": 10
+    },
+    {
+      "key": "throwing",
+      "original": 65,
+      "reduced": 60,
+      "loss": 5
+    },
+    {
+      "key": "melee",
+      "original": 100,
+      "reduced": 80,
+      "loss": 20
+    }
+  ],
+  "finalOnlyControl": {
+    "sourceBlob": "88023bb4d07bd2df509013fb154056ea4f5f03e9",
+    "inMemoryReplacement": "const grown=futureGrowth(bounds,state,data); -> const grown=bounds;",
+    "stats": {
+      "tu": 105,
+      "stamina": 501,
+      "health": 501,
+      "bravery": 110,
+      "reactions": 80,
+      "firing": 125,
+      "throwing": 95,
+      "strength": 151,
+      "psiStrength": 70,
+      "psiSkill": 25,
+      "melee": 155,
+      "mana": 205
+    },
+    "raw": {
+      "tu": 105,
+      "stamina": 501,
+      "health": 501,
+      "bravery": 110,
+      "reactions": 80,
+      "firing": 125,
+      "throwing": 95,
+      "strength": 151,
+      "psiStrength": 70,
+      "psiSkill": 25,
+      "melee": 155,
+      "mana": 205
+    },
+    "bonus": {
+      "tu": 0,
+      "stamina": 0,
+      "health": 0,
+      "bravery": 0,
+      "reactions": 0,
+      "firing": 0,
+      "throwing": 0,
+      "strength": 0,
+      "psiStrength": 0,
+      "psiSkill": 0,
+      "melee": 0,
+      "mana": 0
+    },
+    "total": 2123,
+    "rows": [
+      {
+        "key": "tu",
+        "legacy": 110,
+        "finalOnly": 105,
+        "current": 100,
+        "preTransformGrowth": 5,
+        "remainingEnvelopeVsScalar": 5
+      },
+      {
+        "key": "stamina",
+        "legacy": 501,
+        "finalOnly": 501,
+        "current": 500,
+        "preTransformGrowth": 0,
+        "remainingEnvelopeVsScalar": 1
+      },
+      {
+        "key": "health",
+        "legacy": 501,
+        "finalOnly": 501,
+        "current": 500,
+        "preTransformGrowth": 0,
+        "remainingEnvelopeVsScalar": 1
+      },
+      {
+        "key": "bravery",
+        "legacy": 110,
+        "finalOnly": 110,
+        "current": 110,
+        "preTransformGrowth": 0,
+        "remainingEnvelopeVsScalar": 0
+      },
+      {
+        "key": "reactions",
+        "legacy": 80,
+        "finalOnly": 80,
+        "current": 80,
+        "preTransformGrowth": 0,
+        "remainingEnvelopeVsScalar": 0
+      },
+      {
+        "key": "firing",
+        "legacy": 130,
+        "finalOnly": 125,
+        "current": 120,
+        "preTransformGrowth": 5,
+        "remainingEnvelopeVsScalar": 5
+      },
+      {
+        "key": "throwing",
+        "legacy": 95,
+        "finalOnly": 95,
+        "current": 90,
+        "preTransformGrowth": 0,
+        "remainingEnvelopeVsScalar": 5
+      },
+      {
+        "key": "strength",
+        "legacy": 151,
+        "finalOnly": 151,
+        "current": 150,
+        "preTransformGrowth": 0,
+        "remainingEnvelopeVsScalar": 1
+      },
+      {
+        "key": "psiStrength",
+        "legacy": 70,
+        "finalOnly": 70,
+        "current": 65,
+        "preTransformGrowth": 0,
+        "remainingEnvelopeVsScalar": 5
+      },
+      {
+        "key": "psiSkill",
+        "legacy": 25,
+        "finalOnly": 25,
+        "current": 20,
+        "preTransformGrowth": 0,
+        "remainingEnvelopeVsScalar": 5
+      },
+      {
+        "key": "melee",
+        "legacy": 155,
+        "finalOnly": 155,
+        "current": 150,
+        "preTransformGrowth": 0,
+        "remainingEnvelopeVsScalar": 5
+      },
+      {
+        "key": "mana",
+        "legacy": 205,
+        "finalOnly": 205,
+        "current": 200,
+        "preTransformGrowth": 0,
+        "remainingEnvelopeVsScalar": 5
+      }
+    ]
+  },
+  "ok": true,
+  "refsAfter": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "01b9136bc4235d8a04a375acca15a5b1ef0d057c",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "655b1af4bf3d70d354631d58ccf95d68c4b144a0"
+  },
+  "refsUnchanged": true,
+  "objectsVerified": 33,
+  "inputPins": [
+    {
+      "path": "public/data/soldiers-modern-index.json",
+      "blob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed"
+    },
+    {
+      "path": "public/data/soldier-source-catalog.json",
+      "blob": "4e761bbc46bfe65d1743d468dc3a44c696f809b7"
+    },
+    {
+      "path": "public/data/soldier-origin-candidates.json",
+      "blob": "05b5e10bb30f7b4366e5834d7fa044507d98dedb"
+    },
+    {
+      "path": "public/data/soldier-route-dependency-audit.json",
+      "blob": "3c22f4ca997f61cd2a3c0f17606fbb4551d60688"
+    },
+    {
+      "path": "public/data/soldier-route-iterative-audit.json",
+      "blob": "638761f89309cf2e02645e8fbeb4026111fa22c0"
+    },
+    {
+      "path": "public/soldiers/modern/score-growth-12.js",
+      "blob": "88023bb4d07bd2df509013fb154056ea4f5f03e9"
+    },
+    {
+      "path": "public/soldiers/modern/eligibility.js",
+      "blob": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc"
+    },
+    {
+      "path": "public/soldiers/modern/stat-envelope.js",
+      "blob": "088919434006fae4bcf4b98a9cc0b63d04335a9c"
+    },
+    {
+      "path": "public/soldiers/modern/growth-envelope.js",
+      "blob": "2584e91c90e569d7429ae8007c90a4ff02c6b5fa"
+    },
+    {
+      "path": "public/soldiers/modern/score-12.js",
+      "blob": "f515510e7771d671287bb6ca48d0f81cf82a3b0e"
+    },
+    {
+      "path": "public/soldiers/modern/research-training-locks.js",
+      "blob": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2"
+    },
+    {
+      "path": "public/research-methods-v173.js",
+      "blob": "60ef9f8577cbc082792aff9077ce2bf8b72b023a"
+    },
+    {
+      "path": "public/soldiers/modern/research-method-choice-v174.js",
+      "blob": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1"
+    },
+    {
+      "path": "public/soldiers/modern/origin-witness.js",
+      "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+    },
+    {
+      "path": "public/soldiers/modern/facility-capability.js",
+      "blob": "dad53074154406139ce4c50f10885ff06eee7f4d"
+    },
+    {
+      "path": "public/soldiers/modern/specimen-supply.js",
+      "blob": "09d50354f298399314a1948975908f3ba3ba3820"
+    },
+    {
+      "path": "public/soldiers/modern/campaign-proof.js",
+      "blob": "fe6849c5eb7802b8632f236510f6779b066fedb8"
+    },
+    {
+      "path": "public/soldiers/modern/event-chronology.js",
+      "blob": "5991b424aaa673e016cfae554d07ff4fd61207b4"
+    },
+    {
+      "path": "public/soldiers/modern/origin-campaign-context.js",
+      "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8"
+    },
+    {
+      "path": "public/soldiers/modern/auto-zero-cascade.js",
+      "blob": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc"
+    },
+    {
+      "path": "public/soldiers/modern/item-only-event.js",
+      "blob": "fb087565c3620f78e597c61c772e563820966ea7"
+    },
+    {
+      "path": "public/soldiers/modern/logical-research-route.js",
+      "blob": "7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7"
+    },
+    {
+      "path": "public/soldiers/modern/specimen-event-route.js",
+      "blob": "dd3e578e8370bce92c6f7e5190be1e5b93a5b4f5"
+    },
+    {
+      "path": "public/soldiers/modern/seed-supply-upgrade.js",
+      "blob": "a5f513d8510d83c44df9808bc32221a048dedda3"
+    },
+    {
+      "path": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+      "blob": "d3e0e001e9ea2ead5fe92a8847875b93d8b9146d"
+    },
+    {
+      "path": "public/soldiers/modern/research-seed-priority-prefixes.js",
+      "blob": "010a98af9a0e5726641b87a3aceeb01bb0c624ed"
+    },
+    {
+      "path": "public/soldiers/modern/research-root-tree.mjs",
+      "blob": "36f414505e6c750eae0f514a4774bb829ffc14f6"
+    },
+    {
+      "path": "public/soldiers/modern/research-completion-view-v6.js",
+      "blob": "7402588aff8513a9c6c3d309b7464323f9e01ddb"
+    },
+    {
+      "path": "public/research-v2/forward/forward-core.js",
+      "blob": "229444f907104e9767b6c16a2f77a59d1f44e639"
+    },
+    {
+      "path": "public/soldiers/modern/research-prefix-repair.js",
+      "blob": "1a667e8a52ad16c395bff77a71ad41c87f417f07"
+    },
+    {
+      "path": "public/soldiers/modern/career-context-step.js",
+      "blob": "c97aa665bd4c5d69220310f364f497d9a88fe3a7"
+    },
+    {
+      "path": "public/research-v2/forward/item-reward-replay.mjs",
+      "blob": "89361edd2fcedf1627da473719b6e9f06b3902dd"
+    },
+    {
+      "path": "public/soldiers/modern/start-geography.mjs",
+      "blob": "890748bb27001bad2063c11eeb5831525d9bd2a7"
+    }
+  ]
+}

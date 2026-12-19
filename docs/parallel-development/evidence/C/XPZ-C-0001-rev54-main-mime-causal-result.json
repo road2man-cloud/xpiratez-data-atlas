@@ -1,0 +1,1604 @@
+{
+  "schema": "XPZ_C_REV54_MAIN_MIME_CAUSAL_V1",
+  "main": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+  "a": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "c": "43fe01b0141498d5d25047488735833c12795ce6",
+  "pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+  "fast": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "43fe01b0141498d5d25047488735833c12795ce6"
+  },
+  "fixture": "tools/check-atlas-completion-browser.mjs",
+  "mainFixtureBlob": "9074c59e71e7f509ffc8784ed43ea7cc277ae41b",
+  "aFixtureBlob": "95fa29e596cc96da9eeb1d8089d37508f909b6de",
+  "badMap": {
+    ".html": "text/html; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".json": "application/json",
+    ".gz": "application/octet-stream"
+  },
+  "goodMap": {
+    ".html": "text/html; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".json": "application/json",
+    ".gz": "application/octet-stream",
+    ".mjs": "text/javascript; charset=utf-8"
+  },
+  "entrySpec": "comparison-main.js?v=20261202-alt4-forward-10",
+  "checks": [
+    "exact main original fixture rejects MJS module graph before comparison init/data requests",
+    "changing only fixture MJS MIME enables exact main entry module evaluation and real init data access",
+    "same exact main file bytes and import URLs; sole server variable is MJS MIME, expected data interception is identical"
+  ],
+  "cases": [
+    {
+      "mode": "bad",
+      "module": {
+        "ok": false,
+        "message": "Failed to fetch dynamically imported module: http://127.0.0.1:10540/soldiers/modern/comparison-main.js?v=20261202-alt4-forward-10"
+      },
+      "dom": {
+        "validation": null,
+        "status": null,
+        "catalog": "연구 경로 자료 확인 중…",
+        "rows": 0
+      },
+      "blocked": [],
+      "consoleMessages": [
+        {
+          "text": "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"application/octet-stream\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+          "url": "http://127.0.0.1:10540/soldiers/modern/research-root-tree.mjs?v=20261201-free-tickets-1"
+        },
+        {
+          "text": "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"application/octet-stream\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+          "url": "http://127.0.0.1:10540/soldiers/modern/research-root-tree.mjs?v=20261201-free-tickets-1"
+        },
+        {
+          "text": "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"application/octet-stream\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+          "url": "http://127.0.0.1:10540/research-v2/forward/item-reward-replay.mjs?v=20261204-random-receipt"
+        },
+        {
+          "text": "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"application/octet-stream\". Strict MIME type checking is enforced for module scripts per HTML spec.",
+          "url": "http://127.0.0.1:10540/soldiers/modern/start-geography.mjs?v=20261130-item-event-1"
+        }
+      ],
+      "pageErrors": [],
+      "responses": [
+        {
+          "url": "/soldiers/modern/comparison-main.js?v=20261202-alt4-forward-10",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "/soldiers/modern/research-root-tree.mjs?v=20261201-free-tickets-1",
+          "status": 200,
+          "mime": "application/octet-stream"
+        },
+        {
+          "url": "/soldiers/modern/research-root-tree.mjs?v=20261201-free-tickets-1",
+          "status": 200,
+          "mime": "application/octet-stream"
+        },
+        {
+          "url": "/research-v2/forward/item-reward-replay.mjs?v=20261204-random-receipt",
+          "status": 200,
+          "mime": "application/octet-stream"
+        },
+        {
+          "url": "/soldiers/modern/start-geography.mjs?v=20261130-item-event-1",
+          "status": 200,
+          "mime": "application/octet-stream"
+        }
+      ],
+      "served": [
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/index.html",
+          "query": "",
+          "blob": "c285490d4c06003f7394446cb279a61870c50f1f",
+          "mime": "text/html; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/origin-catalog.css",
+          "query": "?v=20261121-recruit-cap-8",
+          "blob": "80d37eefa4965774d4e73803ae8eab267ef443b9",
+          "mime": "text/css; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/education-endgame.css",
+          "query": "?v=20261107-endgame-choice-1",
+          "blob": "245985ea7a724c5489e9e0305d3896d70212a9d1",
+          "mime": "text/css; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/shared-terminal-catalog.css",
+          "query": "?v=20261106-chort-separated-1",
+          "blob": "a61e838183578f79280476ffc25de03fd7e83e0a",
+          "mime": "text/css; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/acquisition-tech-view.css",
+          "query": "?v=20261125-origin-joint-suffix-1520",
+          "blob": "84dcdb2fdb617018be66e9b9e53c8e530caf7291",
+          "mime": "text/css; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/atlas-reader-guide.css",
+          "query": "?v=20261105-horizontal-flow-1",
+          "blob": "daf6db47f766f4139f6a41e7494440c118c41e69",
+          "mime": "text/css; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-results.css",
+          "query": "?v=20261126-sequence-45",
+          "blob": "c24ce49d970c378d60cc3fa5a45a26929e1ce014",
+          "mime": "text/css; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-unified-nav.css",
+          "query": "?v=27",
+          "blob": "c35cfed4cde8764a76ae94d772d89cdfff1555be",
+          "mime": "text/css; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-atlas-table.css",
+          "query": "?v=39-shared",
+          "blob": "3c86c59d7bbb9863bdc18729df0d727dd07767bb",
+          "mime": "text/css; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/comparison-main.js",
+          "query": "?v=20261202-alt4-forward-10",
+          "blob": "59215f36637e9f467b323ceaa01ba1f6bcde9a3e",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/db-runtime.js",
+          "query": "",
+          "blob": "261d3b4cc2c368590d428d691b14da043372bfcf",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-catalog.js",
+          "query": "?v=20261128-economy-codec-108",
+          "blob": "fe72dd6ba8db15346fdba64f21003bae4f7a005c",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-atlas-career.js",
+          "query": "?v=20261202-alt4-forward-10",
+          "blob": "2d13c0b0ce946b95eece768906acfaa9b75f997a",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/origin-gzip-compat.js",
+          "query": "?v=20261105-legacy-gzip-1",
+          "blob": "9f0a98aa5d0310f3b83eb2529f127a1e4a50d597",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/normalized-career-archive.js",
+          "query": "",
+          "blob": "90d201c9509744c8e7e387ac404425c5ab37bbdc",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/score-12.js",
+          "query": "",
+          "blob": "f515510e7771d671287bb6ca48d0f81cf82a3b0e",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/score-growth-12.js",
+          "query": "",
+          "blob": "88023bb4d07bd2df509013fb154056ea4f5f03e9",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-atlas-career-core.js",
+          "query": "?v=20261130-wide-career-production-1",
+          "blob": "7e1115af92c7bb6180ecacbb371116db5200be64",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-origin-cap.js",
+          "query": "?v=20261124-origin-extension-1",
+          "blob": "7f21b5d8e6f6dda001bdef940cd94bbd9b71786b",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/origin-gzip-compat.js",
+          "query": "",
+          "blob": "9f0a98aa5d0310f3b83eb2529f127a1e4a50d597",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-query.js",
+          "query": "?v=20261124-unified-maxima-1",
+          "blob": "5ac8ce93c84e0febe03ddfec4094d32abee36d4e",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-maxima.js",
+          "query": "?v=20261125-pop-v17",
+          "blob": "17b4812ba25fabb437651f2d31a6ec9a7f34d0bd",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-research-path-codec.js",
+          "query": "",
+          "blob": "607ad08aade21be5889f72382c00ae5b45431d6c",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-economy-detail-codec.js",
+          "query": "?v=108",
+          "blob": "b7596f2fbbc749fca2ee59ca36a0316b5a2e377e",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-registry-shared.js",
+          "query": "",
+          "blob": "c3f494ad10564c48dd6587a6bd27698609dc7a8d",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/data/soldier-career-normalized-v1-direct.js",
+          "query": "?v=20261202-alt4-forward-10",
+          "blob": "ce3deb99da76ceeab673e206bc0bae964a55982a",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/research-completion-view-v6.js",
+          "query": "?v=20261202-primary-completion-2",
+          "blob": "7402588aff8513a9c6c3d309b7464323f9e01ddb",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/normalized-career-replay-v11.js",
+          "query": "?v=20261201-unified-repeat-repair-1",
+          "blob": "1872d6de17368c874954961a99b5ce4eb4868062",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/hero-career-v171.js",
+          "query": "?v=20261130-unified-production-1",
+          "blob": "774d9f046a9b9b287ab590e6db877daa446ce238",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/career-replay-status-v8.js",
+          "query": "?v=11",
+          "blob": "4d33beea0ddd6f38a682463d7fac0ada16f2e621",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "query": "?v=20261202-primary-completion-2",
+          "blob": "1cd4b19942f12500b2e052fcea279f6c9a8e9134",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-atlas-route-filter.js",
+          "query": "?v=20261130-current-replay-filter-1",
+          "blob": "4eb028a6b281519ae4118735e81f64a31dd94d9b",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-atlas-branch-compare-core.js",
+          "query": "?v=30",
+          "blob": "4416faa5f9d6a375f990c827a7279f625f0b2022",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-atlas-table-core.js",
+          "query": "?v=20261201-active-branch-1",
+          "blob": "f77060120dc9db5555e576b38f4db38d86942908",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-unified-career-core.js",
+          "query": "?v=20261130-current-replay-filter-1",
+          "blob": "8ebb2acb83c7e78ce4408b02d3bad3e2fae322c0",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-max-frontier.js",
+          "query": "?v=82-repeat-compact",
+          "blob": "51f93d87b22c6248b19662696e57a99c599c1bff",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-material-frontier-v2.js",
+          "query": "?v=82-repeat-compact",
+          "blob": "80261ef505b455e7128b823b72f8e0d0afbc2b89",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-repeat-comparison.js",
+          "query": "?v=85-final-closure",
+          "blob": "8b6eb8720990a64b3c2bedfa178d38d5f514377b",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/live-career-guide.js",
+          "query": "?v=69",
+          "blob": "cf399c0283af3b7daeba39939911b32a6d02eed2",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-overcap-unified.js",
+          "query": "?v=111",
+          "blob": "36dd0be1f6333ca33d8e66f140bd755dcdeee1b4",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/acquisition-tech-view.js",
+          "query": "?v=20261202-primary-completion-2",
+          "blob": "e9e95fb1bf68f8ddb70329ca8400efb04f73e13c",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/canonical-rules-v170.js",
+          "query": "",
+          "blob": "7766b5893160d5d1a8965f73fac41ec2846732c3",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/eligibility.js",
+          "query": "",
+          "blob": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "",
+          "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/stat-envelope.js",
+          "query": "?v=20261103-stamina-bound-fix-1",
+          "blob": "088919434006fae4bcf4b98a9cc0b63d04335a9c",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/growth-envelope.js",
+          "query": "",
+          "blob": "2584e91c90e569d7429ae8007c90a4ff02c6b5fa",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-stat-comparison-policy.js",
+          "query": "?v=1",
+          "blob": "e243d7dcf149a282367c4e571c03ccb96a395894",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/facility-capability.js",
+          "query": "",
+          "blob": "dad53074154406139ce4c50f10885ff06eee7f4d",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/event-chronology.js",
+          "query": "",
+          "blob": "5991b424aaa673e016cfae554d07ff4fd61207b4",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261204-weighted-repeat",
+          "blob": "fb087565c3620f78e597c61c772e563820966ea7",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/specimen-event-route.js",
+          "query": "?v=20261204-gate-order-2",
+          "blob": "dd3e578e8370bce92c6f7e5190be1e5b93a5b4f5",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/seed-supply-upgrade.js",
+          "query": "?v=20261202-batch-compaction-1",
+          "blob": "a5f513d8510d83c44df9808bc32221a048dedda3",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=20261204-logical-funding",
+          "blob": "6f2ae904beb24ee695dd019720046d6cd178c873",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+          "query": "?v=20",
+          "blob": "595a4259a34bb02660f344a68ba9612ab08d75f3",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/research-seed-priority-prefixes.js",
+          "query": "?v=3",
+          "blob": "010a98af9a0e5726641b87a3aceeb01bb0c624ed",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/research-root-tree.mjs",
+          "query": "?v=20261201-free-tickets-1",
+          "blob": "36f414505e6c750eae0f514a4774bb829ffc14f6",
+          "mime": "application/octet-stream",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/research-v2/forward/forward-core.js",
+          "query": "?v=20261201-coproduct-1",
+          "blob": "3d32a3dbab22f0d3fa310447eacb8254f699baf4",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/research-prefix-repair.js",
+          "query": "",
+          "blob": "1a667e8a52ad16c395bff77a71ad41c87f417f07",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=20261201-coproduct-1",
+          "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/research-methods-v173.js",
+          "query": "",
+          "blob": "60ef9f8577cbc082792aff9077ce2bf8b72b023a",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/origin-campaign-context.js",
+          "query": "?v=20261130-item-event-1",
+          "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/campaign-proof.js",
+          "query": "?v=20261201-coproduct-1",
+          "blob": "fe6849c5eb7802b8632f236510f6779b066fedb8",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/career-context-step.js",
+          "query": "?v=20261130-context-transform-1",
+          "blob": "c97aa665bd4c5d69220310f364f497d9a88fe3a7",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-atlas-career-core.js",
+          "query": "?v=46-completion",
+          "blob": "7e1115af92c7bb6180ecacbb371116db5200be64",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-atlas-table-core.js",
+          "query": "?v=46-completion",
+          "blob": "f77060120dc9db5555e576b38f4db38d86942908",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-atlas-career-core.js",
+          "query": "?v=29",
+          "blob": "7e1115af92c7bb6180ecacbb371116db5200be64",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-material-frontier-v2.js",
+          "query": "?v=83-repeat-accounting",
+          "blob": "80261ef505b455e7128b823b72f8e0d0afbc2b89",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/save-adapter.js",
+          "query": "",
+          "blob": "a55b19a75b618018983fc841da716339f636832c",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/branch-soldier-overcap-successor-core.js",
+          "query": "?v=1",
+          "blob": "86d5eb51d3d4e17cd75fd77fad2ef445f57eec0c",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/research/legacy-free-order.js",
+          "query": "?v=20261201-legacy-prefix-state-1",
+          "blob": "59b931f18225d733ce78f4ca20fdde1de8e24f16",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/acquisition-condition-tree.js",
+          "query": "?v=20261105-body-tech-1",
+          "blob": "f968c6166c276b4e5036d0bbd8bdc4eac1709b5c",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/structural-routes-view-v175.js",
+          "query": "?v=20261202-completion-order-1",
+          "blob": "9f8a855088535e26423a726a307cfd447e703b91",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/research-training-locks.js",
+          "query": "",
+          "blob": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/research-method-choice-v174.js",
+          "query": "",
+          "blob": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=20261201-map-condition-1",
+          "blob": "6f2ae904beb24ee695dd019720046d6cd178c873",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/origin-campaign-context.js",
+          "query": "?v=20261105-campaign-context-1",
+          "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/research-root-tree.mjs",
+          "query": "?v=20261201-free-tickets-1",
+          "blob": "36f414505e6c750eae0f514a4774bb829ffc14f6",
+          "mime": "application/octet-stream",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261204-random-one",
+          "blob": "fb087565c3620f78e597c61c772e563820966ea7",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/research-v2/forward/item-reward-replay.mjs",
+          "query": "?v=20261204-random-receipt",
+          "blob": "89361edd2fcedf1627da473719b6e9f06b3902dd",
+          "mime": "application/octet-stream",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/start-geography.mjs",
+          "query": "?v=20261130-item-event-1",
+          "blob": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+          "mime": "application/octet-stream",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261130-item-event-1",
+          "blob": "fb087565c3620f78e597c61c772e563820966ea7",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/auto-zero-cascade.js",
+          "query": "",
+          "blob": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=20261130-event-timeline-5",
+          "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/captains/save-import-core.js",
+          "query": "",
+          "blob": "ac740165b8d0a332c5743c8fd0d9b6833cf4d40f",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/soldiers/modern/save-personnel.js",
+          "query": "",
+          "blob": "53d952bb92cdf2f033f5107d6db31f636df8417d",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "bad",
+          "p": "public/research/legacy-event-replay.js",
+          "query": "?v=20261201-legacy-event-source-2",
+          "blob": "d4aa2d3ac4df12bc943a3c551ff3e420dcbdc9ac",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "mode": "good",
+      "module": {
+        "ok": true,
+        "exports": [
+          "loadOriginRows"
+        ]
+      },
+      "dom": {
+        "validation": "error",
+        "status": null,
+        "catalog": "비교표 연결 실패: Failed to fetch",
+        "rows": 0
+      },
+      "blocked": [
+        "/data/branch-soldier-results.json.gz",
+        "/data/soldier-source-catalog.json",
+        "/data/soldiers-modern-index.json",
+        "/data/soldiers-modern-index.json.gz"
+      ],
+      "consoleMessages": [
+        {
+          "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+          "url": "http://127.0.0.1:10540/data/soldiers-modern-index.json.gz"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+          "url": "http://127.0.0.1:10540/data/soldier-source-catalog.json"
+        },
+        {
+          "text": "TypeError: Failed to fetch\n    at init (http://127.0.0.1:10540/soldiers/modern/comparison-main.js?v=20261202-alt4-forward-10:82:3)\n    at http://127.0.0.1:10540/soldiers/modern/comparison-main.js?v=20261202-alt4-forward-10:117:39",
+          "url": "http://127.0.0.1:10540/soldiers/modern/comparison-main.js?v=20261202-alt4-forward-10"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+          "url": "http://127.0.0.1:10540/data/branch-soldier-results.json.gz"
+        },
+        {
+          "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+          "url": "http://127.0.0.1:10540/data/soldiers-modern-index.json"
+        }
+      ],
+      "pageErrors": [],
+      "responses": [
+        {
+          "url": "/soldiers/modern/comparison-main.js?v=20261202-alt4-forward-10",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "/soldiers/modern/research-root-tree.mjs?v=20261201-free-tickets-1",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "/research-v2/forward/item-reward-replay.mjs?v=20261204-random-receipt",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        },
+        {
+          "url": "/soldiers/modern/start-geography.mjs?v=20261130-item-event-1",
+          "status": 200,
+          "mime": "text/javascript; charset=utf-8"
+        }
+      ],
+      "served": [
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/index.html",
+          "query": "",
+          "blob": "c285490d4c06003f7394446cb279a61870c50f1f",
+          "mime": "text/html; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/origin-catalog.css",
+          "query": "?v=20261121-recruit-cap-8",
+          "blob": "80d37eefa4965774d4e73803ae8eab267ef443b9",
+          "mime": "text/css; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/education-endgame.css",
+          "query": "?v=20261107-endgame-choice-1",
+          "blob": "245985ea7a724c5489e9e0305d3896d70212a9d1",
+          "mime": "text/css; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/shared-terminal-catalog.css",
+          "query": "?v=20261106-chort-separated-1",
+          "blob": "a61e838183578f79280476ffc25de03fd7e83e0a",
+          "mime": "text/css; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/acquisition-tech-view.css",
+          "query": "?v=20261125-origin-joint-suffix-1520",
+          "blob": "84dcdb2fdb617018be66e9b9e53c8e530caf7291",
+          "mime": "text/css; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/atlas-reader-guide.css",
+          "query": "?v=20261105-horizontal-flow-1",
+          "blob": "daf6db47f766f4139f6a41e7494440c118c41e69",
+          "mime": "text/css; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-results.css",
+          "query": "?v=20261126-sequence-45",
+          "blob": "c24ce49d970c378d60cc3fa5a45a26929e1ce014",
+          "mime": "text/css; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-unified-nav.css",
+          "query": "?v=27",
+          "blob": "c35cfed4cde8764a76ae94d772d89cdfff1555be",
+          "mime": "text/css; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-atlas-table.css",
+          "query": "?v=39-shared",
+          "blob": "3c86c59d7bbb9863bdc18729df0d727dd07767bb",
+          "mime": "text/css; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/comparison-main.js",
+          "query": "?v=20261202-alt4-forward-10",
+          "blob": "59215f36637e9f467b323ceaa01ba1f6bcde9a3e",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/db-runtime.js",
+          "query": "",
+          "blob": "261d3b4cc2c368590d428d691b14da043372bfcf",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-catalog.js",
+          "query": "?v=20261128-economy-codec-108",
+          "blob": "fe72dd6ba8db15346fdba64f21003bae4f7a005c",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-atlas-career.js",
+          "query": "?v=20261202-alt4-forward-10",
+          "blob": "2d13c0b0ce946b95eece768906acfaa9b75f997a",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/origin-gzip-compat.js",
+          "query": "?v=20261105-legacy-gzip-1",
+          "blob": "9f0a98aa5d0310f3b83eb2529f127a1e4a50d597",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/normalized-career-archive.js",
+          "query": "",
+          "blob": "90d201c9509744c8e7e387ac404425c5ab37bbdc",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/score-12.js",
+          "query": "",
+          "blob": "f515510e7771d671287bb6ca48d0f81cf82a3b0e",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/score-growth-12.js",
+          "query": "",
+          "blob": "88023bb4d07bd2df509013fb154056ea4f5f03e9",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-atlas-career-core.js",
+          "query": "?v=20261130-wide-career-production-1",
+          "blob": "7e1115af92c7bb6180ecacbb371116db5200be64",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-origin-cap.js",
+          "query": "?v=20261124-origin-extension-1",
+          "blob": "7f21b5d8e6f6dda001bdef940cd94bbd9b71786b",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/origin-gzip-compat.js",
+          "query": "",
+          "blob": "9f0a98aa5d0310f3b83eb2529f127a1e4a50d597",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-query.js",
+          "query": "?v=20261124-unified-maxima-1",
+          "blob": "5ac8ce93c84e0febe03ddfec4094d32abee36d4e",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-maxima.js",
+          "query": "?v=20261125-pop-v17",
+          "blob": "17b4812ba25fabb437651f2d31a6ec9a7f34d0bd",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-research-path-codec.js",
+          "query": "",
+          "blob": "607ad08aade21be5889f72382c00ae5b45431d6c",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-economy-detail-codec.js",
+          "query": "?v=108",
+          "blob": "b7596f2fbbc749fca2ee59ca36a0316b5a2e377e",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-registry-shared.js",
+          "query": "",
+          "blob": "c3f494ad10564c48dd6587a6bd27698609dc7a8d",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/eligibility.js",
+          "query": "",
+          "blob": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/stat-envelope.js",
+          "query": "?v=20261103-stamina-bound-fix-1",
+          "blob": "088919434006fae4bcf4b98a9cc0b63d04335a9c",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/growth-envelope.js",
+          "query": "",
+          "blob": "2584e91c90e569d7429ae8007c90a4ff02c6b5fa",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "",
+          "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/data/soldier-career-normalized-v1-direct.js",
+          "query": "?v=20261202-alt4-forward-10",
+          "blob": "ce3deb99da76ceeab673e206bc0bae964a55982a",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/research-completion-view-v6.js",
+          "query": "?v=20261202-primary-completion-2",
+          "blob": "7402588aff8513a9c6c3d309b7464323f9e01ddb",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/normalized-career-replay-v11.js",
+          "query": "?v=20261201-unified-repeat-repair-1",
+          "blob": "1872d6de17368c874954961a99b5ce4eb4868062",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/hero-career-v171.js",
+          "query": "?v=20261130-unified-production-1",
+          "blob": "774d9f046a9b9b287ab590e6db877daa446ce238",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/career-replay-status-v8.js",
+          "query": "?v=11",
+          "blob": "4d33beea0ddd6f38a682463d7fac0ada16f2e621",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "query": "?v=20261202-primary-completion-2",
+          "blob": "1cd4b19942f12500b2e052fcea279f6c9a8e9134",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-atlas-route-filter.js",
+          "query": "?v=20261130-current-replay-filter-1",
+          "blob": "4eb028a6b281519ae4118735e81f64a31dd94d9b",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-atlas-branch-compare-core.js",
+          "query": "?v=30",
+          "blob": "4416faa5f9d6a375f990c827a7279f625f0b2022",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-atlas-table-core.js",
+          "query": "?v=20261201-active-branch-1",
+          "blob": "f77060120dc9db5555e576b38f4db38d86942908",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-unified-career-core.js",
+          "query": "?v=20261130-current-replay-filter-1",
+          "blob": "8ebb2acb83c7e78ce4408b02d3bad3e2fae322c0",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-max-frontier.js",
+          "query": "?v=82-repeat-compact",
+          "blob": "51f93d87b22c6248b19662696e57a99c599c1bff",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-material-frontier-v2.js",
+          "query": "?v=82-repeat-compact",
+          "blob": "80261ef505b455e7128b823b72f8e0d0afbc2b89",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-repeat-comparison.js",
+          "query": "?v=85-final-closure",
+          "blob": "8b6eb8720990a64b3c2bedfa178d38d5f514377b",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/live-career-guide.js",
+          "query": "?v=69",
+          "blob": "cf399c0283af3b7daeba39939911b32a6d02eed2",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-overcap-unified.js",
+          "query": "?v=111",
+          "blob": "36dd0be1f6333ca33d8e66f140bd755dcdeee1b4",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/acquisition-tech-view.js",
+          "query": "?v=20261202-primary-completion-2",
+          "blob": "e9e95fb1bf68f8ddb70329ca8400efb04f73e13c",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/canonical-rules-v170.js",
+          "query": "",
+          "blob": "7766b5893160d5d1a8965f73fac41ec2846732c3",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-stat-comparison-policy.js",
+          "query": "?v=1",
+          "blob": "e243d7dcf149a282367c4e571c03ccb96a395894",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/facility-capability.js",
+          "query": "",
+          "blob": "dad53074154406139ce4c50f10885ff06eee7f4d",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=20261201-map-condition-1",
+          "blob": "6f2ae904beb24ee695dd019720046d6cd178c873",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/campaign-proof.js",
+          "query": "?v=20261201-coproduct-1",
+          "blob": "fe6849c5eb7802b8632f236510f6779b066fedb8",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/event-chronology.js",
+          "query": "",
+          "blob": "5991b424aaa673e016cfae554d07ff4fd61207b4",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/origin-campaign-context.js",
+          "query": "?v=20261105-campaign-context-1",
+          "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/research-training-locks.js",
+          "query": "",
+          "blob": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/research-methods-v173.js",
+          "query": "",
+          "blob": "60ef9f8577cbc082792aff9077ce2bf8b72b023a",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/research-method-choice-v174.js",
+          "query": "",
+          "blob": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-atlas-career-core.js",
+          "query": "?v=29",
+          "blob": "7e1115af92c7bb6180ecacbb371116db5200be64",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-atlas-career-core.js",
+          "query": "?v=46-completion",
+          "blob": "7e1115af92c7bb6180ecacbb371116db5200be64",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-atlas-table-core.js",
+          "query": "?v=46-completion",
+          "blob": "f77060120dc9db5555e576b38f4db38d86942908",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261204-weighted-repeat",
+          "blob": "fb087565c3620f78e597c61c772e563820966ea7",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/specimen-event-route.js",
+          "query": "?v=20261204-gate-order-2",
+          "blob": "dd3e578e8370bce92c6f7e5190be1e5b93a5b4f5",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/seed-supply-upgrade.js",
+          "query": "?v=20261202-batch-compaction-1",
+          "blob": "a5f513d8510d83c44df9808bc32221a048dedda3",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=20261204-logical-funding",
+          "blob": "6f2ae904beb24ee695dd019720046d6cd178c873",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+          "query": "?v=20",
+          "blob": "595a4259a34bb02660f344a68ba9612ab08d75f3",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/research-seed-priority-prefixes.js",
+          "query": "?v=3",
+          "blob": "010a98af9a0e5726641b87a3aceeb01bb0c624ed",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/research-root-tree.mjs",
+          "query": "?v=20261201-free-tickets-1",
+          "blob": "36f414505e6c750eae0f514a4774bb829ffc14f6",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/research-v2/forward/forward-core.js",
+          "query": "?v=20261201-coproduct-1",
+          "blob": "3d32a3dbab22f0d3fa310447eacb8254f699baf4",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/research-prefix-repair.js",
+          "query": "",
+          "blob": "1a667e8a52ad16c395bff77a71ad41c87f417f07",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=20261201-coproduct-1",
+          "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/origin-campaign-context.js",
+          "query": "?v=20261130-item-event-1",
+          "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/career-context-step.js",
+          "query": "?v=20261130-context-transform-1",
+          "blob": "c97aa665bd4c5d69220310f364f497d9a88fe3a7",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-material-frontier-v2.js",
+          "query": "?v=83-repeat-accounting",
+          "blob": "80261ef505b455e7128b823b72f8e0d0afbc2b89",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/save-adapter.js",
+          "query": "",
+          "blob": "a55b19a75b618018983fc841da716339f636832c",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/branch-soldier-overcap-successor-core.js",
+          "query": "?v=1",
+          "blob": "86d5eb51d3d4e17cd75fd77fad2ef445f57eec0c",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/research/legacy-free-order.js",
+          "query": "?v=20261201-legacy-prefix-state-1",
+          "blob": "59b931f18225d733ce78f4ca20fdde1de8e24f16",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/acquisition-condition-tree.js",
+          "query": "?v=20261105-body-tech-1",
+          "blob": "f968c6166c276b4e5036d0bbd8bdc4eac1709b5c",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/structural-routes-view-v175.js",
+          "query": "?v=20261202-completion-order-1",
+          "blob": "9f8a855088535e26423a726a307cfd447e703b91",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/auto-zero-cascade.js",
+          "query": "",
+          "blob": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261130-item-event-1",
+          "blob": "fb087565c3620f78e597c61c772e563820966ea7",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261204-random-one",
+          "blob": "fb087565c3620f78e597c61c772e563820966ea7",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/research-v2/forward/item-reward-replay.mjs",
+          "query": "?v=20261204-random-receipt",
+          "blob": "89361edd2fcedf1627da473719b6e9f06b3902dd",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/start-geography.mjs",
+          "query": "?v=20261130-item-event-1",
+          "blob": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=20261130-event-timeline-5",
+          "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/captains/save-import-core.js",
+          "query": "",
+          "blob": "ac740165b8d0a332c5743c8fd0d9b6833cf4d40f",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/soldiers/modern/save-personnel.js",
+          "query": "",
+          "blob": "53d952bb92cdf2f033f5107d6db31f636df8417d",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/research/legacy-event-replay.js",
+          "query": "?v=20261201-legacy-event-source-2",
+          "blob": "d4aa2d3ac4df12bc943a3c551ff3e420dcbdc9ac",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/items/acquisition-tech-adapter.js",
+          "query": "",
+          "blob": "0c40e58da44ef9e967dcdf3d49d0bb8a53614c05",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/research/acquisition-tech-adapter.js",
+          "query": "",
+          "blob": "3c203f2bf0b5f60d5820f23dfc6f8291c6d4954a",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        },
+        {
+          "phase": "good",
+          "p": "public/facilities/legacy-acquisition-tech.js",
+          "query": "",
+          "blob": "b1e91982a7bd97257bbeff5beda49149249c2cb5",
+          "mime": "text/javascript; charset=utf-8",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "productionChanged": false,
+  "actualGameCertified": false,
+  "fullCompletionGateExecuted": false,
+  "dataBoundary": "Both phases intercept data JSON/GZIP only; exact document and all JS/MJS/CSS served from main; stop before full career data/replay.",
+  "finalAdmission": false,
+  "browser": "158.0.4370.33",
+  "commonRequests": 85,
+  "coreChain": [
+    {
+      "path": "public/soldiers/modern/index.html",
+      "blob": "c285490d4c06003f7394446cb279a61870c50f1f"
+    },
+    {
+      "path": "public/soldiers/modern/comparison-main.js",
+      "blob": "59215f36637e9f467b323ceaa01ba1f6bcde9a3e"
+    },
+    {
+      "path": "public/branch-soldier-atlas-career.js",
+      "blob": "2d13c0b0ce946b95eece768906acfaa9b75f997a"
+    },
+    {
+      "path": "public/soldiers/modern/logical-research-route.js",
+      "blob": "1cd4b19942f12500b2e052fcea279f6c9a8e9134"
+    },
+    {
+      "path": "public/soldiers/modern/research-root-tree.mjs",
+      "blob": "36f414505e6c750eae0f514a4774bb829ffc14f6"
+    }
+  ],
+  "ok": true,
+  "refsAfter": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "43fe01b0141498d5d25047488735833c12795ce6"
+  },
+  "refsUnchanged": true,
+  "objectsVerified": 77,
+  "serverErrors": [],
+  "requestCount": 174
+}

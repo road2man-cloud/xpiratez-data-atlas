@@ -1,0 +1,34 @@
+{
+  "schema": "XPZ_C_REV54_CAPTAIN_GRAPH_FAST_V1",
+  "candidate": "859e5b21f6f927d86bd527aff97a818d725e35be",
+  "tree": "585d4496324cf1b3e50fbb4b512a886a1498d1f5",
+  "changed": {
+    "public/branch-soldier-atlas-career.js": "11cf63164a156247990d858e885246450f83a5fe",
+    "public/branch-soldier-results.js": "e5a712cd42333e99b090985e3ee51b525ea0f7bd",
+    "public/captains/index.html": "89ff0f82461c801da7b3a7aafe80686f50c93912",
+    "public/soldiers/modern/comparison-main.js": "6f6692edcdd323f6d08c2e01675d9db20489b37f",
+    "public/soldiers/modern/index.html": "5e1e7865fd96c1fede387d8dc0e18ba6aaaa1fc6",
+    "tools/check-acquisition-tech-view-browser.mjs": "4f408df96a29ab104306070c04c3a91857d9052d",
+    "tools/check-soldier-modern-browser.mjs": "b4860e6ac4fb437b50fbfef4ec8e8c8974ca23d0"
+  },
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "4b4e668da24c60fdc54f6c3c8888642372994d4c",
+    "refs/heads/worker/c-0001": "59a2291c970a02b970b0cf0e56088da81c8da0fb",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "8486db83bbb7c22699135b8a76fafc18ab4c03b9"
+  },
+  "priorEvidence": "85e530c0504124e102505b6e272f11bab6453dbd",
+  "activeAtPublication": [
+    {
+      "head_sha": "2582a7d2a28faba49be8bc817e8c0882d54950de",
+      "id": 48691474419,
+      "name": "Large DB browser performance",
+      "status": "in_progress"
+    }
+  ],
+  "syntaxPassed": true,
+  "browserExecuted": false,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "recordedAt": "2026-12-11T01:45:24.476Z"
+}

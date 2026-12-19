@@ -1,0 +1,71 @@
+{
+  "schema": "XPZ_C_REV54_RESOURCE_REFERENCE_FIX_STAGE_V1",
+  "old": "d84b0f1319bc97a535faf4dedb4f469c90548c85",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "c": "991ce9c5e6bb006578ae003c50c59cf6861a7ee1",
+  "pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+  "branch": "worker/c-0001-cache-rollout-54-4",
+  "oldToken": "xpz-c-whole-candidate-54-10-resource1",
+  "token": "xpz-c-whole-candidate-54-10-resource2",
+  "checks": [
+    "three exact query updates; source-bound extension rendering; changed scripts parse; wrapper and vector gate unchanged",
+    "exact staged tree, unchanged workflow and ledger, previous candidate parent, refs unchanged"
+  ],
+  "productionPublished": false,
+  "fullGatePassed": false,
+  "changes": [
+    {
+      "path": "public/soldiers/modern/comparison-main.js",
+      "from": "4b6bb4b39c52995f8909f8c5e3c6d150cfac2060",
+      "to": "2cdfe6a95ef4bc4adfb930f59d204bd54eaddf3a",
+      "kind": "updated lazy reader query",
+      "bytes": 14065
+    },
+    {
+      "path": "public/soldiers/modern/index.html",
+      "from": "fea1098e7bdb0e5cf7c35b78fba9adf72efd7d68",
+      "to": "9ee47b2c60ec427796deaf575d5cf9a916e74a81",
+      "kind": "updated comparison entry query",
+      "bytes": 9438
+    },
+    {
+      "path": "public/branch-soldier-results.js",
+      "from": "6d4f1ef4b067af796eb464e52ccf6020cab70524",
+      "to": "ffb4b07a4a6c8953d4c14c7bb0e1262f44a94d80",
+      "kind": "historical extension rendered with explicit bound/unbound branch provenance",
+      "bytes": 100247
+    },
+    {
+      "path": "public/captains/index.html",
+      "from": "0d20d8bb02c9eefaae6e75b647e72f8537e31541",
+      "to": "690c38382c4306c4f990ad59e557fb3be3a60db4",
+      "kind": "updated shared reader query",
+      "bytes": 14710
+    },
+    {
+      "path": "tools/check-soldier-resource-reference.mjs",
+      "from": "f68524f4c745130048186b58c716114cb3420791",
+      "to": "fa7e8bb4fe93dac5baff2ea08e20e74180efc77b",
+      "kind": "actual previously crashing unbound extension regression",
+      "bytes": 6594
+    }
+  ],
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "b3b72afbd765bb6c7be2cb077f005ea9d3738c5f",
+    "refs/heads/worker/c-0001": "991ce9c5e6bb006578ae003c50c59cf6861a7ee1",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "86300056701983c4071971beab1e2883c6bbc2a4"
+  },
+  "diagnosticEvidence": "5f28b553a56c2d2efa508b95325e1fc586ab8912",
+  "remoteParent": "86300056701983c4071971beab1e2883c6bbc2a4",
+  "commit": "a93989f34dc5dd9f84908f8471043eea9ce47765",
+  "tree": "4034876a8c3e38e714735a857240877456e760d0",
+  "moduleBlob": "fa7e8bb4fe93dac5baff2ea08e20e74180efc77b",
+  "appBlob": "2cdfe6a95ef4bc4adfb930f59d204bd54eaddf3a",
+  "readerBlob": "ffb4b07a4a6c8953d4c14c7bb0e1262f44a94d80",
+  "rewrites": 3,
+  "changed": 5,
+  "ok": true
+}

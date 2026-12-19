@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {gzipSync} from 'node:zlib';
+const prefix='XPZ-C-0001-rev54-clone-route-',dir='docs/parallel-development/evidence/C/';
+const old='acf48345506f3842897070908b41866ea7189445',candidate='bfaf4582c50f7e33a1058b64e4dc43719d6ac849',c='59a2291c970a02b970b0cf0e56088da81c8da0fb',main='4b4e668da24c60fdc54f6c3c8888642372994d4c',pages='28cfd2f026123f4915c057dd7b8726eb11aa221b',branch='worker/c-0001-cache-rollout-54-4';
+const git=(a,o={})=>execFileSync('git',a,{maxBuffer:192*1024*1024,timeout:90000,env:{...process.env,GIT_NO_LAZY_FETCH:'1'},stdio:['pipe','pipe','pipe'],...o});
+const txt=(...a)=>git(a).toString().trim(),input=(a,b)=>git(a,{input:b}).toString().trim(),hash=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),pin=(r,p)=>txt('rev-parse',r+':'+p);
+const refs=()=>Object.fromEntries(txt('ls-remote','origin','refs/heads/main','refs/heads/gh-pages','refs/heads/worker/c-0001','refs/heads/'+branch).split(/\r?\n/).map(x=>x.split(/\s+/).reverse()));
+const before={'refs/heads/gh-pages':pages,'refs/heads/main':main,'refs/heads/worker/c-0001':c,['refs/heads/'+branch]:old};assert.deepEqual(refs(),before);
+const pass=JSON.parse(fs.readFileSync(prefix+'all-result.json'));assert.equal(txt('rev-parse',candidate+'^'),old);const candidateTree=txt('rev-parse',candidate+'^{tree}');assert.equal(candidateTree,'17be9c8ca2967a600b574b211b06584869b01ba0');
+const changed=txt('diff-tree','--no-commit-id','--name-only','-r',old,candidate).split(/\r?\n/).sort(),expected=['public/soldiers/modern/origin-score-reference.js','public/soldiers/modern/comparison-main.js','public/soldiers/modern/index.html','tools/check-clone-route-reference-contract.mjs','tools/check-soldier-modern-browser.mjs'].sort();assert.deepEqual(changed,expected);
+assert.equal(pass.candidate,candidate);assert.equal(pass.ok,true);assert.equal(pass.cases.ok,true);assert.equal(pass.cases.archives,116);assert.equal(pass.cases.ordinary,90);assert.equal(pass.cases.chort,26);assert.equal(pass.cases.chortMax,2131);assert.equal(pass.cases.maxGrowth,1254);assert.equal(pass.cases.maxCurrent,1000);assert.equal(pass.cases.longest,7);assert.equal(pass.cases.peers.length,2);assert.equal(pass.cases.differentVector,0);assert.equal(pass.cases.actualNavigation,true);assert.equal(pass.cases.liveReplayCertified,false);
+assert.deepEqual(pass.cases.errors,[]);assert.deepEqual(pass.serverErrors,[]);assert.deepEqual(pass.httpErrors,[]);
+assert.equal(pass.testBlob,pin(candidate,'tools/check-clone-route-reference-contract.mjs'));assert.equal(pass.module,pin(candidate,'public/soldiers/modern/origin-score-reference.js'));assert.equal(pass.style,pin(candidate,'public/soldiers/modern/comparison-main.js'));
+const tree=new Map(git(['ls-tree','-r','-z',candidate]).toString().split('\0').filter(Boolean).map(x=>{const [h,p]=x.split('\t');return [p,h.split(' ')[2]]}));
+let exact=0,generated=0;const checked=new Set();
+for(const r of pass.requests){if(r.generated){assert.equal(r.p,'public/data/soldier-source-catalog.json.gz');assert.equal(hash(gzipSync(git(['show',candidate+':'+r.p.slice(0,-3)]),{level:9})),r.blob);generated++;}else{assert.equal(tree.get(r.p),r.blob,r.p);exact++;checked.add(r.blob);}}
+for(const p of ['.github/workflows/pages.yml','.github/workflows/large-db-performance.yml','public/data/research-v2-index.json','public/data/soldiers-modern-index.json','public/data/soldier-source-catalog.json','public/data/soldier-origin-candidates.json','public/soldiers/modern/logical-research-route.js','public/soldiers/modern/acquisition-tech-view.js','public/soldiers/modern/origin-route-tiebreak.js','public/branch-soldier-atlas-career.js','tools/check-assault-acquisition-contract.mjs','tools/check-ogre-recruitment-contract.mjs'])assert.equal(pin(candidate,p),pin(old,p),p);
+const active=JSON.parse(execFileSync('gh',['api','repos/road2man-cloud/xpiratez-data-atlas/actions/runs?status=in_progress&per_page=25','--jq','.workflow_runs|map({id,name,head_sha,status})'],{encoding:'utf8',timeout:30000}));assert(active.every(x=>x.id===48614124263&&x.head_sha===c&&x.name==='Large DB browser performance'),'unrelated active job: stop publication');
+const workflow=git(['show',c+':.github/workflows/large-db-performance.yml']).toString();assert(!/^\s*push:/m.test(workflow));assert(!/^concurrency:/m.test(workflow));
+const prs=JSON.parse(execFileSync('gh',['pr','list','--repo','road2man-cloud/xpiratez-data-atlas','--state','open','--json','number,headRefName','--limit','100'],{encoding:'utf8',timeout:30000}));assert(!prs.some(x=>x.headRefName===branch),'candidate open PR');const evidencePR=prs.find(x=>x.headRefName==='worker/c-0001');assert.equal(evidencePR?.number,170);const pending='refs/heads/worker/c-0001-evidence-pending-clone-route';assert.equal(txt('ls-remote','origin',pending),'');
+const verification={schema:'XPZ_C_REV54_CLONE_ROUTE_VERIFICATION_V1',candidate,tree:candidateTree,changed:Object.fromEntries(changed.map(p=>[p,pin(candidate,p)])),exactRequests:exact,generatedRequests:generated,distinctRequestBlobs:checked.size,verifiedAssets:pass.verifiedAssets,testFinishedAt:pass.finishedAt,test:pass.cases,refsBefore:before,activeAtPublication:active,activePolicy:'PR 170 on previous evidence branch remains untouched; candidate branch has no open PR; evidence stored in separate no-PR pending ref; no cancellation or dispatch',pendingEvidenceRef:pending,initialPublishBlockedByOpenPR:true,fullGatePassed:false,productionPublished:false,verifiedAt:new Date().toISOString()};
+const note=`# XPZ-C-0001 rev54 Clone archived longest route and exact vector reference
+
+- Candidate ${candidate}, parent ${old}, tree ${candidateTree}. Existing source-validated score reference now distinguishes ordinary archive scope (90) and separately excluded Chort (26) out of 116 compatible Assault Clone records. It offers all longest registered paths, exact same-body/12-stat alternatives, and different-vector equal-total alternatives separately. Uses existing ranking and projection functions; no changes to raw data, source hashes or engine.
+- Focused browser verified raw candidate hashes, exact transformation arrays, current origin select/search, 116/90/26 counts, ordinary growth 1254, provisional 1000, Chort 2131, two equal vectors at two transformations, zero different-vector peers at this maximum, switching source hash and vector, longest seven-step candidate bd5c9804440d1e3960e2 including Dreamlink and actual navigation to its unique current-table route row. No live end-to-end replay certification; no actual game achievement or global optimum.
+- ${pass.requests.length} requests, ${pass.verifiedAssets} verified assets, ${exact} exact Git records and ${generated} generated gzip records, no browser/HTTP/server errors. 390px no-overflow assertion passed; the result mobile field was captured before resizing (1440px desktop), so do not cite it as a measured mobile width. Existing full score reference check and 72-origin new-feature regression not rerun; new focused feature exercised only the clone. No prior unchanged test rerun.
+- Mandatory wrapper calls focused clone route contract instead of obsolete clone filter/archived detail selectors. Actual chronological replay for the 662-action long witness and old independent Chort/Poltergeist assertions are still pending. New reference does not certify the obsolete live replay contract.
+- Prior performance run 48614124263 on immutable prior C evidence head may still run. Initial publish check blocked because evidence branch has open PR 170; candidate branch has no open PR. Preserve PR head and store evidence in separate pending branch worker/c-0001-evidence-pending-clone-route. No duplicate dispatch or cancellation. Main and gh-pages unchanged; not operating release.
+- Evidence records and candidate must be checked against remote refs after atomic push.
+
+## Next
+1. Migrate remaining standalone acquisition graph and training redirects and verify actual navigation; or address earliest remaining full wrapper Chort block using current separate Chort readiness and current route table. Preserve actual chronological replay, pruning and same-vector contracts; do not claim archived values certify current replay.
+2. Verify 662-action Assault Clone route replay and separate Chort link navigation; if unresolved, retain failed prefix and repair evidence. Run changed score reader wider regression before full gate.
+3. Check outcome of 48614124263 without redispatch while active. Once completed, verify the pending evidence commit parent matches current worker/c-0001 before fast-forward adoption; do not overwrite concurrent evidence. Resolve performance failures, A adoption of latest main data, complete mandatory gate, official Pages and live site verification.
+
+`;
+const store=b=>{const h=input(['hash-object','-w','--stdin'],b);assert.equal(h,hash(b));return h;};
+const evidence=new Map();
+for(const name of ['stage.mjs','fixture.mjs','all-result.json','publish.mjs'])evidence.set(dir+prefix+name,store(fs.readFileSync(prefix+name)));
+for(const [name,p] of [['reader.js','public/soldiers/modern/origin-score-reference.js'],['contract.mjs','tools/check-clone-route-reference-contract.mjs']])evidence.set(dir+prefix+name,store(git(['show',candidate+':'+p])));
+evidence.set(dir+prefix+'verification.json',store(Buffer.from(JSON.stringify(verification,null,2)+'\n')));
+evidence.set(dir+prefix+'stage.md',store(Buffer.from(note)));
+function updateTree(t,base,entries){const m=new Map(git(['ls-tree','-z',t]).toString().split('\0').filter(Boolean).map(x=>{const [h,n]=x.split('\t');return [n,h]})),groups=new Map();for(const [p,h] of entries){const [name,...parts]=p.slice(base.length).split('/');if(!parts.length){assert(!m.has(name),'existing evidence '+p);m.set(name,'100644 blob '+h);}else{if(!groups.has(name))groups.set(name,[]);groups.get(name).push([p,h]);}}for(const [name,g] of groups){const prior=m.get(name);assert(prior?.startsWith('040000 tree '));m.set(name,'040000 tree '+updateTree(prior.split(' ')[2],base+name+'/',g));}return input(['mktree','-z','--missing'],[...m].map(([n,h])=>h+'\t'+n+'\0').join(''))}
+const evidenceTree=updateTree(txt('rev-parse',c+'^{tree}'),'',evidence);
+for(const [p,h] of evidence)assert.equal(pin(evidenceTree,p),h);
+assert.deepEqual(txt('diff-tree','--no-commit-id','--name-only','-r',c,evidenceTree).split(/\r?\n/).sort(),[...evidence.keys()].sort());
+const evidenceCommit=input(['commit-tree',evidenceTree,'-p',c],'C: record clone longest and exact archived vector browser proof\n');
+assert.equal(txt('rev-parse',evidenceCommit+'^'),c);assert.deepEqual(refs(),before);
+console.log(JSON.stringify({candidate,evidenceCommit,evidenceTree,evidenceFiles:evidence.size,verification}));
+if(process.argv.includes('--publish')){
+ console.log(txt('push','--atomic','origin',candidate+':refs/heads/'+branch,evidenceCommit+':'+pending));
+ const after=refs();assert.deepEqual(after,{...before,['refs/heads/'+branch]:candidate});assert.equal(txt('ls-remote','origin',pending),evidenceCommit+'\t'+pending);console.log('REMOTE_CONFIRMED '+JSON.stringify({...after,[pending]:evidenceCommit}));
+}

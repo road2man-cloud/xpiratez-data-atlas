@@ -1,0 +1,310 @@
+{
+  "schema": "XPZ_C_REV54_MRSHAN_GROWTH_STAGE_DELTA_V1",
+  "main": "01b9136bc4235d8a04a375acca15a5b1ef0d057c",
+  "a": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "c": "655b1af4bf3d70d354631d58ccf95d68c4b144a0",
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "01b9136bc4235d8a04a375acca15a5b1ef0d057c",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "655b1af4bf3d70d354631d58ccf95d68c4b144a0"
+  },
+  "productionChanged": false,
+  "routeReplayRepeated": false,
+  "priorBlob": "5b76e5eeb308b3559925282ebe2eebf55568756f",
+  "noGrowth": {
+    "kind": "conditional-upper-envelope",
+    "raw": {
+      "tu": 105,
+      "stamina": 250,
+      "health": 350,
+      "bravery": 110,
+      "reactions": 80,
+      "firing": 95,
+      "throwing": 85,
+      "strength": 110,
+      "psiStrength": 65,
+      "psiSkill": 0,
+      "melee": 130,
+      "mana": 150
+    },
+    "bonus": {
+      "tu": 0,
+      "stamina": 0,
+      "health": 0,
+      "bravery": 0,
+      "reactions": 0,
+      "firing": 0,
+      "throwing": 0,
+      "strength": 0,
+      "psiStrength": 0,
+      "psiSkill": 0,
+      "melee": 0,
+      "mana": 0
+    },
+    "stats": {
+      "tu": 105,
+      "stamina": 250,
+      "health": 350,
+      "bravery": 110,
+      "reactions": 80,
+      "firing": 95,
+      "throwing": 85,
+      "strength": 110,
+      "psiStrength": 65,
+      "psiSkill": 0,
+      "melee": 130,
+      "mana": 150
+    },
+    "total": 1530,
+    "finalSoldierType": "STR_SOLDIER_CHORT",
+    "stages": [
+      {
+        "trainingId": "STR_PROUD_WARRIOR",
+        "beforeBody": "STR_SOLDIER_NEKOMIMI_W",
+        "afterBody": "STR_SOLDIER_NEKOMIMI_W"
+      },
+      {
+        "trainingId": "STR_HONORED_WARRIOR_TRAINING",
+        "beforeBody": "STR_SOLDIER_NEKOMIMI_W",
+        "afterBody": "STR_SOLDIER_NEKOMIMI_W"
+      },
+      {
+        "trainingId": "STR_GLADIATOR_TRAINING",
+        "beforeBody": "STR_SOLDIER_NEKOMIMI_W",
+        "afterBody": "STR_SOLDIER_NEKOMIMI_W"
+      },
+      {
+        "trainingId": "STR_CHORT_SUMMONING",
+        "beforeBody": "STR_SOLDIER_NEKOMIMI_W",
+        "afterBody": "STR_SOLDIER_CHORT"
+      }
+    ],
+    "caveat": "전투·체력훈련을 충분히 반복한다는 조건부 상한 투사. 출생 RNG, 훈련 자격의 성장 전후 변화, 동시 달성, 훈장·장비 추가 효과, 연구 공급, 실제 게임 실행 및 전역 최적성은 증명되지 않았습니다."
+  },
+  "rows": [
+    {
+      "key": "tu",
+      "legacy": 110,
+      "finalOnly": 105,
+      "current": 100,
+      "preTransformGrowth": 5,
+      "remainingEnvelopeVsScalar": 5,
+      "beforeFinal": 105,
+      "aboveScalarBeforeFinal": 5,
+      "finalGrowthBeyondFloor": 0
+    },
+    {
+      "key": "stamina",
+      "legacy": 501,
+      "finalOnly": 501,
+      "current": 500,
+      "preTransformGrowth": 0,
+      "remainingEnvelopeVsScalar": 1,
+      "beforeFinal": 250,
+      "aboveScalarBeforeFinal": 0,
+      "finalGrowthBeyondFloor": 1
+    },
+    {
+      "key": "health",
+      "legacy": 501,
+      "finalOnly": 501,
+      "current": 500,
+      "preTransformGrowth": 0,
+      "remainingEnvelopeVsScalar": 1,
+      "beforeFinal": 350,
+      "aboveScalarBeforeFinal": 0,
+      "finalGrowthBeyondFloor": 1
+    },
+    {
+      "key": "bravery",
+      "legacy": 110,
+      "finalOnly": 110,
+      "current": 110,
+      "preTransformGrowth": 0,
+      "remainingEnvelopeVsScalar": 0,
+      "beforeFinal": 110,
+      "aboveScalarBeforeFinal": 0,
+      "finalGrowthBeyondFloor": 0
+    },
+    {
+      "key": "reactions",
+      "legacy": 80,
+      "finalOnly": 80,
+      "current": 80,
+      "preTransformGrowth": 0,
+      "remainingEnvelopeVsScalar": 0,
+      "beforeFinal": 80,
+      "aboveScalarBeforeFinal": 0,
+      "finalGrowthBeyondFloor": 0
+    },
+    {
+      "key": "firing",
+      "legacy": 130,
+      "finalOnly": 125,
+      "current": 120,
+      "preTransformGrowth": 5,
+      "remainingEnvelopeVsScalar": 5,
+      "beforeFinal": 95,
+      "aboveScalarBeforeFinal": 0,
+      "finalGrowthBeyondFloor": 5
+    },
+    {
+      "key": "throwing",
+      "legacy": 95,
+      "finalOnly": 95,
+      "current": 90,
+      "preTransformGrowth": 0,
+      "remainingEnvelopeVsScalar": 5,
+      "beforeFinal": 85,
+      "aboveScalarBeforeFinal": 0,
+      "finalGrowthBeyondFloor": 5
+    },
+    {
+      "key": "strength",
+      "legacy": 151,
+      "finalOnly": 151,
+      "current": 150,
+      "preTransformGrowth": 0,
+      "remainingEnvelopeVsScalar": 1,
+      "beforeFinal": 110,
+      "aboveScalarBeforeFinal": 0,
+      "finalGrowthBeyondFloor": 1
+    },
+    {
+      "key": "psiStrength",
+      "legacy": 70,
+      "finalOnly": 70,
+      "current": 65,
+      "preTransformGrowth": 0,
+      "remainingEnvelopeVsScalar": 5,
+      "beforeFinal": 65,
+      "aboveScalarBeforeFinal": 0,
+      "finalGrowthBeyondFloor": 5
+    },
+    {
+      "key": "psiSkill",
+      "legacy": 25,
+      "finalOnly": 25,
+      "current": 20,
+      "preTransformGrowth": 0,
+      "remainingEnvelopeVsScalar": 5,
+      "beforeFinal": 0,
+      "aboveScalarBeforeFinal": 0,
+      "finalGrowthBeyondFloor": 5
+    },
+    {
+      "key": "melee",
+      "legacy": 155,
+      "finalOnly": 155,
+      "current": 150,
+      "preTransformGrowth": 0,
+      "remainingEnvelopeVsScalar": 5,
+      "beforeFinal": 130,
+      "aboveScalarBeforeFinal": 0,
+      "finalGrowthBeyondFloor": 5
+    },
+    {
+      "key": "mana",
+      "legacy": 205,
+      "finalOnly": 205,
+      "current": 200,
+      "preTransformGrowth": 0,
+      "remainingEnvelopeVsScalar": 5,
+      "beforeFinal": 150,
+      "aboveScalarBeforeFinal": 0,
+      "finalGrowthBeyondFloor": 5
+    }
+  ],
+  "partition": {
+    "preTransformGrowth": 10,
+    "aboveScalarBeforeFinal": 5,
+    "finalGrowthBeyondFloor": 33,
+    "total": 48
+  },
+  "ok": true,
+  "refsAfter": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "01b9136bc4235d8a04a375acca15a5b1ef0d057c",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "655b1af4bf3d70d354631d58ccf95d68c4b144a0"
+  },
+  "refsUnchanged": true,
+  "objectsVerified": 18,
+  "inputPins": [
+    {
+      "path": "public/data/soldiers-modern-index.json",
+      "blob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed"
+    },
+    {
+      "path": "public/data/soldier-origin-candidates.json",
+      "blob": "05b5e10bb30f7b4366e5834d7fa044507d98dedb"
+    },
+    {
+      "path": "public/soldiers/modern/score-growth-12.js",
+      "blob": "88023bb4d07bd2df509013fb154056ea4f5f03e9"
+    },
+    {
+      "path": "public/soldiers/modern/eligibility.js",
+      "blob": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc"
+    },
+    {
+      "path": "public/soldiers/modern/stat-envelope.js",
+      "blob": "088919434006fae4bcf4b98a9cc0b63d04335a9c"
+    },
+    {
+      "path": "public/soldiers/modern/growth-envelope.js",
+      "blob": "2584e91c90e569d7429ae8007c90a4ff02c6b5fa"
+    },
+    {
+      "path": "public/soldiers/modern/score-12.js",
+      "blob": "f515510e7771d671287bb6ca48d0f81cf82a3b0e"
+    },
+    {
+      "path": "public/soldiers/modern/research-training-locks.js",
+      "blob": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2"
+    },
+    {
+      "path": "public/research-methods-v173.js",
+      "blob": "60ef9f8577cbc082792aff9077ce2bf8b72b023a"
+    },
+    {
+      "path": "public/soldiers/modern/research-method-choice-v174.js",
+      "blob": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1"
+    },
+    {
+      "path": "public/soldiers/modern/origin-witness.js",
+      "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+    },
+    {
+      "path": "public/soldiers/modern/facility-capability.js",
+      "blob": "dad53074154406139ce4c50f10885ff06eee7f4d"
+    },
+    {
+      "path": "public/soldiers/modern/specimen-supply.js",
+      "blob": "09d50354f298399314a1948975908f3ba3ba3820"
+    },
+    {
+      "path": "public/soldiers/modern/campaign-proof.js",
+      "blob": "fe6849c5eb7802b8632f236510f6779b066fedb8"
+    },
+    {
+      "path": "public/soldiers/modern/event-chronology.js",
+      "blob": "5991b424aaa673e016cfae554d07ff4fd61207b4"
+    },
+    {
+      "path": "public/soldiers/modern/origin-campaign-context.js",
+      "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8"
+    },
+    {
+      "path": "public/soldiers/modern/auto-zero-cascade.js",
+      "blob": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc"
+    },
+    {
+      "path": "public/soldiers/modern/item-only-event.js",
+      "blob": "fb087565c3620f78e597c61c772e563820966ea7"
+    }
+  ]
+}

@@ -8,9 +8,12 @@ const status=s=>s==='meets'?'출생 시 충족':s==='depends'?'개체별 확인'
 const sourceLabel=s=>s.sourceType==='direct'?'직접 고용':
   s.sourceType==='manufacture'?'제조':'이벤트·기타 지급';
 const researchName=x=>escape(x.name||x.id);
+const normalLink=s=>'./?'+new URLSearchParams({origin:s.id,careerClass:'ordinary',routeStatus:'combined'})+'#originMaxima';
+const witnessKey=s=>'origin-archive:'+s.id+':'+s.bestCandidateId;
+const witnessLink=s=>'./?'+new URLSearchParams({q:witnessKey(s),origin:s.id,body:'STR_SOLDIER_CHORT',careerClass:'chort',routeStatus:'all'})+'#originMaxima';
 const acquire=s=>{
   const sources=[...(s.acquisitionResearch||[]).map(x=>researchName(x)),
-    ...(s.acquisitionRequiredItems||[]).map(x=>researchName(x)+' ×'+num(x.quantity))];
+    ...(s.acquisitionRequiredItems||[]).map(x=>researchName(x)+' ×'+num(x.quantity)),...(s.acquisitionBaseFunctions||[]).map(x=>'기지 기능 '+escape(x))];
   return sources.length?sources.join(' · '):'원본에 지정된 별도 전제 없음';
 };
 function integrity(d){
@@ -21,9 +24,24 @@ function integrity(d){
     d.summary?.initiallyMeetsPsi!==17||d.summary?.individuallyCheckPsi!==25||
     d.summary?.originsWithChronologyWitness!==3||d.summary?.chronologyWitnesses!==61)
     throw Error('코르트 출생처 원본 검증 정보가 예상 버전과 일치하지 않습니다.');
-  if(new Set(d.sources.map(s=>s.id)).size!==42||
-    d.sources.some(s=>s.psiMin>s.psiMax||!['meets','depends'].includes(s.initialPsiStatus)))
-    throw Error('코르트 출생처 Psi 규칙이나 고유 ID가 일치하지 않습니다.');
+  const t=d.transformation,positive=d.sources.filter(s=>s.replayedChortCandidates>0);
+  if(!/^[a-f0-9]{64}$/.test(d.sourceHash)||!Array.isArray(d.sourceRules)||!d.sourceRules.length||t?.psiThreshold!==40||t.minRank!==1||t.resetPreviousTraining!==true||
+     new Set(d.sources.map(s=>s.id)).size!==d.sources.length||
+     !Array.isArray(d.permittedBodies)||d.permittedBodies.length!==d.summary.permittedStartBodyTypes||
+     new Set(d.permittedBodies.map(b=>b.id)).size!==d.permittedBodies.length||
+     d.permittedBodies.some(b=>typeof b.id!=='string'||!b.id||typeof b.name!=='string'||!b.name||
+       !Number.isSafeInteger(b.sourceOrigins)||b.sourceOrigins!==d.sources.filter(s=>s.startBody===b.id).length)||
+     d.sources.some(s=>!d.permittedBodies.some(b=>b.id===s.startBody))||
+     d.sources.filter(s=>s.initialPsiStatus==='meets').length!==d.summary.initiallyMeetsPsi||
+     d.sources.filter(s=>s.initialPsiStatus==='depends').length!==d.summary.individuallyCheckPsi||
+     positive.length!==d.summary.originsWithChronologyWitness||
+     d.sources.reduce((n,s)=>n+s.replayedChortCandidates,0)!==d.summary.chronologyWitnesses||
+     d.sources.some(s=>typeof s.id!=='string'||!s.id||typeof s.startBody!=='string'||!s.startBody||
+       !Number.isSafeInteger(s.psiMin)||!Number.isSafeInteger(s.psiMax)||s.psiMin>s.psiMax||s.psiMax<t.psiThreshold||
+       s.initialPsiStatus!==(s.psiMin>=t.psiThreshold?'meets':'depends')||
+       !Number.isSafeInteger(s.replayedChortCandidates)||s.replayedChortCandidates<0||
+       (s.replayedChortCandidates>0?typeof s.bestCandidateId!=='string'||!s.bestCandidateId||!Number.isSafeInteger(s.bestConditionalGrowth)||s.bestConditionalGrowth<0:s.bestCandidateId!==null||s.bestConditionalGrowth!==null)))
+    throw Error('코르트 출생처 Psi 규칙·경로 집계·원본 식별 정보가 일치하지 않습니다.');
 }
 function renderMetrics(d){
   const items=[
@@ -48,7 +66,7 @@ function renderCompare(d){
     '<p>추가 획득 조건: '+acquire(s)+'</p>'+
     '<p>코르트 조건부 시간순 재생 후보 <strong>'+num(s.replayedChortCandidates)+'건</strong>'+
     (s.bestConditionalGrowth!=null?' · 최고 발견 상한 '+num(s.bestConditionalGrowth):' · 완결 경로 미발견')+'</p>'+
-    '<a href="./?q='+encodeURIComponent(s.id)+'">원래 출생처의 육성 경로 확인</a></article>').join('');
+    '<a href="'+escape(normalLink(s))+'" data-ordinary-origin="'+escape(s.id)+'">원래 출생처의 일반 육성 경로 확인 (코르트 제외)</a></article>').join('');
 }
 function renderGate(d){
   const t=d.transformation;
@@ -63,6 +81,14 @@ function renderGate(d){
   ];
   $('#transformGate').innerHTML=lines.map(x=>'<span>'+escape(x)+'</span>').join('');
 }
+function renderWitnesses(d){
+  $('#permittedBodies').innerHTML=d.permittedBodies.map(b=>'<span data-permitted-body="'+escape(b.id)+'" data-source-origins="'+b.sourceOrigins+'">'+escape(b.name)+' · '+(b.sourceOrigins?num(b.sourceOrigins)+'개 등록 출생처':'등록 출생처 없음')+'</span>').join('');
+  const rows=d.sources.filter(s=>s.replayedChortCandidates>0);
+  $('#witnessSummary').textContent=rows.length+'개 출생처 · 과거 조건부 경로 '+num(d.summary.chronologyWitnesses)+'건 · 현재 엔진 재생 및 전역 최고 미인증';
+  $('#witnessOrigins').innerHTML=rows.map(s=>'<li data-witness-origin="'+escape(s.id)+'" data-witness-count="'+s.replayedChortCandidates+'" data-best-growth="'+s.bestConditionalGrowth+'">'+
+    '<strong>'+escape(s.source)+'</strong> · '+num(s.replayedChortCandidates)+'건 · 등록 조건부 성장 상한 '+num(s.bestConditionalGrowth)+' · '+
+    '<a data-chort-witness="'+escape(witnessKey(s))+'" href="'+escape(witnessLink(s))+'">대표 경로 현재 재생 확인</a> · <a data-chort-pruning-link="'+escape(s.id)+'" href="'+escape('./?'+new URLSearchParams({routeStatus:'birth',pruningOrigin:s.id,pruningTarget:'chort'})+'#routePruningEvidence')+'">등록 훈련 생략 근거</a> · <a data-chort-alternatives-link="'+escape(s.id)+'" href="'+escape('./?'+new URLSearchParams({routeStatus:'birth',origin:s.id,careerClass:'ordinary'})+'#chortArchiveReference')+'">등록 코르트 대안 비교</a></li>').join('');
+}
 function renderTable(d){
   const query=$('#filter').value.trim().toLocaleLowerCase('ko');
   const psi=$('#psiFilter').value,proof=$('#proofFilter').value;
@@ -72,8 +98,8 @@ function renderTable(d){
     (proof==='all'||(proof==='found'?s.replayedChortCandidates>0:s.replayedChortCandidates===0)));
   $('#rowCount').textContent=rows.length+' / '+d.sources.length+'개 출생처';
   $('#sources').innerHTML=rows.map(s=>
-    '<tr data-profile="'+escape(s.id)+'">'+
-    '<td><a href="./?q='+encodeURIComponent(s.id)+'">'+escape(s.source)+'</a><small>'+escape(s.id)+'</small></td>'+
+    '<tr data-profile="'+escape(s.id)+'" data-start-body="'+escape(s.startBody)+'" data-psi-status="'+escape(s.initialPsiStatus)+'" data-psi-min="'+s.psiMin+'" data-psi-max="'+s.psiMax+'" data-witness-count="'+s.replayedChortCandidates+'">'+
+    '<td><a data-ordinary-origin="'+escape(s.id)+'" href="'+escape(normalLink(s))+'">'+escape(s.source)+'</a><small>'+escape(s.id)+'</small></td>'+
     '<td>'+escape(s.startBodyName)+'</td>'+
     '<td>'+num(s.psiMin)+(s.psiMin!==s.psiMax?'–'+num(s.psiMax):'')+'</td>'+
     '<td class="status '+escape(s.initialPsiStatus)+'">'+escape(status(s.initialPsiStatus))+'</td>'+
@@ -93,13 +119,14 @@ async function init(){
     if(!response.ok)throw Error('공개 원본 데이터 HTTP '+response.status);
     const data=await response.json();
     integrity(data);
-    renderMetrics(data);renderCompare(data);renderGate(data);
+    renderMetrics(data);renderCompare(data);renderGate(data);renderWitnesses(data);
     for(const id of ['#filter','#psiFilter','#proofFilter'])
       $(id).addEventListener(id==='#filter'?'input':'change',()=>renderTable(data));
     renderTable(data);
     document.documentElement.dataset.chortAudit='validated';
   }catch(error){
     document.documentElement.dataset.chortAudit='failed';
+    for(const id of ['#comparison','#transformGate','#permittedBodies','#witnessSummary','#witnessOrigins','#sources','#rowCount'])$(id).replaceChildren();
     $('#summary').innerHTML='<p class="error">원본 검증 실패: '+escape(error.message)+'</p>';
   }
 }

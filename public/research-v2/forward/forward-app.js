@@ -1,16 +1,17 @@
-import {getLogicalResearchRoute,continueLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=20261202-primary-completion-2';
+import {getLogicalResearchRoute,continueLogicalResearchRoute,renderLogicalResearchTimeline,externalSpecimenAssumptions} from '../../soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
 import {renderCompletionPath,mountCompletionSearch} from '../../soldiers/modern/research-completion-view-v6.js?v=20261202-primary-completion-2';
 import {renderResearchRootTree,START_ROOTS} from '../../soldiers/modern/research-root-tree.mjs?v=20261201-free-tickets-1';
-import {loadRuntime} from '../../db-runtime.js';
-import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=20261201-map-condition-1';
-import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js?v=20261130-event-timeline-5';
-import {mountRootRouteBrowser} from './root-route-browser.mjs?v=20261202-candidate-browser-1';
+import {loadRuntime} from '../../db-runtime.js?v=xpz-c-whole-candidate-54-10';
+import {prepareForwardData,makeForwardIndex,forwardCandidates,newForwardSession,restoreForwardSession,directlyReady} from './forward-core.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
+import {bindRegisteredPack,guideRegisteredRoute,buildRegisteredHints,auditRegisteredRoute,buildRegisteredCoverage,advanceGuideToResearch} from './registered-routes.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
+import {mountRootRouteBrowser} from './root-route-browser.mjs?v=xpz-c-whole-candidate-54-10-b35-effective1';
 import {auditStartGeography,startGeographyIds} from '../../soldiers/modern/start-geography.mjs';
 const $=id=>document.getElementById(id);
 const node=(parent,tag,text)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;};
 const button=(parent,label,handler)=>{const e=node(parent,'button',label);e.type='button';e.onclick=handler;return e;};
 const names={lab:'연구실 후보',repeat:'반복 연구 후보',event:'이벤트 지급 가정',mission:'임무 승리 지급 가정',free:'즉시 무료 연구 지급'};
 let data,rawResearchData,index,session,catalog,canonicalBusy=false,limit=80,previous=new Set(),newly=new Set(),guide=null,pack=null,boundData=null,coverage=new Map();
+let registeredHints=new Map(),registeredAudits=new Map(),auditBusy=null,withheldRegistered=0,registeredLoadSerial=0;
 const branches=new Map();let branchSerial=0;
 const targetParam=new URL(location.href).searchParams.get('target');
 const name=id=>catalog.names?.[id]||id;
@@ -235,32 +236,68 @@ function showCanonicalMatches(){
  for(const id of ids.slice(0,20))button(host,label(id),()=>void runCanonicalTarget(id));
  if(ids.length>20)node(host,'p','검색어를 구체화하면 나머지 연구를 확인할 수 있습니다.');
 }
-function showTargets(){
-  const q=$('target-search').value.trim().toLocaleLowerCase('ko'),host=$('target-results');host.replaceChildren();
-  if(!pack){node(host,'p','등록 경로 묶음을 먼저 불러오세요.');return;}
-  if(!coverage.size){node(host,'p','이전 형식 묶음: 경로 안내는 지원하지만 목표 연구 검색은 V2 묶음이 필요합니다.');return;}
-  if(!q){node(host,'p','목표 연구 이름이나 내부 ID를 입력하세요.');return;}
-  const ids=[...coverage.keys()].filter(id=>[id,name(id)].join(' ').toLocaleLowerCase('ko').includes(q))
-    .sort((a,b)=>Number(b.toLocaleLowerCase('ko')===q)-Number(a.toLocaleLowerCase('ko')===q)||name(a).localeCompare(name(b),'ko'));
-  node(host,'p',ids.length+'개 등록 연구 발견 기록 · 미검색 연구는 불가능 판정이 아닙니다.');
-  for(const id of ids.slice(0,20)){
-    const group=node(host,'details','');group.open=ids.length===1||id.toLocaleLowerCase('ko')===q;
-    const rows=coverage.get(id);
-    node(group,'summary',label(id)+' · '+rows.length+'개 등록 경로');
-    for(const hit of rows.slice(0,8)){
-      const line=node(group,'p',hit.name+' · '+hit.step+'단계에서 첫 발견 · '+(hit.activeAtEnd?'마지막까지 활성':'경로 마지막에는 비활성')+' · 난이도 '+hit.allowedDifficulties.join('/'));
-      button(line,'목표 연구까지 시작부터 재생',()=>{
-        const route=pack.routes.find(r=>r.candidateId===hit.candidateId);
-        if(!beginGuide(route))return;
-        const result=advanceGuideToResearch(guide,id);render();
-        setMessage(result.ok?'목표 활성 상태 도달: '+label(id)+' · '+result.step+'단계'+(result.pendingFree?' · 남은 무료 연구 지급을 처리해야 함':''):
-          '목표 재생 중단: '+result.step+'단계 · '+result.reason);
-      });
-    }
-    if(rows.length>8)node(group,'p','나머지 '+(rows.length-8)+'개 경로는 등록 경로 선택 목록에서 확인할 수 있습니다.');
-  }
-  if(ids.length>20)node(host,'p','검색어를 구체화하면 나머지 연구를 확인할 수 있습니다.');
+function refreshRegisteredStatus(){
+ if(!pack)return;
+ const values=[...registeredAudits.values()],matched=values.filter(x=>x.kind==='matched').length,recomputed=values.filter(x=>x.kind==='recomputed').length,unresolved=values.filter(x=>x.kind==='unresolved').length;
+ const checked=matched+recomputed+unresolved;
+ const node=$('coverage-status');node.dataset.verified=String(matched+recomputed);node.dataset.recomputed=String(recomputed);node.dataset.unresolved=String(unresolved);node.dataset.pending=String(pack.routes.length-checked);
+ node.textContent='등록 경로 '+pack.routes.length+'개 · 현재 독립 재생 '+(matched+recomputed)+'개 (저장 일치 '+matched+' / 저장 불일치 재계산 '+recomputed+') · 재생 미해결 '+unresolved+'개 · 미검증 '+(pack.routes.length-checked)+'개 · 현재 확인된 연구 발견 '+coverage.size+'개 / 원본 연구 '+Object.keys(index.rules).length+'개 · 시작 지리 미해결 '+withheldRegistered+'개 보류';
+ $('registered-verify').disabled=!!auditBusy||!pack.routes.length;
 }
+async function verifyRegistered(route){
+ if(!pack||!route||auditBusy)return;
+ const existing=registeredAudits.get(route.candidateId);
+ if(existing)return;
+ const selectedPack=pack,selectedData=boundData,token={route};
+ auditBusy=token;refreshRegisteredStatus();showTargets();
+ const notice=$('registered-audit-message');
+ notice.textContent='독립 재생 중: '+route.name+' · 0/'+route.steps.length;
+ try{
+  const audit=await auditRegisteredRoute(selectedData,route,{shouldContinue:()=>pack===selectedPack&&auditBusy===token,onProgress:(done,total)=>{notice.textContent='독립 재생 중: '+route.name+' · '+done+'/'+total;}});
+  if(pack!==selectedPack||auditBusy!==token||audit.kind==='cancelled')return;
+  registeredAudits.set(route.candidateId,audit);
+  coverage=buildRegisteredCoverage(pack,registeredAudits,boundData);
+  notice.textContent=audit.kind==='matched'?'독립 재생 완료: '+route.name+' · 저장 기록 일치 · '+audit.actions+'단계':
+   audit.kind==='recomputed'?'저장 기록 불일치: '+route.name+' · '+audit.mismatches.join(' / ')+' · 저장 주장은 제외하고 '+audit.actions+'단계 현재 재생으로 재계산':
+   '등록 경로 재생 미해결: '+route.name+' · '+audit.failedAt+'단계 · '+audit.reason;
+ }catch(e){
+  if(pack===selectedPack&&auditBusy===token){registeredAudits.set(route.candidateId,{kind:'unresolved',reason:e.message});notice.textContent='등록 경로 독립 재생 실패: '+e.message;}
+ }finally{if(auditBusy===token){auditBusy=null;refreshRegisteredStatus();showTargets();}}
+}
+function showTargets(){
+ const q=$('target-search').value.trim().toLocaleLowerCase('ko'),host=$('target-results');host.replaceChildren();
+ if(!pack){node(host,'p','등록 경로 묶음을 먼저 불러오세요.');return;}
+ if(!q){node(host,'p','목표 연구 이름이나 내부 ID를 입력하세요. 저장 검색 단서는 독립 재생 전 미검증입니다.');return;}
+ const ids=[...new Set([...coverage.keys(),...registeredHints.keys()])].filter(id=>[id,name(id)].join(' ').toLocaleLowerCase('ko').includes(q))
+ .sort((a,b)=>Number(b.toLocaleLowerCase('ko')===q)-Number(a.toLocaleLowerCase('ko')===q)||name(a).localeCompare(name(b),'ko'));
+ node(host,'p',ids.length+'개 목표 검색 결과 · 저장 단서는 미검증이며 미검색 연구는 불가능 판정이 아닙니다.');
+ for(const id of ids.slice(0,20)){
+  const group=node(host,'details','');group.open=ids.length===1||id.toLocaleLowerCase('ko')===q;group.dataset.registeredResearch=id;
+  const rows=coverage.get(id)||[],hints=(registeredHints.get(id)||[]).filter(r=>!registeredAudits.has(r.candidateId));
+  const excluded=(registeredHints.get(id)||[]).filter(r=>registeredAudits.has(r.candidateId)&&!rows.some(x=>x.candidateId===r.candidateId));
+  node(group,'summary',label(id)+' · 현재 확인 '+rows.length+'개 / 저장 단서 '+hints.length+'개');
+  for(const hit of rows.slice(0,8)){
+   const line=node(group,'p',hit.name+' · '+hit.step+'단계에서 첫 발견 · '+(hit.activeAtEnd?'마지막까지 활성':'경로 마지막에는 비활성')+' · 난이도 '+hit.allowedDifficulties.join('/')+' · '+(hit.proof==='matched'?'독립 재생 일치':'저장 불일치 · 현재 재생 재계산'));
+   line.dataset.registeredProof=hit.proof;line.dataset.firstDiscovery=String(hit.step);line.dataset.candidateId=hit.candidateId;
+   button(line,'목표 연구까지 시작부터 재생',()=>{
+    const route=pack.routes.find(r=>r.candidateId===hit.candidateId);
+    if(!beginGuide(route))return;
+    const result=advanceGuideToResearch(guide,id);render();
+    setMessage(result.ok?'목표 활성 상태 도달: '+label(id)+' · '+result.step+'단계'+(result.pendingFree?' · 남은 무료 연구 지급을 처리해야 함':''):
+      '목표 재생 중단: '+result.step+'단계 · '+result.reason);
+   });
+  }
+  for(const route of hints.slice(0,8)){
+   const line=node(group,'p',route.name+' · 저장 검색 단서 (미검증) · 전체 '+route.steps.length+'행동 · 발견 시점 및 종료 상태 미확인');
+   line.dataset.registeredProof='hint';line.dataset.candidateId=route.candidateId;
+   const control=button(line,auditBusy?.route===route?'독립 재생 중…':'전체 경로 독립 검증',()=>void verifyRegistered(route));control.disabled=!!auditBusy;
+  }
+  if(excluded.length)node(group,'p','이 목표의 저장 단서 중 '+excluded.length+'개는 현재 재생에서 확인되지 않았거나 미해결입니다. 검증된 발견으로 계산하지 않습니다.');
+  if(rows.length>8||hints.length>8)node(group,'p','나머지 경로는 등록 경로 선택 목록에서 검증할 수 있습니다.');
+ }
+ if(ids.length>20)node(host,'p','검색어를 구체화하면 나머지 연구를 확인할 수 있습니다.');
+}
+
 async function init(){
   const [raw,cat]=await Promise.all([loadRuntime('../../data/soldiers-modern-index.json'),loadRuntime('../../data/soldier-source-catalog.json')]);
   catalog=cat;rawResearchData=raw;data=prepareForwardData(raw,cat);index=makeForwardIndex(data);session=newForwardSession(data);
@@ -302,16 +339,18 @@ async function init(){
     index=makeForwardIndex(boundData||data);newly=new Set();render();setMessage('경로 전체를 시작부터 시간순 재생했습니다.');
   }catch(e){setMessage('가져오기 거부: '+e.message);}};
   async function loadPack(input){
-    const candidate=await input;
+    const ticket=++registeredLoadSerial,candidate=await input;
     const nextData=await bindRegisteredPack(data,catalog,candidate);
+    if(ticket!==registeredLoadSerial)return;
     const eligible=candidate.routes.filter(route=>auditStartGeography(route.steps).kind==='compatible');
     const withheld=candidate.routes.length-eligible.length;
-    pack={...candidate,routes:eligible};boundData=nextData;coverage=buildRegisteredCoverage(pack);
+    pack={...candidate,routes:eligible};boundData=nextData;withheldRegistered=withheld;
+    auditBusy=null;registeredAudits=new Map();registeredHints=buildRegisteredHints(pack);coverage=buildRegisteredCoverage(pack,registeredAudits,boundData);
+    $('registered-audit-message').textContent='저장 검색 단서만 불러왔습니다. 경로를 선택하여 독립 검증하세요.';
     const select=$('registered-select');select.replaceChildren();
     for(const route of pack.routes){const option=node(select,'option',route.name+' · '+route.steps.length+'단계');option.value=route.candidateId;}
     $('guide-start').disabled=!pack.routes.length;
-    $('coverage-status').textContent='등록 경로 '+pack.routes.length+'개 · '+new Set(pack.routes.map(r=>r.profileId)).size+'개 출생처 · '+coverage.size+'개 연구 발견 기록 / '+Object.keys(index.rules).length+'개 원본 연구 · 시작 지리 미해결 '+withheld+'개 보류';
-    showTargets();setMessage('등록 경로 '+pack.routes.length+'개 로딩. 출처와 단계 지문 일치.');
+    refreshRegisteredStatus();showTargets();setMessage('등록 경로 '+pack.routes.length+'개 로딩. 출처와 단계 지문 일치 · 연구 발견 시점은 독립 재생 전 미검증.');
   }
   $('registered-load').onclick=async()=>{try{
     await loadPack(fetch('./registered-routes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status+' — 배포된 묶음이 없으면 생성기 산출 JSON을 직접 불러오세요.');return r.json();}));
@@ -320,6 +359,7 @@ async function init(){
     const file=$('registered-file').files[0];if(!file)return;
     await loadPack(file.text().then(JSON.parse));
   }catch(e){setMessage('등록 경로 파일 거부: '+e.message);}};
+  $('registered-verify').onclick=()=>{const route=pack?.routes.find(r=>r.candidateId===$('registered-select').value);if(route)void verifyRegistered(route);};
   $('guide-start').onclick=()=>{
     const route=pack.routes.find(r=>r.candidateId===$('registered-select').value);if(!route)return;
     if(!beginGuide(route))return;render();

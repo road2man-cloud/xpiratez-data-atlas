@@ -10,7 +10,7 @@ const root=path.resolve('public');
 const watchdog=setTimeout(()=>{console.error('WATCHDOG: site-wide browser smoke exceeded 150s');process.exit(3)},150000);
 const defaults=['starting','captains','soldiers/modern','crafts','craft-weapons','facilities','armors','items','research','manufacture','events','forces','weapons','reference'];
 const pages=process.argv.find(a=>a.startsWith('--pages='))?.slice(8).split(',')||defaults;
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.gz':'application/octet-stream'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.gz':'application/octet-stream'};
 const server=http.createServer(async(req,res)=>{
  try{
   const u=new URL(req.url,'http://localhost');

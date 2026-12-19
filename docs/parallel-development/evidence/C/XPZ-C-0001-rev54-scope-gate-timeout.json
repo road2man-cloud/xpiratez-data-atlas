@@ -1,0 +1,75 @@
+{
+  "schema": "XPZ_C_REV54_SCOPE_GATE_TIMEOUT_V1",
+  "candidate": "7d4396a14a2f86060fc824097f613a5b1f77322d",
+  "testBlob": "f0f1c1aead2e8f786eb689098a7930692c0c96ff",
+  "timeoutSeconds": 240,
+  "ok": false,
+  "reason": "Command timed out after 240 seconds before completion or result JSON. Seven checkpoints received; no final page/server/HTTP error verdict.",
+  "scopes": [
+    {
+      "label": "combined",
+      "matched": 20625,
+      "admitted": 173,
+      "complete": 173,
+      "shown": 100,
+      "placeholders": 88,
+      "numeric": 12
+    },
+    {
+      "label": "complete",
+      "matched": 173,
+      "admitted": 173,
+      "complete": 169,
+      "shown": 100,
+      "placeholders": 95,
+      "numeric": 5
+    },
+    {
+      "label": "complete-ordinary",
+      "matched": 165,
+      "admitted": 173,
+      "complete": 164,
+      "shown": 100,
+      "placeholders": 98,
+      "numeric": 2
+    },
+    {
+      "label": "complete-chort",
+      "matched": 8,
+      "admitted": 173,
+      "complete": 0,
+      "shown": 8,
+      "placeholders": 0,
+      "numeric": 8
+    },
+    {
+      "label": "body:STR_SOLDIER_SPECTRE",
+      "matched": 58,
+      "admitted": 173,
+      "complete": 58,
+      "shown": 58,
+      "placeholders": 57,
+      "numeric": 1
+    },
+    {
+      "label": "body:STR_SOLDIER_CHORT",
+      "matched": 8,
+      "admitted": 173,
+      "complete": 0,
+      "shown": 8,
+      "placeholders": 0,
+      "numeric": 8
+    },
+    {
+      "label": "material",
+      "matched": 173,
+      "admitted": 173,
+      "complete": 146,
+      "shown": 100,
+      "placeholders": 71,
+      "numeric": 29
+    }
+  ],
+  "fullGatePassed": false,
+  "productionPublished": false
+}

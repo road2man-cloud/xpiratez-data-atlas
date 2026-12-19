@@ -1,0 +1,10 @@
+{
+  "candidate": "8a1a6f64c093230a4533358600f6062e7d02e24f",
+  "part": "training",
+  "messages": [
+    "CURRENT_COMPARISON {\"label\":\"training redirect, chronological evidence and rule panel before close\",\"details\":{\"training\":\"STR_BASIC_FIREARMS_TRAINING\",\"origin\":\"direct:STR_SOLDIER_PEASANT\",\"title\":\"기본 총기 훈련 · 훈련 연구경로\",\"status\":\"conditional-replayed\",\"chronology\":29}}",
+    "CURRENT_COMPARISON {\"label\":\"actual training deep link survives both redirects and opens joint chronological rule evidence\",\"details\":{\"training\":\"STR_BASIC_FIREARMS_TRAINING\",\"origin\":\"direct:STR_SOLDIER_PEASANT\",\"url\":\"http://127.0.0.1:3697/soldiers/modern/?profile=direct%3ASTR_SOLDIER_PEASANT&training=STR_BASIC_FIREARMS_TRAINING&trainingDetail=STR_BASIC_FIREARMS_TRAINING\",\"title\":\"기본 총기 훈련 · 훈련 연구경로\",\"status\":\"conditional-replayed\",\"chronology\":29}}",
+    "CURRENT_COMPARISON_RESULT {\"checks\":[\"training redirect, chronological evidence and rule panel before close\",\"actual training deep link survives both redirects and opens joint chronological rule evidence\"],\"part\":\"training\",\"uiErrors\":[],\"cases\":{\"training\":{\"training\":\"STR_BASIC_FIREARMS_TRAINING\",\"origin\":\"direct:STR_SOLDIER_PEASANT\",\"url\":\"http://127.0.0.1:3697/soldiers/modern/?profile=direct%3ASTR_SOLDIER_PEASANT&training=STR_BASIC_FIREARMS_TRAINING&trainingDetail=STR_BASIC_FIREARMS_TRAINING\",\"title\":\"기본 총기 훈련 · 훈련 연구경로\",\"status\":\"conditional-replayed\",\"chronology\":29}},\"ok\":true}"
+  ],
+  "requests": 105
+}

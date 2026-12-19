@@ -8,7 +8,7 @@ import {chromium} from 'playwright-core';
 const root=path.resolve('public');
 const pages=['starting','captains','soldiers/modern','crafts','craft-weapons','facilities',
   'armors','items','research','manufacture','events','forces','weapons','reference'];
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8',
   '.gz':'application/octet-stream'};
 const server=http.createServer(async(req,res)=>{

@@ -48,6 +48,7 @@ export function renderAcquisitionPaths(profile,data,ui={}){
     '<button type="button" class="research-node" data-research-node="'+esc(id)+'">'+text(id)+'</button>':
     text(id);
   const tokens=(a)=>arr(a).map(ref).join(' · ');
+  const conditionNames=a=>arr(a).map(text).join(' · ');
   const list=(values)=>arr(values).map(x=>'<li>'+x+'</li>').join('');
   function scriptConditions(s){
     const parts=[];
@@ -64,12 +65,12 @@ export function renderAcquisitionPaths(profile,data,ui={}){
       parts.push('실제로 먼저 발생해야 하는 이벤트: '+arr(s.oneTimeEarlier).map(text).join(' → '));
     for(const [key,label,render] of [
       ['researchPositive','필요 연구',tokens],['researchNegative','완료되면 차단되는 연구',tokens],
-      ['itemPositive','필요 물품',tokens],['itemNegative','금지 물품',tokens],
-      ['facilityPositive','필요 시설',tokens],['facilityNegative','금지 시설',tokens],
-      ['countryPositive','필요 기지 국가',tokens],['countryNegative','금지 기지 국가',tokens],
-      ['regionPositive','필요 기지 지역',tokens],['regionNegative','금지 기지 지역',tokens],
-      ['soldierTypePositive','필요 병종',tokens],['soldierTypeNegative','금지 병종',tokens],
-      ['pactPositive','필요 협정',tokens],['pactNegative','금지 협정',tokens]]){
+      ['itemPositive','필요 물품',conditionNames],['itemNegative','금지 물품',conditionNames],
+      ['facilityPositive','필요 시설',conditionNames],['facilityNegative','금지 시설',conditionNames],
+      ['countryPositive','필요 기지 국가',conditionNames],['countryNegative','금지 기지 국가',conditionNames],
+      ['regionPositive','필요 기지 지역',conditionNames],['regionNegative','금지 기지 지역',conditionNames],
+      ['soldierTypePositive','필요 병종',conditionNames],['soldierTypeNegative','금지 병종',conditionNames],
+      ['pactPositive','필요 협정',conditionNames],['pactNegative','금지 협정',conditionNames]]){
       if(arr(s[key]).length)parts.push(label+': '+render(s[key]));
     }
     const o=s.otherConditions||{};

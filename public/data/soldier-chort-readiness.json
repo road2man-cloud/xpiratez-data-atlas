@@ -115,6 +115,88 @@
     "chronologyWitnesses": 61,
     "certifiedGlobalMaxima": 0
   },
+  "permittedBodies": [
+    {
+      "id": "STR_SOLDIER_X",
+      "name": "괴짜",
+      "sourceOrigins": 4
+    },
+    {
+      "id": "STR_SOLDIER_PEASANT",
+      "name": "농부",
+      "sourceOrigins": 9
+    },
+    {
+      "id": "STR_SOLDIER_LOKNAR",
+      "name": "로크'나르",
+      "sourceOrigins": 1
+    },
+    {
+      "id": "STR_SOLDIER_NEKOMIMI_O",
+      "name": "무법자 캣걸",
+      "sourceOrigins": 2
+    },
+    {
+      "id": "STR_SOLDIER",
+      "name": "미치광이",
+      "sourceOrigins": 2
+    },
+    {
+      "id": "STR_SOLDIER_V",
+      "name": "숙련병",
+      "sourceOrigins": 2
+    },
+    {
+      "id": "STR_SOLDIER_S",
+      "name": "싸움꾼",
+      "sourceOrigins": 4
+    },
+    {
+      "id": "STR_SOLDIER_NEKOMIMI_H",
+      "name": "약초사",
+      "sourceOrigins": 0
+    },
+    {
+      "id": "STR_SOLDIER_DAMSEL",
+      "name": "영애",
+      "sourceOrigins": 4
+    },
+    {
+      "id": "STR_SOLDIER_DOLL",
+      "name": "영혼 인형",
+      "sourceOrigins": 1
+    },
+    {
+      "id": "STR_SOLDIER_W",
+      "name": "위어드갈",
+      "sourceOrigins": 0
+    },
+    {
+      "id": "STR_SOLDIER_SPECTRE",
+      "name": "음영",
+      "sourceOrigins": 0
+    },
+    {
+      "id": "STR_SOLDIER_M",
+      "name": "전사",
+      "sourceOrigins": 4
+    },
+    {
+      "id": "STR_SOLDIER_NEKOMIMI",
+      "name": "캣걸",
+      "sourceOrigins": 5
+    },
+    {
+      "id": "STR_SOLDIER_NEKOMIMI_W",
+      "name": "캣전사",
+      "sourceOrigins": 4
+    },
+    {
+      "id": "STR_SOLDIER_R",
+      "name": "회개자",
+      "sourceOrigins": 0
+    }
+  ],
   "sources": [
     {
       "id": "manufacture:STR_FREAK_RECRUITMENT",

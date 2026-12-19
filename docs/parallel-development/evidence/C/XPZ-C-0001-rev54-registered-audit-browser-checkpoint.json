@@ -1,0 +1,72 @@
+{
+  "schema": "XPZ_C_REV54_REGISTERED_AUDIT_BROWSER_V1",
+  "candidate": "3cee666a60386c80a39c095973d9c1f7eb0c835b",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "gate": "95fa29e596cc96da9eeb1d8089d37508f909b6de",
+  "ok": false,
+  "scopeOnly": false,
+  "productionPublished": false,
+  "module": "4fd572685b12544f159a39ab5f4ef5f7682dda9d",
+  "app": "4ea3033a1b8091036f7c229db56586cf643c19ab",
+  "witness": {
+    "id": "1b3675f386acad4cb7d6",
+    "profile": "manufacture:STR_DAMSEL_RECRUITMENT",
+    "target": "STR_DAMSEL_RECRUITMENT",
+    "actions": 98,
+    "sourcePackCount": 144,
+    "sourcePackActions": 35162,
+    "originalStep": 3,
+    "forgedStep": 2,
+    "originalHash": "7c836cecbc3796934fa1eab3cc7a9dcd6ebf9f212afb88535bf420d1501ba52b",
+    "forgedHash": "f7bd8bac5d8a910f12abfb8abd17966d497887613a3e2529aa46ada69ff7e2af",
+    "actionHash": "1116aabca5fb793e34156c0b2517f2a0e2cd661c7f85226b1f01c1270dc626cd"
+  },
+  "browser": "158.0.4370.33",
+  "FULL_PACK_LOADED": {
+    "counts": {
+      "verified": 0,
+      "recomputed": 0,
+      "unresolved": 0,
+      "pending": 144
+    },
+    "hint": "영애 고용 · 저장 검색 단서 (미검증) · 전체 98행동 · 발견 시점 및 종료 상태 미확인전체 경로 독립 검증",
+    "options": 144
+  },
+  "GENUINE_VERIFIED": {
+    "counts": {
+      "verified": 1,
+      "recomputed": 0,
+      "unresolved": 0,
+      "pending": 143
+    },
+    "message": "독립 재생 완료: 영애 고용 · 저장 기록 일치 · 98단계",
+    "display": "영애 고용 · 3단계에서 첫 발견 · 마지막까지 활성 · 난이도 0/1/2/3/4 · 독립 재생 일치목표 연구까지 시작부터 재생"
+  },
+  "STALE_DIGEST_REJECTED": {
+    "message": "등록 경로 파일 거부: 등록 경로 단계 지문 불일치: 1b3675f386acad4cb7d6",
+    "priorIndexPreserved": true
+  },
+  "REHASHED_IMPORTED_HINT_ONLY": {
+    "counts": {
+      "verified": 0,
+      "recomputed": 0,
+      "unresolved": 0,
+      "pending": 1
+    },
+    "hint": "영애 고용 · 저장 검색 단서 (미검증) · 전체 98행동 · 발견 시점 및 종료 상태 미확인전체 경로 독립 검증"
+  },
+  "REHASHED_RECOMPUTED": {
+    "counts": {
+      "verified": 1,
+      "recomputed": 1,
+      "unresolved": 0,
+      "pending": 0
+    },
+    "message": "저장 기록 불일치: 영애 고용 · 연구 발견·폐쇄·재개방 시점 · 저장 주장은 제외하고 98단계 현재 재생으로 재계산",
+    "display": "영애 고용 · 3단계에서 첫 발견 · 마지막까지 활성 · 난이도 0/1/2/3/4 · 저장 불일치 · 현재 재생 재계산목표 연구까지 시작부터 재생"
+  },
+  "GUIDE_TARGET": {
+    "message": "목표 활성 상태 도달: 영애 고용 · STR_DAMSEL_RECRUITMENT · 3단계",
+    "actions": 3
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "XPZ_C_REV54_MAIN_DATA_DELTA_V1",
+  "pin": {
+    "oldSeed": "d3e0e001e9ea2ead5fe92a8847875b93d8b9146d",
+    "newSeed": "595a4259a34bb02660f344a68ba9612ab08d75f3",
+    "oldDirect": "6d30b4a4bbacb5c06d3b6226ce26136eb4ccb89c",
+    "newDirect": "ce3deb99da76ceeab673e206bc0bae964a55982a"
+  },
+  "sourceMetadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+  "seed": {
+    "before": 463,
+    "after": 463,
+    "added": [],
+    "removed": [],
+    "changed": [],
+    "unchanged": 463
+  },
+  "direct": {
+    "before": 1,
+    "after": 1,
+    "added": [],
+    "removed": [],
+    "changed": [
+      "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+    ],
+    "unchanged": 0
+  },
+  "seedTargets": [],
+  "directTargets": [
+    {
+      "id": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0",
+      "origin": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+      "body": "STR_SOLDIER_SLAVE",
+      "oldActions": 2110,
+      "newActions": 2110,
+      "oldDigest": "a92c54f70d9fd09fc685c832f4394db3af1f3bb61255886e06fe62003f4ccf54",
+      "newDigest": "cdd714646465bfd96b1c2b816170092e077e8e39982463d92b29dcad2d6c9042"
+    }
+  ],
+  "seedTopLevelDelta": {
+    "before": 18,
+    "after": 18,
+    "added": [],
+    "removed": [],
+    "changed": [
+      "seedExpansion",
+      "careerResearchScan"
+    ],
+    "unchanged": 16
+  },
+  "engineBlobsDelta": {
+    "before": 18,
+    "after": 18,
+    "added": [],
+    "removed": [],
+    "changed": [],
+    "unchanged": 18
+  },
+  "oldSourceCommit": "a9005bec5f16a228066e489a0afa841a96c24e16",
+  "newSourceCommit": "a9005bec5f16a228066e489a0afa841a96c24e16",
+  "productionChanged": false,
+  "replayPerformed": false
+}
