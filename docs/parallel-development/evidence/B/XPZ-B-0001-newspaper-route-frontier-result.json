@@ -1,0 +1,63 @@
+{
+  "schema": "XPZ_B_NEWSPAPER_ROUTE_FRONTIER_V1",
+  "month": 5,
+  "difficulty": 1,
+  "active": [
+    "STR_CAPTAIN_PERSONALITY_TEST",
+    "STR_CAPTAIN_PUSSY",
+    "STR_CAPTAIN_PERSONALITY_TEST_DONE",
+    "STR_NONPROFIT_LAB_PREQ",
+    "STR_CAPTAIN_PUSSY_UP",
+    "STR_CAPTAIN_PRIEST",
+    "STR_CAPTAIN_DOUBLEGREEN",
+    "STR_CAPTAIN_DUMBLAZY",
+    "STR_CAPTAIN_GOLD",
+    "STR_CAPTAIN_GREEN",
+    "STR_CAPTAIN_RED",
+    "STR_CAPTAIN_SOREDUMB",
+    "STR_CAPTAIN_YESGREEN_NOGOLD",
+    "STR_CAPTAIN_YESGREEN_NORED",
+    "STR_CREATIVITY",
+    "STR_HONOR",
+    "STR_JUSTICE",
+    "STR_CAPTAIN_PERSONALITY_TEST_FINISHED",
+    "STR_WASTELAND_PRIESTESS"
+  ],
+  "routes": 1,
+  "groups": [
+    {
+      "count": 1,
+      "example": {
+        "evidence": {
+          "item": "STR_NEWSPAPER",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_ATTACK_BANDIT_RAID",
+          "deploymentRow": 4,
+          "mission": "STR_MUTANT_POGROM_DISTRESS_NO_PENALTY",
+          "script": "recurringTerrorNoPenalty1",
+          "race": "STR_BANDIT",
+          "wave": 2,
+          "month": 5
+        },
+        "researchPositive": [],
+        "researchNegative": [],
+        "itemPositive": [],
+        "itemNegative": [],
+        "missing": [],
+        "closed": []
+      }
+    }
+  ],
+  "ruleDetails": {},
+  "events": {},
+  "supply": {
+    "exists": true,
+    "count": 1,
+    "placementTypes": [
+      "deploymentItemSet"
+    ]
+  },
+  "missing": [],
+  "productionChanged": false,
+  "actualGameCertified": false
+}

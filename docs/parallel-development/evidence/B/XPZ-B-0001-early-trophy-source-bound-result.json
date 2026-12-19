@@ -1,0 +1,1138 @@
+{
+  "schema": "XPZ_B_EARLY_TROPHY_REPLAY_V1",
+  "A": "20e2eef844bfe93fde567cc867d083821c22bccd",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "rawPins": {
+    "Piratez_Factions.rul": "c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95",
+    "Piratez.rul": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "Piratez_Events.rul": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6"
+  },
+  "source": {
+    "placement": "deploymentItemSet",
+    "count": 1,
+    "deployment": "STR_LOC_KKK_HOUSE",
+    "deploymentRow": 1,
+    "itemLevels": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "missionPaths": [
+      {
+        "deployment": "STR_LOC_KKK_HOUSE",
+        "mission": "STR_LOC_KKK_HOUSE",
+        "script": "humanistHouse1",
+        "race": "STR_MIXED_KKK",
+        "wave": 1,
+        "firstMonth": 0,
+        "lastMonth": null,
+        "executionOdds": 16,
+        "monthWeights": [
+          {
+            "month": 0,
+            "weight": 100
+          }
+        ],
+        "raceWeights": [
+          {
+            "month": 0,
+            "weight": 100
+          }
+        ],
+        "researchPositive": [
+          "STR_BOUNTY_HUNTING"
+        ],
+        "researchNegative": [
+          "STR_BOUNTY_HUNTING_C_PASS"
+        ],
+        "itemPositive": [],
+        "itemNegative": []
+      }
+    ]
+  },
+  "oldSourceCount": 0,
+  "start": {
+    "actions": 10,
+    "month": 5,
+    "difficulty": 1,
+    "research": 21,
+    "funds": 0,
+    "score": null,
+    "trophy": 0,
+    "basic": false,
+    "rank1": false,
+    "rank2": false,
+    "pending": null
+  },
+  "end": {
+    "actions": 25,
+    "month": 5,
+    "difficulty": 1,
+    "research": 55,
+    "funds": 0,
+    "score": null,
+    "trophy": 1,
+    "basic": true,
+    "rank1": true,
+    "rank2": false,
+    "pending": null
+  },
+  "checks": [
+    {
+      "id": "exact_10_action_restore",
+      "pass": true
+    },
+    {
+      "id": "raw_source_projected_only",
+      "pass": true
+    },
+    {
+      "id": "bounty_gate_before_research",
+      "pass": true,
+      "reason": "지도 표본 출처·수량·임무 연구/아이템 조건 미충족"
+    },
+    {
+      "id": "rank_score_not_injected",
+      "pass": true,
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [],
+        "unknown": [
+          "평가 점수 미확인"
+        ],
+        "month": 5,
+        "weight": 100,
+        "totalWeight": 100,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "id": "bounty_research_active",
+      "pass": true
+    },
+    {
+      "id": "wrong_mission_row",
+      "pass": true,
+      "reason": "지도 표본 출처·수량·임무 연구/아이템 조건 미충족"
+    },
+    {
+      "id": "wrong_mission_race",
+      "pass": true,
+      "reason": "지도 표본 출처·수량·임무 연구/아이템 조건 미충족"
+    },
+    {
+      "id": "inflated_recovery",
+      "pass": true,
+      "reason": "지도 표본 출처·수량·임무 연구/아이템 조건 미충족"
+    },
+    {
+      "id": "arbitrary_funds_with_receipt",
+      "pass": true,
+      "reason": "map receipt cannot mix funds or functions or facility evidence"
+    },
+    {
+      "id": "source_receipt",
+      "pass": true
+    },
+    {
+      "id": "trophy_researched_and_retained",
+      "pass": true
+    },
+    {
+      "id": "basic_trophy_auto_unlocked",
+      "pass": true
+    },
+    {
+      "id": "same_difficulty_no_injected_score",
+      "pass": true
+    }
+  ],
+  "record": {
+    "schema": "XPZ_VO2_FORWARD_WITNESS_V1",
+    "sourceVersion": "v.o2",
+    "sourceHashes": [
+      {
+        "file": "HitFX-basic.rul",
+        "sha256": "bd166fb81b7a140ea67310c15cafaf9b4716fef2bdd0896f6025e8295f511ecf"
+      },
+      {
+        "file": "Piratez_Armors.rul",
+        "sha256": "4c8956ae97ea267a6545cc2456fb677373a9148a951a6a154db3829ceac294bc"
+      },
+      {
+        "file": "Piratez_BaseNames.rul",
+        "sha256": "d2d3c491dcb137a64950e7ecf0c31a29144f12420c01d6ff1262720905c2ecff"
+      },
+      {
+        "file": "Piratez_Bonuses.rul",
+        "sha256": "8566d58e82482a948bf2d5bc89651e7a82c852b6583ca94de10f3f8f94e85f23"
+      },
+      {
+        "file": "Piratez_Events.rul",
+        "sha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6"
+      },
+      {
+        "file": "Piratez_Factions.rul",
+        "sha256": "c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95"
+      },
+      {
+        "file": "Piratez_Globals.rul",
+        "sha256": "edb8bcb32e37592bade81150e2cc7b42f3ec8b85b9a892cc015698a5168f2104"
+      },
+      {
+        "file": "Piratez_Mapscripts.rul",
+        "sha256": "3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b"
+      },
+      {
+        "file": "Piratez_Planet.rul",
+        "sha256": "8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a"
+      },
+      {
+        "file": "Piratez_Resources.rul",
+        "sha256": "c9d76d02fe0bde44dda89d98fe8af017700fbb8e6f1fd4fad30727b47487e79c"
+      },
+      {
+        "file": "Piratez_Transformations.rul",
+        "sha256": "de399e11b6eb17fc2b40c7c6f1a823063d497991ef50a83800dd5ceb8e55b6ba"
+      },
+      {
+        "file": "Piratez_Wardrobe.rul",
+        "sha256": "2fd217f762570eaa67dba1d7ef53f6f4727b590cce223d4b4f5e8949f991a503"
+      },
+      {
+        "file": "Piratez.rul",
+        "sha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6"
+      },
+      {
+        "file": "Recolr.rul",
+        "sha256": "d1b8b6187fc630b9905a4411ce2b070ce03ec2e6bc268f6098be428832da25c0"
+      },
+      {
+        "file": "Shotguns_Rebalance.rul",
+        "sha256": "2d14a888bfb9535f21c2dfe18feed3df66b45215fa01af4c229a14f99243751b"
+      },
+      {
+        "file": "Yankes_Scripts.rul",
+        "sha256": "3371c170d9196397c500f87cfdd7b88fffff03c33f1d85e5ad0f9910ca22da3f"
+      }
+    ],
+    "steps": [
+      {
+        "type": "campaignContext",
+        "difficulty": 1,
+        "assumption": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_CAPTAIN_PERSONALITY_TEST",
+        "script": "STR_CAPTAIN_PERSONALITY_TEST",
+        "research": "STR_CAPTAIN_PERSONALITY_TEST",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_CAPTAIN_PUSSY"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_CAPTAIN_PERSONALITY_TEST2",
+        "script": "STR_CAPTAIN_PERSONALITY_TEST2",
+        "research": "STR_CAPTAIN_PUSSY_UP",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_CAPTAIN_PRIEST"
+      },
+      {
+        "type": "advanceMonth",
+        "month": 5,
+        "assumeContinuity": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_BLESSINGS",
+        "script": "STR_BLESSINGS_ACCEL",
+        "research": "STR_WASTELAND_PRIESTESS",
+        "assumeOutcome": true
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_NEWSPAPER": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Indexed deployment equipment recovery; mission generation/victory/recovery conditional",
+        "mapLootEvidence": {
+          "item": "STR_NEWSPAPER",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_ATTACK_BANDIT_RAID",
+          "deploymentRow": 4,
+          "mission": "STR_MUTANT_POGROM_DISTRESS_NO_PENALTY",
+          "script": "recurringTerrorNoPenalty1",
+          "race": "STR_BANDIT",
+          "wave": 2,
+          "month": 5
+        }
+      },
+      {
+        "type": "research",
+        "id": "STR_NEWSPAPER"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_NEWSPAPER",
+        "research": "STR_NEWSPAPER_001",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_WAT_DO"
+      },
+      {
+        "type": "research",
+        "id": "STR_PIRATE_STYLE"
+      },
+      {
+        "type": "research",
+        "id": "STR_JACKSTOWN_SCOUTING"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_JACKSTOWN_SCOUTING",
+        "research": "CIV_ARMOR_LOKNAR_1",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_KULTUR"
+      },
+      {
+        "type": "research",
+        "id": "STR_VIOLENCE"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_CAPTAINS_RANK_01",
+        "script": "STR_CAPTAINS_RANK_01",
+        "research": "STR_CAPTAINS_RANK_01",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_BOUNTY_HUNTING"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Original D bounty deployment equipment recovery; actual mission occurrence and victory assumed",
+        "mapLootEvidence": {
+          "item": "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_LOC_KKK_HOUSE",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_KKK_HOUSE",
+          "script": "humanistHouse1",
+          "race": "STR_MIXED_KKK",
+          "wave": 1,
+          "month": 5
+        }
+      },
+      {
+        "type": "research",
+        "id": "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE"
+      },
+      {
+        "type": "research",
+        "id": "STR_SURVIVAL"
+      },
+      {
+        "type": "research",
+        "id": "STR_WEIRDNESS"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_WEIRDNESS",
+        "research": "STR_LABORATORY",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_CUNNING"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_CUNNING",
+        "research": "STR_GROG_BARREL",
+        "assumeOutcome": false
+      }
+    ],
+    "contextual": true,
+    "actualGameCertified": false
+  },
+  "suffix": [
+    {
+      "type": "research",
+      "id": "STR_WAT_DO"
+    },
+    {
+      "type": "research",
+      "id": "STR_PIRATE_STYLE"
+    },
+    {
+      "type": "research",
+      "id": "STR_JACKSTOWN_SCOUTING"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_JACKSTOWN_SCOUTING",
+      "research": "CIV_ARMOR_LOKNAR_1",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_KULTUR"
+    },
+    {
+      "type": "research",
+      "id": "STR_VIOLENCE"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_CAPTAINS_RANK_01",
+      "script": "STR_CAPTAINS_RANK_01",
+      "research": "STR_CAPTAINS_RANK_01",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_BOUNTY_HUNTING"
+    },
+    {
+      "type": "externalInputs",
+      "items": {
+        "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE": 1
+      },
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "Original D bounty deployment equipment recovery; actual mission occurrence and victory assumed",
+      "mapLootEvidence": {
+        "item": "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+        "placement": "deploymentItemSet",
+        "deployment": "STR_LOC_KKK_HOUSE",
+        "deploymentRow": 1,
+        "mission": "STR_LOC_KKK_HOUSE",
+        "script": "humanistHouse1",
+        "race": "STR_MIXED_KKK",
+        "wave": 1,
+        "month": 5
+      }
+    },
+    {
+      "type": "research",
+      "id": "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE"
+    },
+    {
+      "type": "research",
+      "id": "STR_SURVIVAL"
+    },
+    {
+      "type": "research",
+      "id": "STR_WEIRDNESS"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_WEIRDNESS",
+      "research": "STR_LABORATORY",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_CUNNING"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_CUNNING",
+      "research": "STR_GROG_BARREL",
+      "assumeOutcome": false
+    }
+  ],
+  "routeSha256": "fa736e21d270616c616e94622a705e5fcb7cf64bc8c95da825392d42f013fdde",
+  "rankVerdict": {
+    "kind": "conditional",
+    "blocked": [],
+    "pending": [],
+    "unknown": [
+      "평가 점수 미확인"
+    ],
+    "month": 5,
+    "weight": 100,
+    "totalWeight": 100,
+    "eligibleIfConditionsMet": true
+  },
+  "rank2Verdict": {
+    "kind": "blocked",
+    "blocked": [
+      "필수 연구 미완료: STR_ALIEN_ORIGINS"
+    ],
+    "pending": [],
+    "unknown": [
+      "평가 점수 미확인"
+    ],
+    "month": 5,
+    "weight": 100,
+    "totalWeight": 100,
+    "eligibleIfConditionsMet": false
+  },
+  "frontier": [
+    {
+      "id": "STR_ALIEN_ORIGINS",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_SECTOID_COMMANDER",
+          "STR_SECTOID_LEADER",
+          "STR_ACADEMY_PIONEER",
+          "STR_SECTOID_EXPLORER",
+          "STR_SECTOID_ENGINEER",
+          "STR_ACADEMY_SCIENTIST",
+          "STR_SECTOID_MEDIC",
+          "STR_ACADEMY_COUNSELLOR",
+          "STR_SECTOID_NAVIGATOR",
+          "STR_SECTOID_SOLDIER",
+          "STR_ACADEMY_NURSE",
+          "STR_ACADEMY_STUDENT",
+          "STR_OSIRON_LAD",
+          "STR_CHURCH_COMMANDER",
+          "STR_CHURCH_LEADER",
+          "STR_CHURCH_PRIEST",
+          "STR_CHURCH_MATRON",
+          "STR_BEASTMASTER_TERRORIST",
+          "STR_CHURCH_NAVIGATOR",
+          "STR_CHURCH_ELITE",
+          "STR_CHURCH_SOLDIER",
+          "STR_CHURCH_BOY",
+          "STR_CHURCH_HANDMAID",
+          "STR_CHURCH_MAIDEN",
+          "STR_MUTON_LEADER",
+          "STR_MUTON_COMMANDER",
+          "STR_MUTON_ENGINEER",
+          "STR_MUTON_NAVIGATOR",
+          "STR_MUTON_HEAVY",
+          "STR_MUTON_SOLDIER",
+          "STR_GUILD_COMMANDER",
+          "STR_GUILD_LEADER",
+          "STR_GUILD_ENGINEER",
+          "STR_GUILD_MEDIC",
+          "STR_MARSEC_BODYGUARD",
+          "STR_MARSEC_TROOPER",
+          "STR_MARSEC_SECURITY",
+          "STR_GUILD_SOLDIER",
+          "STR_GUILD_GUARD",
+          "STR_GUILD_ATTENDANT",
+          "STR_GUILD_PILOT",
+          "STR_GUILD_SPACEMAN",
+          "STR_GUILD_SPACE_TECH",
+          "STR_GUILD_SHIP_OFFICER",
+          "STR_GUILD_NAVIGATOR",
+          "STR_GUILD_EXTERMINATOR",
+          "STR_GUILD_TEAM_LEADER",
+          "STR_MARSEC_MARINE",
+          "STR_MARSEC_MI",
+          "STR_RET_PEON",
+          "STR_RET_HYBRID",
+          "STR_RET_SIREN",
+          "STR_RET_SECTOGRE",
+          "STR_RET_COMMANDO",
+          "STR_RET_ELDER",
+          "STR_RET_MECHTOID",
+          "STR_RET_HYBRID_BANDIT",
+          "STR_RET_SIREN_BANDIT",
+          "STR_RAIDER_SCOUT",
+          "STR_RAIDER_THUG",
+          "STR_RAIDER_BUZZARD",
+          "STR_RAIDER_BOSS",
+          "STR_RAIDER_MISTRESS",
+          "STR_RAIDER_HUMONGOUS",
+          "STR_RAIDER_SLUDGER",
+          "STR_RAIDER_SLUDGEBRINGER",
+          "STR_RAIDER_MUDDER",
+          "STR_RAIDER_FLAME_GUARD",
+          "STR_RAIDER_FIREBAT",
+          "STR_BANDIT_PMC",
+          "STR_SPARTAN_SCOUT",
+          "STR_SPARTAN_RIFLEMAN",
+          "STR_SPARTAN_HEAVY",
+          "STR_SPARTAN_CAPTAIN",
+          "STR_SPARTAN_TRIUMVIR",
+          "STR_HUMAN_SOLDIER_COMMANDO",
+          "STR_GOVT_AGENT",
+          "STR_GOVT_PILOT",
+          "STR_GOVT_MP",
+          "STR_GOVT_DETECTIVE",
+          "STR_GOVT_ENFORCER",
+          "STR_GOVT_ELITE",
+          "STR_GOVT_ROGUE_OFFICER",
+          "STR_GOVT_ROGUE_COLONEL",
+          "STR_GOVT_GENERAL",
+          "STR_HUMAN_MALE_3",
+          "STR_HUMAN_FEMALE_4",
+          "STR_HUMAN_CITY_GIRL",
+          "STR_HUMAN_HOE",
+          "STR_HUMAN_FATMAN",
+          "STR_HUMAN_LABOURER",
+          "STR_HUMAN_LABOURER_FEM",
+          "STR_HUMAN_CLERK",
+          "STR_HUMAN_SHARP_GUY",
+          "STR_HUMAN_SHARP_GIRL",
+          "STR_HUMAN_MASTER",
+          "STR_NAZI_SOLDIER",
+          "STR_NAZI_SS",
+          "STR_NAZI_LEADER",
+          "STR_NAZI_STORMTROOPER",
+          "STR_NAZI_SUPERSOLDIER",
+          "STR_NAZI_KKK",
+          "STR_SMUGGLER_GOON",
+          "STR_SMUGGLER_CATGIRL",
+          "STR_SMUGGLER_ENGINEER",
+          "STR_SMUGGLER_CAPTAIN",
+          "STR_MEGAPOL_WOLFMAN",
+          "STR_MEGAPOL_ENFORCER",
+          "STR_MEGAPOL_APEMAN",
+          "STR_MEGAPOL_DETECTIVE",
+          "STR_EXPERIMENT_VICTIM",
+          "STR_DAMSEL_VICTIM",
+          "STR_WANDERER_VICTIM",
+          "STR_MAIDEN_VICTIM",
+          "STR_BUGEYE_VICTIM"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_ALIEN_ORIGINS",
+        "requiresBaseFunc": [],
+        "cost": 10
+      },
+      "eventSources": [],
+      "missing": [
+        "STR_SECTOID_COMMANDER",
+        "STR_SECTOID_LEADER",
+        "STR_ACADEMY_PIONEER",
+        "STR_SECTOID_EXPLORER",
+        "STR_SECTOID_ENGINEER",
+        "STR_ACADEMY_SCIENTIST",
+        "STR_SECTOID_MEDIC",
+        "STR_ACADEMY_COUNSELLOR",
+        "STR_SECTOID_NAVIGATOR",
+        "STR_SECTOID_SOLDIER",
+        "STR_ACADEMY_NURSE",
+        "STR_ACADEMY_STUDENT",
+        "STR_OSIRON_LAD",
+        "STR_CHURCH_COMMANDER",
+        "STR_CHURCH_LEADER",
+        "STR_CHURCH_PRIEST",
+        "STR_CHURCH_MATRON",
+        "STR_BEASTMASTER_TERRORIST",
+        "STR_CHURCH_NAVIGATOR",
+        "STR_CHURCH_ELITE",
+        "STR_CHURCH_SOLDIER",
+        "STR_CHURCH_BOY",
+        "STR_CHURCH_HANDMAID",
+        "STR_CHURCH_MAIDEN",
+        "STR_MUTON_LEADER",
+        "STR_MUTON_COMMANDER",
+        "STR_MUTON_ENGINEER",
+        "STR_MUTON_NAVIGATOR",
+        "STR_MUTON_HEAVY",
+        "STR_MUTON_SOLDIER",
+        "STR_GUILD_COMMANDER",
+        "STR_GUILD_LEADER",
+        "STR_GUILD_ENGINEER",
+        "STR_GUILD_MEDIC",
+        "STR_MARSEC_BODYGUARD",
+        "STR_MARSEC_TROOPER",
+        "STR_MARSEC_SECURITY",
+        "STR_GUILD_SOLDIER",
+        "STR_GUILD_GUARD",
+        "STR_GUILD_ATTENDANT",
+        "STR_GUILD_PILOT",
+        "STR_GUILD_SPACEMAN",
+        "STR_GUILD_SPACE_TECH",
+        "STR_GUILD_SHIP_OFFICER",
+        "STR_GUILD_NAVIGATOR",
+        "STR_GUILD_EXTERMINATOR",
+        "STR_GUILD_TEAM_LEADER",
+        "STR_MARSEC_MARINE",
+        "STR_MARSEC_MI",
+        "STR_RET_PEON",
+        "STR_RET_HYBRID",
+        "STR_RET_SIREN",
+        "STR_RET_SECTOGRE",
+        "STR_RET_COMMANDO",
+        "STR_RET_ELDER",
+        "STR_RET_MECHTOID",
+        "STR_RET_HYBRID_BANDIT",
+        "STR_RET_SIREN_BANDIT",
+        "STR_RAIDER_SCOUT",
+        "STR_RAIDER_THUG",
+        "STR_RAIDER_BUZZARD",
+        "STR_RAIDER_BOSS",
+        "STR_RAIDER_MISTRESS",
+        "STR_RAIDER_HUMONGOUS",
+        "STR_RAIDER_SLUDGER",
+        "STR_RAIDER_SLUDGEBRINGER",
+        "STR_RAIDER_MUDDER",
+        "STR_RAIDER_FLAME_GUARD",
+        "STR_RAIDER_FIREBAT",
+        "STR_BANDIT_PMC",
+        "STR_SPARTAN_SCOUT",
+        "STR_SPARTAN_RIFLEMAN",
+        "STR_SPARTAN_HEAVY",
+        "STR_SPARTAN_CAPTAIN",
+        "STR_SPARTAN_TRIUMVIR",
+        "STR_HUMAN_SOLDIER_COMMANDO",
+        "STR_GOVT_AGENT",
+        "STR_GOVT_PILOT",
+        "STR_GOVT_MP",
+        "STR_GOVT_DETECTIVE",
+        "STR_GOVT_ENFORCER",
+        "STR_GOVT_ELITE",
+        "STR_GOVT_ROGUE_OFFICER",
+        "STR_GOVT_ROGUE_COLONEL",
+        "STR_GOVT_GENERAL",
+        "STR_HUMAN_MALE_3",
+        "STR_HUMAN_FEMALE_4",
+        "STR_HUMAN_CITY_GIRL",
+        "STR_HUMAN_HOE",
+        "STR_HUMAN_FATMAN",
+        "STR_HUMAN_LABOURER",
+        "STR_HUMAN_LABOURER_FEM",
+        "STR_HUMAN_CLERK",
+        "STR_HUMAN_SHARP_GUY",
+        "STR_HUMAN_SHARP_GIRL",
+        "STR_HUMAN_MASTER",
+        "STR_NAZI_SOLDIER",
+        "STR_NAZI_SS",
+        "STR_NAZI_LEADER",
+        "STR_NAZI_STORMTROOPER",
+        "STR_NAZI_SUPERSOLDIER",
+        "STR_NAZI_KKK",
+        "STR_SMUGGLER_GOON",
+        "STR_SMUGGLER_CATGIRL",
+        "STR_SMUGGLER_ENGINEER",
+        "STR_SMUGGLER_CAPTAIN",
+        "STR_MEGAPOL_WOLFMAN",
+        "STR_MEGAPOL_ENFORCER",
+        "STR_MEGAPOL_APEMAN",
+        "STR_MEGAPOL_DETECTIVE",
+        "STR_EXPERIMENT_VICTIM",
+        "STR_DAMSEL_VICTIM",
+        "STR_WANDERER_VICTIM",
+        "STR_MAIDEN_VICTIM",
+        "STR_BUGEYE_VICTIM"
+      ]
+    },
+    {
+      "id": "STR_CAPTAINS_RANK_02",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_CAPTAINS_RANK_02",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "eventSources": [
+        {
+          "event": "STR_CAPTAINS_RANK_02",
+          "resultMode": "oneRandomResearch",
+          "choiceCount": 1,
+          "scriptIds": [
+            "STR_CAPTAINS_RANK_02"
+          ],
+          "scripts": [
+            {
+              "script": "STR_CAPTAINS_RANK_02",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 100,
+                  "totalWeight": 100
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 2,
+              "lastMonth": null,
+              "executionOdds": 100,
+              "researchPositive": [
+                "STR_KULTUR",
+                "STR_ALIEN_ORIGINS",
+                "STR_CAPTAINS_RANK_01"
+              ],
+              "researchNegative": [
+                "STR_CAPTAINS_RANK_02"
+              ],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {
+                "minScore": 3000
+              }
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "STR_CAPTAINS_RANK_03",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_CAPTAINS_RANK_03",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "eventSources": [
+        {
+          "event": "STR_CAPTAINS_RANK_03",
+          "resultMode": "oneRandomResearch",
+          "choiceCount": 1,
+          "scriptIds": [
+            "STR_CAPTAINS_RANK_03"
+          ],
+          "scripts": [
+            {
+              "script": "STR_CAPTAINS_RANK_03",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 100,
+                  "totalWeight": 100
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 3,
+              "lastMonth": null,
+              "executionOdds": 100,
+              "researchPositive": [
+                "STR_ANY_BASIC_TROPHY_UNLOCKED",
+                "STR_SURVIVAL",
+                "STR_VIOLENCE",
+                "STR_WEIRDNESS",
+                "STR_CUNNING",
+                "STR_CAPTAINS_RANK_02"
+              ],
+              "researchNegative": [
+                "STR_CAPTAINS_RANK_03"
+              ],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {
+                "minScore": 4000
+              }
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "STR_CAPTAINS_RANK_04",
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_CAPTAINS_RANK_04",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "eventSources": [
+        {
+          "event": "STR_CAPTAINS_RANK_04",
+          "resultMode": "oneRandomResearch",
+          "choiceCount": 1,
+          "scriptIds": [
+            "STR_CAPTAINS_RANK_04"
+          ],
+          "scripts": [
+            {
+              "script": "STR_CAPTAINS_RANK_04",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 100,
+                  "totalWeight": 100
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 4,
+              "lastMonth": null,
+              "executionOdds": 100,
+              "researchPositive": [
+                "STR_NEWSPAPER",
+                "STR_CAPTAINS_RANK_03"
+              ],
+              "researchNegative": [
+                "STR_CAPTAINS_RANK_04"
+              ],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {
+                "minScore": 5000
+              }
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "STR_SHADOWS",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_HIGHWAYMEN_ORGANIZATION",
+          "STR_GODS_SUMMARY",
+          "STR_GNOME"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_SHADOWS",
+        "requiresBaseFunc": [],
+        "cost": 23
+      },
+      "eventSources": [
+        {
+          "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+          "resultMode": "oneRandomResearch",
+          "choiceCount": 78,
+          "scriptIds": [
+            "STR_SOUTH_AMERICA_MEDITATION_EVENT"
+          ],
+          "scripts": [
+            {
+              "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 100,
+                  "totalWeight": 100
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 0,
+              "lastMonth": null,
+              "executionOdds": 50,
+              "researchPositive": [],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [
+                "STR_SOUTH_AMERICA"
+              ],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [
+                "STR_BRAZIL",
+                "STR_CHILE",
+                "STR_VENEZUELA",
+                "STR_LATIN_EMPIRE"
+              ],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "missing": [
+        "STR_HIGHWAYMEN_ORGANIZATION",
+        "STR_GODS_SUMMARY",
+        "STR_GNOME"
+      ]
+    },
+    {
+      "id": "STR_CLOAKING_DEVICE",
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_SHADOWS",
+          "STR_CAPTAINS_RANK_04"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_CLOAKING_DEVICE",
+        "requiresBaseFunc": [],
+        "cost": 20
+      },
+      "eventSources": [
+        {
+          "event": "STR_ENJOYING_THE_DREAM",
+          "resultMode": "oneRandomResearch",
+          "choiceCount": 1,
+          "scriptIds": [
+            "STR_ENJOYING_THE_DREAM"
+          ],
+          "scripts": [
+            {
+              "script": "STR_ENJOYING_THE_DREAM",
+              "mode": "weighted",
+              "monthWeights": [
+                {
+                  "month": 0,
+                  "weight": 100,
+                  "totalWeight": 100
+                }
+              ],
+              "oneTimeEarlier": [],
+              "oneTimeWeight": null,
+              "oneTimeTotal": null,
+              "firstMonth": 20,
+              "lastMonth": 20,
+              "executionOdds": 100,
+              "researchPositive": [],
+              "researchNegative": [],
+              "itemPositive": [],
+              "itemNegative": [],
+              "facilityPositive": [],
+              "facilityNegative": [],
+              "soldierTypePositive": [],
+              "soldierTypeNegative": [],
+              "regionPositive": [],
+              "regionNegative": [],
+              "countryPositive": [],
+              "countryNegative": [],
+              "pactPositive": [],
+              "pactNegative": [],
+              "otherConditions": {
+                "maxDifficulty": 0
+              }
+            }
+          ]
+        }
+      ],
+      "missing": [
+        "STR_SHADOWS",
+        "STR_CAPTAINS_RANK_04"
+      ]
+    }
+  ],
+  "missing": [],
+  "scope": "Conditional replay with original source projection. Rank1 score >=2000 is unknown and explicitly assumed by event action; no score or stock injection. One trophy receipt retained. No native game or service certification.",
+  "actualGameCertified": false,
+  "productionChanged": false
+}

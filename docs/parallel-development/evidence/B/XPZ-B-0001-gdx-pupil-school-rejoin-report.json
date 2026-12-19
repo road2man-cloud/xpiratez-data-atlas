@@ -1,0 +1,530 @@
+{
+  "schema": "XPZ_B_GDX_PUPIL_EXPEDITION_V1",
+  "source": {
+    "main": "b4d4aedfa25fefe47649248843100384647924be",
+    "worker": "7fecc20a706151fbacc2ed85f0c45e8d36d48b2f",
+    "pin": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    "id": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+  },
+  "initial": {
+    "actions": 257,
+    "research": 340,
+    "month": 9,
+    "funds": 40000,
+    "stock": {
+      "STR_CASINO_KUPON_1": 0,
+      "STR_CASINO_KUPON_2": 0,
+      "STR_CASINO_KUPON_3": 0,
+      "STR_CREDIT_CHIP_M": 0,
+      "STR_TROPHY_CREDIT_JACK": 0,
+      "STR_TROPHY_TARGET_50_JACK": 0,
+      "STR_MONEY_PURSE": 0,
+      "STR_CASH_BAG": 0,
+      "STR_WASTELANDER_BACKPACK": 0,
+      "STR_EXPEDITION_RESEARCH": 0,
+      "STR_LOOTBOX_EXPEDITION": 0,
+      "STR_BOOK_OF_SERMONS": 0,
+      "STR_SECTOID_LEADER": 1
+    },
+    "functions": [
+      "CPU",
+      "LIB",
+      "CULT",
+      "SHOP",
+      "DEN",
+      "MED",
+      "LAB",
+      "STUDY"
+    ],
+    "pending": null,
+    "preq": true,
+    "pupil": false,
+    "books": false,
+    "disabled": false
+  },
+  "afterPupil": {
+    "actions": 270,
+    "research": 353,
+    "month": 9,
+    "funds": 40000,
+    "stock": {
+      "STR_CASINO_KUPON_1": 0,
+      "STR_CASINO_KUPON_2": 0,
+      "STR_CASINO_KUPON_3": 0,
+      "STR_CREDIT_CHIP_M": 0,
+      "STR_TROPHY_CREDIT_JACK": 0,
+      "STR_TROPHY_TARGET_50_JACK": 0,
+      "STR_MONEY_PURSE": 0,
+      "STR_CASH_BAG": 0,
+      "STR_WASTELANDER_BACKPACK": 0,
+      "STR_EXPEDITION_RESEARCH": 0,
+      "STR_LOOTBOX_EXPEDITION": 0,
+      "STR_BOOK_OF_SERMONS": 0,
+      "STR_SECTOID_LEADER": 0
+    },
+    "functions": [
+      "CPU",
+      "LIB",
+      "CULT",
+      "SHOP",
+      "DEN",
+      "MED",
+      "LAB",
+      "STUDY"
+    ],
+    "pending": null,
+    "preq": true,
+    "pupil": true,
+    "books": false,
+    "disabled": false
+  },
+  "after": {
+    "actions": 275,
+    "research": 357,
+    "month": 9,
+    "funds": 40000,
+    "stock": {
+      "STR_CASINO_KUPON_1": 0,
+      "STR_CASINO_KUPON_2": 0,
+      "STR_CASINO_KUPON_3": 0,
+      "STR_CREDIT_CHIP_M": 0,
+      "STR_TROPHY_CREDIT_JACK": 0,
+      "STR_TROPHY_TARGET_50_JACK": 0,
+      "STR_MONEY_PURSE": 0,
+      "STR_CASH_BAG": 0,
+      "STR_WASTELANDER_BACKPACK": 0,
+      "STR_EXPEDITION_RESEARCH": 0,
+      "STR_LOOTBOX_EXPEDITION": 0,
+      "STR_BOOK_OF_SERMONS": 0,
+      "STR_SECTOID_LEADER": 0
+    },
+    "functions": [
+      "CPU",
+      "LIB",
+      "CULT",
+      "SHOP",
+      "DEN",
+      "MED",
+      "LAB",
+      "STUDY"
+    ],
+    "pending": null,
+    "preq": false,
+    "pupil": true,
+    "books": true,
+    "disabled": true
+  },
+  "log": [
+    {
+      "index": 257,
+      "step": {
+        "type": "externalInputs",
+        "items": {},
+        "functions": [
+          "CULT",
+          "GAMB"
+        ],
+        "funds": 0,
+        "assumption": true,
+        "reason": "시설 연구·선행 기능 충족 후 건설 생략: STR_MESS_HALL",
+        "facilityEvidence": {
+          "facility": "STR_MESS_HALL",
+          "mode": "logical-capability-v1"
+        }
+      },
+      "ok": false,
+      "reason": "시설 건설 선행 기지 기능 미충족: STR_MESS_HALL",
+      "added": [],
+      "closed": []
+    },
+    {
+      "index": 257,
+      "step": {
+        "type": "purchaseSpecimen",
+        "item": "STR_EXPEDITION_RESEARCH",
+        "count": 1,
+        "assumeAvailability": true
+      },
+      "ok": false,
+      "reason": "구매 기준 자금 부족",
+      "added": [],
+      "closed": []
+    },
+    {
+      "index": 258,
+      "step": {
+        "type": "externalInputs",
+        "items": {},
+        "functions": [],
+        "funds": 50000,
+        "assumption": true,
+        "reason": "표본 구매의 기지 기능·자금 가정: STR_EXPEDITION_RESEARCH"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "index": 259,
+      "step": {
+        "type": "purchaseSpecimen",
+        "item": "STR_EXPEDITION_RESEARCH",
+        "count": 1,
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "index": 260,
+      "step": {
+        "type": "manufacture",
+        "item": "STR_LOOTBOX_EXPEDITION",
+        "recipe": "STR_EXPEDITION_DEBRIEF",
+        "count": 1
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "index": 261,
+      "step": {
+        "type": "manufacture",
+        "item": "STR_BOOK_OF_SERMONS",
+        "recipe": "STR_LOOTBOX_EXPEDITION_EX",
+        "count": 1,
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "index": 262,
+      "step": {
+        "type": "research",
+        "id": "STR_BOOK_OF_SERMONS"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_BOOK_OF_SERMONS"
+      ],
+      "closed": []
+    },
+    {
+      "index": 263,
+      "step": {
+        "type": "research",
+        "id": "STR_PERSUASION"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_PERSUASION"
+      ],
+      "closed": []
+    },
+    {
+      "index": 264,
+      "step": {
+        "type": "research",
+        "id": "STR_SECTOID_LEADER"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "index": 265,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SECTOID_LEADER",
+        "research": "STR_MIND_PROBE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "SECTOID_ARMOR_P4",
+        "STR_MIND_PROBE",
+        "STR_PSI_LAB_PREQ",
+        "STR_SECTOID_LEADER"
+      ],
+      "closed": []
+    },
+    {
+      "index": 266,
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_004"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDX_004"
+      ],
+      "closed": []
+    },
+    {
+      "index": 267,
+      "step": {
+        "type": "externalInputs",
+        "assumption": true,
+        "reason": "Source-bound conditional GDX prison map loot recovery",
+        "items": {
+          "STR_GDX_005": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "mapLootEvidence": {
+          "item": "STR_GDX_005",
+          "terrain": "GDX_PRISON",
+          "block": "ABASE_03",
+          "deployment": "STR_LOC_GDX_PRISON",
+          "mission": "STR_LOC_GDX_PRISON",
+          "script": "gdxPrisonMission",
+          "month": 9
+        }
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "index": 268,
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_005"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "index": 269,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GDX_005",
+        "research": "STR_LOC_GDX_PRISON_DONE",
+        "assumeOutcome": false
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_ADVANCED_MEDICINE_PREQ",
+        "STR_GDX_005",
+        "STR_LOC_GDX_PRISON_DONE",
+        "STR_MISSION_ACADEMY_CRUISE_PREQ",
+        "STR_MISSION_ACADEMY_TOWN_PREQ"
+      ],
+      "closed": []
+    },
+    {
+      "index": 270,
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_190"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDX_190"
+      ],
+      "closed": []
+    },
+    {
+      "index": 271,
+      "step": {
+        "type": "research",
+        "id": "STR_SCHOOL_BOOKS"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "index": 272,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SCHOOL_BOOKS",
+        "research": "STR_SCHOOL_BOOKS_ITEM",
+        "assumeOutcome": false
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_SCHOOL_BOOKS",
+        "STR_SCHOOL_BOOKS_ITEM"
+      ],
+      "closed": [
+        "STR_GDX_190_PREQ"
+      ]
+    },
+    {
+      "index": 273,
+      "step": {
+        "type": "research",
+        "id": "STR_LIBRARY"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_LIBRARY"
+      ],
+      "closed": []
+    },
+    {
+      "index": 274,
+      "step": {
+        "type": "research",
+        "id": "STR_SCHOOLING_2"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_SCHOOLING_2"
+      ],
+      "closed": []
+    },
+    {
+      "index": 275,
+      "step": {
+        "type": "research",
+        "id": "STR_OPTRONICS"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_OPTRONICS"
+      ],
+      "closed": []
+    }
+  ],
+  "conditionalFundingOriginalIndex": 955,
+  "logFundingAssumed": true,
+  "suffix": [
+    {
+      "type": "externalInputs",
+      "items": {},
+      "functions": [],
+      "funds": 50000,
+      "assumption": true,
+      "reason": "표본 구매의 기지 기능·자금 가정: STR_EXPEDITION_RESEARCH"
+    },
+    {
+      "type": "purchaseSpecimen",
+      "item": "STR_EXPEDITION_RESEARCH",
+      "count": 1,
+      "assumeAvailability": true
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_LOOTBOX_EXPEDITION",
+      "recipe": "STR_EXPEDITION_DEBRIEF",
+      "count": 1
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_BOOK_OF_SERMONS",
+      "recipe": "STR_LOOTBOX_EXPEDITION_EX",
+      "count": 1,
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_BOOK_OF_SERMONS"
+    },
+    {
+      "type": "research",
+      "id": "STR_PERSUASION"
+    },
+    {
+      "type": "research",
+      "id": "STR_SECTOID_LEADER"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SECTOID_LEADER",
+      "research": "STR_MIND_PROBE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_GDX_004"
+    },
+    {
+      "type": "externalInputs",
+      "assumption": true,
+      "reason": "Source-bound conditional GDX prison map loot recovery",
+      "items": {
+        "STR_GDX_005": 1
+      },
+      "functions": [],
+      "funds": 0,
+      "mapLootEvidence": {
+        "item": "STR_GDX_005",
+        "terrain": "GDX_PRISON",
+        "block": "ABASE_03",
+        "deployment": "STR_LOC_GDX_PRISON",
+        "mission": "STR_LOC_GDX_PRISON",
+        "script": "gdxPrisonMission",
+        "month": 9
+      }
+    },
+    {
+      "type": "research",
+      "id": "STR_GDX_005"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GDX_005",
+      "research": "STR_LOC_GDX_PRISON_DONE",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_GDX_190"
+    },
+    {
+      "type": "research",
+      "id": "STR_SCHOOL_BOOKS"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SCHOOL_BOOKS",
+      "research": "STR_SCHOOL_BOOKS_ITEM",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_LIBRARY"
+    },
+    {
+      "type": "research",
+      "id": "STR_SCHOOLING_2"
+    },
+    {
+      "type": "research",
+      "id": "STR_OPTRONICS"
+    }
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false
+}

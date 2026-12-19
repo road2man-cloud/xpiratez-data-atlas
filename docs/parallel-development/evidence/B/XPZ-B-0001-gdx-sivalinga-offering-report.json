@@ -1,0 +1,1130 @@
+{
+  "schema": "XPZ_B_GDX_SIVALINGA_OFFERING_V1",
+  "source": {
+    "main": "b4d4aedfa25fefe47649248843100384647924be",
+    "worker": "7fecc20a706151fbacc2ed85f0c45e8d36d48b2f",
+    "pin": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    "id": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+  },
+  "start": {
+    "actions": 2133,
+    "research": 1425,
+    "month": 30,
+    "funds": 0,
+    "pending": null,
+    "stock": {
+      "STR_SIVALINGA": 0,
+      "STR_MUTANT_BLESSINGS": 6,
+      "STR_MUTANT_COMPLAINT": 4,
+      "STR_OFFERING_TO_PURPLE_BLOOM": 0,
+      "STR_BANDIT_TOMB_RUNNER": 0,
+      "STR_CIVILIAN_TRIBAL": 0,
+      "STR_HOSTAGE_LOVER_OF_DR_X": 1,
+      "STR_ARCANE_BOOK": 0,
+      "STR_PRINCES_GIFT": 0,
+      "STR_MYSTERY_BOX": 0,
+      "STR_JUNK_PILE": 0,
+      "STR_LOOTBOX_ARCANE": 0,
+      "STR_LIZARDMAN_STATUE": 0
+    },
+    "done": {
+      "STR_SIVALINGA": false,
+      "STR_MUTANT_BLESSINGS": true,
+      "STR_OFFERING_TO_PURPLE_BLOOM": false,
+      "STR_BANDIT_TOMB_RUNNER": true,
+      "STR_CIVILIAN_TRIBAL": true,
+      "STR_CAPTAIN_RED": true,
+      "STR_CAPTAIN_JACKDUMB": true,
+      "STR_WASTELAND_PRIESTESS": false,
+      "STR_SIVALINGA_RESURRECTION": false
+    }
+  },
+  "afterStone": {
+    "actions": 2137,
+    "research": 1426,
+    "month": 30,
+    "funds": 0,
+    "pending": null,
+    "stock": {
+      "STR_SIVALINGA": 0,
+      "STR_MUTANT_BLESSINGS": 6,
+      "STR_MUTANT_COMPLAINT": 4,
+      "STR_OFFERING_TO_PURPLE_BLOOM": 0,
+      "STR_BANDIT_TOMB_RUNNER": 0,
+      "STR_CIVILIAN_TRIBAL": 0,
+      "STR_HOSTAGE_LOVER_OF_DR_X": 1,
+      "STR_ARCANE_BOOK": 0,
+      "STR_PRINCES_GIFT": 0,
+      "STR_MYSTERY_BOX": 0,
+      "STR_JUNK_PILE": 0,
+      "STR_LOOTBOX_ARCANE": 0,
+      "STR_LIZARDMAN_STATUE": 0
+    },
+    "done": {
+      "STR_SIVALINGA": true,
+      "STR_MUTANT_BLESSINGS": true,
+      "STR_OFFERING_TO_PURPLE_BLOOM": false,
+      "STR_BANDIT_TOMB_RUNNER": true,
+      "STR_CIVILIAN_TRIBAL": true,
+      "STR_CAPTAIN_RED": true,
+      "STR_CAPTAIN_JACKDUMB": true,
+      "STR_WASTELAND_PRIESTESS": false,
+      "STR_SIVALINGA_RESURRECTION": false
+    }
+  },
+  "beforeManufacture": {
+    "actions": 2163,
+    "research": 1426,
+    "month": 30,
+    "funds": 0,
+    "pending": null,
+    "stock": {
+      "STR_SIVALINGA": 0,
+      "STR_MUTANT_BLESSINGS": 71,
+      "STR_MUTANT_COMPLAINT": 43,
+      "STR_OFFERING_TO_PURPLE_BLOOM": 0,
+      "STR_BANDIT_TOMB_RUNNER": 0,
+      "STR_CIVILIAN_TRIBAL": 0,
+      "STR_HOSTAGE_LOVER_OF_DR_X": 1,
+      "STR_ARCANE_BOOK": 0,
+      "STR_PRINCES_GIFT": 0,
+      "STR_MYSTERY_BOX": 0,
+      "STR_JUNK_PILE": 0,
+      "STR_LOOTBOX_ARCANE": 0,
+      "STR_LIZARDMAN_STATUE": 0
+    },
+    "done": {
+      "STR_SIVALINGA": true,
+      "STR_MUTANT_BLESSINGS": true,
+      "STR_OFFERING_TO_PURPLE_BLOOM": false,
+      "STR_BANDIT_TOMB_RUNNER": true,
+      "STR_CIVILIAN_TRIBAL": true,
+      "STR_CAPTAIN_RED": true,
+      "STR_CAPTAIN_JACKDUMB": true,
+      "STR_WASTELAND_PRIESTESS": false,
+      "STR_SIVALINGA_RESURRECTION": false
+    }
+  },
+  "end": {
+    "actions": 2165,
+    "research": 1427,
+    "month": 30,
+    "funds": 0,
+    "pending": null,
+    "stock": {
+      "STR_SIVALINGA": 0,
+      "STR_MUTANT_BLESSINGS": 2,
+      "STR_MUTANT_COMPLAINT": 43,
+      "STR_OFFERING_TO_PURPLE_BLOOM": 1,
+      "STR_BANDIT_TOMB_RUNNER": 0,
+      "STR_CIVILIAN_TRIBAL": 0,
+      "STR_HOSTAGE_LOVER_OF_DR_X": 1,
+      "STR_ARCANE_BOOK": 0,
+      "STR_PRINCES_GIFT": 0,
+      "STR_MYSTERY_BOX": 0,
+      "STR_JUNK_PILE": 0,
+      "STR_LOOTBOX_ARCANE": 0,
+      "STR_LIZARDMAN_STATUE": 0
+    },
+    "done": {
+      "STR_SIVALINGA": true,
+      "STR_MUTANT_BLESSINGS": true,
+      "STR_OFFERING_TO_PURPLE_BLOOM": true,
+      "STR_BANDIT_TOMB_RUNNER": true,
+      "STR_CIVILIAN_TRIBAL": true,
+      "STR_CAPTAIN_RED": true,
+      "STR_CAPTAIN_JACKDUMB": true,
+      "STR_WASTELAND_PRIESTESS": false,
+      "STR_SIVALINGA_RESURRECTION": false
+    }
+  },
+  "plannedRedEvents": 13,
+  "redReceipts": [
+    {
+      "sourceIndex": 2137,
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:2",
+      "month": 30
+    },
+    {
+      "sourceIndex": 2139,
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:3",
+      "month": 30
+    },
+    {
+      "sourceIndex": 2141,
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:4",
+      "month": 30
+    },
+    {
+      "sourceIndex": 2143,
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:5",
+      "month": 30
+    },
+    {
+      "sourceIndex": 2145,
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:6",
+      "month": 30
+    },
+    {
+      "sourceIndex": 2147,
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:7",
+      "month": 30
+    },
+    {
+      "sourceIndex": 2149,
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:8",
+      "month": 30
+    },
+    {
+      "sourceIndex": 2151,
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:9",
+      "month": 30
+    },
+    {
+      "sourceIndex": 2153,
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:10",
+      "month": 30
+    },
+    {
+      "sourceIndex": 2155,
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:11",
+      "month": 30
+    },
+    {
+      "sourceIndex": 2157,
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:12",
+      "month": 30
+    },
+    {
+      "sourceIndex": 2159,
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:13",
+      "month": 30
+    },
+    {
+      "sourceIndex": 2161,
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:14",
+      "month": 30
+    }
+  ],
+  "uniqueReceiptCount": 13,
+  "log": [
+    {
+      "tag": "source event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_TROUBLESEEKING_ENEMY",
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2134,
+      "added": []
+    },
+    {
+      "tag": "source reward",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ENEMY",
+        "sourceIndex": 2133,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "randomItem": "STR_BANDIT_TOMB_RUNNER",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:91",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2135,
+      "added": []
+    },
+    {
+      "tag": "source specimen interrogation",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_BANDIT_TOMB_RUNNER",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2136,
+      "added": []
+    },
+    {
+      "tag": "indexed free research outcome",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_BANDIT_TOMB_RUNNER",
+        "research": "STR_SIVALINGA",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2137,
+      "added": [
+        "STR_SIVALINGA"
+      ]
+    },
+    {
+      "tag": "source event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2138,
+      "added": []
+    },
+    {
+      "tag": "source reward",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2137,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:2",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2139,
+      "added": []
+    },
+    {
+      "tag": "duplicate receipt must be rejected",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2137,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:2",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "actions": 2139,
+      "added": []
+    },
+    {
+      "tag": "source event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2140,
+      "added": []
+    },
+    {
+      "tag": "source reward",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2139,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:3",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2141,
+      "added": []
+    },
+    {
+      "tag": "duplicate receipt must be rejected",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2139,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:3",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "actions": 2141,
+      "added": []
+    },
+    {
+      "tag": "source event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2142,
+      "added": []
+    },
+    {
+      "tag": "source reward",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2141,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:4",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2143,
+      "added": []
+    },
+    {
+      "tag": "duplicate receipt must be rejected",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2141,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:4",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "actions": 2143,
+      "added": []
+    },
+    {
+      "tag": "source event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2144,
+      "added": []
+    },
+    {
+      "tag": "source reward",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2143,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:5",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2145,
+      "added": []
+    },
+    {
+      "tag": "duplicate receipt must be rejected",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2143,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:5",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "actions": 2145,
+      "added": []
+    },
+    {
+      "tag": "source event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2146,
+      "added": []
+    },
+    {
+      "tag": "source reward",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2145,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:6",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2147,
+      "added": []
+    },
+    {
+      "tag": "duplicate receipt must be rejected",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2145,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:6",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "actions": 2147,
+      "added": []
+    },
+    {
+      "tag": "source event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2148,
+      "added": []
+    },
+    {
+      "tag": "source reward",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2147,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:7",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2149,
+      "added": []
+    },
+    {
+      "tag": "duplicate receipt must be rejected",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2147,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:7",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "actions": 2149,
+      "added": []
+    },
+    {
+      "tag": "source event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2150,
+      "added": []
+    },
+    {
+      "tag": "source reward",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2149,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:8",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2151,
+      "added": []
+    },
+    {
+      "tag": "duplicate receipt must be rejected",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2149,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:8",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "actions": 2151,
+      "added": []
+    },
+    {
+      "tag": "source event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2152,
+      "added": []
+    },
+    {
+      "tag": "source reward",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2151,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:9",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2153,
+      "added": []
+    },
+    {
+      "tag": "duplicate receipt must be rejected",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2151,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:9",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "actions": 2153,
+      "added": []
+    },
+    {
+      "tag": "source event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2154,
+      "added": []
+    },
+    {
+      "tag": "source reward",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2153,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:10",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2155,
+      "added": []
+    },
+    {
+      "tag": "duplicate receipt must be rejected",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2153,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:10",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "actions": 2155,
+      "added": []
+    },
+    {
+      "tag": "source event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2156,
+      "added": []
+    },
+    {
+      "tag": "source reward",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2155,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:11",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2157,
+      "added": []
+    },
+    {
+      "tag": "duplicate receipt must be rejected",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2155,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:11",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "actions": 2157,
+      "added": []
+    },
+    {
+      "tag": "source event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2158,
+      "added": []
+    },
+    {
+      "tag": "source reward",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2157,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:12",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2159,
+      "added": []
+    },
+    {
+      "tag": "duplicate receipt must be rejected",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2157,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:12",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "actions": 2159,
+      "added": []
+    },
+    {
+      "tag": "source event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2160,
+      "added": []
+    },
+    {
+      "tag": "source reward",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2159,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:13",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2161,
+      "added": []
+    },
+    {
+      "tag": "duplicate receipt must be rejected",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2159,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:13",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "actions": 2161,
+      "added": []
+    },
+    {
+      "tag": "source event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2162,
+      "added": []
+    },
+    {
+      "tag": "source reward",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2161,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:14",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2163,
+      "added": []
+    },
+    {
+      "tag": "duplicate receipt must be rejected",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2161,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:14",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "actions": 2163,
+      "added": []
+    },
+    {
+      "tag": "offering recipe",
+      "step": {
+        "type": "manufacture",
+        "item": "STR_OFFERING_TO_PURPLE_BLOOM",
+        "recipe": "STR_OFFERING_TO_PURPLE_BLOOM",
+        "count": 1
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2164,
+      "added": []
+    },
+    {
+      "tag": "lab",
+      "step": {
+        "type": "research",
+        "id": "STR_OFFERING_TO_PURPLE_BLOOM"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 2165,
+      "added": [
+        "STR_OFFERING_TO_PURPLE_BLOOM"
+      ]
+    }
+  ],
+  "added": [
+    "STR_OFFERING_TO_PURPLE_BLOOM",
+    "STR_SIVALINGA"
+  ],
+  "lost": [],
+  "suffix": [
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ENEMY",
+      "sourceIndex": 2133,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "randomItem": "STR_BANDIT_TOMB_RUNNER",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:91",
+      "assumeDelivery": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_BANDIT_TOMB_RUNNER",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_BANDIT_TOMB_RUNNER",
+      "research": "STR_SIVALINGA",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2137,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:2",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2139,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:3",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2141,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:4",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2143,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:5",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2145,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:6",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2147,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:7",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2149,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:8",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2151,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:9",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2153,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:10",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2155,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:11",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2157,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:12",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2159,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:13",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2161,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:14",
+      "assumeDelivery": true
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_OFFERING_TO_PURPLE_BLOOM",
+      "recipe": "STR_OFFERING_TO_PURPLE_BLOOM",
+      "count": 1
+    },
+    {
+      "type": "research",
+      "id": "STR_OFFERING_TO_PURPLE_BLOOM"
+    }
+  ],
+  "sameMonthEventCadenceCertified": false,
+  "actualGameCertified": false,
+  "productionChanged": false
+}

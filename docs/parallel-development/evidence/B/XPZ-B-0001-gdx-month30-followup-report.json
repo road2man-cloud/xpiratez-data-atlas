@@ -1,0 +1,500 @@
+{
+  "schema": "XPZ_B_GDX_MONTH30_FOLLOWUP_V1",
+  "source": {
+    "main": "b4d4aedfa25fefe47649248843100384647924be",
+    "worker": "7fecc20a706151fbacc2ed85f0c45e8d36d48b2f",
+    "pin": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    "id": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+  },
+  "latestMainObserved": "9d8776d50e41732e70efcc9f9989bde0179e3840",
+  "start": {
+    "actions": 2129,
+    "research": 1423,
+    "month": 30,
+    "funds": 0,
+    "pending": null,
+    "stock": {
+      "STR_SECTOID_LEADER": 1,
+      "STR_SECTOID_COMMANDER": 1,
+      "STR_NINJA_ENDURING": 0,
+      "STR_SMUGGLER_NEGOTIATOR": 0,
+      "STR_GLAMOUR": 179,
+      "STR_MUTANT_BLESSINGS": 6,
+      "STR_MUTANT_COMPLAINT": 4,
+      "STR_CASINO_KUPON_5": 0,
+      "STR_CASINO_KUPON_6": 0,
+      "STR_HOSTAGE_LOVER_OF_DR_X": 0,
+      "STR_DOCTOR_X": 0
+    },
+    "targets": [
+      {
+        "id": "STR_GDX_009",
+        "done": false,
+        "disabled": false,
+        "missing": [],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_HIDDEN_DESIRES",
+        "done": false,
+        "disabled": false,
+        "missing": [
+          "STR_WASTELAND_SORCERESS"
+        ],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_WASTELAND_SORCERESS",
+        "done": false,
+        "disabled": false,
+        "missing": [],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_SLAVE_MAGICAL",
+        "done": false,
+        "disabled": false,
+        "missing": [],
+        "stock": 0,
+        "hasSupply": true
+      },
+      {
+        "id": "STR_HYPERWAVE_MYSTICISM",
+        "done": false,
+        "disabled": false,
+        "missing": [
+          "STR_SHADOW_CHASING_DEP"
+        ],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_SHADOW_CHASING_DEP",
+        "done": false,
+        "disabled": false,
+        "missing": [
+          "STR_SHADOW_CHASING",
+          "STR_DARK_STAR"
+        ],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_SHADOW_CHASING",
+        "done": false,
+        "disabled": false,
+        "missing": [
+          "STR_EMBRACE_THE_POWER"
+        ],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_DARK_STAR",
+        "done": false,
+        "disabled": false,
+        "missing": [
+          "STR_WASTELAND_PRIESTESS_4"
+        ],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_WASTELAND_PRIESTESS",
+        "done": false,
+        "disabled": false,
+        "missing": [],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_WASTELAND_PRIESTESS_2",
+        "done": false,
+        "disabled": false,
+        "missing": [],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_WASTELAND_PRIESTESS_3",
+        "done": false,
+        "disabled": false,
+        "missing": [
+          "STR_WASTELAND_PRIESTESS_2"
+        ],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_WASTELAND_PRIESTESS_4",
+        "done": false,
+        "disabled": false,
+        "missing": [
+          "STR_WASTELAND_PRIESTESS_3"
+        ],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_SIVALINGA_RESURRECTION",
+        "done": false,
+        "disabled": false,
+        "missing": [],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_OFFERING_TO_PURPLE_BLOOM",
+        "done": false,
+        "disabled": false,
+        "missing": [],
+        "stock": 0,
+        "hasSupply": true
+      },
+      {
+        "id": "STR_HOSTAGE_LOVER_OF_DR_X",
+        "done": false,
+        "disabled": false,
+        "missing": [
+          "STR_HYPERWAVE_MYSTICISM",
+          "STR_SLAVE_MAGICAL",
+          "STR_HIDDEN_DESIRES",
+          "STR_GDX_009"
+        ],
+        "stock": 0,
+        "hasSupply": true
+      },
+      {
+        "id": "STR_GDX_010",
+        "done": false,
+        "disabled": false,
+        "missing": [],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_DOCTOR_X",
+        "done": false,
+        "disabled": false,
+        "missing": [],
+        "stock": 0,
+        "hasSupply": true
+      },
+      {
+        "id": "STR_GDX_011",
+        "done": false,
+        "disabled": false,
+        "missing": [
+          "STR_DOCTOR_X"
+        ],
+        "stock": 0,
+        "hasSupply": false
+      }
+    ]
+  },
+  "end": {
+    "actions": 2130,
+    "research": 1424,
+    "month": 30,
+    "funds": 0,
+    "pending": null,
+    "stock": {
+      "STR_SECTOID_LEADER": 1,
+      "STR_SECTOID_COMMANDER": 1,
+      "STR_NINJA_ENDURING": 0,
+      "STR_SMUGGLER_NEGOTIATOR": 0,
+      "STR_GLAMOUR": 179,
+      "STR_MUTANT_BLESSINGS": 6,
+      "STR_MUTANT_COMPLAINT": 4,
+      "STR_CASINO_KUPON_5": 0,
+      "STR_CASINO_KUPON_6": 0,
+      "STR_HOSTAGE_LOVER_OF_DR_X": 0,
+      "STR_DOCTOR_X": 0
+    },
+    "targets": [
+      {
+        "id": "STR_GDX_009",
+        "done": true,
+        "disabled": false,
+        "missing": [],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_HIDDEN_DESIRES",
+        "done": false,
+        "disabled": false,
+        "missing": [
+          "STR_WASTELAND_SORCERESS"
+        ],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_WASTELAND_SORCERESS",
+        "done": false,
+        "disabled": false,
+        "missing": [],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_SLAVE_MAGICAL",
+        "done": false,
+        "disabled": false,
+        "missing": [],
+        "stock": 0,
+        "hasSupply": true
+      },
+      {
+        "id": "STR_HYPERWAVE_MYSTICISM",
+        "done": false,
+        "disabled": false,
+        "missing": [
+          "STR_SHADOW_CHASING_DEP"
+        ],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_SHADOW_CHASING_DEP",
+        "done": false,
+        "disabled": false,
+        "missing": [
+          "STR_SHADOW_CHASING",
+          "STR_DARK_STAR"
+        ],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_SHADOW_CHASING",
+        "done": false,
+        "disabled": false,
+        "missing": [
+          "STR_EMBRACE_THE_POWER"
+        ],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_DARK_STAR",
+        "done": false,
+        "disabled": false,
+        "missing": [
+          "STR_WASTELAND_PRIESTESS_4"
+        ],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_WASTELAND_PRIESTESS",
+        "done": false,
+        "disabled": false,
+        "missing": [],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_WASTELAND_PRIESTESS_2",
+        "done": false,
+        "disabled": false,
+        "missing": [],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_WASTELAND_PRIESTESS_3",
+        "done": false,
+        "disabled": false,
+        "missing": [
+          "STR_WASTELAND_PRIESTESS_2"
+        ],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_WASTELAND_PRIESTESS_4",
+        "done": false,
+        "disabled": false,
+        "missing": [
+          "STR_WASTELAND_PRIESTESS_3"
+        ],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_SIVALINGA_RESURRECTION",
+        "done": false,
+        "disabled": false,
+        "missing": [],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_OFFERING_TO_PURPLE_BLOOM",
+        "done": false,
+        "disabled": false,
+        "missing": [],
+        "stock": 0,
+        "hasSupply": true
+      },
+      {
+        "id": "STR_HOSTAGE_LOVER_OF_DR_X",
+        "done": false,
+        "disabled": false,
+        "missing": [
+          "STR_HYPERWAVE_MYSTICISM",
+          "STR_SLAVE_MAGICAL",
+          "STR_HIDDEN_DESIRES"
+        ],
+        "stock": 0,
+        "hasSupply": true
+      },
+      {
+        "id": "STR_GDX_010",
+        "done": false,
+        "disabled": false,
+        "missing": [],
+        "stock": 0,
+        "hasSupply": false
+      },
+      {
+        "id": "STR_DOCTOR_X",
+        "done": false,
+        "disabled": false,
+        "missing": [],
+        "stock": 0,
+        "hasSupply": true
+      },
+      {
+        "id": "STR_GDX_011",
+        "done": false,
+        "disabled": false,
+        "missing": [
+          "STR_DOCTOR_X"
+        ],
+        "stock": 0,
+        "hasSupply": false
+      }
+    ]
+  },
+  "log": [
+    {
+      "tag": "follow-up",
+      "index": 2130,
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_009"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDX_009"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "follow-up",
+      "index": 2130,
+      "step": {
+        "type": "eventResearch",
+        "research": "STR_WASTELAND_SORCERESS",
+        "event": "STR_WASTELAND_SORCERESS",
+        "script": "STR_WASTELAND_SORCERESS",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":2130,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":2130,\"source\":\"STR_WASTELAND_SORCERESS\",\"script\":\"STR_WASTELAND_SORCERESS\",\"research\":\"STR_WASTELAND_SORCERESS\",\"minDifficulty\":1,\"maxDifficulty\":4},\"upperSource\":{\"at\":543,\"source\":\"STR_ENJOYING_THE_DREAM\",\"script\":\"STR_ENJOYING_THE_DREAM\",\"research\":\"STR_CLOAKING_DEVICE\",\"minDifficulty\":0,\"maxDifficulty\":0},\"message\":\"No single campaign difficulty satisfies all selected event/mission conditions\"}],\"unknown\":[]}",
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "follow-up",
+      "index": 2130,
+      "step": {
+        "type": "research",
+        "id": "STR_HIDDEN_DESIRES"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_WASTELAND_SORCERESS",
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "follow-up",
+      "index": 2130,
+      "step": {
+        "type": "eventResearch",
+        "research": "STR_WASTELAND_PRIESTESS",
+        "event": "STR_BLESSINGS",
+        "script": "STR_BLESSINGS",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[{\"kind\":\"DIFFICULTY_CONFLICT\",\"at\":2130,\"minimum\":1,\"maximum\":0,\"lowerSource\":{\"at\":2130,\"source\":\"STR_BLESSINGS\",\"script\":\"STR_BLESSINGS\",\"research\":\"STR_WASTELAND_PRIESTESS\",\"minDifficulty\":1,\"maxDifficulty\":4},\"upperSource\":{\"at\":543,\"source\":\"STR_ENJOYING_THE_DREAM\",\"script\":\"STR_ENJOYING_THE_DREAM\",\"research\":\"STR_CLOAKING_DEVICE\",\"minDifficulty\":0,\"maxDifficulty\":0},\"message\":\"No single campaign difficulty satisfies all selected event/mission conditions\"}],\"unknown\":[]}",
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "unfunded-source",
+      "id": "STR_SECTOID_LEADER_SALVAGE",
+      "cost": 5000,
+      "funds": 0
+    },
+    {
+      "tag": "unfunded-source",
+      "id": "STR_SECTOID_COMMANDER_SALVAGE",
+      "cost": 5000,
+      "funds": 0
+    },
+    {
+      "tag": "follow-up",
+      "index": 2130,
+      "step": {
+        "type": "eventResearch",
+        "research": "STR_SIVALINGA_RESURRECTION",
+        "event": "STR_SIVALINGA_RESURRECTION_EVENT",
+        "script": "STR_SIVALINGA_RESURRECTION_EVENT",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "필수 연구 미완료: STR_WASTELAND_PRIESTESS; 필수 연구 미완료: STR_SIVALINGA; 필수 연구 미완료: STR_OFFERING_TO_PURPLE_BLOOM",
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "follow-up",
+      "index": 2130,
+      "step": {
+        "type": "research",
+        "id": "STR_HOSTAGE_LOVER_OF_DR_X"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_HYPERWAVE_MYSTICISM; 필수 dependencies 미완료: STR_SLAVE_MAGICAL; 필수 dependencies 미완료: STR_HIDDEN_DESIRES; 필수 실물 미확인: STR_HOSTAGE_LOVER_OF_DR_X",
+      "added": [],
+      "closed": []
+    }
+  ],
+  "lost": [],
+  "added": [
+    "STR_GDX_009"
+  ],
+  "suffix": [
+    {
+      "type": "research",
+      "id": "STR_GDX_009"
+    }
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false
+}

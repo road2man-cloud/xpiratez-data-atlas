@@ -1,0 +1,369 @@
+{
+  "schema": "XPZ_B_DIAGNOSTIC_SUFFIX_V1",
+  "sourceCheckpoint": {
+    "gitBlob": "e8d7bf731baca63dcb54f453c5fab15726784efd",
+    "rowKey": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0",
+    "metadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+    "actions": 2108
+  },
+  "sourceBlobs": {
+    "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+    "public/soldiers/modern/event-chronology.js": "5991b424aaa673e016cfae554d07ff4fd61207b4",
+    "public/soldiers/modern/auto-zero-cascade.js": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc",
+    "public/soldiers/modern/campaign-proof.js": "fe6849c5eb7802b8632f236510f6779b066fedb8",
+    "public/soldiers/modern/origin-witness.js": "ec0c405197f3ecdf476c0b046d04297541a4ef43",
+    "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+    "public/soldiers/modern/facility-capability.js": "dad53074154406139ce4c50f10885ff06eee7f4d"
+  },
+  "result": {
+    "baseActions": 2108,
+    "addedActions": 4,
+    "finalActions": 2112,
+    "initialResearch": 1414,
+    "finalResearch": 1418,
+    "addedResearch": [
+      "STR_ADVANCED_MEDICINE_PREQ",
+      "STR_GDX_005",
+      "STR_GDX_007",
+      "STR_LOC_GDX_PRISON_DONE"
+    ],
+    "freeResearchActions": 1,
+    "duplicateRejected": true,
+    "mapRoute": {
+      "item": "STR_GDX_005",
+      "terrain": "GDX_PRISON",
+      "block": "ABASE_03",
+      "deployment": "STR_LOC_GDX_PRISON",
+      "mission": "STR_LOC_GDX_PRISON",
+      "script": "gdxPrisonMission",
+      "month": 30
+    },
+    "month": 30,
+    "remainingItem": 0,
+    "pendingFree": null,
+    "attempted": [
+      {
+        "id": "STR_GDX_007",
+        "ok": true,
+        "reason": null
+      },
+      {
+        "id": "STR_GDX_008",
+        "ok": false,
+        "reason": "필수 dependencies 미완료: STR_GDX_190"
+      }
+    ],
+    "nextGdx190": {
+      "active": false,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_GDX_005",
+          "STR_GDX_190_PREQ"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [
+          "STR_HONOR",
+          "STR_CREATIVITY",
+          "STR_JUSTICE"
+        ],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GDX_190",
+        "requiresBaseFunc": [],
+        "cost": 1
+      }
+    },
+    "actualGameCertified": false,
+    "fullPrefixReplayed": false,
+    "productionChanged": false
+  },
+  "suffix": [
+    {
+      "step": {
+        "type": "externalInputs",
+        "assumption": true,
+        "reason": "원본 지도 표본 회수 조건부 가정: GDX 감옥",
+        "items": {
+          "STR_GDX_005": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "mapLootEvidence": {
+          "item": "STR_GDX_005",
+          "terrain": "GDX_PRISON",
+          "block": "ABASE_03",
+          "deployment": "STR_LOC_GDX_PRISON",
+          "mission": "STR_LOC_GDX_PRISON",
+          "script": "gdxPrisonMission",
+          "month": 30
+        }
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "외부 획득 미검증: 원본 지도 표본 회수 조건부 가정: GDX 감옥",
+          "색인 임무 조건: STR_LOC_GDX_PRISON / gdxPrisonMission · 30개월 · GDX_PRISON / ABASE_03",
+          "지도 고정 배치 수량 이내의 회수 가정. 실제 임무 생성·추가 조건·맵 배치·생포/회수는 미검증"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_005"
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "무료 지급·자동 연구 처리 전 표본 소모: STR_GDX_005 ×1 (시체 반환 옵션 별도 미모델링)",
+          "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_LOC_GDX_PRISON_DONE"
+        ]
+      },
+      "chronology": [
+        {
+          "kind": "free-pending",
+          "id": "STR_GDX_005",
+          "phase": "before-source",
+          "choices": [
+            "STR_LOC_GDX_PRISON_DONE"
+          ],
+          "sequential": false,
+          "eligibility": {
+            "kind": "lab",
+            "dependencies": [],
+            "dependenciesMet": true,
+            "unlockSources": [],
+            "requires": []
+          },
+          "tickets": [
+            {
+              "id": "STR_LOC_GDX_PRISON_DONE",
+              "guard": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GDX_005",
+        "research": "STR_LOC_GDX_PRISON_DONE",
+        "assumeOutcome": false
+      },
+      "trace": {
+        "added": [
+          "STR_ADVANCED_MEDICINE_PREQ",
+          "STR_GDX_005",
+          "STR_LOC_GDX_PRISON_DONE"
+        ],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+          "조건부 자동 연구 큐(엔진 실행 미검증): STR_NEWSPAPER ← STR_LOC_GDX_PRISON_DONE",
+          "자동 연구 STR_NEWSPAPER의 getOneFree는 이번 큐에서 추첨하지 않음",
+          "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+          "조건부 자동 연구 큐(엔진 실행 미검증): STR_ADVANCED_MEDICINE_PREQ ← STR_GDX_005",
+          "조건부 자동 연구 큐(엔진 실행 미검증): STR_NEWSPAPER ← STR_GDX_005",
+          "자동 연구 STR_NEWSPAPER의 getOneFree는 이번 큐에서 추첨하지 않음"
+        ]
+      },
+      "chronology": [
+        {
+          "kind": "complete",
+          "id": "STR_LOC_GDX_PRISON_DONE",
+          "method": "free",
+          "source": "STR_GDX_005",
+          "conditional": false,
+          "disables": [],
+          "reenables": [],
+          "unlocks": [],
+          "eligibility": {
+            "kind": "free",
+            "id": "STR_LOC_GDX_PRISON_DONE",
+            "ticketCount": 1,
+            "totalTickets": 1,
+            "probability": 1,
+            "conditional": false,
+            "sequential": false,
+            "provenanceKnown": true,
+            "direct": true,
+            "guards": [],
+            "phase": "before-source"
+          }
+        },
+        {
+          "kind": "repeat",
+          "id": "STR_NEWSPAPER",
+          "method": "auto-zero",
+          "source": "STR_LOC_GDX_PRISON_DONE",
+          "conditional": true,
+          "disables": [],
+          "reenables": [],
+          "unlocks": [],
+          "disabledWhenPopped": false,
+          "eligibility": {
+            "kind": "auto",
+            "dependencies": [],
+            "dependenciesMet": true,
+            "unlockSources": [],
+            "requires": [],
+            "trigger": "STR_LOC_GDX_PRISON_DONE"
+          }
+        },
+        {
+          "kind": "complete",
+          "id": "STR_GDX_005",
+          "method": "lab-after-free",
+          "source": "STR_LOC_GDX_PRISON_DONE",
+          "conditional": false,
+          "disables": [],
+          "reenables": [],
+          "unlocks": [
+            "STR_SOLDIER_TYPE_BASIC_PREQ_A",
+            "STR_SOLDIER_TYPE_BASIC_PREQ_B",
+            "STR_SCHOOL_BOOKS",
+            "STR_MISSION_ACADEMY_TOWN_PREQ",
+            "STR_MISSION_ACADEMY_CRUISE_PREQ",
+            "STR_ADVANCED_MEDICINE_PREQ"
+          ],
+          "eligibility": {
+            "kind": "lab",
+            "dependencies": [],
+            "dependenciesMet": true,
+            "unlockSources": [],
+            "requires": []
+          }
+        },
+        {
+          "kind": "auto-zero",
+          "id": "STR_ADVANCED_MEDICINE_PREQ",
+          "method": "auto-zero",
+          "source": "STR_GDX_005",
+          "conditional": true,
+          "disables": [],
+          "reenables": [],
+          "unlocks": [],
+          "disabledWhenPopped": false,
+          "eligibility": {
+            "kind": "auto",
+            "dependencies": [
+              "STR_GDX_005",
+              "STR_WIZ_081"
+            ],
+            "dependenciesMet": false,
+            "unlockSources": [
+              "STR_GDX_005"
+            ],
+            "requires": [],
+            "trigger": "STR_GDX_005"
+          }
+        },
+        {
+          "kind": "repeat",
+          "id": "STR_NEWSPAPER",
+          "method": "auto-zero",
+          "source": "STR_GDX_005",
+          "conditional": true,
+          "disables": [],
+          "reenables": [],
+          "unlocks": [],
+          "disabledWhenPopped": false,
+          "eligibility": {
+            "kind": "auto",
+            "dependencies": [],
+            "dependenciesMet": true,
+            "unlockSources": [],
+            "requires": [],
+            "trigger": "STR_GDX_005"
+          }
+        }
+      ]
+    },
+    {
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_007"
+      },
+      "trace": {
+        "added": [
+          "STR_GDX_007"
+        ],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+          "조건부 자동 연구 큐(엔진 실행 미검증): STR_NEWSPAPER ← STR_GDX_007",
+          "자동 연구 STR_NEWSPAPER의 getOneFree는 이번 큐에서 추첨하지 않음"
+        ]
+      },
+      "chronology": [
+        {
+          "kind": "complete",
+          "id": "STR_GDX_007",
+          "method": "research",
+          "source": null,
+          "conditional": false,
+          "disables": [],
+          "reenables": [],
+          "unlocks": [],
+          "eligibility": {
+            "kind": "lab",
+            "dependencies": [
+              "STR_GDX_004",
+              "STR_GDX_005",
+              "STR_GDX_006",
+              "STR_ACADEMY_HIERARCHY",
+              "STR_PLOTTING"
+            ],
+            "dependenciesMet": true,
+            "unlockSources": [],
+            "requires": []
+          }
+        },
+        {
+          "kind": "repeat",
+          "id": "STR_NEWSPAPER",
+          "method": "auto-zero",
+          "source": "STR_GDX_007",
+          "conditional": true,
+          "disables": [],
+          "reenables": [],
+          "unlocks": [],
+          "disabledWhenPopped": false,
+          "eligibility": {
+            "kind": "auto",
+            "dependencies": [],
+            "dependenciesMet": true,
+            "unlockSources": [],
+            "requires": [],
+            "trigger": "STR_GDX_007"
+          }
+        }
+      ]
+    }
+  ],
+  "note": "Independent alternative suffix at month 30; not appended to red-event suffix. Duplicate rejection is harness claim history, not common replay engine proof."
+}

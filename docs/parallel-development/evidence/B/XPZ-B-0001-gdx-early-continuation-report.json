@@ -1,0 +1,1513 @@
+{
+  "schema": "XPZ_B_GDX_EARLY_CONTINUATION_V1",
+  "source": {
+    "main": "b4d4aedfa25fefe47649248843100384647924be",
+    "worker": "7fecc20a706151fbacc2ed85f0c45e8d36d48b2f",
+    "pin": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    "id": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+  },
+  "latestMainObserved": "155ae8593897e05c64f4fc55254f1fcd3f6e3521",
+  "initial": {
+    "actions": 194,
+    "research": 286,
+    "month": 4,
+    "funds": 100000,
+    "pendingFree": null,
+    "preq": true,
+    "preqDisabled": false,
+    "pupil": false,
+    "books": false,
+    "gdx002": false,
+    "gdx003": false,
+    "gdx004": false,
+    "gdx005": false,
+    "persuasion": false,
+    "soldier": false,
+    "leader": false,
+    "hierarchy": false
+  },
+  "afterOriginal": {
+    "actions": 239,
+    "research": 324,
+    "month": 9,
+    "funds": 40000,
+    "pendingFree": null,
+    "preq": true,
+    "preqDisabled": false,
+    "pupil": false,
+    "books": false,
+    "gdx002": false,
+    "gdx003": false,
+    "gdx004": false,
+    "gdx005": false,
+    "persuasion": false,
+    "soldier": false,
+    "leader": false,
+    "hierarchy": true
+  },
+  "originalBlock": null,
+  "deferred": [
+    {
+      "index": 214,
+      "step": {
+        "type": "research",
+        "id": "STR_LIBRARY"
+      },
+      "reason": "school-books-dependent"
+    },
+    {
+      "index": 215,
+      "step": {
+        "type": "research",
+        "id": "STR_SCHOOLING_2"
+      },
+      "reason": "school-books-dependent"
+    },
+    {
+      "index": 216,
+      "step": {
+        "type": "research",
+        "id": "STR_OPTRONICS"
+      },
+      "reason": "school-books-dependent"
+    }
+  ],
+  "soldierOk": true,
+  "leaderOk": false,
+  "pupilOk": false,
+  "afterPupil": null,
+  "final": {
+    "actions": 248,
+    "research": 330,
+    "month": 9,
+    "funds": 40000,
+    "pendingFree": null,
+    "preq": true,
+    "preqDisabled": false,
+    "pupil": false,
+    "books": false,
+    "gdx002": true,
+    "gdx003": true,
+    "gdx004": false,
+    "gdx005": false,
+    "persuasion": false,
+    "soldier": true,
+    "leader": false,
+    "hierarchy": true
+  },
+  "blockers": [
+    {
+      "id": "STR_GDX_003",
+      "done": true,
+      "disabled": false,
+      "missing": [],
+      "stock": 0,
+      "functions": []
+    },
+    {
+      "id": "STR_GDX_004",
+      "done": false,
+      "disabled": false,
+      "missing": [
+        "STR_SECTOID_LEADER"
+      ],
+      "stock": 0,
+      "functions": []
+    },
+    {
+      "id": "STR_PERSUASION",
+      "done": false,
+      "disabled": false,
+      "missing": [
+        "STR_CEREMONY_DEP",
+        "STR_MOST_COMMON_POWER",
+        "STR_WENCH_OUTFIT",
+        "STR_BOOK_OF_SERMONS"
+      ],
+      "stock": 0,
+      "functions": []
+    },
+    {
+      "id": "STR_SECTOID_LEADER",
+      "done": false,
+      "disabled": false,
+      "missing": [
+        "STR_PERSUASION"
+      ],
+      "stock": 1,
+      "functions": []
+    },
+    {
+      "id": "STR_BOOK_OF_SERMONS",
+      "done": false,
+      "disabled": false,
+      "missing": [],
+      "stock": 0,
+      "functions": []
+    },
+    {
+      "id": "STR_CEREMONY_DEP",
+      "done": false,
+      "disabled": false,
+      "missing": [
+        "STR_SHAKEUP_CEREMONY",
+        "STR_BONDING_CEREMONY",
+        "STR_REVOLUTIONARY_TRAINING",
+        "STR_CAT_PATH",
+        "STR_MAGOS_CEREMONY"
+      ],
+      "stock": 0,
+      "functions": []
+    },
+    {
+      "id": "STR_MOST_COMMON_POWER",
+      "done": false,
+      "disabled": false,
+      "missing": [
+        "STR_OLD_EARTH_VOODOO",
+        "STR_RIBBON"
+      ],
+      "stock": 0,
+      "functions": []
+    },
+    {
+      "id": "STR_WENCH_OUTFIT",
+      "done": false,
+      "disabled": false,
+      "missing": [
+        "STR_LINGERIE"
+      ],
+      "stock": 0,
+      "functions": []
+    },
+    {
+      "id": "STR_SPARTAN_TRIUMVIR",
+      "done": false,
+      "disabled": false,
+      "missing": [],
+      "stock": 0,
+      "functions": []
+    },
+    {
+      "id": "STR_GOVT_GENERAL",
+      "done": false,
+      "disabled": false,
+      "missing": [],
+      "stock": 0,
+      "functions": []
+    }
+  ],
+  "log": [
+    {
+      "tag": "previous-branch",
+      "originalIndex": null,
+      "index": 188,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GNOME",
+        "research": "STR_PARTS_GAUSS_COIL",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_PARTS_GAUSS_COIL",
+        "STR_PERSONAL_LABS_EXIST"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "previous-branch",
+      "originalIndex": null,
+      "index": 189,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_TROUBLESEEKING_ENEMY",
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "previous-branch",
+      "originalIndex": null,
+      "index": 190,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ENEMY",
+        "sourceIndex": 189,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "randomItem": "STR_ACADEMY_NURSE",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ENEMY",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "previous-branch",
+      "originalIndex": null,
+      "index": 191,
+      "step": {
+        "type": "research",
+        "id": "STR_ACADEMY_NURSE"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "previous-branch",
+      "originalIndex": null,
+      "index": 192,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_ACADEMY_NURSE",
+        "research": "STR_GDX_001",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "SECTOID_ARMOR_P11",
+        "STR_ACADEMY_NURSE",
+        "STR_GDX_001"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "previous-branch",
+      "originalIndex": null,
+      "index": 193,
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_000"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDX_000",
+        "STR_GDX_190_PREQ"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 189,
+      "index": 194,
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_GNOME",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 190,
+      "index": 195,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GNOME",
+        "research": "STR_CHOCOLATE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_CHOCOLATE"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 191,
+      "index": 196,
+      "step": {
+        "type": "manufacture",
+        "item": "STR_DATA_DISK_B",
+        "recipe": "STR_GNOME_RECRUITMENT",
+        "count": 1
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 192,
+      "index": 197,
+      "step": {
+        "type": "research",
+        "id": "STR_DATA_DISK_B"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 193,
+      "index": 198,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DATA_DISK_B",
+        "research": "STR_ACADEMY_CORPSE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_ACADEMY_CORPSE",
+        "STR_DATA_DISK_B",
+        "STR_SECTOID_AUTOPSY"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 194,
+      "index": 199,
+      "step": {
+        "type": "research",
+        "id": "STR_BASIC_ELECTRONICS"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "AUX_IDENT",
+        "STR_BASIC_ELECTRONICS",
+        "STR_BRAINER_OUTFIT"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 195,
+      "index": 200,
+      "step": {
+        "type": "research",
+        "id": "STR_HIDEOUT_DETECTOR"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_HIDEOUT_DETECTOR"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 196,
+      "index": 201,
+      "step": {
+        "type": "research",
+        "id": "STR_CONTACT_CAR_THIEVES"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_CONTACT_CAR_THIEVES",
+        "STR_CONTACT_CAR_THIEVES_ZZZ"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 197,
+      "index": 202,
+      "step": {
+        "type": "research",
+        "id": "STR_DATA_MINING"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_DATA_MINING"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 198,
+      "index": 203,
+      "step": {
+        "type": "research",
+        "id": "STR_MESS_HALL"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_MESS_HALL"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 199,
+      "index": 204,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_MALE_3",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 200,
+      "index": 205,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_MALE_3",
+        "research": "STR_MONEY_PURSE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_MONEY_PURSE"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 201,
+      "index": 206,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+        "research": "STR_HUMAN_CLERK",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 202,
+      "index": 207,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_CLERK",
+        "research": "STR_CASH_BAG",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_CASH_BAG"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 203,
+      "index": 208,
+      "step": {
+        "type": "research",
+        "id": "STR_GAMBLING"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 204,
+      "index": 209,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GAMBLING",
+        "research": "STR_TROPHY_TARGET_50_JACK",
+        "assumeOutcome": false
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GAMBLING",
+        "STR_TROPHY_TARGET_50_JACK"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 205,
+      "index": 210,
+      "step": {
+        "type": "research",
+        "id": "STR_GNOME_TECH"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GNOME_EXPLORER_OUTFIT",
+        "STR_GNOME_TECH"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 206,
+      "index": 211,
+      "step": {
+        "type": "research",
+        "id": "STR_LARGE_RADAR_SYSTEM"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_LARGE_RADAR_SYSTEM"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 207,
+      "index": 212,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+        "research": "STR_SMUGGLER_ENGINEER",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 208,
+      "index": 213,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_ENGINEER",
+        "research": "STR_ELECTRONIC_PIECES",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_ELECTRONIC_PIECES"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 209,
+      "index": 214,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_SMUGGLER_ENGINEER",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 210,
+      "index": 215,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_ENGINEER",
+        "research": "STR_UFO_NAVIGATION",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_UFO_NAVIGATION"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 211,
+      "index": 216,
+      "step": {
+        "type": "research",
+        "id": "STR_OPTRONICS_BASICS"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_OPTRONICS_BASICS"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 212,
+      "index": 217,
+      "step": {
+        "type": "research",
+        "id": "STR_TACTICS"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_TACTICS",
+        "STR_TACTICS_ZZZ"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 213,
+      "index": 218,
+      "step": {
+        "type": "research",
+        "id": "STR_NIGHT_OPS_ARMOR"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_NIGHT_OPS_ARMOR"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 217,
+      "index": 219,
+      "step": {
+        "type": "research",
+        "id": "STR_SEA_TRANSPORT"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_ANCHOR",
+        "STR_SEA_TRANSPORT"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 218,
+      "index": 220,
+      "step": {
+        "type": "research",
+        "id": "STR_LOGISTICS"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_LOGISTICS",
+        "STR_ROTOGUN"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 219,
+      "index": 221,
+      "step": {
+        "type": "advanceMonth",
+        "month": 5
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 220,
+      "index": 222,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_MALE_3",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 221,
+      "index": 223,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_MALE_3",
+        "research": "STR_VODKA",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_VODKA"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 222,
+      "index": 224,
+      "step": {
+        "type": "advanceMonth",
+        "month": 6
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 223,
+      "index": 225,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+        "research": "STR_HUMAN_CLERK",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 224,
+      "index": 226,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_CLERK",
+        "research": "STR_BEER",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_BEER"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 225,
+      "index": 227,
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_DATA_DISK_B",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 226,
+      "index": 228,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DATA_DISK_B",
+        "research": "STR_BIKINI",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_BIKINI",
+        "STR_LINGERIE_DEP"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 227,
+      "index": 229,
+      "step": {
+        "type": "research",
+        "id": "STR_SOCIALIZING"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 228,
+      "index": 230,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "STR_BEASTMEN",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_BEASTMEN",
+        "STR_SOCIALIZING"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 229,
+      "index": 231,
+      "step": {
+        "type": "advanceMonth",
+        "month": 7
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 230,
+      "index": 232,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_MALE_3",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 231,
+      "index": 233,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_MALE_3",
+        "research": "STR_HUMANS",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_HUMANS"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 232,
+      "index": 234,
+      "step": {
+        "type": "research",
+        "id": "STR_PIRATEZ_HIERARCHY"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_PIRATEZ_HIERARCHY"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 233,
+      "index": 235,
+      "step": {
+        "type": "advanceMonth",
+        "month": 8
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 234,
+      "index": 236,
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+        "research": "STR_SMUGGLER_ENGINEER",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 235,
+      "index": 237,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_ENGINEER",
+        "research": "STR_LAPUTA",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_LAPUTA"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "original-early",
+      "originalIndex": 236,
+      "index": 238,
+      "step": {
+        "type": "advanceMonth",
+        "month": 9
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "specimen-event",
+      "originalIndex": null,
+      "index": 239,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_TROUBLESEEKING_ENEMY",
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "specimen-receipt",
+      "originalIndex": null,
+      "index": 240,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ENEMY",
+        "sourceIndex": 239,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "randomItem": "STR_SECTOID_SOLDIER",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:2",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "lab",
+      "originalIndex": null,
+      "index": 241,
+      "step": {
+        "type": "research",
+        "id": "STR_SECTOID_SOLDIER"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "free",
+      "originalIndex": null,
+      "index": 242,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SECTOID_SOLDIER",
+        "research": "STR_MISSION_FREIGHT",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "SECTOID_ARMOR_P1",
+        "STR_MISSION_FREIGHT",
+        "STR_SECTOID_SOLDIER"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "gdx-event",
+      "originalIndex": null,
+      "index": 243,
+      "step": {
+        "type": "eventResearch",
+        "research": "STR_GDX_002",
+        "event": "STR_GDX_EVENT_ORDERS_2",
+        "script": "STR_GDX_EVENT_ORDERS_2",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDX_002"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "free",
+      "originalIndex": null,
+      "index": 244,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GDX_002",
+        "research": "STR_VESSEL_AMBULANCE",
+        "assumeOutcome": false
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_VESSEL_AMBULANCE"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "lab",
+      "originalIndex": null,
+      "index": 245,
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_003"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDX_003"
+      ],
+      "closed": []
+    },
+    {
+      "tag": "specimen-event",
+      "originalIndex": null,
+      "index": 246,
+      "step": {
+        "type": "eventItem",
+        "event": "STR_TROUBLESEEKING_ENEMY",
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "specimen-receipt",
+      "originalIndex": null,
+      "index": 247,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ENEMY",
+        "sourceIndex": 246,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "randomItem": "STR_SECTOID_LEADER",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:3",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "closed": []
+    },
+    {
+      "tag": "lab",
+      "originalIndex": null,
+      "index": 248,
+      "step": {
+        "type": "research",
+        "id": "STR_SECTOID_LEADER"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_PERSUASION",
+      "added": [],
+      "closed": []
+    }
+  ],
+  "newActions": [
+    {
+      "type": "freeResearch",
+      "source": "STR_GNOME",
+      "research": "STR_PARTS_GAUSS_COIL",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ENEMY",
+      "sourceIndex": 189,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "randomItem": "STR_ACADEMY_NURSE",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ENEMY",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_ACADEMY_NURSE"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_ACADEMY_NURSE",
+      "research": "STR_GDX_001",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_GDX_000"
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_GNOME",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GNOME",
+      "research": "STR_CHOCOLATE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_DATA_DISK_B",
+      "recipe": "STR_GNOME_RECRUITMENT",
+      "count": 1
+    },
+    {
+      "type": "research",
+      "id": "STR_DATA_DISK_B"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_DATA_DISK_B",
+      "research": "STR_ACADEMY_CORPSE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_BASIC_ELECTRONICS"
+    },
+    {
+      "type": "research",
+      "id": "STR_HIDEOUT_DETECTOR"
+    },
+    {
+      "type": "research",
+      "id": "STR_CONTACT_CAR_THIEVES"
+    },
+    {
+      "type": "research",
+      "id": "STR_DATA_MINING"
+    },
+    {
+      "type": "research",
+      "id": "STR_MESS_HALL"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_MALE_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_MALE_3",
+      "research": "STR_MONEY_PURSE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+      "research": "STR_HUMAN_CLERK",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_CLERK",
+      "research": "STR_CASH_BAG",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_GAMBLING"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GAMBLING",
+      "research": "STR_TROPHY_TARGET_50_JACK",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_GNOME_TECH"
+    },
+    {
+      "type": "research",
+      "id": "STR_LARGE_RADAR_SYSTEM"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+      "research": "STR_SMUGGLER_ENGINEER",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SMUGGLER_ENGINEER",
+      "research": "STR_ELECTRONIC_PIECES",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_SMUGGLER_ENGINEER",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SMUGGLER_ENGINEER",
+      "research": "STR_UFO_NAVIGATION",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_OPTRONICS_BASICS"
+    },
+    {
+      "type": "research",
+      "id": "STR_TACTICS"
+    },
+    {
+      "type": "research",
+      "id": "STR_NIGHT_OPS_ARMOR"
+    },
+    {
+      "type": "research",
+      "id": "STR_SEA_TRANSPORT"
+    },
+    {
+      "type": "research",
+      "id": "STR_LOGISTICS"
+    },
+    {
+      "type": "advanceMonth",
+      "month": 5
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_MALE_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_MALE_3",
+      "research": "STR_VODKA",
+      "assumeOutcome": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 6
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+      "research": "STR_HUMAN_CLERK",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_CLERK",
+      "research": "STR_BEER",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_DATA_DISK_B",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_DATA_DISK_B",
+      "research": "STR_BIKINI",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_SOCIALIZING"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "STR_BEASTMEN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 7
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_MALE_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_MALE_3",
+      "research": "STR_HUMANS",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_PIRATEZ_HIERARCHY"
+    },
+    {
+      "type": "advanceMonth",
+      "month": 8
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+      "research": "STR_SMUGGLER_ENGINEER",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SMUGGLER_ENGINEER",
+      "research": "STR_LAPUTA",
+      "assumeOutcome": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 9
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ENEMY",
+      "sourceIndex": 239,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "randomItem": "STR_SECTOID_SOLDIER",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:2",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_SECTOID_SOLDIER"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SECTOID_SOLDIER",
+      "research": "STR_MISSION_FREIGHT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "research": "STR_GDX_002",
+      "event": "STR_GDX_EVENT_ORDERS_2",
+      "script": "STR_GDX_EVENT_ORDERS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GDX_002",
+      "research": "STR_VESSEL_AMBULANCE",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_GDX_003"
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_TROUBLESEEKING_ENEMY",
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_TROUBLESEEKING_ENEMY",
+      "sourceIndex": 246,
+      "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+      "randomItem": "STR_SECTOID_LEADER",
+      "assumeOutcome": true,
+      "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:3",
+      "assumeDelivery": true
+    }
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false
+}

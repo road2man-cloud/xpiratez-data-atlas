@@ -1,0 +1,752 @@
+{
+  "schema": "XPZ_B_GAMB_TROPHY_PREFIX_V1",
+  "priorCommit": "a696e44e13bf893aa0d377e4e00666c6ea7e5a6d",
+  "provenance": {
+    "main": "b4d4aedfa25fefe47649248843100384647924be",
+    "worker": "7fecc20a706151fbacc2ed85f0c45e8d36d48b2f",
+    "pin": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    "id": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+  },
+  "grapeResultSha256": "7cc1724efe49bc201a464aba092a5aff99a53d34fede4292ee6986b778561088",
+  "ruleSha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+  "start": {
+    "actions": 583,
+    "month": 20,
+    "funds": 37200,
+    "research": 642,
+    "functions": [
+      "CPU",
+      "LIB",
+      "CULT",
+      "SHOP",
+      "DEN",
+      "MED",
+      "LAB",
+      "STUDY"
+    ],
+    "gates": {
+      "STR_POISONED_WEAPONS": {
+        "active": false,
+        "missing": [
+          "STR_MEGASCORPION_POISON"
+        ],
+        "needItem": false,
+        "stock": 0
+      },
+      "STR_ALCHEMY": {
+        "active": false,
+        "missing": [
+          "STR_POISONED_WEAPONS"
+        ],
+        "needItem": false,
+        "stock": 0
+      },
+      "STR_CIGAR": {
+        "active": false,
+        "missing": [],
+        "needItem": false,
+        "stock": 0
+      },
+      "STR_DRUG_DEN": {
+        "active": false,
+        "missing": [
+          "STR_CIGAR"
+        ],
+        "needItem": false,
+        "stock": 0
+      },
+      "STR_SECTOWEED": {
+        "active": true,
+        "missing": [],
+        "needItem": true,
+        "stock": 1
+      },
+      "STR_MEGASCORPION_POISON": {
+        "active": false,
+        "missing": [],
+        "needItem": true,
+        "stock": 0
+      }
+    },
+    "ingredients": {
+      "STR_GLAMOUR": {
+        "need": 36,
+        "stock": 131
+      },
+      "STR_MELON": {
+        "need": 7,
+        "stock": 15
+      },
+      "STR_EGGPLANT": {
+        "need": 7,
+        "stock": 15
+      },
+      "STR_BANANAS": {
+        "need": 7,
+        "stock": 15
+      },
+      "STR_PUMPKIN": {
+        "need": 7,
+        "stock": 15
+      },
+      "STR_RED_PEPPER": {
+        "need": 7,
+        "stock": 7
+      },
+      "STR_GRAPES": {
+        "need": 7,
+        "stock": 7
+      },
+      "STR_ORANGE": {
+        "need": 7,
+        "stock": 15
+      }
+    }
+  },
+  "candidates": [
+    {
+      "id": "STR_MESS_HALL",
+      "requires": [
+        "ALKO"
+      ],
+      "research": [
+        "STR_MESS_HALL"
+      ]
+    },
+    {
+      "id": "STR_MESS_HALL_ADV",
+      "requires": [],
+      "research": [
+        "STR_MESS_HALL_ADV"
+      ]
+    },
+    {
+      "id": "STR_DRUG_DEN",
+      "requires": [],
+      "research": [
+        "STR_DRUG_DEN"
+      ]
+    },
+    {
+      "id": "STR_HOTEL",
+      "requires": [
+        "ALKO"
+      ],
+      "research": [
+        "STR_HOTEL"
+      ]
+    },
+    {
+      "id": "STR_CASINO",
+      "requires": [],
+      "research": [
+        "STR_CASINO"
+      ]
+    }
+  ],
+  "rawFacilities": {
+    "STR_WELL": {
+      "cost": 425000,
+      "days": 26,
+      "monthly": 15000,
+      "provides": [
+        "WELL",
+        "SHOP"
+      ],
+      "requires": [],
+      "research": [
+        "STR_INSPECT_MACHINERY"
+      ]
+    },
+    "STR_STILL": {
+      "cost": 625000,
+      "days": 24,
+      "monthly": 10000,
+      "provides": [
+        "ALKO"
+      ],
+      "requires": [
+        "WELL"
+      ],
+      "research": [
+        "STR_ALCHEMY"
+      ]
+    },
+    "STR_MESS_HALL": {
+      "cost": 225000,
+      "days": 14,
+      "monthly": 10000,
+      "provides": [
+        "CULT",
+        "GAMB"
+      ],
+      "requires": [
+        "ALKO"
+      ],
+      "research": [
+        "STR_MESS_HALL"
+      ]
+    },
+    "STR_DRUG_DEN": {
+      "cost": 300000,
+      "days": 23,
+      "monthly": -240000,
+      "provides": [
+        "CULT",
+        "GAMB",
+        "CAS"
+      ],
+      "requires": [],
+      "research": [
+        "STR_DRUG_DEN"
+      ]
+    }
+  },
+  "branches": [
+    {
+      "name": "drug-den",
+      "attempts": [
+        {
+          "tag": "research STR_CIGAR",
+          "step": {
+            "type": "research",
+            "id": "STR_CIGAR"
+          },
+          "ok": true,
+          "reason": null
+        },
+        {
+          "tag": "research STR_DRUG_DEN",
+          "step": {
+            "type": "research",
+            "id": "STR_DRUG_DEN"
+          },
+          "ok": true,
+          "reason": null
+        },
+        {
+          "tag": "logical facility STR_DRUG_DEN",
+          "step": {
+            "type": "externalInputs",
+            "items": {},
+            "functions": [
+              "CULT",
+              "GAMB",
+              "CAS"
+            ],
+            "funds": 0,
+            "assumption": true,
+            "reason": "시설 연구·선행 기능 충족 후 건설 생략: STR_DRUG_DEN",
+            "facilityEvidence": {
+              "facility": "STR_DRUG_DEN",
+              "mode": "logical-capability-v1"
+            }
+          },
+          "ok": true,
+          "reason": null
+        },
+        {
+          "tag": "manufacture trophy",
+          "step": {
+            "type": "manufacture",
+            "item": "STR_TROPHY_GAMBLER",
+            "recipe": "STR_TROPHY_GAMBLER",
+            "count": 1
+          },
+          "ok": true,
+          "reason": null
+        },
+        {
+          "tag": "research trophy",
+          "step": {
+            "type": "research",
+            "id": "STR_TROPHY_GAMBLER"
+          },
+          "ok": true,
+          "reason": null
+        }
+      ],
+      "ready": true,
+      "manufactured": true,
+      "researched": true,
+      "beforeTrophy": {
+        "actions": 586,
+        "month": 20,
+        "funds": 37200,
+        "research": 644,
+        "functions": [
+          "CPU",
+          "LIB",
+          "CULT",
+          "SHOP",
+          "DEN",
+          "MED",
+          "LAB",
+          "STUDY",
+          "GAMB",
+          "CAS"
+        ],
+        "gates": {
+          "STR_POISONED_WEAPONS": {
+            "active": false,
+            "missing": [
+              "STR_MEGASCORPION_POISON"
+            ],
+            "needItem": false,
+            "stock": 0
+          },
+          "STR_ALCHEMY": {
+            "active": false,
+            "missing": [
+              "STR_POISONED_WEAPONS"
+            ],
+            "needItem": false,
+            "stock": 0
+          },
+          "STR_CIGAR": {
+            "active": true,
+            "missing": [],
+            "needItem": false,
+            "stock": 0
+          },
+          "STR_DRUG_DEN": {
+            "active": true,
+            "missing": [],
+            "needItem": false,
+            "stock": 0
+          },
+          "STR_SECTOWEED": {
+            "active": true,
+            "missing": [],
+            "needItem": true,
+            "stock": 1
+          },
+          "STR_MEGASCORPION_POISON": {
+            "active": false,
+            "missing": [],
+            "needItem": true,
+            "stock": 0
+          }
+        },
+        "ingredients": {
+          "STR_GLAMOUR": {
+            "need": 36,
+            "stock": 131
+          },
+          "STR_MELON": {
+            "need": 7,
+            "stock": 15
+          },
+          "STR_EGGPLANT": {
+            "need": 7,
+            "stock": 15
+          },
+          "STR_BANANAS": {
+            "need": 7,
+            "stock": 15
+          },
+          "STR_PUMPKIN": {
+            "need": 7,
+            "stock": 15
+          },
+          "STR_RED_PEPPER": {
+            "need": 7,
+            "stock": 7
+          },
+          "STR_GRAPES": {
+            "need": 7,
+            "stock": 7
+          },
+          "STR_ORANGE": {
+            "need": 7,
+            "stock": 15
+          }
+        }
+      },
+      "end": {
+        "actions": 588,
+        "month": 20,
+        "funds": 37200,
+        "research": 646,
+        "functions": [
+          "CPU",
+          "LIB",
+          "CULT",
+          "SHOP",
+          "DEN",
+          "MED",
+          "LAB",
+          "STUDY",
+          "GAMB",
+          "CAS"
+        ],
+        "gates": {
+          "STR_POISONED_WEAPONS": {
+            "active": false,
+            "missing": [
+              "STR_MEGASCORPION_POISON"
+            ],
+            "needItem": false,
+            "stock": 0
+          },
+          "STR_ALCHEMY": {
+            "active": false,
+            "missing": [
+              "STR_POISONED_WEAPONS"
+            ],
+            "needItem": false,
+            "stock": 0
+          },
+          "STR_CIGAR": {
+            "active": true,
+            "missing": [],
+            "needItem": false,
+            "stock": 0
+          },
+          "STR_DRUG_DEN": {
+            "active": true,
+            "missing": [],
+            "needItem": false,
+            "stock": 0
+          },
+          "STR_SECTOWEED": {
+            "active": true,
+            "missing": [],
+            "needItem": true,
+            "stock": 1
+          },
+          "STR_MEGASCORPION_POISON": {
+            "active": false,
+            "missing": [],
+            "needItem": true,
+            "stock": 0
+          }
+        },
+        "ingredients": {
+          "STR_GLAMOUR": {
+            "need": 36,
+            "stock": 95
+          },
+          "STR_MELON": {
+            "need": 7,
+            "stock": 8
+          },
+          "STR_EGGPLANT": {
+            "need": 7,
+            "stock": 8
+          },
+          "STR_BANANAS": {
+            "need": 7,
+            "stock": 8
+          },
+          "STR_PUMPKIN": {
+            "need": 7,
+            "stock": 8
+          },
+          "STR_RED_PEPPER": {
+            "need": 7,
+            "stock": 0
+          },
+          "STR_GRAPES": {
+            "need": 7,
+            "stock": 0
+          },
+          "STR_ORANGE": {
+            "need": 7,
+            "stock": 8
+          }
+        }
+      },
+      "added": [
+        "STR_CIGAR",
+        "STR_DRUG_DEN",
+        "STR_TROPHY_GAMBLER",
+        "STR_ANY_BASIC_TROPHY_UNLOCKED",
+        "STR_ONE_TROPHY_JACK"
+      ],
+      "lost": [
+        "STR_TROPHY_GAMBLER_PREQ"
+      ],
+      "closed": [
+        "STR_TROPHY_GAMBLER_PREQ"
+      ],
+      "nominalConstruction": {
+        "cost": 300000,
+        "days": 23,
+        "shortfall": 262800,
+        "monthlyCost": -240000
+      },
+      "logicalCapabilityOnly": true
+    },
+    {
+      "name": "well-still-mess-hall",
+      "attempts": [
+        {
+          "tag": "research STR_MEGASCORPION_POISON",
+          "step": {
+            "type": "research",
+            "id": "STR_MEGASCORPION_POISON"
+          },
+          "ok": false,
+          "reason": "필수 실물 미확인: STR_MEGASCORPION_POISON"
+        },
+        {
+          "tag": "logical facility STR_WELL",
+          "step": {
+            "type": "externalInputs",
+            "items": {},
+            "functions": [
+              "WELL",
+              "SHOP"
+            ],
+            "funds": 0,
+            "assumption": true,
+            "reason": "시설 연구·선행 기능 충족 후 건설 생략: STR_WELL",
+            "facilityEvidence": {
+              "facility": "STR_WELL",
+              "mode": "logical-capability-v1"
+            }
+          },
+          "ok": true,
+          "reason": null
+        },
+        {
+          "tag": "logical facility STR_STILL",
+          "step": {
+            "type": "externalInputs",
+            "items": {},
+            "functions": [
+              "ALKO"
+            ],
+            "funds": 0,
+            "assumption": true,
+            "reason": "시설 연구·선행 기능 충족 후 건설 생략: STR_STILL",
+            "facilityEvidence": {
+              "facility": "STR_STILL",
+              "mode": "logical-capability-v1"
+            }
+          },
+          "ok": false,
+          "reason": "시설 건설 선행 연구 미충족: STR_STILL"
+        }
+      ],
+      "ready": false,
+      "manufactured": false,
+      "researched": false,
+      "beforeTrophy": {
+        "actions": 584,
+        "month": 20,
+        "funds": 37200,
+        "research": 642,
+        "functions": [
+          "CPU",
+          "LIB",
+          "CULT",
+          "SHOP",
+          "DEN",
+          "MED",
+          "LAB",
+          "STUDY",
+          "WELL"
+        ],
+        "gates": {
+          "STR_POISONED_WEAPONS": {
+            "active": false,
+            "missing": [
+              "STR_MEGASCORPION_POISON"
+            ],
+            "needItem": false,
+            "stock": 0
+          },
+          "STR_ALCHEMY": {
+            "active": false,
+            "missing": [
+              "STR_POISONED_WEAPONS"
+            ],
+            "needItem": false,
+            "stock": 0
+          },
+          "STR_CIGAR": {
+            "active": false,
+            "missing": [],
+            "needItem": false,
+            "stock": 0
+          },
+          "STR_DRUG_DEN": {
+            "active": false,
+            "missing": [
+              "STR_CIGAR"
+            ],
+            "needItem": false,
+            "stock": 0
+          },
+          "STR_SECTOWEED": {
+            "active": true,
+            "missing": [],
+            "needItem": true,
+            "stock": 1
+          },
+          "STR_MEGASCORPION_POISON": {
+            "active": false,
+            "missing": [],
+            "needItem": true,
+            "stock": 0
+          }
+        },
+        "ingredients": {
+          "STR_GLAMOUR": {
+            "need": 36,
+            "stock": 131
+          },
+          "STR_MELON": {
+            "need": 7,
+            "stock": 15
+          },
+          "STR_EGGPLANT": {
+            "need": 7,
+            "stock": 15
+          },
+          "STR_BANANAS": {
+            "need": 7,
+            "stock": 15
+          },
+          "STR_PUMPKIN": {
+            "need": 7,
+            "stock": 15
+          },
+          "STR_RED_PEPPER": {
+            "need": 7,
+            "stock": 7
+          },
+          "STR_GRAPES": {
+            "need": 7,
+            "stock": 7
+          },
+          "STR_ORANGE": {
+            "need": 7,
+            "stock": 15
+          }
+        }
+      },
+      "end": {
+        "actions": 584,
+        "month": 20,
+        "funds": 37200,
+        "research": 642,
+        "functions": [
+          "CPU",
+          "LIB",
+          "CULT",
+          "SHOP",
+          "DEN",
+          "MED",
+          "LAB",
+          "STUDY",
+          "WELL"
+        ],
+        "gates": {
+          "STR_POISONED_WEAPONS": {
+            "active": false,
+            "missing": [
+              "STR_MEGASCORPION_POISON"
+            ],
+            "needItem": false,
+            "stock": 0
+          },
+          "STR_ALCHEMY": {
+            "active": false,
+            "missing": [
+              "STR_POISONED_WEAPONS"
+            ],
+            "needItem": false,
+            "stock": 0
+          },
+          "STR_CIGAR": {
+            "active": false,
+            "missing": [],
+            "needItem": false,
+            "stock": 0
+          },
+          "STR_DRUG_DEN": {
+            "active": false,
+            "missing": [
+              "STR_CIGAR"
+            ],
+            "needItem": false,
+            "stock": 0
+          },
+          "STR_SECTOWEED": {
+            "active": true,
+            "missing": [],
+            "needItem": true,
+            "stock": 1
+          },
+          "STR_MEGASCORPION_POISON": {
+            "active": false,
+            "missing": [],
+            "needItem": true,
+            "stock": 0
+          }
+        },
+        "ingredients": {
+          "STR_GLAMOUR": {
+            "need": 36,
+            "stock": 131
+          },
+          "STR_MELON": {
+            "need": 7,
+            "stock": 15
+          },
+          "STR_EGGPLANT": {
+            "need": 7,
+            "stock": 15
+          },
+          "STR_BANANAS": {
+            "need": 7,
+            "stock": 15
+          },
+          "STR_PUMPKIN": {
+            "need": 7,
+            "stock": 15
+          },
+          "STR_RED_PEPPER": {
+            "need": 7,
+            "stock": 7
+          },
+          "STR_GRAPES": {
+            "need": 7,
+            "stock": 7
+          },
+          "STR_ORANGE": {
+            "need": 7,
+            "stock": 15
+          }
+        }
+      },
+      "added": [],
+      "lost": [],
+      "closed": [],
+      "nominalConstruction": {
+        "cost": 1275000,
+        "days": 64,
+        "shortfall": 1237800,
+        "monthlyCost": 35000
+      },
+      "logicalCapabilityOnly": true
+    }
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "limitations": [
+    "logical facility capability is not construction or cash settlement",
+    "no arbitrary money injection",
+    "no rank/difficulty replan",
+    "existing 583-action checkpoint reconstructed for new branch probes only"
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "schema": "XPZ_B_SACRIFICE_FIXED_PROJECTION_V1",
+  "priorCommit": "8c9f5776c116d41a501052734b2f42c3463b272d",
+  "source": {
+    "main": "b4d4aedfa25fefe47649248843100384647924be",
+    "worker": "7fecc20a706151fbacc2ed85f0c45e8d36d48b2f",
+    "pin": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    "id": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+  },
+  "sourceRuleSha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6",
+  "engineSourceSha256": "403a2eaf47c3404847b56e69e01b28da746bd6e2e2cde71b6bda86b9db4c7b90",
+  "before": {
+    "STR_POTATO_SACK": 0,
+    "STR_LEEK_SACK": 4,
+    "STR_UBER_WHEAT_SACK": 4,
+    "STR_CABBAGE_SACK": 4,
+    "STR_PUMPKIN": 0,
+    "STR_BANANAS": 0,
+    "STR_EGGPLANT": 0,
+    "STR_MELON": 0,
+    "STR_ORANGE": 0,
+    "STR_APPLE": 1,
+    "STR_GARLIC": 0,
+    "STR_SHROOM_RED": 6,
+    "STR_SHROOM_WHITE": 6,
+    "STR_SHROOM_BROWN": 6,
+    "STR_MUTANT_EGG": 0,
+    "STR_MUTANT_FISH": 1,
+    "STR_MUTANT_MEAT": 1
+  },
+  "after": {
+    "STR_POTATO_SACK": 4,
+    "STR_LEEK_SACK": 4,
+    "STR_UBER_WHEAT_SACK": 4,
+    "STR_CABBAGE_SACK": 4,
+    "STR_PUMPKIN": 1,
+    "STR_BANANAS": 1,
+    "STR_EGGPLANT": 1,
+    "STR_MELON": 1,
+    "STR_ORANGE": 1,
+    "STR_APPLE": 1,
+    "STR_GARLIC": 1,
+    "STR_SHROOM_RED": 6,
+    "STR_SHROOM_WHITE": 6,
+    "STR_SHROOM_BROWN": 6,
+    "STR_MUTANT_EGG": 1,
+    "STR_MUTANT_FISH": 1,
+    "STR_MUTANT_MEAT": 1
+  },
+  "restored": {
+    "ok": true,
+    "added": [
+      "STR_POTATO_SACK",
+      "STR_PUMPKIN",
+      "STR_BANANAS",
+      "STR_EGGPLANT",
+      "STR_MELON",
+      "STR_ORANGE",
+      "STR_GARLIC",
+      "STR_MUTANT_EGG"
+    ],
+    "fixedItems": 17,
+    "fixedUnits": 44
+  },
+  "negative": [
+    "wrong version",
+    "wrong source hash",
+    "missing source item",
+    "conflicting fixed quantity",
+    "wrong trigger",
+    "extra event grant",
+    "invalid catalog supply",
+    "missing bundle witness",
+    "unexpected research award"
+  ],
+  "idempotent": true,
+  "receipts": [
+    {
+      "i": 161,
+      "month": 1,
+      "key": "event:STR_SACRIFICES",
+      "units": 44
+    },
+    {
+      "i": 170,
+      "month": 2,
+      "key": "event:STR_SACRIFICES:run:2",
+      "units": 44
+    },
+    {
+      "i": 191,
+      "month": 3,
+      "key": "event:STR_SACRIFICES:run:3",
+      "units": 44
+    },
+    {
+      "i": 230,
+      "month": 5,
+      "key": "event:STR_SACRIFICES:run:4",
+      "units": 44
+    },
+    {
+      "i": 235,
+      "month": 6,
+      "key": "event:STR_SACRIFICES:run:5",
+      "units": 44
+    },
+    {
+      "i": 244,
+      "month": 7,
+      "key": "event:STR_SACRIFICES:run:6",
+      "units": 44
+    },
+    {
+      "i": 253,
+      "month": 9,
+      "key": "event:STR_SACRIFICES:run:7",
+      "units": 44
+    },
+    {
+      "i": 293,
+      "month": 10,
+      "key": "event:STR_SACRIFICES:run:8",
+      "units": 44
+    },
+    {
+      "i": 297,
+      "month": 11,
+      "key": "event:STR_SACRIFICES:run:9",
+      "units": 44
+    },
+    {
+      "i": 303,
+      "month": 13,
+      "key": "event:STR_SACRIFICES:run:10",
+      "units": 44
+    },
+    {
+      "i": 307,
+      "month": 14,
+      "key": "event:STR_SACRIFICES:run:11",
+      "units": 44
+    },
+    {
+      "i": 311,
+      "month": 15,
+      "key": "event:STR_SACRIFICES:run:12",
+      "units": 44
+    },
+    {
+      "i": 320,
+      "month": 17,
+      "key": "event:STR_SACRIFICES:run:13",
+      "units": 44
+    },
+    {
+      "i": 324,
+      "month": 18,
+      "key": "event:STR_SACRIFICES:run:14",
+      "units": 44
+    },
+    {
+      "i": 573,
+      "month": 19,
+      "key": "event:STR_SACRIFICES:run:15",
+      "units": 44
+    },
+    {
+      "i": 868,
+      "month": 20,
+      "key": "event:STR_SACRIFICES:run:16",
+      "units": 44
+    },
+    {
+      "i": 1892,
+      "month": 21,
+      "key": "event:STR_SACRIFICES:run:17",
+      "units": 44
+    },
+    {
+      "i": 1895,
+      "month": 22,
+      "key": "event:STR_SACRIFICES:run:18",
+      "units": 44
+    },
+    {
+      "i": 1898,
+      "month": 23,
+      "key": "event:STR_SACRIFICES:run:19",
+      "units": 44
+    },
+    {
+      "i": 2012,
+      "month": 25,
+      "key": "event:STR_SACRIFICES:run:20",
+      "units": 44
+    },
+    {
+      "i": 2015,
+      "month": 26,
+      "key": "event:STR_SACRIFICES:run:21",
+      "units": 44
+    },
+    {
+      "i": 2018,
+      "month": 27,
+      "key": "event:STR_SACRIFICES:run:22",
+      "units": 44
+    },
+    {
+      "i": 2022,
+      "month": 29,
+      "key": "event:STR_SACRIFICES:run:23",
+      "units": 44
+    },
+    {
+      "i": 2025,
+      "month": 30,
+      "key": "event:STR_SACRIFICES:run:24",
+      "units": 44
+    }
+  ],
+  "allActionsPreserved": true,
+  "end": {
+    "actions": 2196,
+    "research": 1427,
+    "month": 30,
+    "blessings": 5,
+    "offering": 1,
+    "funds": 0,
+    "food": {
+      "STR_POTATO_SACK": 96,
+      "STR_LEEK_SACK": 96,
+      "STR_UBER_WHEAT_SACK": 96,
+      "STR_CABBAGE_SACK": 96,
+      "STR_PUMPKIN": 26,
+      "STR_BANANAS": 26,
+      "STR_EGGPLANT": 26,
+      "STR_MELON": 26,
+      "STR_ORANGE": 26,
+      "STR_APPLE": 24,
+      "STR_GARLIC": 24,
+      "STR_SHROOM_RED": 144,
+      "STR_SHROOM_WHITE": 144,
+      "STR_SHROOM_BROWN": 144,
+      "STR_MUTANT_EGG": 24,
+      "STR_MUTANT_FISH": 24,
+      "STR_MUTANT_MEAT": 24
+    }
+  },
+  "beforeDream": {
+    "index": 575,
+    "month": 20,
+    "receipts": 15,
+    "ingredients": [
+      {
+        "id": "STR_GLAMOUR",
+        "need": 36,
+        "stock": 131,
+        "missing": 0
+      },
+      {
+        "id": "STR_MELON",
+        "need": 7,
+        "stock": 15,
+        "missing": 0
+      },
+      {
+        "id": "STR_EGGPLANT",
+        "need": 7,
+        "stock": 15,
+        "missing": 0
+      },
+      {
+        "id": "STR_BANANAS",
+        "need": 7,
+        "stock": 15,
+        "missing": 0
+      },
+      {
+        "id": "STR_PUMPKIN",
+        "need": 7,
+        "stock": 15,
+        "missing": 0
+      },
+      {
+        "id": "STR_RED_PEPPER",
+        "need": 7,
+        "stock": 0,
+        "missing": 7
+      },
+      {
+        "id": "STR_GRAPES",
+        "need": 7,
+        "stock": 0,
+        "missing": 7
+      },
+      {
+        "id": "STR_ORANGE",
+        "need": 7,
+        "stock": 15,
+        "missing": 0
+      }
+    ],
+    "functions": [
+      {
+        "id": "GAMB",
+        "available": false
+      }
+    ],
+    "research": [
+      {
+        "id": "STR_TROPHY_GAMBLER_PREQ",
+        "done": true
+      }
+    ]
+  },
+  "originalResearchLoss": 0,
+  "actualGameCertified": false,
+  "conditionalDelivery": true,
+  "productionChanged": false
+}

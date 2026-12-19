@@ -1,0 +1,88 @@
+{
+  "schema": "XPZ_B_ALTERNATIVE_BLESSING_AUDIT_V1",
+  "source": {
+    "main": "b4d4aedfa25fefe47649248843100384647924be",
+    "worker": "7fecc20a706151fbacc2ed85f0c45e8d36d48b2f",
+    "pin": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    "id": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+  },
+  "rawHashes": {
+    "Piratez": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "Events": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6",
+    "GeoscapeEventState": "403a2eaf47c3404847b56e69e01b28da746bd6e2e2cde71b6bda86b9db4c7b90"
+  },
+  "baseline": {
+    "actions": 2137,
+    "month": 30,
+    "blessings": 6
+  },
+  "sacrifice": {
+    "choices": [
+      {
+        "STR_CREDIT_CHIP_D": 20,
+        "STR_MUTANT_BLESSINGS": 5
+      },
+      {
+        "STR_CREDIT_CHIP_M": 12,
+        "STR_MUTANT_BLESSINGS": 3
+      },
+      {
+        "STR_CREDIT_CHIP_00": 7,
+        "STR_MUTANT_BLESSINGS": 2
+      },
+      {
+        "STR_CREDIT_CHIP_01": 3,
+        "STR_MUTANT_BLESSINGS": 1
+      }
+    ],
+    "executionOdds": 75,
+    "expectedMonthlyBlessings": 2.0625,
+    "sourceIndex": 2138,
+    "eventAccepted": true,
+    "fixedReceiptAccepted": true,
+    "fixedItems": {
+      "STR_APPLE": 1,
+      "STR_MUTANT_MEAT": 1,
+      "STR_MUTANT_FISH": 1,
+      "STR_SHROOM_RED": 6,
+      "STR_SHROOM_WHITE": 6,
+      "STR_SHROOM_BROWN": 6,
+      "STR_LEEK_SACK": 4,
+      "STR_UBER_WHEAT_SACK": 4,
+      "STR_CABBAGE_SACK": 4
+    },
+    "blessingsCredited": 0,
+    "duplicateRejected": true,
+    "randomBundleUnsupported": true
+  },
+  "tribal": {
+    "weight": 50,
+    "total": 995,
+    "odds": 15,
+    "monthlyScripts": 3,
+    "blessingsPerBounty": 3,
+    "eventAccepted": false,
+    "reason": "동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[],\"unknown\":[{\"at\":2140,\"source\":\"STR_GOLD_NOBLE_SAVAGE\",\"script\":\"STR_CAPTAIN_GOLD_EVENTS_1\",\"reason\":\"Original event or mission script unavailable\"}]}"
+  },
+  "statue": {
+    "fixed": 9,
+    "random": [
+      1,
+      11,
+      21,
+      31,
+      41
+    ],
+    "cost": 5000,
+    "stock": 0
+  },
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "diagnosticOnly": true
+}

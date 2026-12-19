@@ -1,0 +1,480 @@
+{
+  "schema": "XPZ_B_EARLY_TROPHY_FRUIT_SUPPLY_V1",
+  "priorCommit": "b7041b2d32395671b5ec3643bb15f065987a3a08",
+  "source": {
+    "main": "b4d4aedfa25fefe47649248843100384647924be",
+    "worker": "7fecc20a706151fbacc2ed85f0c45e8d36d48b2f",
+    "pin": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    "id": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+  },
+  "ruleSha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+  "prefixAt": 575,
+  "start": {
+    "actions": 575,
+    "month": 20,
+    "funds": 40000,
+    "research": 642,
+    "functions": [
+      "CPU",
+      "LIB",
+      "CULT",
+      "SHOP",
+      "DEN",
+      "MED",
+      "LAB",
+      "STUDY"
+    ],
+    "gates": {
+      "STR_CUISINE": {
+        "active": true,
+        "missing": [
+          "STR_MUTANT_EGG"
+        ]
+      },
+      "STR_GAMBLING": {
+        "active": true,
+        "missing": []
+      },
+      "STR_MESS_HALL": {
+        "active": true,
+        "missing": []
+      },
+      "STR_ALCHEMY": {
+        "active": false,
+        "missing": [
+          "STR_POISONED_WEAPONS"
+        ]
+      },
+      "STR_HELLERIUM_PLANT": {
+        "active": false,
+        "missing": [
+          "STR_IMPROVED_HELLERIUM_DISTILLING"
+        ]
+      },
+      "STR_MESS_HALL_ADV": {
+        "active": false,
+        "missing": [
+          "STR_HABITATION_ADVANCE",
+          "STR_SENSOSPHERE",
+          "STR_PSIONIC_LABORATORY",
+          "STR_PLASMA_SPITTER",
+          "STR_MAGNETIC_CONTAINMENT",
+          "STR_IMPROVED_HELLERIUM_DISTILLING",
+          "STR_CAPTAINS_LOG_02"
+        ]
+      },
+      "STR_DRUG_DEN": {
+        "active": false,
+        "missing": [
+          "STR_CIGAR"
+        ]
+      },
+      "STR_MONSTER_HUNTS_PRIMAL": {
+        "active": false,
+        "missing": [
+          "STR_CLEO_CHALLENGE",
+          "STR_WASTELAND_PRIESTESS_4"
+        ]
+      },
+      "STR_WASTELAND_PRIESTESS_4": {
+        "active": false,
+        "missing": [
+          "STR_WASTELAND_PRIESTESS_3"
+        ]
+      },
+      "STR_EXPEDITIONS": {
+        "active": true,
+        "missing": []
+      },
+      "STR_MUTANT_EGG": {
+        "active": false,
+        "missing": []
+      }
+    },
+    "items": {
+      "STR_RED_PEPPER": 0,
+      "STR_GRAPES": 0,
+      "STR_CREDIT_CHIP_M": 48,
+      "STR_TROPHY_CREDIT_JACK": 0,
+      "STR_LOOTBOX_EXPEDITION": 0,
+      "STR_MUTANT_EGG": 15
+    }
+  },
+  "end": {
+    "actions": 576,
+    "month": 20,
+    "funds": 37200,
+    "research": 642,
+    "functions": [
+      "CPU",
+      "LIB",
+      "CULT",
+      "SHOP",
+      "DEN",
+      "MED",
+      "LAB",
+      "STUDY"
+    ],
+    "gates": {
+      "STR_CUISINE": {
+        "active": true,
+        "missing": [
+          "STR_MUTANT_EGG"
+        ]
+      },
+      "STR_GAMBLING": {
+        "active": true,
+        "missing": []
+      },
+      "STR_MESS_HALL": {
+        "active": true,
+        "missing": []
+      },
+      "STR_ALCHEMY": {
+        "active": false,
+        "missing": [
+          "STR_POISONED_WEAPONS"
+        ]
+      },
+      "STR_HELLERIUM_PLANT": {
+        "active": false,
+        "missing": [
+          "STR_IMPROVED_HELLERIUM_DISTILLING"
+        ]
+      },
+      "STR_MESS_HALL_ADV": {
+        "active": false,
+        "missing": [
+          "STR_HABITATION_ADVANCE",
+          "STR_SENSOSPHERE",
+          "STR_PSIONIC_LABORATORY",
+          "STR_PLASMA_SPITTER",
+          "STR_MAGNETIC_CONTAINMENT",
+          "STR_IMPROVED_HELLERIUM_DISTILLING",
+          "STR_CAPTAINS_LOG_02"
+        ]
+      },
+      "STR_DRUG_DEN": {
+        "active": false,
+        "missing": [
+          "STR_CIGAR"
+        ]
+      },
+      "STR_MONSTER_HUNTS_PRIMAL": {
+        "active": false,
+        "missing": [
+          "STR_CLEO_CHALLENGE",
+          "STR_WASTELAND_PRIESTESS_4"
+        ]
+      },
+      "STR_WASTELAND_PRIESTESS_4": {
+        "active": false,
+        "missing": [
+          "STR_WASTELAND_PRIESTESS_3"
+        ]
+      },
+      "STR_EXPEDITIONS": {
+        "active": true,
+        "missing": []
+      },
+      "STR_MUTANT_EGG": {
+        "active": false,
+        "missing": []
+      }
+    },
+    "items": {
+      "STR_RED_PEPPER": 7,
+      "STR_GRAPES": 0,
+      "STR_CREDIT_CHIP_M": 48,
+      "STR_TROPHY_CREDIT_JACK": 0,
+      "STR_LOOTBOX_EXPEDITION": 0,
+      "STR_MUTANT_EGG": 15
+    }
+  },
+  "fundsHistory": [
+    {
+      "i": 159,
+      "month": 1,
+      "funds": 100000,
+      "cuisine": true,
+      "gambling": false
+    },
+    {
+      "i": 168,
+      "month": 2,
+      "funds": 100000,
+      "cuisine": true,
+      "gambling": false
+    },
+    {
+      "i": 189,
+      "month": 3,
+      "funds": 100000,
+      "cuisine": true,
+      "gambling": false
+    },
+    {
+      "i": 192,
+      "month": 4,
+      "funds": 100000,
+      "cuisine": true,
+      "gambling": false
+    },
+    {
+      "i": 228,
+      "month": 5,
+      "funds": 40000,
+      "cuisine": true,
+      "gambling": true
+    },
+    {
+      "i": 233,
+      "month": 6,
+      "funds": 40000,
+      "cuisine": true,
+      "gambling": true
+    },
+    {
+      "i": 242,
+      "month": 7,
+      "funds": 40000,
+      "cuisine": true,
+      "gambling": true
+    },
+    {
+      "i": 248,
+      "month": 8,
+      "funds": 40000,
+      "cuisine": true,
+      "gambling": true
+    },
+    {
+      "i": 251,
+      "month": 9,
+      "funds": 40000,
+      "cuisine": true,
+      "gambling": true
+    },
+    {
+      "i": 291,
+      "month": 10,
+      "funds": 40000,
+      "cuisine": true,
+      "gambling": true
+    },
+    {
+      "i": 295,
+      "month": 11,
+      "funds": 40000,
+      "cuisine": true,
+      "gambling": true
+    },
+    {
+      "i": 299,
+      "month": 12,
+      "funds": 40000,
+      "cuisine": true,
+      "gambling": true
+    },
+    {
+      "i": 301,
+      "month": 13,
+      "funds": 40000,
+      "cuisine": true,
+      "gambling": true
+    },
+    {
+      "i": 305,
+      "month": 14,
+      "funds": 40000,
+      "cuisine": true,
+      "gambling": true
+    },
+    {
+      "i": 309,
+      "month": 15,
+      "funds": 40000,
+      "cuisine": true,
+      "gambling": true
+    },
+    {
+      "i": 314,
+      "month": 16,
+      "funds": 40000,
+      "cuisine": true,
+      "gambling": true
+    },
+    {
+      "i": 318,
+      "month": 17,
+      "funds": 40000,
+      "cuisine": true,
+      "gambling": true
+    },
+    {
+      "i": 322,
+      "month": 18,
+      "funds": 40000,
+      "cuisine": true,
+      "gambling": true
+    },
+    {
+      "i": 571,
+      "month": 19,
+      "funds": 40000,
+      "cuisine": true,
+      "gambling": true
+    },
+    {
+      "i": 574,
+      "month": 20,
+      "funds": 40000,
+      "cuisine": true,
+      "gambling": true
+    }
+  ],
+  "providers": [
+    {
+      "id": "STR_MESS_HALL",
+      "research": [
+        "STR_MESS_HALL"
+      ],
+      "requires": [
+        "ALKO"
+      ],
+      "missingResearch": [],
+      "missingFunctions": [
+        "ALKO"
+      ]
+    },
+    {
+      "id": "STR_MESS_HALL_ADV",
+      "research": [
+        "STR_MESS_HALL_ADV"
+      ],
+      "requires": [],
+      "missingResearch": [
+        "STR_MESS_HALL_ADV"
+      ],
+      "missingFunctions": []
+    },
+    {
+      "id": "STR_DRUG_DEN",
+      "research": [
+        "STR_DRUG_DEN"
+      ],
+      "requires": [],
+      "missingResearch": [
+        "STR_DRUG_DEN"
+      ],
+      "missingFunctions": []
+    },
+    {
+      "id": "STR_HOTEL",
+      "research": [
+        "STR_HOTEL"
+      ],
+      "requires": [
+        "ALKO"
+      ],
+      "missingResearch": [
+        "STR_HOTEL"
+      ],
+      "missingFunctions": [
+        "ALKO"
+      ]
+    },
+    {
+      "id": "STR_CASINO",
+      "research": [
+        "STR_CASINO"
+      ],
+      "requires": [],
+      "missingResearch": [
+        "STR_CASINO"
+      ],
+      "missingFunctions": []
+    }
+  ],
+  "gRoute": null,
+  "probes": [
+    {
+      "tag": "pepper purchase",
+      "step": {
+        "type": "purchaseSpecimen",
+        "item": "STR_RED_PEPPER",
+        "count": 7,
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "index": 575,
+      "added": [],
+      "notes": [
+        "색인 구매 조건 충족: STR_RED_PEPPER ×7 · 기본 구매가 합계 2800",
+        "실제 상점 재고·월별 구매 한도·조정 가격·수송 완료는 가정이며 게임 구매 인증 아님"
+      ]
+    },
+    {
+      "tag": "grapes purchase must reject",
+      "step": {
+        "type": "purchaseSpecimen",
+        "item": "STR_GRAPES",
+        "count": 7,
+        "assumeAvailability": true
+      },
+      "ok": false,
+      "reason": "구매 규칙 또는 상점 공급·가격 가정 미확인",
+      "index": 576,
+      "added": [],
+      "notes": []
+    },
+    {
+      "tag": "no outcome assumption must reject",
+      "step": {
+        "type": "manufacture",
+        "item": "STR_GRAPES",
+        "recipe": "STR_SPIN_THE_WHEEL",
+        "count": 3,
+        "assumeOutcome": false
+      },
+      "ok": false,
+      "reason": "필수 기지 기능 미확인: GAMB",
+      "index": 576,
+      "added": [],
+      "notes": []
+    },
+    {
+      "tag": "conditional three grape outcomes",
+      "step": {
+        "type": "manufacture",
+        "item": "STR_GRAPES",
+        "recipe": "STR_SPIN_THE_WHEEL",
+        "count": 3,
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "필수 기지 기능 미확인: GAMB",
+      "index": 576,
+      "added": [],
+      "notes": []
+    }
+  ],
+  "bought": true,
+  "spun": false,
+  "lost": [],
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "limitations": [
+    "conditional shop price and delivery",
+    "logical facility acquisition does not settle construction cash/time",
+    "random manufacture only selected indexed outputs",
+    "not a rank or difficulty replan"
+  ]
+}

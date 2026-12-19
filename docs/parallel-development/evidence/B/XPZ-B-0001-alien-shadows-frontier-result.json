@@ -1,0 +1,1985 @@
+{
+  "schema": "XPZ_B_ALIEN_SHADOWS_FRONTIER_V1",
+  "actions": 25,
+  "research": 55,
+  "month": 5,
+  "difficulty": 1,
+  "score": null,
+  "frontier": [
+    {
+      "id": "STR_HUMAN_MALE_3",
+      "cost": 7,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        },
+        {
+          "event": "STR_DOUBLEGOLD_FACES_AND_MASKS",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_DOUBLEGOLD_EVENTS",
+              "researchPositive": [
+                "STR_CAPTAIN_DOUBLEGOLD"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_HUMAN_FEMALE_4",
+      "cost": 7,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        },
+        {
+          "event": "STR_DOUBLEGOLD_FACES_AND_MASKS",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_DOUBLEGOLD_EVENTS",
+              "researchPositive": [
+                "STR_CAPTAIN_DOUBLEGOLD"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_HUMAN_FATMAN",
+      "cost": 7,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_HUMAN_CITY_GIRL",
+      "cost": 7,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        },
+        {
+          "event": "STR_DOUBLEGOLD_FACES_AND_MASKS",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_DOUBLEGOLD_EVENTS",
+              "researchPositive": [
+                "STR_CAPTAIN_DOUBLEGOLD"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_HUMAN_HOE",
+      "cost": 7,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        },
+        {
+          "event": "STR_DOUBLEGOLD_FACES_AND_MASKS",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_DOUBLEGOLD_EVENTS",
+              "researchPositive": [
+                "STR_CAPTAIN_DOUBLEGOLD"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_HUMAN_LABOURER",
+      "cost": 7,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        },
+        {
+          "event": "STR_DOUBLEGOLD_FACES_AND_MASKS",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_DOUBLEGOLD_EVENTS",
+              "researchPositive": [
+                "STR_CAPTAIN_DOUBLEGOLD"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_HUMAN_LABOURER_FEM",
+      "cost": 7,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        },
+        {
+          "event": "STR_DOUBLEGOLD_FACES_AND_MASKS",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_DOUBLEGOLD_EVENTS",
+              "researchPositive": [
+                "STR_CAPTAIN_DOUBLEGOLD"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_HUMAN_CLERK",
+      "cost": 7,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        },
+        {
+          "event": "STR_DOUBLEGOLD_FACES_AND_MASKS",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_DOUBLEGOLD_EVENTS",
+              "researchPositive": [
+                "STR_CAPTAIN_DOUBLEGOLD"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_HUMAN_SHARP_GUY",
+      "cost": 7,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        },
+        {
+          "event": "STR_DOUBLEGOLD_FACES_AND_MASKS",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_DOUBLEGOLD_EVENTS",
+              "researchPositive": [
+                "STR_CAPTAIN_DOUBLEGOLD"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_HUMAN_SHARP_GIRL",
+      "cost": 5,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        },
+        {
+          "event": "STR_DOUBLEGOLD_FACES_AND_MASKS",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_DOUBLEGOLD_EVENTS",
+              "researchPositive": [
+                "STR_CAPTAIN_DOUBLEGOLD"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_HUMAN_MASTER",
+      "cost": 15,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        },
+        {
+          "event": "STR_GDX_EVENT_ROMANCE_GLAMOUR",
+          "scripts": [
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_1_LADY",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_2_LADY",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_3_LADY",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_4_LADY",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_1_SORCERESS",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_2_SORCERESS",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_3_SORCERESS",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_4_SORCERESS",
+              "researchPositive": [],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_HUMAN_NOBLEWOMAN",
+      "cost": 7,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        },
+        {
+          "event": "STR_GDX_EVENT_ROMANCE_GLAMOUR",
+          "scripts": [
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_1_LADY",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_2_LADY",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_3_LADY",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_4_LADY",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_1_SORCERESS",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_2_SORCERESS",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_3_SORCERESS",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_4_SORCERESS",
+              "researchPositive": [],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_SMUGGLER_GOON",
+      "cost": 10,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_SMUGGLER_CATGIRL",
+      "cost": 5,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_SMUGGLER_CAPTAIN",
+      "cost": 15,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        },
+        {
+          "event": "STR_UNJUST_IMPRISONMENT",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_PURE",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_BANDIT_PMC",
+      "cost": 10,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 1,
+      "routeCount": 2,
+      "ready": [
+        {
+          "evidence": {
+            "item": "STR_BANDIT_PMC",
+            "placement": "deploymentLiveCapture",
+            "deployment": "STR_LOC_BAD_COMPANY",
+            "deploymentRow": 1,
+            "mission": "STR_LOC_BAD_COMPANY",
+            "script": "BadCompany",
+            "race": "STR_BANDIT_ELITE",
+            "wave": 1,
+            "oncePerCampaign": true,
+            "captureUnit": "STR_BANDIT_PMC",
+            "captureRank": 4,
+            "month": 5
+          },
+          "researchPositive": [],
+          "researchNegative": [],
+          "itemPositive": [],
+          "itemNegative": []
+        },
+        {
+          "evidence": {
+            "item": "STR_BANDIT_PMC",
+            "placement": "deploymentLiveCapture",
+            "deployment": "STR_LOC_BAD_COMPANY",
+            "deploymentRow": 1,
+            "mission": "STR_LOC_BAD_COMPANY",
+            "script": "BadCompanyLate",
+            "race": "STR_BANDIT_ELITE",
+            "wave": 1,
+            "oncePerCampaign": true,
+            "captureUnit": "STR_BANDIT_PMC",
+            "captureRank": 4,
+            "month": 16
+          },
+          "researchPositive": [],
+          "researchNegative": [],
+          "itemPositive": [],
+          "itemNegative": []
+        }
+      ],
+      "other": [],
+      "eventSources": [],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_RET_HYBRID_BANDIT",
+      "cost": 7,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_RAIDER_MISTRESS",
+      "cost": 12,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_DUMBASS_LALATINA",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_DUMBASS_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_DUMBASS"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_DUMBASS_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_DUMBASS"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_DUMBASS_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_DUMBASS"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_DUMBASS_EVENTS_4",
+              "researchPositive": [
+                "STR_CAPTAIN_DUMBASS"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_DUMBLAZY_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_DUMBLAZY"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_DUMBLAZY_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_DUMBLAZY"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_DUMBLAZY_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_DUMBLAZY"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_EXPERIMENT_VICTIM",
+      "cost": 3,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_DAMSEL_VICTIM",
+      "cost": 3,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 15,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_WANDERER_VICTIM",
+      "cost": 5,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 1,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_BUGEYE_VICTIM",
+      "cost": 3,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_GOVT_AGENT",
+      "cost": 10,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        },
+        {
+          "event": "STR_DOUBLEGOLD_FACES_AND_MASKS",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_DOUBLEGOLD_EVENTS",
+              "researchPositive": [
+                "STR_CAPTAIN_DOUBLEGOLD"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_GOVT_PILOT",
+      "cost": 10,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_GOVT_ELITE",
+      "cost": 15,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        },
+        {
+          "event": "STR_GDX_EVENT_ROMANCE_GLAMOUR",
+          "scripts": [
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_1_LADY",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_2_LADY",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_3_LADY",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_4_LADY",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_1_SORCERESS",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_2_SORCERESS",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_3_SORCERESS",
+              "researchPositive": [],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_GDX_EVENT_ROMANCE_4_SORCERESS",
+              "researchPositive": [],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_GUILD_MEDIC",
+      "cost": 15,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_HUMAN_SOLDIER_COMMANDO",
+      "cost": 10,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_MEGAPOL_DETECTIVE",
+      "cost": 20,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_UNJUST_IMPRISONMENT",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_PURE",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_SPARTAN_CAPTAIN",
+      "cost": 15,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_UNJUST_IMPRISONMENT",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_PURE",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_SPARTAN_TRIUMVIR",
+      "cost": 20,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_GUILD_NAVIGATOR",
+      "cost": 30,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_GOVT_ROGUE_COLONEL",
+      "cost": 15,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    },
+    {
+      "id": "STR_GOVT_GENERAL",
+      "cost": 15,
+      "requires": [],
+      "dependencies": [],
+      "baseFunctions": [],
+      "stock": 0,
+      "sourceCount": 0,
+      "routeCount": 0,
+      "ready": [],
+      "other": [],
+      "eventSources": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            },
+            {
+              "script": "STR_CBT_CHAMP_CHAMP",
+              "researchPositive": [
+                "STR_DUMBASS_CBT_CHAMPION"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        },
+        {
+          "event": "STR_UNJUST_IMPRISONMENT",
+          "scripts": [
+            {
+              "script": "STR_CAPTAIN_GOLD_EVENTS_PURE",
+              "researchPositive": [
+                "STR_CAPTAIN_GOLD"
+              ],
+              "otherConditions": {}
+            }
+          ]
+        }
+      ],
+      "supplyKeys": [
+        "exists",
+        "buyCost",
+        "buyRequires",
+        "buyRequirements",
+        "buyRequiresBaseFunc",
+        "buyRequiresCountry",
+        "generalRequires",
+        "manufacture",
+        "randomManufacture",
+        "researchGrants",
+        "eventGrants",
+        "mapLoot"
+      ]
+    }
+  ],
+  "missing": [],
+  "actualGameCertified": false,
+  "productionChanged": false
+}

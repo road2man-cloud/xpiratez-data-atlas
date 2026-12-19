@@ -1,0 +1,290 @@
+{
+  "schema": "XPZ_B_KNIGHT_JACKLAZY_DISK_V1",
+  "ledger": 54,
+  "priorSha": "b541c16fa65217b8135b62475d23b33d6bb43228cd90f38cce3d50a219fa74b9",
+  "start": {
+    "actions": 2191,
+    "research": 1468,
+    "funds": 622531150
+  },
+  "end": {
+    "actions": 2197,
+    "research": 1472,
+    "month": 34,
+    "difficulty": 1,
+    "funds": 622531150
+  },
+  "added": [
+    "STR_ELECTRICS",
+    "STR_GAUSS_CANNON",
+    "STR_GAUSS_CANNON_PARTS",
+    "STR_SHIELDS_ENERGY_CIRCUITS"
+  ],
+  "lost": [],
+  "logs": [
+    {
+      "a": {
+        "type": "eventItem",
+        "event": "STR_JACKLAZY_RESEARCH",
+        "script": "STR_CAPTAIN_JACKLAZY_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_JACKLAZY_RESEARCH",
+        "sourceIndex": 2191,
+        "script": "STR_CAPTAIN_JACKLAZY_EVENTS_1",
+        "receiptKey": "event:STR_JACKLAZY_RESEARCH",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "repeatResearch",
+        "id": "STR_DATA_DISK_B",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "freeResearch",
+        "source": "STR_DATA_DISK_B",
+        "research": "STR_GAUSS_CANNON_PARTS",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GAUSS_CANNON",
+        "STR_GAUSS_CANNON_PARTS"
+      ]
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_ELECTRICS"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_ELECTRICS"
+      ]
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_SHIELDS_ENERGY_CIRCUITS"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_SHIELDS_ENERGY_CIRCUITS"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "a": {
+        "type": "repeatResearch",
+        "id": "STR_DATA_DISK_B",
+        "assumeAvailability": true
+      },
+      "reason": "필수 실물 미확인: STR_DATA_DISK_B"
+    },
+    {
+      "a": {
+        "type": "eventItem",
+        "event": "STR_JACKLAZY_RESEARCH",
+        "script": "STR_CAPTAIN_JACKLAZY_EVENTS_1",
+        "assumeOutcome": false
+      },
+      "reason": "연구 지급 없는 색인 아이템 이벤트의 원본 근거 또는 발생 가정 없음"
+    },
+    {
+      "a": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_JACKLAZY_RESEARCH",
+        "sourceIndex": 2191,
+        "script": "STR_CAPTAIN_JACKLAZY_EVENTS_1",
+        "receiptKey": "event:STR_JACKLAZY_RESEARCH",
+        "assumeDelivery": true
+      },
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령"
+    }
+  ],
+  "tickets": [
+    {
+      "source": "STR_DATA_DISK_B",
+      "id": "STR_GAUSS_CANNON_PARTS",
+      "ticketCount": 1,
+      "totalTickets": 321,
+      "probability": 0.003115264797507788,
+      "conditional": true,
+      "sequential": false,
+      "provenanceKnown": true,
+      "direct": true,
+      "guards": []
+    }
+  ],
+  "projection": {
+    "rawEvent": "  - name: STR_JACKLAZY_RESEARCH\n    description: STR_JACKLAZY_RESEARCH_DESCRIPTION\n    background: LAB_RESEARCH_BACKGROUND.SCR\n    everyItemList: [STR_DATA_DISK_B]\n    points: 30\n    timer: 60\n    timerRandom: 43400",
+    "rawScript": "  - type: STR_CAPTAIN_JACKLAZY_EVENTS_1\n    eventWeights: &JacklazyEvents\n      0:\n        STR_ASSASSINATION_ATTEMPT_BOMB: 60\n        STR_JACKLAZY_SWEET_DREAMS: 150\n        STR_JACKLAZY_LEWD_MOOD_CREATIVE: 100\n        STR_JACKLAZY_LEWD_MOOD_COUNSELING: 70\n        STR_JACKLAZY_LEWD_MOOD_THERAPY: 70\n        STR_JACKLAZY_BATTLE_OF_WITS: 100\n        STR_JACKLAZY_KNOW_WHEN_TO_HOLD_EM_GRACEFUL_STEAMROLL: 100\n        STR_JACKLAZY_STARGAZING: 100\n        STR_JACKLAZY_BEST_BARGAIN: 100\n        STR_JACKLAZY_PIRATEZ: 100\n        STR_JACKLAZY_MAN_OF_THE_CLOTH: 100\n        STR_JACKLAZY_ALL_IS_ONE: 70\n        STR_JACKLAZY_DANK: 100\n        STR_JACKLAZY_MYSTERIOUS_SHOP: 50\n        STR_JACKLAZY_RESEARCH: 70\n        STR_JACKLAZY_I_HAD_A_DREAM: 100\n        STR_CAPTAIN_JACKLAZY_AMONG_US: 50\n    researchTriggers:\n       STR_CAPTAIN_JACKLAZY: true\n    executionOdds: 20",
+    "route": {
+      "script": "STR_CAPTAIN_JACKLAZY_EVENTS_1",
+      "mode": "weighted",
+      "monthWeights": [
+        {
+          "month": 0,
+          "weight": 70,
+          "totalWeight": 1490
+        }
+      ],
+      "firstMonth": 0,
+      "lastMonth": null,
+      "executionOdds": 20,
+      "researchPositive": [
+        "STR_CAPTAIN_JACKLAZY"
+      ],
+      "researchNegative": [],
+      "itemPositive": [],
+      "itemNegative": [],
+      "facilityPositive": [],
+      "facilityNegative": [],
+      "otherConditions": {}
+    },
+    "weights": {
+      "STR_ASSASSINATION_ATTEMPT_BOMB": 60,
+      "STR_JACKLAZY_SWEET_DREAMS": 150,
+      "STR_JACKLAZY_LEWD_MOOD_CREATIVE": 100,
+      "STR_JACKLAZY_LEWD_MOOD_COUNSELING": 70,
+      "STR_JACKLAZY_LEWD_MOOD_THERAPY": 70,
+      "STR_JACKLAZY_BATTLE_OF_WITS": 100,
+      "STR_JACKLAZY_KNOW_WHEN_TO_HOLD_EM_GRACEFUL_STEAMROLL": 100,
+      "STR_JACKLAZY_STARGAZING": 100,
+      "STR_JACKLAZY_BEST_BARGAIN": 100,
+      "STR_JACKLAZY_PIRATEZ": 100,
+      "STR_JACKLAZY_MAN_OF_THE_CLOTH": 100,
+      "STR_JACKLAZY_ALL_IS_ONE": 70,
+      "STR_JACKLAZY_DANK": 100,
+      "STR_JACKLAZY_MYSTERIOUS_SHOP": 50,
+      "STR_JACKLAZY_RESEARCH": 70,
+      "STR_JACKLAZY_I_HAD_A_DREAM": 100,
+      "STR_CAPTAIN_JACKLAZY_AMONG_US": 50
+    },
+    "total": 1490,
+    "eventVerdict": {
+      "kind": "conditional",
+      "blocked": [],
+      "pending": [
+        "실행 확률 20%의 무작위 통과 필요",
+        "월간 이벤트 가중치 추첨에서 선택되어야 함"
+      ],
+      "unknown": [],
+      "month": 34,
+      "weight": 70,
+      "totalWeight": 1490,
+      "eligibleIfConditionsMet": true
+    }
+  },
+  "gaussLookup": {
+    "active": true,
+    "raw": "  - name: STR_GAUSS_CANNON_PARTS\n    cost: 25\n    points: 20\n    lookup: STR_GAUSS_CANNON\n    needItem: true\n    destroyItem: true\n    requiresBaseFunc: [STUDY, WORKS]\n    unlocks:\n      - STR_CANNONS_ASSEMBLY_2_PREQ",
+    "nativeSha": "1a2f7181917954c750c1cd6b54b3f55ffd55e8a025c120133cb84b8887ff3027"
+  },
+  "mercenary": {
+    "active": false,
+    "closure": [
+      {
+        "id": "STR_CONTACT_MERCENARIES",
+        "stock": 0,
+        "disabled": false,
+        "rule": {
+          "requires": [],
+          "dependencies": [
+            "STR_CONTACT_MERCENARIES_PREQ",
+            "STR_CONTACT_EUROSYNDICATE",
+            "STR_DIPLOMACY",
+            "STR_LEADER_PLUS",
+            "STR_SECTOID",
+            "STR_FLOATER",
+            "STR_SNAKEMAN",
+            "STR_CAPTAINS_RANK_08"
+          ],
+          "disables": [],
+          "reenables": [],
+          "unlocks": [],
+          "lookup": null,
+          "getOneFree": [],
+          "getOneFreeProtected": {},
+          "sequentialGetOneFree": false,
+          "repeatable": false,
+          "needItem": false,
+          "destroyItem": false,
+          "returnsItem": false,
+          "neededItem": "STR_CONTACT_MERCENARIES",
+          "requiresBaseFunc": [],
+          "cost": 50
+        }
+      }
+    ]
+  },
+  "rawEngineer": "  - type: STR_SECTOID_ENGINEER\n    categories: [STR_BAT_CAT_PEOPLE]\n    requiresBuy:\n      - STR_CONTACT_MERCENARIES\n    costBuy: 2500000\n    costSell: 60000\n    transferTime: 180\n    listOrder: 20140",
+  "remaining": [
+    "STR_LASER_PISTOL_PIR",
+    "STR_LASER_FIST",
+    "STR_GLITTER_ARMOR",
+    "STR_ARMOR_DOCTOR_X_KNIGHT"
+  ],
+  "suffix": [
+    {
+      "type": "eventItem",
+      "event": "STR_JACKLAZY_RESEARCH",
+      "script": "STR_CAPTAIN_JACKLAZY_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_JACKLAZY_RESEARCH",
+      "sourceIndex": 2191,
+      "script": "STR_CAPTAIN_JACKLAZY_EVENTS_1",
+      "receiptKey": "event:STR_JACKLAZY_RESEARCH",
+      "assumeDelivery": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_DATA_DISK_B",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_DATA_DISK_B",
+      "research": "STR_GAUSS_CANNON_PARTS",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_ELECTRICS"
+    },
+    {
+      "type": "research",
+      "id": "STR_SHIELDS_ENERGY_CIRCUITS"
+    }
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "next": "Restore event projection before initial replay. Resolve remaining research or armor materials; preserve prior candidates."
+}

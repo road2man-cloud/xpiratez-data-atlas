@@ -1,0 +1,579 @@
+{
+  "schema": "XPZ_B_GDX_CLOSURE_V1",
+  "source": {
+    "main": "b4d4aedfa25fefe47649248843100384647924be",
+    "worker": "7fecc20a706151fbacc2ed85f0c45e8d36d48b2f",
+    "pin": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    "id": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+  },
+  "rawRules": {
+    "STR_GDX_190_PREQ": {
+      "id": "STR_GDX_190_PREQ",
+      "koName": "충실한 제자(선행 조건)",
+      "enName": "Faithful Pupil (Preq)",
+      "sourceFiles": [
+        "Piratez.rul"
+      ],
+      "fields": {
+        "dependencies": [
+          "STR_GDX_000"
+        ]
+      },
+      "links": {
+        "prerequisiteResearch": [
+          "STR_GDX_000"
+        ],
+        "manufactureUnlocked": [],
+        "directlyNamedItems": []
+      }
+    },
+    "STR_GDX_190": {
+      "id": "STR_GDX_190",
+      "koName": "닥터 X의 충실한 제자",
+      "enName": "Dr. X's Faithful Pupil",
+      "sourceFiles": [
+        "Piratez.rul"
+      ],
+      "fields": {
+        "cost": 1,
+        "points": 500,
+        "dependencies": [
+          "STR_GDX_005",
+          "STR_GDX_190_PREQ"
+        ],
+        "unlocks": [
+          "STR_HONOR",
+          "STR_CREATIVITY",
+          "STR_JUSTICE"
+        ]
+      },
+      "links": {
+        "prerequisiteResearch": [
+          "STR_GDX_005",
+          "STR_GDX_190_PREQ"
+        ],
+        "manufactureUnlocked": [],
+        "directlyNamedItems": []
+      }
+    },
+    "STR_SCHOOL_BOOKS": {
+      "id": "STR_SCHOOL_BOOKS",
+      "koName": "과학 서적",
+      "enName": "Sci Books",
+      "sourceFiles": [
+        "Piratez.rul"
+      ],
+      "fields": {
+        "cost": 10,
+        "points": 50,
+        "dependencies": [
+          "STR_GDX_005",
+          "STR_CONTACT_MUTANT_ALLIANCE"
+        ],
+        "getOneFree": [
+          "STR_SCHOOL_BOOKS_ITEM"
+        ],
+        "disables": [
+          "STR_GDX_190_PREQ"
+        ]
+      },
+      "links": {
+        "prerequisiteResearch": [
+          "STR_GDX_005",
+          "STR_CONTACT_MUTANT_ALLIANCE"
+        ],
+        "manufactureUnlocked": [],
+        "directlyNamedItems": []
+      }
+    },
+    "STR_SCHOOL_BOOKS_ITEM": {
+      "id": "STR_SCHOOL_BOOKS_ITEM",
+      "koName": "학교 서적",
+      "enName": "School Books",
+      "sourceFiles": [
+        "Piratez.rul"
+      ],
+      "fields": {
+        "cost": 60,
+        "points": 0,
+        "needItem": true,
+        "destroyItem": true,
+        "requiresBaseFunc": [
+          "STUDY"
+        ],
+        "lookup": "STR_SCHOOL_BOOKS"
+      },
+      "links": {
+        "prerequisiteResearch": [],
+        "manufactureUnlocked": [],
+        "directlyNamedItems": []
+      }
+    },
+    "STR_GDX_000": {
+      "id": "STR_GDX_000",
+      "koName": "닥터 X",
+      "enName": "Doctor X",
+      "sourceFiles": [
+        "Piratez.rul"
+      ],
+      "fields": {
+        "cost": 2,
+        "points": 100,
+        "dependencies": [
+          "STR_GDX_001",
+          "STR_GDX_002"
+        ]
+      },
+      "links": {
+        "prerequisiteResearch": [
+          "STR_GDX_001",
+          "STR_GDX_002"
+        ],
+        "manufactureUnlocked": [],
+        "directlyNamedItems": []
+      }
+    },
+    "STR_GDX_008": {
+      "id": "STR_GDX_008",
+      "koName": "닥터 X의 동료",
+      "enName": "Associate of Dr. X",
+      "sourceFiles": [
+        "Piratez.rul"
+      ],
+      "fields": {
+        "cost": 50,
+        "points": 100,
+        "dependencies": [
+          "STR_GDX_007",
+          "STR_GDX_190"
+        ]
+      },
+      "links": {
+        "prerequisiteResearch": [
+          "STR_GDX_007",
+          "STR_GDX_190"
+        ],
+        "manufactureUnlocked": [],
+        "directlyNamedItems": []
+      }
+    },
+    "STR_LIBRARY": {
+      "id": "STR_LIBRARY",
+      "koName": "도서관",
+      "enName": "Library",
+      "sourceFiles": [
+        "Piratez.rul"
+      ],
+      "fields": {
+        "cost": 15,
+        "points": 150,
+        "dependencies": [
+          "STR_TACTICS",
+          "STR_SCHOOL_BOOKS",
+          "STR_OLD_BOOKS",
+          "STR_SCI_REP"
+        ]
+      },
+      "links": {
+        "prerequisiteResearch": [
+          "STR_TACTICS",
+          "STR_SCHOOL_BOOKS",
+          "STR_OLD_BOOKS",
+          "STR_SCI_REP"
+        ],
+        "manufactureUnlocked": [],
+        "directlyNamedItems": []
+      }
+    },
+    "STR_GDX_004": {
+      "id": "STR_GDX_004",
+      "koName": "!닥터 X의 은신처!",
+      "enName": "!Hideout of Dr. X!",
+      "sourceFiles": [
+        "Piratez.rul"
+      ],
+      "fields": {
+        "cost": 5,
+        "points": 20,
+        "dependencies": [
+          "STR_GDX_003",
+          "STR_SECTOID_LEADER"
+        ]
+      },
+      "links": {
+        "prerequisiteResearch": [
+          "STR_GDX_003",
+          "STR_SECTOID_LEADER"
+        ],
+        "manufactureUnlocked": [],
+        "directlyNamedItems": []
+      }
+    },
+    "STR_GDX_005": {
+      "id": "STR_GDX_005",
+      "koName": "닥터 X의 데이터베이스",
+      "enName": "Database of Dr. X",
+      "sourceFiles": [
+        "Piratez.rul"
+      ],
+      "fields": {
+        "cost": 10,
+        "points": 100,
+        "needItem": true,
+        "destroyItem": true,
+        "unlocks": [
+          "STR_SOLDIER_TYPE_BASIC_PREQ_A",
+          "STR_SOLDIER_TYPE_BASIC_PREQ_B",
+          "STR_SCHOOL_BOOKS",
+          "STR_MISSION_ACADEMY_TOWN_PREQ",
+          "STR_MISSION_ACADEMY_CRUISE_PREQ",
+          "STR_ADVANCED_MEDICINE_PREQ"
+        ],
+        "getOneFree": [
+          "STR_LOC_GDX_PRISON_DONE"
+        ]
+      },
+      "links": {
+        "prerequisiteResearch": [],
+        "manufactureUnlocked": [],
+        "directlyNamedItems": []
+      }
+    }
+  },
+  "closing": [
+    "STR_SCHOOL_BOOKS"
+  ],
+  "reopening": [],
+  "originalClosure": {
+    "index": 188,
+    "step": {
+      "type": "freeResearch",
+      "source": "STR_GNOME",
+      "research": "STR_SCHOOL_BOOKS_ITEM",
+      "assumeOutcome": true
+    }
+  },
+  "current": {
+    "actions": 2158,
+    "research": 1421,
+    "month": 44,
+    "done": true,
+    "disabled": true
+  },
+  "rejected": [
+    {
+      "ok": false,
+      "reason": "비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_GDX_190_PREQ",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_190_PREQ"
+      },
+      "added": [],
+      "closed": []
+    },
+    {
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_GDX_190_PREQ",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_190"
+      },
+      "added": [],
+      "closed": []
+    },
+    {
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_GDX_190",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_008"
+      },
+      "added": [],
+      "closed": []
+    }
+  ],
+  "earlyState": {
+    "month": 4,
+    "research": 279,
+    "disabled": false,
+    "pending": "STR_GNOME",
+    "gates": {
+      "STR_CAPTAIN_JACKDUMB": {
+        "done": true,
+        "disabled": false,
+        "stock": 0
+      },
+      "STR_SECTOID_MEDIC": {
+        "done": true,
+        "disabled": false,
+        "stock": 0
+      },
+      "STR_SECTOID_SOLDIER": {
+        "done": false,
+        "disabled": false,
+        "stock": 0
+      },
+      "STR_ACADEMY_NURSE": {
+        "done": false,
+        "disabled": false,
+        "stock": 0
+      },
+      "STR_SCHOOLING_1": {
+        "done": true,
+        "disabled": false,
+        "stock": 0
+      },
+      "STR_GOVT_CORPSE": {
+        "done": true,
+        "disabled": false,
+        "stock": 0
+      },
+      "STR_PERSUASION": {
+        "done": false,
+        "disabled": false,
+        "stock": 0
+      },
+      "STR_PIRATEZ_HIERARCHY": {
+        "done": false,
+        "disabled": false,
+        "stock": 0
+      },
+      "STR_MUTANT_ORIGINS": {
+        "done": true,
+        "disabled": false,
+        "stock": 0
+      },
+      "STR_DIVERGING_PATHS": {
+        "done": true,
+        "disabled": false,
+        "stock": 0
+      },
+      "STR_SECTOID": {
+        "done": true,
+        "disabled": false,
+        "stock": 0
+      },
+      "STR_SECTOID_LEADER": {
+        "done": false,
+        "disabled": false,
+        "stock": 0
+      }
+    }
+  },
+  "swap": {
+    "originalIndex": 188,
+    "laterIndex": 1771,
+    "step": {
+      "type": "freeResearch",
+      "source": "STR_GNOME",
+      "research": "STR_PARTS_GAUSS_COIL",
+      "assumeOutcome": true
+    },
+    "result": {
+      "ok": true,
+      "reason": null,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GNOME",
+        "research": "STR_PARTS_GAUSS_COIL",
+        "assumeOutcome": true
+      },
+      "added": [
+        "STR_PARTS_GAUSS_COIL",
+        "STR_PERSONAL_LABS_EXIST"
+      ],
+      "closed": []
+    },
+    "firstBlocked": {
+      "index": 214,
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_SCHOOL_BOOKS",
+      "step": {
+        "type": "research",
+        "id": "STR_LIBRARY"
+      },
+      "added": [],
+      "closed": []
+    }
+  },
+  "alternative": {
+    "steps": [
+      {
+        "ok": true,
+        "reason": null,
+        "step": {
+          "type": "freeResearch",
+          "source": "STR_GNOME",
+          "research": "STR_PARTS_GAUSS_COIL",
+          "assumeOutcome": true
+        },
+        "added": [
+          "STR_PARTS_GAUSS_COIL",
+          "STR_PERSONAL_LABS_EXIST"
+        ],
+        "closed": []
+      },
+      {
+        "ok": true,
+        "reason": null,
+        "step": {
+          "type": "eventItem",
+          "event": "STR_TROUBLESEEKING_ENEMY",
+          "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+          "assumeOutcome": true
+        },
+        "added": [],
+        "closed": []
+      },
+      {
+        "ok": true,
+        "reason": null,
+        "step": {
+          "type": "collectItemReward",
+          "sourceType": "event",
+          "source": "STR_TROUBLESEEKING_ENEMY",
+          "sourceIndex": 189,
+          "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+          "randomItem": "STR_ACADEMY_NURSE",
+          "assumeOutcome": true,
+          "receiptKey": "event:STR_TROUBLESEEKING_ENEMY",
+          "assumeDelivery": true
+        },
+        "added": [],
+        "closed": []
+      },
+      {
+        "ok": true,
+        "reason": null,
+        "step": {
+          "type": "research",
+          "id": "STR_ACADEMY_NURSE"
+        },
+        "added": [],
+        "closed": []
+      },
+      {
+        "ok": true,
+        "reason": null,
+        "step": {
+          "type": "freeResearch",
+          "source": "STR_ACADEMY_NURSE",
+          "research": "STR_GDX_001",
+          "assumeOutcome": true
+        },
+        "added": [
+          "SECTOID_ARMOR_P11",
+          "STR_ACADEMY_NURSE",
+          "STR_GDX_001"
+        ],
+        "closed": []
+      },
+      {
+        "ok": true,
+        "reason": null,
+        "step": {
+          "type": "research",
+          "id": "STR_GDX_000"
+        },
+        "added": [
+          "STR_GDX_000",
+          "STR_GDX_190_PREQ"
+        ],
+        "closed": []
+      },
+      {
+        "ok": false,
+        "reason": "이벤트 시작 전: 9개월; 필수 연구 미완료: STR_SECTOID_SOLDIER",
+        "step": {
+          "type": "eventResearch",
+          "research": "STR_GDX_002",
+          "event": "STR_GDX_EVENT_ORDERS_2",
+          "script": "STR_GDX_EVENT_ORDERS_2",
+          "assumeOutcome": true
+        },
+        "added": [],
+        "closed": [],
+        "test": "month4-attempt"
+      }
+    ],
+    "after": {
+      "month": 4,
+      "research": 286,
+      "disabled": false,
+      "pending": null,
+      "gates": {
+        "STR_CAPTAIN_JACKDUMB": {
+          "done": true,
+          "disabled": false,
+          "stock": 0
+        },
+        "STR_SECTOID_MEDIC": {
+          "done": true,
+          "disabled": false,
+          "stock": 0
+        },
+        "STR_SECTOID_SOLDIER": {
+          "done": false,
+          "disabled": false,
+          "stock": 0
+        },
+        "STR_ACADEMY_NURSE": {
+          "done": true,
+          "disabled": false,
+          "stock": 0
+        },
+        "STR_SCHOOLING_1": {
+          "done": true,
+          "disabled": false,
+          "stock": 0
+        },
+        "STR_GOVT_CORPSE": {
+          "done": true,
+          "disabled": false,
+          "stock": 0
+        },
+        "STR_PERSUASION": {
+          "done": false,
+          "disabled": false,
+          "stock": 0
+        },
+        "STR_PIRATEZ_HIERARCHY": {
+          "done": false,
+          "disabled": false,
+          "stock": 0
+        },
+        "STR_MUTANT_ORIGINS": {
+          "done": true,
+          "disabled": false,
+          "stock": 0
+        },
+        "STR_DIVERGING_PATHS": {
+          "done": true,
+          "disabled": false,
+          "stock": 0
+        },
+        "STR_SECTOID": {
+          "done": true,
+          "disabled": false,
+          "stock": 0
+        },
+        "STR_SECTOID_LEADER": {
+          "done": false,
+          "disabled": false,
+          "stock": 0
+        }
+      }
+    },
+    "earlyGdx": true,
+    "preqCompleted": true,
+    "pupilCompleted": false
+  },
+  "productionChanged": false,
+  "actualGameCertified": false
+}

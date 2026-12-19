@@ -1,0 +1,432 @@
+{
+  "schema": "XPZ_B_GDX_A40_CONTINUATION_V1",
+  "source": {
+    "main": "ca2da38ff560d51e9ad98fd565507e7ab794997e",
+    "b": "b38c39ab49035ae66623efa5f5e01a849de9d205",
+    "aCommit": "8c38aa9c0571da59253aca2ce52e34d6242fef06",
+    "ledger": 44,
+    "artifactId": 16046913545,
+    "artifactSha256": "92514bf8c004cd09e186cbdd98148356d9e9a67cce75d1011992fb6d3f6b3a2d",
+    "previousDuelReportSha256": "0f2113730759a32c92b8d466528d50a74a16337f09a9483d0e069c29b321ee3d",
+    "pins": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/forward-core.js": "3d32a3dbab22f0d3fa310447eacb8254f699baf4",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b",
+      "public/soldiers/modern/logical-research-route.js": "1cd4b19942f12500b2e052fcea279f6c9a8e9134"
+    },
+    "aGuard": "229444f907104e9767b6c16a2f77a59d1f44e639",
+    "aStateKey": "98ff32011e5c7241da10714fa594925be955c1b5e4d0718ce85002cb5070c2ea",
+    "ruleSha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "eventSha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6"
+  },
+  "base": {
+    "actions": 2052,
+    "research": 1377,
+    "month": 30,
+    "difficulty": 1,
+    "pending": null
+  },
+  "start": {
+    "actions": 2060,
+    "research": 1380,
+    "month": 30,
+    "difficulty": 1,
+    "pending": null
+  },
+  "end": {
+    "actions": 2063,
+    "research": 1383,
+    "month": 30,
+    "difficulty": 1,
+    "pending": null
+  },
+  "added": [
+    "STR_CLOAKING_DEVICE_INVESTIGATION",
+    "STR_LFS_001",
+    "STR_LINGERIE_SET"
+  ],
+  "lost": [],
+  "disabledAdded": [],
+  "negative": [
+    "exclusive choice before prerequisites",
+    "A40 without source and specimen",
+    "message 2 before prerequisite"
+  ],
+  "log": [
+    {
+      "tag": "exclusive choice before prerequisites",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_013"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_LINGERIE_SET; 필수 dependencies 미완료: STR_LFS_002",
+      "added": [],
+      "beforeActions": 2060,
+      "afterActions": 2060,
+      "month": 30
+    },
+    {
+      "tag": "A40 without source and specimen",
+      "step": {
+        "type": "research",
+        "id": "STR_DOCTOR_X_A40"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_GDX_013; 필수 실물 미확인: STR_DOCTOR_X_A40",
+      "added": [],
+      "beforeActions": 2060,
+      "afterActions": 2060,
+      "month": 30
+    },
+    {
+      "tag": "message 2 before prerequisite",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_LFS_002",
+        "script": "STR_LFS_002",
+        "research": "STR_LFS_002",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "필수 연구 미완료: STR_LFS_001; 필수 연구 미완료: STR_CLOAKING_DEVICE_INVESTIGATION; 필수 연구 미완료: STR_OFFERING_TO_PURPLE_BLOOM; 필수 연구 미완료: STR_WHITE_DRESS",
+      "added": [],
+      "beforeActions": 2060,
+      "afterActions": 2060,
+      "month": 30
+    },
+    {
+      "tag": "prerequisite lab STR_LINGERIE_SET",
+      "step": {
+        "type": "research",
+        "id": "STR_LINGERIE_SET"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_LINGERIE_SET"
+      ],
+      "beforeActions": 2060,
+      "afterActions": 2061,
+      "month": 30
+    },
+    {
+      "tag": "source event STR_LFS_001",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_LFS_001",
+        "script": "STR_LFS_001",
+        "research": "STR_LFS_001",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_LFS_001"
+      ],
+      "beforeActions": 2061,
+      "afterActions": 2062,
+      "month": 30
+    },
+    {
+      "tag": "prerequisite lab STR_CLOAKING_DEVICE_INVESTIGATION",
+      "step": {
+        "type": "research",
+        "id": "STR_CLOAKING_DEVICE_INVESTIGATION"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_CLOAKING_DEVICE_INVESTIGATION"
+      ],
+      "beforeActions": 2062,
+      "afterActions": 2063,
+      "month": 30
+    }
+  ],
+  "evidence": [
+    {
+      "id": "STR_LFS_001",
+      "source": {
+        "script": "STR_LFS_001",
+        "mode": "weighted",
+        "monthWeights": [
+          {
+            "month": 0,
+            "weight": 100,
+            "totalWeight": 100
+          }
+        ],
+        "oneTimeEarlier": [],
+        "oneTimeWeight": null,
+        "oneTimeTotal": null,
+        "firstMonth": 6,
+        "lastMonth": null,
+        "executionOdds": 66,
+        "researchPositive": [
+          "STR_SAT_NETWORK",
+          "STR_QUESTION_OF_DRILL",
+          "STR_RIBBON",
+          "STR_MUTANT_COMPLAINT",
+          "STR_CAPTAINS_RANK_01"
+        ],
+        "researchNegative": [
+          "STR_LFS_001"
+        ],
+        "itemPositive": [],
+        "itemNegative": [],
+        "facilityPositive": [],
+        "facilityNegative": [],
+        "soldierTypePositive": [],
+        "soldierTypeNegative": [],
+        "regionPositive": [],
+        "regionNegative": [],
+        "countryPositive": [],
+        "countryNegative": [],
+        "pactPositive": [],
+        "pactNegative": [],
+        "otherConditions": {
+          "minDifficulty": 1
+        }
+      },
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 66%의 무작위 통과 필요"
+        ],
+        "unknown": [],
+        "month": 30,
+        "weight": 100,
+        "totalWeight": 100,
+        "eligibleIfConditionsMet": true
+      },
+      "priorSameMonth": 0
+    }
+  ],
+  "extraGates": [
+    "STR_OFFERING_TO_PURPLE_BLOOM",
+    "STR_WHITE_DRESS"
+  ],
+  "gateFailures": [
+    {
+      "id": "STR_OFFERING_TO_PURPLE_BLOOM",
+      "closure": [
+        {
+          "id": "STR_OFFERING_TO_PURPLE_BLOOM",
+          "stock": 0,
+          "disabled": false,
+          "rule": {
+            "requires": [],
+            "dependencies": [],
+            "disables": [],
+            "reenables": [],
+            "unlocks": [],
+            "lookup": null,
+            "getOneFree": [],
+            "getOneFreeProtected": {},
+            "sequentialGetOneFree": false,
+            "repeatable": false,
+            "needItem": true,
+            "destroyItem": false,
+            "returnsItem": false,
+            "neededItem": "STR_OFFERING_TO_PURPLE_BLOOM",
+            "requiresBaseFunc": [],
+            "cost": 3
+          }
+        }
+      ]
+    }
+  ],
+  "rawResearch": {
+    "STR_LFS_001": "  - name: STR_LFS_001\n    needItem: true",
+    "STR_LFS_002": "  - name: STR_LFS_002\n    needItem: true",
+    "STR_CLOAKING_DEVICE_INVESTIGATION": "  - name: STR_CLOAKING_DEVICE_INVESTIGATION\n    requiresBaseFunc: [CULT]\n    cost: 25\n    points: -200\n    dependencies:\n      - STR_LFS_001\n      - STR_CLOAKING_DEVICE",
+    "STR_LINGERIE_SET": "  - name: STR_LINGERIE_SET\n    cost: 15\n    points: 50\n    dependencies:\n      - AUX_SEDUCTION\n      - STR_PARTY_DRESS\n      - STR_WINE\n      - STR_GOVT_CORPSE\n      - STR_SCHOOLING_2\n      - STR_WENCH_OUTFIT\n      - STR_MEIDO_OUTFIT\n      - STR_BIKINI\n      - STR_BIKINI_PRODUCTION\n      - STR_BEASTMEN_TAMING\n      - STR_BARBED_STOCKINGS\n      - STR_SENSOVISION\n      - STR_HIDDEN_DESIRES",
+    "STR_GDX_013": "  - name: STR_GDX_013\n    lookup: STR_GDX_030\n    cost: 5\n    dependencies:\n      - STR_GDX_011\n      - STR_LINGERIE_SET\n      - STR_LFS_002\n      - STR_CREATIVITY\n    unlocks:\n      - STR_GDXCAR_EX_PREQ\n    disables:\n      - STR_GDX_012\n      - STR_GDX_014\n      - STR_GDX_015\n      - STR_GDX_016\n      - STR_GDX_017\n      - STR_WIZ_112\n      - STR_WIZ_181\n    spawnedItem: STR_DOCTOR_X_A35",
+    "STR_DOCTOR_X_A40": "  - name: STR_DOCTOR_X_A40\n    lookup: STR_GDX_031\n    points: 25\n    cost: 10\n    needItem: true\n    dependencies:\n      - STR_GDX_013\n    getOneFree:\n      - STR_OCCULAR\n      - STR_GDXCAR_ITEM\n      - STR_HUMANIST_ORIGINS\n      - STR_CHRYSSALID_LEGACY\n      - STR_GDX_102\n      - STR_GDX_103\n      - STR_GDX_104\n      - STR_GDX_105\n      - STR_GDX_106\n      - STR_GDX_107\n      - STR_GDX_108\n      - STR_GDX_109\n      - STR_GDX_110\n    getOneFreeProtected:\n      STR_GDX_070:\n        - STR_TENTACLEHIVE_TERRORIST\n      STR_GDX_110:\n        - STR_SHADOW_DESCENT\n      STR_LOC_GDX_HOUSE_DONE:\n        - STR_BLACK_SUN_CULT\n      STR_GDX_064_PREQ:\n        - STR_GDX_064\n      STR_GDX_103:\n        - STR_ORDER_OF_HERMES",
+    "STR_OCCULAR": "  - name: STR_OCCULAR\n    cost: 20\n    points: 50\n    needItem: true\n    destroyItem: false",
+    "STR_GDXCAR_ITEM": "  - name: STR_GDXCAR_ITEM\n    cost: 7\n    points: 30\n    needItem: true\n    destroyItem: false",
+    "STR_APPEASE_DR_X": "  - name: STR_APPEASE_DR_X\n    category: STR_SPECIAL_PROJECT\n    requires:\n      - STR_GDX_030\n    space: 0\n    time: 400\n    cost: 0\n    requiredItems:\n      STR_DOCTOR_X_A35: 1\n      STR_OCCULAR: 1\n      STR_ACADEMY_CORPSE: 1\n      STR_AY_GOGGLES: 1\n      STR_LINGERIE: 2\n    producedItems:\n      STR_DOCTOR_X_A40: 1\n    refund: true",
+    "STR_GDX_064_PREQ": "  - name: STR_GDX_064_PREQ\n    dependencies:\n      - STR_CROWNING_UC\n      - STR_LOC_GDX_HOUSE_DONE\n      - STR_BOOK_OF_SORCERY\n      - STR_FOWLER_SWORD\n      - STR_HUMANIST_ORIGINS\n      - STR_BLACK_SUN_CULT\n      - STR_OCCULAR\n      - STR_GDX_102\n      - STR_GDX_103\n      - STR_GDX_105\n      - STR_GDX_107\n      - STR_GDX_108\n      - STR_GDX_109\n      - STR_GDX_110",
+    "STR_GDX_066": "  - name: STR_GDX_066\n    cost: 3\n    points: 25\n    dependencies:\n      - STR_GDX_064\n      - STR_DOCTOR_X_A40\n      - STR_EMANCIPATION\n      - STR_HONOR\n    disables:\n      - STR_GDX_065\n      - STR_GDX_067\n      - STR_TEC_081"
+  },
+  "rawEvents": {
+    "STR_LFS_001": {
+      "event": "  - name: STR_LFS_001\n    description: STR_LFS_DESCRIPTION\n    background: SAKURA_BACKGROUND.SCR\n    music: SAKURA\n    researchList: [STR_LFS_001]\n    points: 50\n    timer: 60\n    timerRandom: 43400",
+      "script": "  - type: STR_LFS_001\n    eventWeights:\n      0:\n        STR_LFS_001: 100\n    firstMonth: 6\n    minDifficulty: 1\n    researchTriggers:\n       STR_LFS_001: false\n       STR_SAT_NETWORK: true\n       STR_QUESTION_OF_DRILL: true\n       STR_RIBBON: true\n       STR_MUTANT_COMPLAINT: true\n       STR_CAPTAINS_RANK_01: true\n    executionOdds: 66"
+    },
+    "STR_LFS_002": {
+      "event": "  - name: STR_LFS_002\n    description: STR_LFS_DESCRIPTION\n    background: SAKURA_BACKGROUND.SCR\n    music: SAKURA\n    researchList: [STR_LFS_002]\n    points: 50\n    timer: 60\n    timerRandom: 43400",
+      "script": "  - type: STR_LFS_002\n    eventWeights:\n      0:\n        STR_LFS_002: 100\n    firstMonth: 12\n    minDifficulty: 1\n    researchTriggers:\n       STR_LFS_002: false\n       STR_LFS_001: true\n       STR_GODS_E2: true\n       STR_OPTRONICS: true\n       STR_CUISINE: true\n       STR_DARK_STAR: true\n       STR_CLOAKING_DEVICE_INVESTIGATION: true\n       STR_OFFERING_TO_PURPLE_BLOOM: true\n       STR_GLAMOUR: true\n       STR_WHITE_DRESS: true\n       STR_CAPTAINS_RANK_04: true\n    executionOdds: 54"
+    }
+  },
+  "receipt": null,
+  "ticket": null,
+  "materialAudit": null,
+  "afterChoice": null,
+  "frontier": [
+    {
+      "id": "STR_GDX_064_PREQ",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": [
+        "STR_LOC_GDX_HOUSE_DONE",
+        "STR_BOOK_OF_SORCERY",
+        "STR_FOWLER_SWORD",
+        "STR_BLACK_SUN_CULT",
+        "STR_OCCULAR",
+        "STR_GDX_102",
+        "STR_GDX_103",
+        "STR_GDX_105",
+        "STR_GDX_107",
+        "STR_GDX_108",
+        "STR_GDX_109",
+        "STR_GDX_110"
+      ],
+      "functionsMissing": []
+    },
+    {
+      "id": "STR_GDX_064",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": [],
+      "functionsMissing": []
+    },
+    {
+      "id": "STR_GDX_066",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": [
+        "STR_GDX_064",
+        "STR_DOCTOR_X_A40",
+        "STR_EMANCIPATION"
+      ],
+      "functionsMissing": []
+    },
+    {
+      "id": "STR_EMANCIPATION",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": [
+        "STR_CIVILIZATION",
+        "STR_SLAVE_SKILLED_TRAINING"
+      ],
+      "functionsMissing": []
+    },
+    {
+      "id": "STR_FOWLER_SWORD",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": [],
+      "functionsMissing": []
+    },
+    {
+      "id": "STR_DOCTOR_X_KNIGHT_50",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": [],
+      "functionsMissing": []
+    },
+    {
+      "id": "STR_DOCTOR_X_KNIGHT_60",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": [],
+      "functionsMissing": []
+    },
+    {
+      "id": "STR_GDX_105",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": [],
+      "functionsMissing": []
+    },
+    {
+      "id": "STR_GDX_106",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": [],
+      "functionsMissing": []
+    },
+    {
+      "id": "STR_GDX_121",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": [
+        "STR_GDX_105",
+        "STR_GDX_106"
+      ],
+      "functionsMissing": []
+    },
+    {
+      "id": "STR_GDX_LAB_BLUEPRINT",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": [],
+      "functionsMissing": []
+    }
+  ],
+  "stockBefore": {
+    "STR_DOCTOR_X_A35": 0,
+    "STR_OCCULAR": 1,
+    "STR_ACADEMY_CORPSE": 4,
+    "STR_AY_GOGGLES": 1,
+    "STR_LINGERIE": 7,
+    "STR_DOCTOR_X_A40": 0,
+    "STR_GDXCAR_ITEM": 1
+  },
+  "stockAfter": {
+    "STR_DOCTOR_X_A35": 0,
+    "STR_OCCULAR": 1,
+    "STR_ACADEMY_CORPSE": 4,
+    "STR_AY_GOGGLES": 1,
+    "STR_LINGERIE": 7,
+    "STR_DOCTOR_X_A40": 0,
+    "STR_GDXCAR_ITEM": 1
+  },
+  "mapClaims": {
+    "total": 23,
+    "distinct": 23
+  },
+  "suffix": [
+    {
+      "type": "research",
+      "id": "STR_LINGERIE_SET"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_LFS_001",
+      "script": "STR_LFS_001",
+      "research": "STR_LFS_001",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_CLOAKING_DEVICE_INVESTIGATION"
+    }
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "finalAdmission": false,
+  "limitations": [
+    "Pinned older local runtime and A guard, not exact full latest A CI state identity. Prior duel suffix re-applied only as prerequisite, not counted as new work.",
+    "A refreshed candidate recovered six earlier losses; remaining branch losses not evaluated here.",
+    "Event outcomes, delivery, research and manufacturing time abstract; not native gameplay.",
+    "Selected GDX013 only for new candidate, preserves pre-choice and other branches."
+  ]
+}

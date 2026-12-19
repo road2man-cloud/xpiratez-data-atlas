@@ -1,0 +1,1201 @@
+{
+  "schema": "XPZ_B_DIAGNOSTIC_SUFFIX_V1",
+  "sourceCheckpoint": {
+    "gitBlob": "e8d7bf731baca63dcb54f453c5fab15726784efd",
+    "sha256": "5dc77f880e2efcd7ba3b5b21551981e0fd5acbd72d5bf8a5d7906bd9d1bc8aca",
+    "rowKey": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0",
+    "metadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+    "actions": 2108
+  },
+  "sourceBlobs": {
+    "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+    "public/soldiers/modern/event-chronology.js": "5991b424aaa673e016cfae554d07ff4fd61207b4",
+    "public/soldiers/modern/item-only-event.js": "fb087565c3620f78e597c61c772e563820966ea7",
+    "public/research-v2/forward/item-reward-replay.mjs": "89361edd2fcedf1627da473719b6e9f06b3902dd",
+    "public/soldiers/modern/campaign-proof.js": "fe6849c5eb7802b8632f236510f6779b066fedb8",
+    "public/soldiers/modern/auto-zero-cascade.js": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc",
+    "public/soldiers/modern/origin-witness.js": "ec0c405197f3ecdf476c0b046d04297541a4ef43",
+    "public/soldiers/modern/origin-campaign-context.js": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+    "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+    "public/soldiers/modern/facility-capability.js": "dad53074154406139ce4c50f10885ff06eee7f4d",
+    "public/research-v2/forward/forward-core.js": "3d32a3dbab22f0d3fa310447eacb8254f699baf4"
+  },
+  "candidateProjection": {
+    "event": "STR_RED_WANDERING_MONSTERS",
+    "scripts": [
+      {
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "mode": "weighted",
+        "monthWeights": [
+          {
+            "month": 0,
+            "weight": 100,
+            "totalWeight": 800
+          }
+        ],
+        "oneTimeEarlier": [],
+        "oneTimeWeight": null,
+        "oneTimeTotal": null,
+        "firstMonth": 0,
+        "lastMonth": null,
+        "executionOdds": 15,
+        "researchPositive": [
+          "STR_CAPTAIN_RED"
+        ],
+        "researchNegative": [],
+        "itemPositive": [],
+        "itemNegative": [],
+        "facilityPositive": [],
+        "facilityNegative": [],
+        "soldierTypePositive": [],
+        "soldierTypeNegative": [],
+        "regionPositive": [],
+        "regionNegative": [],
+        "countryPositive": [],
+        "countryNegative": [],
+        "pactPositive": [],
+        "pactNegative": [],
+        "otherConditions": {}
+      },
+      {
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "mode": "weighted",
+        "monthWeights": [
+          {
+            "month": 0,
+            "weight": 100,
+            "totalWeight": 800
+          }
+        ],
+        "oneTimeEarlier": [],
+        "oneTimeWeight": null,
+        "oneTimeTotal": null,
+        "firstMonth": 0,
+        "lastMonth": null,
+        "executionOdds": 15,
+        "researchPositive": [
+          "STR_CAPTAIN_RED"
+        ],
+        "researchNegative": [],
+        "itemPositive": [],
+        "itemNegative": [],
+        "facilityPositive": [],
+        "facilityNegative": [],
+        "soldierTypePositive": [],
+        "soldierTypeNegative": [],
+        "regionPositive": [],
+        "regionNegative": [],
+        "countryPositive": [],
+        "countryNegative": [],
+        "pactPositive": [],
+        "pactNegative": [],
+        "otherConditions": {}
+      },
+      {
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "mode": "weighted",
+        "monthWeights": [
+          {
+            "month": 0,
+            "weight": 100,
+            "totalWeight": 800
+          }
+        ],
+        "oneTimeEarlier": [],
+        "oneTimeWeight": null,
+        "oneTimeTotal": null,
+        "firstMonth": 0,
+        "lastMonth": null,
+        "executionOdds": 15,
+        "researchPositive": [
+          "STR_CAPTAIN_RED"
+        ],
+        "researchNegative": [],
+        "itemPositive": [],
+        "itemNegative": [],
+        "facilityPositive": [],
+        "facilityNegative": [],
+        "soldierTypePositive": [],
+        "soldierTypeNegative": [],
+        "regionPositive": [],
+        "regionNegative": [],
+        "countryPositive": [],
+        "countryNegative": [],
+        "pactPositive": [],
+        "pactNegative": [],
+        "otherConditions": {}
+      }
+    ],
+    "items": {
+      "STR_MUTANT_BLESSINGS": 5,
+      "STR_MUTANT_COMPLAINT": 3
+    },
+    "installed": false
+  },
+  "result": {
+    "baseActions": 2108,
+    "addedActions": 44,
+    "finalActions": 2152,
+    "initialResearch": 1414,
+    "finalResearch": 1415,
+    "addedResearch": [
+      "STR_OFFERING_TO_PURPLE_BLOOM"
+    ],
+    "stockBefore": 1,
+    "afterSupply": {
+      "blessings": 71,
+      "complaint": 43,
+      "credit": 50
+    },
+    "afterManufacture": {
+      "blessings": 2,
+      "complaint": 43,
+      "credit": 350,
+      "offering": 1
+    },
+    "finalStock": {
+      "blessings": 2,
+      "offering": 1,
+      "credit": 350,
+      "complaint": 43
+    },
+    "month": 44,
+    "duplicateReceiptsRejected": 14,
+    "pendingFree": null,
+    "context": {
+      "kind": "unknown",
+      "allowedDifficulties": [
+        0
+      ],
+      "unknownCount": 1,
+      "firstUnknown": [
+        {
+          "at": 0,
+          "source": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+          "script": "STR_START_COUNTRY_NIGERIA_EVENT",
+          "reason": "Original event or mission script unavailable"
+        }
+      ],
+      "conflicts": []
+    },
+    "newLabs": [],
+    "eventTargets": [
+      {
+        "id": "STR_ORIGINAL_KNIGHTS_OF_CYDONIA",
+        "already": false,
+        "routes": [
+          {
+            "event": "STR_THE_MAGNIFICIENT_SEVEN_EVENT",
+            "script": "STR_THE_MAGNIFICIENT_SEVEN_EVENT",
+            "missing": [
+              "STR_WE_NEED_MALE_TOUCH"
+            ],
+            "minDifficulty": 1,
+            "verdict": {
+              "kind": "blocked",
+              "blocked": [
+                "이벤트 종료: 11개월, 현재 44개월",
+                "필수 연구 미완료: STR_WE_NEED_MALE_TOUCH"
+              ],
+              "unknown": [
+                "난이도 미확인"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "STR_SIVALINGA_RESURRECTION",
+        "already": false,
+        "routes": [
+          {
+            "event": "STR_SIVALINGA_RESURRECTION_EVENT",
+            "script": "STR_SIVALINGA_RESURRECTION_EVENT",
+            "missing": [
+              "STR_WASTELAND_PRIESTESS",
+              "STR_SIVALINGA"
+            ],
+            "minDifficulty": null,
+            "verdict": {
+              "kind": "blocked",
+              "blocked": [
+                "필수 연구 미완료: STR_WASTELAND_PRIESTESS",
+                "필수 연구 미완료: STR_SIVALINGA"
+              ],
+              "unknown": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "STR_LFS_002",
+        "already": false,
+        "routes": [
+          {
+            "event": "STR_LFS_002",
+            "script": "STR_LFS_002",
+            "missing": [
+              "STR_LFS_001",
+              "STR_DARK_STAR",
+              "STR_CLOAKING_DEVICE_INVESTIGATION",
+              "STR_WHITE_DRESS"
+            ],
+            "minDifficulty": 1,
+            "verdict": {
+              "kind": "blocked",
+              "blocked": [
+                "필수 연구 미완료: STR_LFS_001",
+                "필수 연구 미완료: STR_DARK_STAR",
+                "필수 연구 미완료: STR_CLOAKING_DEVICE_INVESTIGATION",
+                "필수 연구 미완료: STR_WHITE_DRESS"
+              ],
+              "unknown": [
+                "난이도 미확인"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "remainingGoals": [
+      {
+        "id": "STR_MARS_CAPSULE",
+        "active": false
+      },
+      {
+        "id": "STR_TEC_190",
+        "active": false
+      },
+      {
+        "id": "STR_ZAN_01",
+        "active": false
+      },
+      {
+        "id": "STR_DOCTOR_X_KNIGHT_60",
+        "active": false
+      }
+    ],
+    "actualGameCertified": false,
+    "fullPrefixReplayed": false,
+    "productionChanged": false
+  },
+  "suffix": [
+    {
+      "step": {
+        "type": "advanceMonth",
+        "month": 31
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": []
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_RED_WANDERING_MONSTERS",
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함",
+          "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2109,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS",
+        "assumeDelivery": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "원천 STR_RED_WANDERING_MONSTERS의 색인된 아이템 보상: STR_MUTANT_BLESSINGS ×5, STR_MUTANT_COMPLAINT ×3",
+          "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "advanceMonth",
+        "month": 32
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": []
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "assumeOutcome": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_RED_WANDERING_MONSTERS",
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함",
+          "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2112,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:2",
+        "assumeDelivery": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "원천 STR_RED_WANDERING_MONSTERS의 색인된 아이템 보상: STR_MUTANT_BLESSINGS ×5, STR_MUTANT_COMPLAINT ×3",
+          "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "advanceMonth",
+        "month": 33
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": []
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "assumeOutcome": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_RED_WANDERING_MONSTERS",
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함",
+          "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2115,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:3",
+        "assumeDelivery": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "원천 STR_RED_WANDERING_MONSTERS의 색인된 아이템 보상: STR_MUTANT_BLESSINGS ×5, STR_MUTANT_COMPLAINT ×3",
+          "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "advanceMonth",
+        "month": 34
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": []
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_RED_WANDERING_MONSTERS",
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함",
+          "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2118,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:4",
+        "assumeDelivery": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "원천 STR_RED_WANDERING_MONSTERS의 색인된 아이템 보상: STR_MUTANT_BLESSINGS ×5, STR_MUTANT_COMPLAINT ×3",
+          "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "advanceMonth",
+        "month": 35
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": []
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "assumeOutcome": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_RED_WANDERING_MONSTERS",
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함",
+          "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2121,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:5",
+        "assumeDelivery": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "원천 STR_RED_WANDERING_MONSTERS의 색인된 아이템 보상: STR_MUTANT_BLESSINGS ×5, STR_MUTANT_COMPLAINT ×3",
+          "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "advanceMonth",
+        "month": 36
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": []
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "assumeOutcome": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_RED_WANDERING_MONSTERS",
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함",
+          "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2124,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:6",
+        "assumeDelivery": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "원천 STR_RED_WANDERING_MONSTERS의 색인된 아이템 보상: STR_MUTANT_BLESSINGS ×5, STR_MUTANT_COMPLAINT ×3",
+          "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "advanceMonth",
+        "month": 37
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": []
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_RED_WANDERING_MONSTERS",
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함",
+          "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2127,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:7",
+        "assumeDelivery": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "원천 STR_RED_WANDERING_MONSTERS의 색인된 아이템 보상: STR_MUTANT_BLESSINGS ×5, STR_MUTANT_COMPLAINT ×3",
+          "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "advanceMonth",
+        "month": 38
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": []
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "assumeOutcome": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_RED_WANDERING_MONSTERS",
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함",
+          "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2130,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:8",
+        "assumeDelivery": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "원천 STR_RED_WANDERING_MONSTERS의 색인된 아이템 보상: STR_MUTANT_BLESSINGS ×5, STR_MUTANT_COMPLAINT ×3",
+          "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "advanceMonth",
+        "month": 39
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": []
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "assumeOutcome": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_RED_WANDERING_MONSTERS",
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함",
+          "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2133,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:9",
+        "assumeDelivery": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "원천 STR_RED_WANDERING_MONSTERS의 색인된 아이템 보상: STR_MUTANT_BLESSINGS ×5, STR_MUTANT_COMPLAINT ×3",
+          "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "advanceMonth",
+        "month": 40
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": []
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_RED_WANDERING_MONSTERS",
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함",
+          "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2136,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:10",
+        "assumeDelivery": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "원천 STR_RED_WANDERING_MONSTERS의 색인된 아이템 보상: STR_MUTANT_BLESSINGS ×5, STR_MUTANT_COMPLAINT ×3",
+          "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "advanceMonth",
+        "month": 41
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": []
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "assumeOutcome": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_RED_WANDERING_MONSTERS",
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함",
+          "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2139,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:11",
+        "assumeDelivery": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "원천 STR_RED_WANDERING_MONSTERS의 색인된 아이템 보상: STR_MUTANT_BLESSINGS ×5, STR_MUTANT_COMPLAINT ×3",
+          "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "advanceMonth",
+        "month": 42
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": []
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "assumeOutcome": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_RED_WANDERING_MONSTERS",
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함",
+          "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2142,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:12",
+        "assumeDelivery": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "원천 STR_RED_WANDERING_MONSTERS의 색인된 아이템 보상: STR_MUTANT_BLESSINGS ×5, STR_MUTANT_COMPLAINT ×3",
+          "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "advanceMonth",
+        "month": 43
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": []
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_RED_WANDERING_MONSTERS",
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함",
+          "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2145,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:13",
+        "assumeDelivery": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "원천 STR_RED_WANDERING_MONSTERS의 색인된 아이템 보상: STR_MUTANT_BLESSINGS ×5, STR_MUTANT_COMPLAINT ×3",
+          "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "advanceMonth",
+        "month": 44
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": []
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "assumeOutcome": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "연구 지급 없는 원본 아이템 이벤트 발생 가정: STR_RED_WANDERING_MONSTERS",
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함",
+          "아이템은 별도 보상 수령 단계에서만 반영; 다른 부수 효과·실제 스케줄러는 미검증"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2148,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:14",
+        "assumeDelivery": true
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "원천 STR_RED_WANDERING_MONSTERS의 색인된 아이템 보상: STR_MUTANT_BLESSINGS ×5, STR_MUTANT_COMPLAINT ×3",
+          "보상 배송/수령 시점 가정; 미색인 부수 보상 및 실제 8.7.1 전송 시점 미검증. 다른 확률 보상 미포함"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "manufacture",
+        "item": "STR_OFFERING_TO_PURPLE_BLOOM",
+        "recipe": "STR_OFFERING_TO_PURPLE_BLOOM",
+        "count": 1
+      },
+      "trace": {
+        "added": [],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": false,
+        "notes": [
+          "동일 제조 1회 고정 산출 (색인된 항목): STR_TROPHY_CREDIT_MUTANT_ALLIANCE ×300 / STR_OFFERING_TO_PURPLE_BLOOM ×1 · 비용 및 재료는 제조 횟수만큼 한 번 차감"
+        ]
+      },
+      "chronology": []
+    },
+    {
+      "step": {
+        "type": "research",
+        "id": "STR_OFFERING_TO_PURPLE_BLOOM"
+      },
+      "trace": {
+        "added": [
+          "STR_OFFERING_TO_PURPLE_BLOOM"
+        ],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+          "조건부 자동 연구 큐(엔진 실행 미검증): STR_NEWSPAPER ← STR_OFFERING_TO_PURPLE_BLOOM",
+          "자동 연구 STR_NEWSPAPER의 getOneFree는 이번 큐에서 추첨하지 않음"
+        ]
+      },
+      "chronology": [
+        {
+          "kind": "complete",
+          "id": "STR_OFFERING_TO_PURPLE_BLOOM",
+          "method": "research",
+          "source": null,
+          "conditional": false,
+          "disables": [],
+          "reenables": [],
+          "unlocks": [],
+          "eligibility": {
+            "kind": "lab",
+            "dependencies": [],
+            "dependenciesMet": true,
+            "unlockSources": [],
+            "requires": []
+          }
+        },
+        {
+          "kind": "repeat",
+          "id": "STR_NEWSPAPER",
+          "method": "auto-zero",
+          "source": "STR_OFFERING_TO_PURPLE_BLOOM",
+          "conditional": true,
+          "disables": [],
+          "reenables": [],
+          "unlocks": [],
+          "disabledWhenPopped": false,
+          "eligibility": {
+            "kind": "auto",
+            "dependencies": [],
+            "dependenciesMet": true,
+            "unlockSources": [],
+            "requires": [],
+            "trigger": "STR_OFFERING_TO_PURPLE_BLOOM"
+          }
+        }
+      ]
+    }
+  ]
+}
