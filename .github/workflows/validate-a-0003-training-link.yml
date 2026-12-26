@@ -1,0 +1,36 @@
+name: Validate A-0003 training deep link (no publication)
+on:
+  push:
+    branches: [worker/a-0003-archive-transport]
+    paths:
+      - 'public/trainings/index.html'
+      - 'public/soldiers/index.html'
+      - 'public/soldiers/modern/acquisition-tech-view.js'
+      - 'tools/test-parallel-XPZ-A-0003-training-link.mjs'
+      - '.github/workflows/validate-a-0003-training-link.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  training:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax and deployment inputs
+        run: |
+          node --check public/soldiers/modern/acquisition-tech-view.js
+          node --check tools/test-parallel-XPZ-A-0003-training-link.mjs
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog --check
+      - name: Install browser
+        run: |
+          npm install --no-save --package-lock=false playwright-core@1.64.0
+          if ! command -v google-chrome >/dev/null 2>&1; then
+            npx playwright-core install chromium
+          fi
+      - name: Verify original training link and actual chronology
+        run: node tools/test-parallel-XPZ-A-0003-training-link.mjs

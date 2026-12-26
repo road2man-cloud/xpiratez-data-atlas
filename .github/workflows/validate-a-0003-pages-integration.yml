@@ -1,0 +1,76 @@
+name: Validate A-0003 Pages integration (no publication)
+on:
+  push:
+    branches: [worker/a-0003-archive-transport]
+    paths:
+      - '.github/workflows/validate-a-0003-pages-integration.yml'
+      - 'tools/check-atlas-completion-browser.mjs'
+      - 'tools/check-soldier-modern-browser.mjs'
+      - 'tools/check-soldier-chort-readiness-browser.mjs'
+      - 'tools/check-site-functional.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: validate-a-0003-pages-integration
+  cancel-in-progress: false
+jobs:
+  static:
+    if: github.ref == 'refs/heads/worker/a-0003-archive-transport'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare the exact Pages inputs
+        run: |
+          git fetch --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog --check
+          node tools/normalized-career-pages-transport.mjs prepare HEAD origin/gh-pages "$RUNNER_TEMP/career-pages-receipt.json"
+      - name: Install declared verification dependencies
+        run: npm install --no-save --package-lock=false js-yaml@4.1.0 playwright-core@1.64.0
+      - name: Verify the merged source and data
+        run: |
+          npm run check:no-legacy-rules
+          npm run check
+          node tools/check-ogre-logical-chronology.mjs
+          node tools/check-branch-soldier-publication.mjs
+          node tools/check-all-origin-cap12.mjs
+          node tools/check-atlas-completion.mjs
+  browser:
+    if: github.ref == 'refs/heads/worker/a-0003-archive-transport'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        script:
+          - check-atlas-completion-browser.mjs
+          - check-soldier-modern-browser.mjs
+          - check-soldier-chort-readiness-browser.mjs
+          - check-site-functional.mjs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare the exact Pages inputs
+        run: |
+          git fetch --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog
+          node tools/normalized-career-pages-transport.mjs prepare HEAD origin/gh-pages "$RUNNER_TEMP/career-pages-receipt.json"
+      - name: Install Chromium test dependency
+        run: |
+          npm install --no-save --package-lock=false playwright-core@1.64.0
+          if ! command -v google-chrome >/dev/null 2>&1 && ! command -v chromium >/dev/null 2>&1; then
+            npx playwright-core install chromium
+          fi
+      - name: Execute unmodified full assertion gate independently
+        env:
+          CHECK_SCRIPT: ${{ matrix.script }}
+        run: node "tools/$CHECK_SCRIPT"

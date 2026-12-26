@@ -120,6 +120,7 @@ export function trainingResearchRequest(rule){
 }
 export function mountTrainingResearchChronology(host,{rule,data,catalog,name=x=>x}){
  const section=document.createElement('section'),h=document.createElement('h3'),note=document.createElement('p'),output=document.createElement('div');
+ output.dataset.trainingChronologyOutput='true';
  h.textContent='게임 시작 → 훈련 직전 연구·재료 동시 확보';
  note.textContent='동일 캠페인 원장에서 직접 연구 활성 상태와 명시 재료 보유를 확인합니다. 실제 시술·소비, 선행 변신, 병종, 능력치, 계급, 기지 기능, 비용과 날짜는 별도입니다.';
  section.append(h,note,output);host.append(section);

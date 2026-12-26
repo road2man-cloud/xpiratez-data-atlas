@@ -1,5 +1,5 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>병종 DB로 이동</title>
 <meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=../soldiers/">
-<script>(()=>{const target=new URL('../soldiers/',location.href);const q=new URLSearchParams(location.search);if(q.has('training'))target.searchParams.set('training',q.get('training'));if(q.has('origin'))target.searchParams.set('profile',q.get('origin').replace(/^profile:/,''));location.replace(target.href)})();</script>
+<script>(()=>{const target=new URL('../soldiers/',location.href);const q=new URLSearchParams(location.search);if(q.has('training')){target.searchParams.set('training',q.get('training'));target.searchParams.set('trainingDetail',q.get('training'));}if(q.has('origin'))target.searchParams.set('profile',q.get('origin').replace(/^profile:/,''));location.replace(target.href)})();</script>
 </head><body><p>병사훈련 정보는 병종 DB의 출생처별 경로 근거로 통합되었습니다.</p><a href="../soldiers/">병종 DB 열기</a></body></html>
