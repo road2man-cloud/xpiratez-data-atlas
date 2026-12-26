@@ -1,0 +1,1094 @@
+{
+  "schema": "XPZ_C_REV54_CAPTAINS_BROWSER_V1",
+  "base": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "c": "5ab026ed0e4f45225f62ffe3777a4295a04c8822",
+  "observedMain": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+  "planBlob": "41288e13cbe807b52c52b7ccba39d08b63754f93",
+  "registryBlob": "6db5c8c182ba4bc7533c1b67dab94476470672b2",
+  "fixture": {
+    "id": "branch-b7f237281c6a756149db8d25",
+    "rank": 1521,
+    "captain": [
+      "STR_CAPTAIN_DUMBASS"
+    ],
+    "choices": {
+      "path": "STR_GALS_ARE_SUPERIOR_PREQ",
+      "cause": null,
+      "queen": "STR_QUEEN_GOLD",
+      "codex": "STR_CODEX_GOLD"
+    },
+    "historyCount": 1,
+    "sourceMetadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+    "registryBranches": 2280
+  },
+  "goals": [
+    "STR_CAPTAIN_DUMBASS",
+    "STR_GALS_ARE_SUPERIOR_PREQ",
+    "STR_CODEX_GOLD",
+    "STR_QUEEN_GOLD"
+  ],
+  "token": "xpz-c-residence-hardened-53-1",
+  "checks": [
+    "actual old captains branch chronology and independent accepted-prefix/stage replay",
+    "hardened actual captains chronology and replay proof equal old",
+    "all loaded affected URLs renewed with exact bytes; unaffected cache reused",
+    "no browser page or server errors"
+  ],
+  "cases": [
+    {
+      "phase": "old",
+      "detailDigest": "67edb6ef9e8763c928caff53a2af2554b45952891da16187810b5cba4f934848",
+      "proofDigest": "e29d6fc03b974b1df1eff78008940525bbdd288c5dceb36e68802926e438e52f",
+      "status": "unresolved",
+      "external": "no-external-item-injection",
+      "actions": 9,
+      "milestones": [
+        {
+          "status": "ready",
+          "acquisition": "no-external-item-injection",
+          "text": "선장 연구 이정표 · ?멍청한 선장? · 요구 연구 충족 (논리 재생) · 행동 #1–2"
+        },
+        {
+          "status": "unresolved",
+          "acquisition": "unresolved",
+          "text": "선택 분기의 동시 활성 연구 · ?슈퍼변이체 계집이 최고다? / 금색 코덱스 / 위대한 여왕 · 미해결: 금색 코덱스 / 위대한 여왕 · 행동 #3–9 · 미탐색 순서 있음 1/6개 이상 (불가능 판정 아님)"
+        }
+      ],
+      "notice": "게임 시작부터 같은 연구 상태에서 분기·요구 연구를 재구성합니다. 원본 후속 행동이나 육성 수치의 재인증이 아닙니다.",
+      "title": "#1521 · ?멍청한 선장? / ?슈퍼변이체 계집이 최고다? / 미선택 / 금색 코덱스 / 위대한 여왕",
+      "ledgerTitles": [
+        "행동 #1 · 이벤트 지급 가정 · 어떤 선장? · STR_CAPTAIN_PERSONALITY_TEST · 조건부",
+        "행동 #2 · 연구실 처리 · 완료 기록 있음 · ?멍청한 선장? · STR_CAPTAIN_DUMBASS · 조건부",
+        "행동 #3 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부",
+        "행동 #4 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부",
+        "행동 #5 · 연구실 처리 · 완료 기록 있음 · 회의 소집 · STR_WAT_DO",
+        "행동 #6 · 연구실 처리 · 완료 기록 있음 · 전리품 분배 · STR_LOOT_DISTRIBUTION",
+        "행동 #7 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 고용 · STR_RECRUITMENT · 조건부",
+        "행동 #8 · 무료 연구 지급 · 원 연구 완료 전 처리 · 갈라지는 길 · STR_DIVERGING_PATHS",
+        "행동 #9 · 연구실 처리 · 완료 기록 있음 · ?슈퍼변이체 계집이 최고다? · STR_GALS_ARE_SUPERIOR_PREQ · 조건부"
+      ],
+      "proof": {
+        "kind": "unresolved",
+        "reason": "미탐색 연구 순서 존재 (1/6개 이상) · 이전 해금 대안 재탐색 예산 확보",
+        "scope": "research-gates-only",
+        "stages": [
+          {
+            "label": "선장 연구 이정표",
+            "ids": [
+              "STR_CAPTAIN_DUMBASS"
+            ],
+            "status": "ready",
+            "from": 0,
+            "to": 2,
+            "remaining": [],
+            "conflicts": []
+          },
+          {
+            "label": "선택 분기의 동시 활성 연구",
+            "ids": [
+              "STR_GALS_ARE_SUPERIOR_PREQ",
+              "STR_CODEX_GOLD",
+              "STR_QUEEN_GOLD"
+            ],
+            "status": "unresolved",
+            "from": 2,
+            "to": 9,
+            "remaining": [
+              "STR_CODEX_GOLD",
+              "STR_QUEEN_GOLD"
+            ],
+            "conflicts": []
+          }
+        ],
+        "steps": [
+          {
+            "type": "eventResearch",
+            "event": "STR_CAPTAIN_PERSONALITY_TEST",
+            "script": "STR_CAPTAIN_PERSONALITY_TEST",
+            "research": "STR_CAPTAIN_PERSONALITY_TEST",
+            "assumeOutcome": true
+          },
+          {
+            "type": "research",
+            "id": "STR_CAPTAIN_DUMBASS"
+          },
+          {
+            "type": "research",
+            "id": "STR_JACKSTOWN_SCOUTING"
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_JACKSTOWN_SCOUTING",
+            "research": "CIV_ARMOR_LOKNAR_1",
+            "assumeOutcome": false
+          },
+          {
+            "type": "research",
+            "id": "STR_WAT_DO"
+          },
+          {
+            "type": "research",
+            "id": "STR_LOOT_DISTRIBUTION"
+          },
+          {
+            "type": "research",
+            "id": "STR_RECRUITMENT"
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_RECRUITMENT",
+            "research": "STR_DIVERGING_PATHS",
+            "assumeOutcome": false
+          },
+          {
+            "type": "research",
+            "id": "STR_GALS_ARE_SUPERIOR_PREQ"
+          }
+        ],
+        "historyCacheIdentity": true,
+        "accepted": 9,
+        "rejected": [],
+        "checkpoints": [
+          {
+            "label": "선장 연구 이정표",
+            "to": 2,
+            "status": "ready",
+            "ids": [
+              "STR_CAPTAIN_DUMBASS"
+            ],
+            "missing": [],
+            "pending": false,
+            "month": 0
+          },
+          {
+            "label": "선택 분기의 동시 활성 연구",
+            "to": 9,
+            "status": "unresolved",
+            "ids": [
+              "STR_GALS_ARE_SUPERIOR_PREQ",
+              "STR_CODEX_GOLD",
+              "STR_QUEEN_GOLD"
+            ],
+            "missing": [
+              "STR_CODEX_GOLD",
+              "STR_QUEEN_GOLD"
+            ],
+            "pending": false,
+            "month": 0
+          }
+        ],
+        "final": {
+          "month": 0,
+          "activeCount": 31,
+          "activeGoals": [
+            "STR_CAPTAIN_DUMBASS",
+            "STR_GALS_ARE_SUPERIOR_PREQ"
+          ],
+          "pending": false
+        },
+        "sourceMetadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+        "actualGameCertified": false,
+        "finalAdmission": false
+      },
+      "career": {
+        "status": "loaded",
+        "scope": "병종 유지·성장캡 복원 조건부 최종 완결 조합 173개 (일반 165 / 코르트 8) · 최종 연구 도달 탐색 조합 4,371개 (최종 행 제외) · 종결 증명된 출생처 30/72 · 미완결 고유 탐색 근거 15,241개 · 원본 최종 연구 목표 5개 · 조건부 조달 계획 28개 · 실제 게임 인증 0개 · 훈장 제외 영구 능력치 기준 · 전체 탐색 공간 미확정",
+        "count": "2,280개 분기 · 완결 재생 근거 265개 · 153/228"
+      },
+      "affected": [
+        {
+          "p": "public/branch-soldier-results.js",
+          "query": "?v=20261201-four-root-5",
+          "transferSize": 99584
+        },
+        {
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "query": "?v=20261201-four-root-5",
+          "transferSize": 281770
+        },
+        {
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=20261204-logical-funding",
+          "transferSize": 17701
+        },
+        {
+          "p": "public/research-v2/forward/forward-core.js",
+          "query": "?v=20261201-coproduct-1",
+          "transferSize": 10640
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=20261201-coproduct-1",
+          "transferSize": 10934
+        },
+        {
+          "p": "public/soldiers/modern/campaign-proof.js",
+          "query": "?v=20261201-coproduct-1",
+          "transferSize": 32600
+        },
+        {
+          "p": "public/soldiers/modern/career-context-step.js",
+          "query": "?v=20261130-context-transform-1",
+          "transferSize": 9430
+        },
+        {
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=20261201-map-condition-1",
+          "transferSize": 17701
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=20261130-event-timeline-5",
+          "transferSize": 10934
+        }
+      ],
+      "cachedUnaffected": [
+        {
+          "p": "public/data/items-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        }
+      ],
+      "otherVersionResources": []
+    },
+    {
+      "phase": "proposal",
+      "detailDigest": "67edb6ef9e8763c928caff53a2af2554b45952891da16187810b5cba4f934848",
+      "proofDigest": "e29d6fc03b974b1df1eff78008940525bbdd288c5dceb36e68802926e438e52f",
+      "status": "unresolved",
+      "external": "no-external-item-injection",
+      "actions": 9,
+      "milestones": [
+        {
+          "status": "ready",
+          "acquisition": "no-external-item-injection",
+          "text": "선장 연구 이정표 · ?멍청한 선장? · 요구 연구 충족 (논리 재생) · 행동 #1–2"
+        },
+        {
+          "status": "unresolved",
+          "acquisition": "unresolved",
+          "text": "선택 분기의 동시 활성 연구 · ?슈퍼변이체 계집이 최고다? / 금색 코덱스 / 위대한 여왕 · 미해결: 금색 코덱스 / 위대한 여왕 · 행동 #3–9 · 미탐색 순서 있음 1/6개 이상 (불가능 판정 아님)"
+        }
+      ],
+      "notice": "게임 시작부터 같은 연구 상태에서 분기·요구 연구를 재구성합니다. 원본 후속 행동이나 육성 수치의 재인증이 아닙니다.",
+      "title": "#1521 · ?멍청한 선장? / ?슈퍼변이체 계집이 최고다? / 미선택 / 금색 코덱스 / 위대한 여왕",
+      "ledgerTitles": [
+        "행동 #1 · 이벤트 지급 가정 · 어떤 선장? · STR_CAPTAIN_PERSONALITY_TEST · 조건부",
+        "행동 #2 · 연구실 처리 · 완료 기록 있음 · ?멍청한 선장? · STR_CAPTAIN_DUMBASS · 조건부",
+        "행동 #3 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부",
+        "행동 #4 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부",
+        "행동 #5 · 연구실 처리 · 완료 기록 있음 · 회의 소집 · STR_WAT_DO",
+        "행동 #6 · 연구실 처리 · 완료 기록 있음 · 전리품 분배 · STR_LOOT_DISTRIBUTION",
+        "행동 #7 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 고용 · STR_RECRUITMENT · 조건부",
+        "행동 #8 · 무료 연구 지급 · 원 연구 완료 전 처리 · 갈라지는 길 · STR_DIVERGING_PATHS",
+        "행동 #9 · 연구실 처리 · 완료 기록 있음 · ?슈퍼변이체 계집이 최고다? · STR_GALS_ARE_SUPERIOR_PREQ · 조건부"
+      ],
+      "proof": {
+        "kind": "unresolved",
+        "reason": "미탐색 연구 순서 존재 (1/6개 이상) · 이전 해금 대안 재탐색 예산 확보",
+        "scope": "research-gates-only",
+        "stages": [
+          {
+            "label": "선장 연구 이정표",
+            "ids": [
+              "STR_CAPTAIN_DUMBASS"
+            ],
+            "status": "ready",
+            "from": 0,
+            "to": 2,
+            "remaining": [],
+            "conflicts": []
+          },
+          {
+            "label": "선택 분기의 동시 활성 연구",
+            "ids": [
+              "STR_GALS_ARE_SUPERIOR_PREQ",
+              "STR_CODEX_GOLD",
+              "STR_QUEEN_GOLD"
+            ],
+            "status": "unresolved",
+            "from": 2,
+            "to": 9,
+            "remaining": [
+              "STR_CODEX_GOLD",
+              "STR_QUEEN_GOLD"
+            ],
+            "conflicts": []
+          }
+        ],
+        "steps": [
+          {
+            "type": "eventResearch",
+            "event": "STR_CAPTAIN_PERSONALITY_TEST",
+            "script": "STR_CAPTAIN_PERSONALITY_TEST",
+            "research": "STR_CAPTAIN_PERSONALITY_TEST",
+            "assumeOutcome": true
+          },
+          {
+            "type": "research",
+            "id": "STR_CAPTAIN_DUMBASS"
+          },
+          {
+            "type": "research",
+            "id": "STR_JACKSTOWN_SCOUTING"
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_JACKSTOWN_SCOUTING",
+            "research": "CIV_ARMOR_LOKNAR_1",
+            "assumeOutcome": false
+          },
+          {
+            "type": "research",
+            "id": "STR_WAT_DO"
+          },
+          {
+            "type": "research",
+            "id": "STR_LOOT_DISTRIBUTION"
+          },
+          {
+            "type": "research",
+            "id": "STR_RECRUITMENT"
+          },
+          {
+            "type": "freeResearch",
+            "source": "STR_RECRUITMENT",
+            "research": "STR_DIVERGING_PATHS",
+            "assumeOutcome": false
+          },
+          {
+            "type": "research",
+            "id": "STR_GALS_ARE_SUPERIOR_PREQ"
+          }
+        ],
+        "historyCacheIdentity": true,
+        "accepted": 9,
+        "rejected": [],
+        "checkpoints": [
+          {
+            "label": "선장 연구 이정표",
+            "to": 2,
+            "status": "ready",
+            "ids": [
+              "STR_CAPTAIN_DUMBASS"
+            ],
+            "missing": [],
+            "pending": false,
+            "month": 0
+          },
+          {
+            "label": "선택 분기의 동시 활성 연구",
+            "to": 9,
+            "status": "unresolved",
+            "ids": [
+              "STR_GALS_ARE_SUPERIOR_PREQ",
+              "STR_CODEX_GOLD",
+              "STR_QUEEN_GOLD"
+            ],
+            "missing": [
+              "STR_CODEX_GOLD",
+              "STR_QUEEN_GOLD"
+            ],
+            "pending": false,
+            "month": 0
+          }
+        ],
+        "final": {
+          "month": 0,
+          "activeCount": 31,
+          "activeGoals": [
+            "STR_CAPTAIN_DUMBASS",
+            "STR_GALS_ARE_SUPERIOR_PREQ"
+          ],
+          "pending": false
+        },
+        "sourceMetadataSha256": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+        "actualGameCertified": false,
+        "finalAdmission": false
+      },
+      "career": {
+        "status": "loaded",
+        "scope": "병종 유지·성장캡 복원 조건부 최종 완결 조합 173개 (일반 165 / 코르트 8) · 최종 연구 도달 탐색 조합 4,371개 (최종 행 제외) · 종결 증명된 출생처 30/72 · 미완결 고유 탐색 근거 15,241개 · 원본 최종 연구 목표 5개 · 조건부 조달 계획 28개 · 실제 게임 인증 0개 · 훈장 제외 영구 능력치 기준 · 전체 탐색 공간 미확정",
+        "count": "2,280개 분기 · 완결 재생 근거 265개 · 153/228"
+      },
+      "affected": [
+        {
+          "p": "public/branch-soldier-results.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 99593
+        },
+        {
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 281803
+        },
+        {
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 21053
+        },
+        {
+          "p": "public/research-v2/forward/forward-core.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 10655
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 11413
+        },
+        {
+          "p": "public/soldiers/modern/campaign-proof.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 34597
+        },
+        {
+          "p": "public/soldiers/modern/career-context-step.js",
+          "query": "?v=xpz-c-residence-hardened-53-1",
+          "transferSize": 9434
+        }
+      ],
+      "cachedUnaffected": [
+        {
+          "p": "public/captains/styles.css",
+          "query": "?v=captain-shared-visitor-20261011-v4",
+          "transferSize": 0
+        },
+        {
+          "p": "public/captains/diverging-paths-v02.css",
+          "query": "?v=20261105-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/play-guide.css",
+          "query": "?v=20261010",
+          "transferSize": 0
+        },
+        {
+          "p": "public/atlas-reader-guide.css",
+          "query": "?v=20261105-horizontal-flow-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-results.css",
+          "query": "?v=20261126-economy-49",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-unified-nav.css",
+          "query": "?v=27",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-unified-nav.js",
+          "query": "?v=34",
+          "transferSize": 0
+        },
+        {
+          "p": "public/captains/diverging-paths-v02.js",
+          "query": "?v=20261105-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/captains/captain-rows.js",
+          "query": "?v=captain-perks-20261011-v1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/captains/glossary.js",
+          "query": "?v=terms2-20261006",
+          "transferSize": 0
+        },
+        {
+          "p": "public/captains/app.js",
+          "query": "?v=god-reward-paths-20261012-v1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/captains/benefits.js",
+          "query": "?v=god-reward-paths-20261012-v1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/captains/choice-simulator.js",
+          "query": "?v=branch-audit-20261011-v4",
+          "transferSize": 0
+        },
+        {
+          "p": "public/captains/extra-choices.js",
+          "query": "?v=choice-history-20261010",
+          "transferSize": 0
+        },
+        {
+          "p": "public/play-guide.js",
+          "query": "?v=20261010",
+          "transferSize": 0
+        },
+        {
+          "p": "public/atlas-reader-guide.js",
+          "query": "?v=20261105-horizontal-flow-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/all-origin-cap-frontier.js",
+          "query": "?v=20261124-population-baseline-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/origin-numeric-cache.js",
+          "query": "?v=20261124-cache-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/captain-benefits-index.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/captains/choice-simulator-core.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-query.js",
+          "query": "?v=20261124-exact-resources-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-maxima.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-catalog.js",
+          "query": "?v=20261128-economy-codec-108",
+          "transferSize": 0
+        },
+        {
+          "p": "public/db-runtime.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-atlas-career-core.js",
+          "query": "?v=105-no-medal-bonus",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-atlas-route-filter.js",
+          "query": "?v=49-economy",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-atlas-table-core.js",
+          "query": "?v=49-economy",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-origin-baseline.js",
+          "query": "?v=20261124-population-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-population.js",
+          "query": "?v=20261126-coverage-40-unified",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-origin-cap.js",
+          "query": "?v=20261124-all-origin-4324-fix1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-career.js",
+          "query": "?v=20261124-career-medal-plan-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-career-progress.js",
+          "query": "?v=20261124-career-progress-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-resources.js",
+          "query": "?v=20261124-resource-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-pareto.js",
+          "query": "?v=20261124-resource-goals-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-resource-goals.js",
+          "query": "?v=20261124-resource-goals-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-pair-search.js",
+          "query": "?v=20261125-origin-pair-search-317",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-exact-resources.js",
+          "query": "?v=20261124-packed-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-pair-continuation.js",
+          "query": "?v=20261125-origin-joint-suffix-1520",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-catalog.js",
+          "query": "?v=20261124-all-origin-4324-fix1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-catalog.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/play-guide/captains.teasers.json.gz",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/play-guide/research.teasers.json.gz",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-origin-cap.js",
+          "query": "?v=20261124-origin-extension-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-query.js",
+          "query": "?v=20261124-unified-maxima-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/origin-gzip-compat.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-research-path-codec.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-maxima.js",
+          "query": "?v=20261125-pop-v17",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-economy-detail-codec.js",
+          "query": "?v=108",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-registry-shared.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-stat-comparison-policy.js",
+          "query": "?v=1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-overcap-unified.js",
+          "query": "?v=111",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-atlas-career-core.js",
+          "query": "?v=46-completion",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-atlas-table-core.js",
+          "query": "?v=46-completion",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-integrated-coverage.js",
+          "query": "?v=20261126-coverage-40",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-new-pair-entry.js",
+          "query": "?v=20261126-v26-trait-index",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-career-frontier.js",
+          "query": "?v=20261125-career-frontier-5",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-growth-replay.js",
+          "query": "?v=20261125-pop-growth-career-v2",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-chronological-career.js",
+          "query": "?v=20261125-pop-career-scheduler-3",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-frontier-chronology.js",
+          "query": "?v=20261126-alternating-9-pair26-unified",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-research-career.js",
+          "query": "?v=20261125-pop-v15",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-assumed-birth.js",
+          "query": "?v=20261125-pop-assumed-birth-4",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-resources.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-exact-packed.js",
+          "query": "?v=1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-overcap-successor-core.js",
+          "query": "?v=1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-new-pair-research-summary.js",
+          "query": "?v=20261126-v26",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-research-witness-summary.js",
+          "query": "?v=20261126-active-sets-20-pair25",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-research-set-summary.js",
+          "query": "?v=20261126-active-sets-20-pair25",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-active-closure-summary.js",
+          "query": "?v=20261126-active-closure-3",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-expanded-closure-summary.js",
+          "query": "?v=20261126-alternating-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-research-expansion-summary.js",
+          "query": "?v=20261126-alternating-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-alternating-v9-summary.js",
+          "query": "?v=20261126-alternating-9",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-fixed-model-optima-summary.js",
+          "query": "?v=20261126-alternating-9",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/soldiers-modern-index.json.gz",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/manufacture-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/items-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/research-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/items-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/soldier-source-catalog.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/facility-capability.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/event-chronology.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261204-weighted-repeat",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/specimen-event-route.js",
+          "query": "?v=20261204-gate-order-2",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/seed-supply-upgrade.js",
+          "query": "?v=20261202-batch-compaction-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+          "query": "?v=20",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-seed-priority-prefixes.js",
+          "query": "?v=3",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-root-tree.mjs",
+          "query": "?v=20261201-free-tickets-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-completion-view-v6.js",
+          "query": "?v=20261202-primary-completion-2",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-prefix-repair.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research-methods-v173.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/origin-campaign-context.js",
+          "query": "?v=20261130-item-event-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/eligibility.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261204-random-one",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research-v2/forward/item-reward-replay.mjs",
+          "query": "?v=20261204-random-receipt",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/start-geography.mjs",
+          "query": "?v=20261130-item-event-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261130-item-event-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-method-choice-v174.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-training-locks.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/origin-campaign-context.js",
+          "query": "?v=20261105-campaign-context-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/auto-zero-cascade.js",
+          "query": "",
+          "transferSize": 0
+        }
+      ],
+      "otherVersionResources": []
+    }
+  ],
+  "productionChanged": false,
+  "actualGameCertified": false,
+  "actualProductionCachePolicyTested": false,
+  "latestMainIntegrated": false,
+  "fullRouteRepeated": false,
+  "browser": "158.0.4370.33",
+  "ok": true,
+  "requests": 120,
+  "verifiedAssets": 137,
+  "notFound": [
+    {
+      "phase": "old",
+      "p": "public/data/soldier-source-catalog.json.gz"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/data/soldier-source-catalog.json.gz"
+    }
+  ],
+  "pageErrors": [],
+  "serverErrors": [],
+  "relevantRequests": [
+    {
+      "phase": "old",
+      "p": "public/captains/index.html",
+      "query": "?branch=branch-b7f237281c6a756149db8d25",
+      "blob": "b378df8625aaef7802217980cda98c0bfbd99daf"
+    },
+    {
+      "phase": "old",
+      "p": "public/branch-soldier-results.js",
+      "query": "?v=20261201-four-root-5",
+      "blob": "d8a62896be66940f93c96ac71a8a6b3f9443cc7a"
+    },
+    {
+      "phase": "old",
+      "p": "public/data/branch-soldier-results.json.gz",
+      "query": "",
+      "blob": "6db5c8c182ba4bc7533c1b67dab94476470672b2"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/logical-research-route.js",
+      "query": "?v=20261201-four-root-5",
+      "blob": "7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/specimen-supply.js",
+      "query": "?v=20261204-logical-funding",
+      "blob": "09d50354f298399314a1948975908f3ba3ba3820"
+    },
+    {
+      "phase": "old",
+      "p": "public/research-v2/forward/forward-core.js",
+      "query": "?v=20261201-coproduct-1",
+      "blob": "229444f907104e9767b6c16a2f77a59d1f44e639"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=20261201-coproduct-1",
+      "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/campaign-proof.js",
+      "query": "?v=20261201-coproduct-1",
+      "blob": "fe6849c5eb7802b8632f236510f6779b066fedb8"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/career-context-step.js",
+      "query": "?v=20261130-context-transform-1",
+      "blob": "c97aa665bd4c5d69220310f364f497d9a88fe3a7"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/specimen-supply.js",
+      "query": "?v=20261201-map-condition-1",
+      "blob": "09d50354f298399314a1948975908f3ba3ba3820"
+    },
+    {
+      "phase": "old",
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=20261130-event-timeline-5",
+      "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/captains/index.html",
+      "query": "?branch=branch-b7f237281c6a756149db8d25",
+      "blob": "ebaec4a40a538f61b031441b240c68f28f96f7e0"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/branch-soldier-results.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "96457b18a84d47a5145ab12af9560217802f1127"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/data/branch-soldier-results.json.gz",
+      "query": "",
+      "blob": "6db5c8c182ba4bc7533c1b67dab94476470672b2"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/logical-research-route.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "d27ae3c17daf57cd38a681e13780e74b048d0357"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/specimen-supply.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "818530649330018a2731985ab25ea6b33bff9077"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/research-v2/forward/forward-core.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "6a952f67d09e886340377a5d7703e0b6539b5c88"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "01b895411bd7bf0a25d13cc87c383e00b85b6417"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/campaign-proof.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "089ddec9f48519683aa55785507458805232fb18"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/career-context-step.js",
+      "query": "?v=xpz-c-residence-hardened-53-1",
+      "blob": "f3db929dfcc72818d1f372bb4e9aa120f1ace0f0"
+    }
+  ]
+}

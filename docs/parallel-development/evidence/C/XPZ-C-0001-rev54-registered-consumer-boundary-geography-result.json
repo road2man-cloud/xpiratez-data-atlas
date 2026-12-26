@@ -1,0 +1,70 @@
+{
+  "schema": "XPZ_C_REV54_REGISTERED_CONSUMER_GEOGRAPHY_V1",
+  "a": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "main": "01b9136bc4235d8a04a375acca15a5b1ef0d057c",
+  "c": "a96c8a4513d060bb57cb1667c26241d48a5e7edd",
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "01b9136bc4235d8a04a375acca15a5b1ef0d057c",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "a96c8a4513d060bb57cb1667c26241d48a5e7edd"
+  },
+  "checks": [
+    "selected real witness passes actual start-geography admission",
+    "actual target view consumes coverage step without replay at display time"
+  ],
+  "geography": {
+    "kind": "compatible",
+    "events": []
+  },
+  "consumerLines": [
+    {
+      "line": 238,
+      "text": "function showTargets(){"
+    },
+    {
+      "line": 248,
+      "text": "    const rows=coverage.get(id);"
+    },
+    {
+      "line": 251,
+      "text": "      const line=node(group,'p',hit.name+' · '+hit.step+'단계에서 첫 발견 · '+(hit.activeAtEnd?'마지막까지 활성':'경로 마지막에는 비활성')+' · 난이도 '+hit.allowedDifficulties.join('/'));"
+    },
+    {
+      "line": 307,
+      "text": "    const eligible=candidate.routes.filter(route=>auditStartGeography(route.steps).kind==='compatible');"
+    },
+    {
+      "line": 309,
+      "text": "    pack={...candidate,routes:eligible};boundData=nextData;coverage=buildRegisteredCoverage(pack);"
+    },
+    {
+      "line": 321,
+      "text": "    await loadPack(file.text().then(JSON.parse));"
+    }
+  ],
+  "ok": true,
+  "refsAfter": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "01b9136bc4235d8a04a375acca15a5b1ef0d057c",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "a96c8a4513d060bb57cb1667c26241d48a5e7edd"
+  },
+  "refsUnchanged": true,
+  "inputPins": [
+    {
+      "path": "public/research-v2/forward/registered-routes.json",
+      "blob": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    {
+      "path": "public/soldiers/modern/start-geography.mjs",
+      "blob": "890748bb27001bad2063c11eeb5831525d9bd2a7"
+    },
+    {
+      "path": "public/research-v2/forward/forward-app.js",
+      "blob": "6d4352696769c3249680baf60da2f3f8449979db"
+    }
+  ]
+}

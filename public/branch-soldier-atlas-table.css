@@ -39,16 +39,19 @@
 .route-table-active #originTable td .pair-tag{color:#d2e7ff;font-weight:750;margin-right:5px}
 .route-table-active #originTable a{color:#a8caff}
 #routeResearchDialog{color:inherit;background:#142238;border:1px solid #526a88;border-radius:8px;max-width:min(760px,96vw);width:100%;max-height:85vh;overflow:auto;padding:14px}
+#routeResearchDialog[data-acquisition-graph-open="true"]{box-sizing:border-box;max-width:min(1200px,96vw);overflow-x:hidden}
+#routeResearchDialog[data-acquisition-graph-open="true"] .dialog-head{z-index:10}
 #routeResearchDialog::backdrop{background:#000a}
 #routeResearchDialog .dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:#142238}
 #routeResearchDialog .dialog-head h2{font-size:1.1rem}
 #routeResearchDialog .dialog-list{padding-left:24px}
 #routeResearchContent p{margin:6px 0}
 #routeResearchContent li{margin:4px 0}
-@media(max-width:600px){
-.route-table-active #originTable .sticky-origin{min-width:110px;width:110px;max-width:110px}
+@media(max-width:640px){
+/* The legacy second column was status; the unified second column is the origin. */
+.route-table-active #originTable .sticky-origin{display:table-cell;min-width:110px;width:110px;max-width:110px}
 .route-table-active #originTable td.sticky-body{position:static;min-width:85px;width:85px;max-width:85px}
-.route-table-active #originTable th.sticky-body{left:auto;z-index:4}
+.route-table-active #originTable th.sticky-body{left:auto;z-index:4;min-width:85px;width:85px;max-width:85px}
 .route-filters select{max-width:140px}}
 /* The original Soldier DB remains the sole body / origin / route table. */
 .body-career-active #originTable{width:max-content;min-width:100%;table-layout:auto;font-size:.82rem;font-variant-numeric:tabular-nums}

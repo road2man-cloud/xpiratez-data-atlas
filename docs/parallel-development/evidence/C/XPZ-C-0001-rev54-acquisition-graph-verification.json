@@ -1,0 +1,88 @@
+{
+  "schema": "XPZ_C_REV54_ACQUISITION_GRAPH_VERIFICATION_V1",
+  "candidate": "25e471fabdc226f2b8d4ec1f2bb64f7bd748f273",
+  "tree": "076073beebf13658620fa83fbff69545dcea5b5f",
+  "changed": {
+    "public/branch-soldier-atlas-career.js": "127ed9807d88702757ac5da109f82bbe1be9f4ba",
+    "public/branch-soldier-atlas-table.css": "016a1db74e4a4dc3f1f2f3b7b9259caeb6c5a611",
+    "public/soldiers/modern/comparison-main.js": "7ac1f1a4bb8992304be0844e259335e53c24ae02",
+    "public/soldiers/modern/index.html": "5b7013c8f5650dbcd2b5e6c3d30846b41cd08f87",
+    "tools/check-acquisition-graph-contract.mjs": "9de0b724be3b65f08b9002ffe14581d99ad35ce7",
+    "tools/check-soldier-modern-browser.mjs": "a276be086f714252913d1a92c5944c1c62cc3e3a"
+  },
+  "exactRequests": 216,
+  "generatedRequests": 0,
+  "distinctRequestBlobs": 102,
+  "verifiedAssets": 103,
+  "testFinishedAt": "2026-12-10T18:50:46.229Z",
+  "test": {
+    "ok": true,
+    "profile": "manufacture:STR_THEBAN_ASSAULT_CLONE",
+    "supplyRoutes": 3,
+    "eventScripts": 4,
+    "third": [
+      "⌕\n연구\n선전물\n이 방법의 필수 연구\n시간순 연구경로 보기",
+      "▤\n시설\n혁명 본부\n필수로 존재해야 하는 기지 시설\n◀ 왼쪽 선행 경로 보기",
+      "◷\n시기\n발생 가능 시기\n0개월부터 종료 제한 미기록\n선택해 전체 설명 보기",
+      "◇\n미확정\n확률·추첨\n스크립트 실행 판정 23% · 개별 보상 당첨 확률 아님\n선택해 전체 설명 보기",
+      "◇\n미확정\n확률·추첨\n월별 이벤트 후보 가중치 존재 · 실제 발생은 확정되지 않음\n선택해 전체 설명 보기",
+      "★\n조건\n외교적 연설\n지급 내용: 3개 고정\n선택해 전체 설명 보기",
+      "◆\n조건\n외교적 연설\n같은 이벤트에서 연구 STR_THEBAN_ASSAULT_CLONE_LICENSE도 지급 · 연구실 표본 별도 요구 아님\n선택해 전체 설명 보기"
+    ],
+    "desktop": {
+      "viewport": 1280,
+      "width": 1170,
+      "page": 1280
+    },
+    "mobile": {
+      "viewport": 390,
+      "page": 390,
+      "width": 344.390625,
+      "scroll": 1936,
+      "client": 342
+    },
+    "reopen": true,
+    "training": "STR_BASIC_FIREARMS_TRAINING",
+    "status": "conditional-replayed",
+    "errors": []
+  },
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "4b4e668da24c60fdc54f6c3c8888642372994d4c",
+    "refs/heads/worker/c-0001": "59a2291c970a02b970b0cf0e56088da81c8da0fb",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "bfaf4582c50f7e33a1058b64e4dc43719d6ac849"
+  },
+  "priorEvidence": "5d942916d92bfeebf93619db1ee37f6eb5f76d5b",
+  "activeAtPublication": [
+    {
+      "head_sha": "0ad4802b9d5175083a24cb4bfacda1a7cd51ba9d",
+      "id": 48620545573,
+      "name": "Large DB browser performance",
+      "status": "in_progress"
+    }
+  ],
+  "activePolicy": "do not modify PR 170 or redispatch known failing workflow; independent branches preserved",
+  "pendingEvidenceRef": "refs/heads/worker/c-0001-evidence-pending-clone-route",
+  "ciFailures": [
+    {
+      "id": 48518230346,
+      "conclusion": "failure",
+      "headSha": "c3059fb3bc52c3f2b3c2d318246c8ecce93c2d6c",
+      "name": "Large DB browser performance",
+      "status": "completed"
+    },
+    {
+      "id": 48614124263,
+      "conclusion": "failure",
+      "headSha": "59a2291c970a02b970b0cf0e56088da81c8da0fb",
+      "name": "Large DB browser performance",
+      "status": "completed"
+    }
+  ],
+  "workflowProposalSourceBlob": "07ff05931aa4da1dd1cba4def1bec37ecb2ab37f",
+  "workflowProposalApplied": false,
+  "workflowProposalExecuted": false,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "verifiedAt": "2026-12-10T18:52:19.907Z"
+}

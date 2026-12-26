@@ -1,0 +1,111 @@
+{
+  "schema": "XPZ_C_REV54_CAPTAIN_PROOF_BROWSER_V1",
+  "candidate": "9a79925949952e69f786417b49abe43842498062",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "gate": "95fa29e596cc96da9eeb1d8089d37508f909b6de",
+  "ok": false,
+  "scopeOnly": false,
+  "productionPublished": false,
+  "part": "source-mismatch",
+  "module": "4e03f77cac3cbe503a1e87f2f1ca1c001d4f23e6",
+  "app": "89f76246f75f0510fa471dec0ea1704dd13ab102",
+  "witness": {
+    "pid": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+    "cid": "65291e577f5ec6f51904",
+    "mid": "OC12:251208d1d633d162ab2c2758",
+    "wid": "ORIGINCAP12:a6f7998cb7d81fe5db4090a1",
+    "scope": "full-route",
+    "actions": 15,
+    "sourceModels": 75,
+    "actionSHA256": "c919a6b3bd333a6014ccf726852077863963ffa94c556d5462d4472a385a254c",
+    "archiveSHA256": "d7ea7f36753effde623bdf549cf98f1d62ab5c68961474f4a951e98fe120b0c2",
+    "sourceEvidenceCount": 4386,
+    "originalChoices": [
+      {
+        "id": "STR_CAPTAIN_PUSSY",
+        "at": 2,
+        "excludes": [
+          "STR_CAPTAIN_JACKASS",
+          "STR_CAPTAIN_DUMBASS",
+          "STR_CAPTAIN_LAZYASS",
+          "STR_CAPTAIN_SOREASS",
+          "STR_BULK_EXCAVATION",
+          "STR_DUNGEON_MASTER",
+          "STR_TACTICAL_CENTER",
+          "STR_HOTEL"
+        ]
+      },
+      {
+        "id": "STR_CAPTAIN_PRIEST",
+        "at": 4,
+        "excludes": [
+          "STR_CAPTAIN_THIEF",
+          "STR_CAPTAIN_MAGE",
+          "STR_CAPTAIN_RULER",
+          "STR_CAPTAIN_UNCLASSED_UP"
+        ]
+      },
+      {
+        "id": "STR_CAPTAIN_RED",
+        "at": 4,
+        "excludes": [
+          "STR_NONPROFIT_LAB"
+        ]
+      }
+    ]
+  },
+  "fixture": {
+    "kind": "single real model/route and linked witness subset, exact production DOM module",
+    "witnesses": 14,
+    "choices": [
+      {
+        "id": "STR_CAPTAIN_PUSSY",
+        "at": 2,
+        "excludes": [
+          "STR_CAPTAIN_JACKASS",
+          "STR_CAPTAIN_DUMBASS",
+          "STR_CAPTAIN_LAZYASS",
+          "STR_CAPTAIN_SOREASS",
+          "STR_BULK_EXCAVATION",
+          "STR_DUNGEON_MASTER",
+          "STR_TACTICAL_CENTER",
+          "STR_HOTEL"
+        ]
+      },
+      {
+        "id": "STR_CAPTAIN_PRIEST",
+        "at": 4,
+        "excludes": [
+          "STR_CAPTAIN_THIEF",
+          "STR_CAPTAIN_MAGE",
+          "STR_CAPTAIN_RULER",
+          "STR_CAPTAIN_UNCLASSED_UP"
+        ]
+      },
+      {
+        "id": "STR_CAPTAIN_RED",
+        "at": 4,
+        "excludes": [
+          "STR_NONPROFIT_LAB"
+        ]
+      }
+    ],
+    "archiveSHA256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "browser": "158.0.4370.33",
+  "INITIAL": {
+    "origin": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+    "disabled": true,
+    "unverified": true,
+    "count": "1개 표시 벡터 / 1개 등록 벡터 · 1개 출생처. 기존 경로 삭제 없음."
+  },
+  "SOURCE_STATUS": {
+    "ocProofStatus": "",
+    "status": "rejected",
+    "linked": "0",
+    "corrected": "0",
+    "rejected": "0",
+    "replayed": "0",
+    "text": "원본 선장 기록 표시 중단: 등록 모델과 원본 출생 원장 파일 지문 불일치"
+  }
+}

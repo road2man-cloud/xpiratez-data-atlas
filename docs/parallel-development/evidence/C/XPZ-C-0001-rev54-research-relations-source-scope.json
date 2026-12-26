@@ -1,0 +1,59 @@
+{
+  "schema": "XPZ_C_REV54_DECLARED_RESEARCH_SCOPE_V1",
+  "candidate": "67e825d0f34a8c0e2cfd6ecb56f93f175d8f41de",
+  "metadata": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+  "rawBlob": "3469de6013a0e8ae963889fbbe83be84de4b6a5e",
+  "engineBlob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+  "declaredCount": 4629,
+  "engineCount": 4654,
+  "declaredFields": {
+    "requires": 0,
+    "dependencies": 2748,
+    "unlocks": 771,
+    "disables": 164,
+    "getOneFree": 401,
+    "getOneFreeProtected": 102,
+    "lookup": 203,
+    "reenables": 0
+  },
+  "engineOnly": [
+    "STR_CELATID_AUTOPSY",
+    "STR_SILACOID_AUTOPSY",
+    "STR_CHRYSSALID_AUTOPSY",
+    "STR_REAPER_AUTOPSY",
+    "STR_SECTOPOD_AUTOPSY",
+    "STR_CELATID",
+    "STR_SILACOID",
+    "STR_CHRYSSALID",
+    "STR_REAPER",
+    "STR_SECTOPOD",
+    "STR_CYBERDISC",
+    "STR_ALIEN_RESEARCH",
+    "STR_ALIEN_HARVEST",
+    "STR_ALIEN_ABDUCTION",
+    "STR_ALIEN_INFILTRATION",
+    "STR_ALIEN_TERROR",
+    "STR_ALIEN_SUPPLY",
+    "STR_SMALL_SCOUT",
+    "STR_MEDIUM_SCOUT",
+    "STR_LARGE_SCOUT",
+    "STR_HARVESTER",
+    "STR_ABDUCTOR",
+    "STR_TERROR_SHIP",
+    "STR_BATTLESHIP",
+    "STR_SUPPLY_SHIP"
+  ],
+  "differences": [
+    {
+      "id": "STR_ETHEREAL_LEADER",
+      "field": "unlocks",
+      "declared": null,
+      "engine": [
+        "STR_LEADER_PLUS",
+        "STR_ALIEN_ORIGINS",
+        "STR_PSI_LAB"
+      ]
+    }
+  ],
+  "policy": "Mod-declared research index only; do not silently merge engine scope or infer absent fields."
+}

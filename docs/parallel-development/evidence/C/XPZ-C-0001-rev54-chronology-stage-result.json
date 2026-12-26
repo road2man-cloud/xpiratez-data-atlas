@@ -1,0 +1,25 @@
+{
+  "schema": "XPZ_C_REV54_ORIGIN_CHRONOLOGY_STAGE_V1",
+  "old": "e86e88b0c78e28ff599d3cfd7aa656f24562788c",
+  "candidate": "94c697a901ecc7cdba627201db63f30e52c6d3f8",
+  "tree": "5cb9d07a3ce2484f64b812c4d5cc0edced2a92d8",
+  "changes": {
+    "public/soldiers/modern/index.html": "8f0daec76fab6ff293026002ab45bf0d6331f1f4",
+    "public/soldiers/modern/comparison-main.js": "8d7b87e7c902ab01c48846c3e65247a90052629b",
+    "public/branch-soldier-atlas-career.js": "b8b6133245055bb338f125cf4d8302f84ede15ab",
+    "tools/check-soldier-modern-browser.mjs": "129cf399c619443cfd8747a72e58b070c40d7cb4",
+    "public/soldiers/modern/archived-branch-proof.js": "44a29498de763a6adbd0f7035e7534a556f55344",
+    "tools/check-soldier-origin-chronology-contract.mjs": "493d0b0cb0c88c25b81adb19a942aea2f2a334a3"
+  },
+  "token": "xpz-c-whole-candidate-54-10-chronology1",
+  "syntaxPassed": true,
+  "browserPassed": false,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "refs": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/c-0001": "57466ec1b83a302736ceb862d8e28890fe5ab1aa",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "e86e88b0c78e28ff599d3cfd7aa656f24562788c"
+  }
+}

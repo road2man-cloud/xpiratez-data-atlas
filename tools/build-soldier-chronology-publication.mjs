@@ -61,7 +61,7 @@ async function fingerprintModule(url){
 await fingerprintModule(new URL('soldiers/modern/logical-research-route.js',publicRoot));
 await fingerprintModule(new URL('soldiers/modern/normalized-career-replay-v11.js',publicRoot));
 await fingerprintModule(new URL('branch-soldier-atlas-career-core.js',publicRoot));
-engineHash.update(JSON.stringify({modern,catalog,policies:{flatRollPolicy:prepared.careerReplayPolicies?.flatRollPolicy,lifecyclePolicy:prepared.careerReplayPolicies?.lifecyclePolicy}}));
+engineHash.update(JSON.stringify({modern,catalog,effectiveAcquisitionInputs:{itemSupply:prepared.itemSupply,missionResearchSources:prepared.missionResearchSources,b35Residence:prepared.b35Residence??null,sourceItemIds:[...prepared.sourceItemIds].sort()},policies:{flatRollPolicy:prepared.careerReplayPolicies?.flatRollPolicy,lifecyclePolicy:prepared.careerReplayPolicies?.lifecyclePolicy}}));
 const fingerprint=engineHash.digest('hex'),schema='ATLAS_CAREER_NORMALIZED_V2';
 const cache=new Map(),rows=Object.create(null),attempts=Object.create(null),carryover=Object.create(null);
 const summary={eligible:eligible.length,attempted:0,replayed:0,repaired:0,unresolved:0,unavailable:0,projectionMismatch:0,ogreAttempted:0,ogreAccepted:0,reused:0,reusedFailures:0,revalidated:0,revalidationRejected:0,revalidationDeferred:0};

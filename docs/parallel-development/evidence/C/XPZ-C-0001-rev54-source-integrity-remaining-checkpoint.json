@@ -1,0 +1,60 @@
+{
+  "schema": "XPZ_C_REV54_SOURCE_INTEGRITY_BROWSER_V1",
+  "candidate": "86300056701983c4071971beab1e2883c6bbc2a4",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "gate": "95fa29e596cc96da9eeb1d8089d37508f909b6de",
+  "ok": false,
+  "scopeOnly": false,
+  "productionPublished": false,
+  "part": "remaining",
+  "testBlob": "dbccf1123d40fc5a1f5dc9627f07c764a3d3e5ef",
+  "appBlob": "c49d69334c62ca35a9ec31c40b6693375589803e",
+  "browser": "158.0.4370.33",
+  "tests": [
+    {
+      "id": "stale-stat",
+      "validation": "rejected",
+      "message": "원본 검증 실패 · 표시 중단: 기존 출생·육성 원장 연결 실패: 등록 후보 결과 지문 불일치: 1a3b122f27b82bd2b4b8",
+      "intercepted": 1,
+      "changed": {
+        "candidate": "1a3b122f27b82bd2b4b8",
+        "actionHash": "0d805c2be28ceabb3f26b5c6e66475cd3603c962a244ab7c15e7f7620b81981b",
+        "oldHash": "9a3af7dc2261d2b4479e35727050a85cafb99cc59a11240135ce64d8f2543610",
+        "newHash": "9a3af7dc2261d2b4479e35727050a85cafb99cc59a11240135ce64d8f2543610",
+        "healthBefore": 48,
+        "healthAfter": 1047,
+        "context": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "context",
+      "validation": "rejected",
+      "message": "원본 검증 실패 · 표시 중단: 기존 출생·육성 원장 연결 실패: 캠페인 난이도 공동 조건의 감사 근거 불일치: 1a3b122f27b82bd2b4b8",
+      "intercepted": 1,
+      "changed": {
+        "candidate": "1a3b122f27b82bd2b4b8",
+        "actionHash": "0d805c2be28ceabb3f26b5c6e66475cd3603c962a244ab7c15e7f7620b81981b",
+        "oldHash": "9a3af7dc2261d2b4479e35727050a85cafb99cc59a11240135ce64d8f2543610",
+        "newHash": "9a3af7dc2261d2b4479e35727050a85cafb99cc59a11240135ce64d8f2543610",
+        "healthBefore": 48,
+        "healthAfter": 48,
+        "context": [
+          99
+        ]
+      }
+    },
+    {
+      "id": "version",
+      "validation": "rejected",
+      "message": "원본 검증 실패 · 표시 중단: 획득 원본 버전 또는 지문 불일치 / 기존 출생·육성 원장 연결 실패: 출생 원장 버전 불일치",
+      "intercepted": 1,
+      "changed": null
+    }
+  ]
+}

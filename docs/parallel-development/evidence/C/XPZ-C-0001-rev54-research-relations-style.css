@@ -1,0 +1,11 @@
+#researchV2Relations{display:block;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#researchV2Relations .research-relation-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#researchV2Relations .research-relation-columns>div{min-width:0;border:1px solid #3f5b7b;border-radius:8px;padding:10px}
+#researchV2Relations section[data-relation]{margin:8px 0;min-width:0}
+#researchV2Relations h4{margin:8px 0;color:#b9cee7}
+#researchV2Relations .relation-chips{display:flex;flex-wrap:wrap;gap:5px}
+#researchV2Relations .link-chip{max-width:100%;overflow-wrap:anywhere;white-space:normal;font-size:.8rem;margin:2px}
+#researchV2Relations .relation-note{font-size:.82rem;color:#abc1dd}
+#researchV2Relations .research-extra{border:1px solid #3f5b7b;border-radius:8px;padding:10px}
+#researchV2Relations .research-extra summary{cursor:pointer}
+@media(max-width:620px){#researchV2Relations .research-relation-columns{grid-template-columns:minmax(0,1fr)}}

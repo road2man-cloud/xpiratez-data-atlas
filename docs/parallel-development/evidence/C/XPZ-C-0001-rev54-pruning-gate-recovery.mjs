@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
+const parent='a93989f34dc5dd9f84908f8471043eea9ce47765',candidate='7d4396a14a2f86060fc824097f613a5b1f77322d',candidateTree='34939843b05c320e5d751845e1d174e05847e184',c='cfff1487ff7c64ba5ffb03387c8ad8b0095f5a99',staged='5827a60a8be6edb7ccfe228daa69e51e4aaef4c1',branch='worker/c-0001-cache-rollout-54-4',main='0a5887a7ad6b916b9d3964a45c4db37245a8fb03',pages='28cfd2f026123f4915c057dd7b8726eb11aa221b',ep='docs/parallel-development/evidence/C/',prefix='XPZ-C-0001-rev54-pruning-gate-';
+const git=(a,o={})=>execFileSync('git',a,{maxBuffer:192*1024*1024,timeout:60000,env:{...process.env,GIT_NO_LAZY_FETCH:'1'},stdio:['pipe','pipe','pipe'],...o});
+const txt=(...a)=>git(a).toString().trim(),input=(a,b)=>git(a,{input:b}).toString().trim(),pin=(r,p)=>txt('rev-parse',r+':'+p);
+const refs=()=>Object.fromEntries(txt('ls-remote','origin','refs/heads/main','refs/heads/gh-pages','refs/heads/worker/c-0001','refs/heads/'+branch).split(/\r?\n/).map(x=>x.split(/\s+/).reverse()));
+const expected={'refs/heads/gh-pages':pages,'refs/heads/main':main,'refs/heads/worker/c-0001':c,['refs/heads/'+branch]:parent};assert.deepEqual(refs(),expected);
+assert.equal(txt('rev-parse',candidate+'^'),parent);assert.equal(txt('rev-parse',candidate+'^{tree}'),candidateTree);
+const changed=txt('diff-tree','--no-commit-id','--name-only','-r',parent,candidate).split(/\r?\n/).sort();
+assert.deepEqual(changed,['tools/check-soldier-modern-browser.mjs','tools/check-soldier-pruning-contract.mjs']);
+assert.equal(pin(candidate,'tools/check-soldier-modern-browser.mjs'),'3a4849d4e96c0f8d3d5373525f14361942374369');
+assert.equal(pin(candidate,'tools/check-soldier-pruning-contract.mjs'),'8398e171dfed06c6c84cdec4915b036b103b30b8');
+const ledger='docs/parallel-development/ledger.json';assert.equal(pin(candidate,ledger),pin(parent,ledger));assert.equal(pin(candidate,ledger),pin(main,ledger));
+assert.equal(pin(candidate,'.github/workflows/pages.yml'),pin(parent,'.github/workflows/pages.yml'));
+for(const p of [changed[0],changed[1]])execFileSync(process.execPath,['--input-type=module','--check'],{input:git(['show',candidate+':'+p]),stdio:['pipe','pipe','pipe']});
+const meta=JSON.parse(git(['show',staged+':'+ep+prefix+'stage-result.json']));assert.equal(meta.candidate,candidate);assert.equal(meta.browserResult,pin(staged,ep+prefix+'all-result.json'));
+assert.equal(txt('ls-tree',c,ledger),'');assert.equal(txt('ls-tree',staged,ledger),'');
+const oldEvidence=txt('diff-tree','--no-commit-id','--name-only','-r',c,staged).split(/\r?\n/).sort();assert.deepEqual(oldEvidence,['all-result.json','contract.mjs','fixture.mjs','stage-result.json','stage.md','stage.mjs'].map(x=>ep+prefix+x).sort());
+const note={schema:'XPZ_C_REV54_PRUNING_GATE_RECOVERY_V1',candidate,candidateTree,stagedEvidenceTree:staged,initialStageError:"fatal: path 'docs/parallel-development/ledger.json' does not exist in '"+staged+"'",cause:'The C evidence-only tree has no shared ledger; both parent and staged tree lack it. The shared ledger is present and identical in main, previous candidate and new candidate.',ledgerBlob:pin(candidate,ledger),candidateReused:true,browserRetest:false,syntaxPassed:true,refsBefore:expected,fullGatePassed:false,productionPublished:false};
+const store=b=>input(['hash-object','-w','--stdin'],b);
+const entries=new Map([[prefix+'recovery.json',store(Buffer.from(JSON.stringify(note,null,2)+'\n'))],[prefix+'recovery.mjs',store(fs.readFileSync(prefix+'recovery.mjs'))]]);
+function appendTree(t,parts){const lines=git(['ls-tree','-z',t]).toString().split('\0').filter(Boolean);const m=new Map(lines.map(x=>{const [h,n]=x.split('\t');return [n,h]}));if(parts.length){const name=parts[0],old=m.get(name);assert(old?.startsWith('040000 tree '));m.set(name,'040000 tree '+appendTree(old.split(' ')[2],parts.slice(1)));}else for(const [n,h] of entries){assert(!m.has(n));m.set(n,'100644 blob '+h);}return input(['mktree','-z','--missing'],[...m].map(([n,h])=>h+'\t'+n+'\0').join(''));}
+const tree=appendTree(staged,['docs','parallel-development','evidence','C']);
+const all=txt('diff-tree','--no-commit-id','--name-only','-r',c,tree).split(/\r?\n/).sort();
+assert.deepEqual(all,[...oldEvidence,...[...entries.keys()].map(x=>ep+x)].sort());assert.equal(txt('ls-tree',tree,ledger),'');
+const evidence=input(['commit-tree',tree,'-p',c],'C: record current pruning gate migration, browser results and staging recovery\n');
+assert.deepEqual(refs(),expected);console.log(JSON.stringify({ok:true,candidate,candidateTree,evidence,evidenceTree:tree,changedPaths:changed,evidencePaths:all,ledger:note.ledgerBlob,fullGatePassed:false,productionPublished:false}));

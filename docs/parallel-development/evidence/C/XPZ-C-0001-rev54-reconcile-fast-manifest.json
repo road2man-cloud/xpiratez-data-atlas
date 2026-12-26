@@ -1,0 +1,96 @@
+{
+  "schema": "XPZ_C_REV54_RECONCILE_FAST_V1",
+  "old": "3a52ec285f2617d528e977bb4299eae774d1d831",
+  "main": "4b4e668da24c60fdc54f6c3c8888642372994d4c",
+  "a": "20e2eef844bfe93fde567cc867d083821c22bccd",
+  "b": "2582a7d2a28faba49be8bc817e8c0882d54950de",
+  "decisions": [
+    {
+      "path": "public/branch-soldier-atlas-table.css",
+      "choice": "retain-C",
+      "before": "52b434cd505e8de71334e434827416934ad642f1",
+      "other": "42b94f1876b2d431dc6a4a9e874e845697f8989e",
+      "after": "52b434cd505e8de71334e434827416934ad642f1",
+      "reason": "C includes A mobile origin visibility and 640px breakpoint, plus graph dialog width and 85px header."
+    },
+    {
+      "path": "public/soldiers/modern/acquisition-tech-view.js",
+      "choice": "retain-C",
+      "before": "ade52e4be55f0e40765f465e1285b810e7fa66e9",
+      "other": "8042e7653800f3bad8e212a272ac6c2f2ec81d6c",
+      "after": "ade52e4be55f0e40765f465e1285b810e7fa66e9",
+      "reason": "C retains A trainingChronologyOutput marker; only four current engine cache tokens differ."
+    },
+    {
+      "path": "public/soldiers/modern/app.js",
+      "choice": "retain-C",
+      "before": "a062e389c2d27575d2a184df0d9550234b11db86",
+      "other": "68e4d765e84c402ae43f7cf498235b7f8b41ee4c",
+      "after": "a062e389c2d27575d2a184df0d9550234b11db86",
+      "reason": "C retains A functional source with refreshed imports; old entry not activated."
+    },
+    {
+      "path": "public/soldiers/modern/comparison-main.js",
+      "choice": "retain-C",
+      "before": "6f6692edcdd323f6d08c2e01675d9db20489b37f",
+      "other": "347d6874c7e37cc5612fe1f9efafba740d7a50e7",
+      "after": "6f6692edcdd323f6d08c2e01675d9db20489b37f",
+      "reason": "C retains A transport, terminal reader, source and campaign checks; adds numeric validation, lazy references and unresolved evidence. Keep stronger checks."
+    },
+    {
+      "path": "public/soldiers/modern/index.html",
+      "choice": "retain-C",
+      "before": "5e1e7865fd96c1fede387d8dc0e18ba6aaaa1fc6",
+      "other": "ab2469db422e2d061c8cad656467e6a99675c783",
+      "after": "5e1e7865fd96c1fede387d8dc0e18ba6aaaa1fc6",
+      "reason": "C retains unified table and terminal detail; adds archive readers and cache keys."
+    },
+    {
+      "path": "tools/check-site-functional.mjs",
+      "choice": "adopt-existing-A",
+      "before": "1b5fb13bb5e6197f4d06de6d1ceb7cfe21544c32",
+      "other": "2637ea5b113740f0cca3ff911f2f2e93b6b546d9",
+      "after": "2637ea5b113740f0cca3ff911f2f2e93b6b546d9",
+      "reason": "Adopt exact A file: legacy research explicit switch, 2.1 redirect, registry fail-closed, targeted raw fallback and weapon research cross-link."
+    },
+    {
+      "path": "tools/check-soldier-chort-readiness-browser.mjs",
+      "choice": "retain-C",
+      "before": "f70fdd5f728ee482cae0dbe723248240cb74a05a",
+      "other": "7261aef5549e005a4c62fd9b216eebf82b46d91d",
+      "after": "f70fdd5f728ee482cae0dbe723248240cb74a05a",
+      "reason": "Keep C source-backed contract instead of old hardcoded selectors; integrated browser acceptance deferred."
+    },
+    {
+      "path": "tools/check-soldier-modern-browser.mjs",
+      "choice": "retain-C",
+      "before": "b4860e6ac4fb437b50fbfef4ec8e8c8974ca23d0",
+      "other": "0374eaddce94d8501a0714bf3ecf8dbdb0a4dbd2",
+      "after": "b4860e6ac4fb437b50fbfef4ec8e8c8974ca23d0",
+      "reason": "A main-relative change is .mjs MIME only, already present in C; preserve migrated mandatory checks."
+    },
+    {
+      "path": "public/soldiers/modern/specimen-supply.js",
+      "choice": "retain-C",
+      "before": "818530649330018a2731985ab25ea6b33bff9077",
+      "other": "09d50354f298399314a1948975908f3ba3ba3820",
+      "after": "818530649330018a2731985ab25ea6b33bff9077",
+      "reason": "C includes B prison receipt bound, map claim normalization, fixed-placement flag restriction and funds/functions guard; additionally preserves residence projection and receipt identity. No rollback."
+    }
+  ],
+  "adopted": 1,
+  "retained": 8,
+  "activeAtStage": [],
+  "checks": {
+    "syntax": true,
+    "browser": false,
+    "fullGate": false,
+    "production": false
+  },
+  "limitations": "Nine shared path source decisions only. A and B full branch trees, A transport workflow/tool additions and latest effective seeds are not adopted here. No A/B merge base established locally. Not an integrated runtime certification.",
+  "next": [
+    "A review source decisions; reconcile A archive producer/Pages transport tools and B bounded specimen proposals and newer seeds with latest main in assigned A integration branch. Do not blindly copy generated data or unrelated F11 workflow deletions.",
+    "Use corrected CI already present in C review candidate. Run one integrated required gate after A reconciliation; no repeat old isolated checks.",
+    "A-only main adoption and Pages/live acceptance."
+  ]
+}

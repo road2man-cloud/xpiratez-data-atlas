@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {sharedTerminalSourceAudit} from './XPZ-C-0001-rev54-chort-exact-source-cec804b6/public/soldiers/modern/shared-terminal-targets.js';
+const root='./XPZ-C-0001-rev54-chort-exact-source-cec804b6/public/data/';
+const old=JSON.parse(fs.readFileSync(root+'soldier-chort-readiness.json','utf8'));
+const data=JSON.parse(fs.readFileSync(root+'soldiers-modern-index.json','utf8'));
+const audit=sharedTerminalSourceAudit(data),{sources,...rest}=old;
+const permittedBodies=audit.types.map(b=>({...b,sourceOrigins:audit.origins.filter(o=>o.soldierType===b.id).length}));
+assert.equal(permittedBodies.length,16);assert.equal(permittedBodies.filter(b=>b.sourceOrigins===0).length,4);
+assert.equal(permittedBodies.reduce((n,b)=>n+b.sourceOrigins,0),42);
+fs.writeFileSync('XPZ-C-0001-rev54-chort-permitted-snapshot.json',JSON.stringify({...rest,permittedBodies,sources},null,2)+'\n');
+console.log(JSON.stringify(permittedBodies));

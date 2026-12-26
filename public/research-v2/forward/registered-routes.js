@@ -1,6 +1,6 @@
 // Import existing published chronological witnesses without dropping context.
 import {auditOriginCampaignContext} from '../../soldiers/modern/origin-campaign-context.js';
-import {newForwardSession,FORWARD_SCHEMA} from './forward-core.js?v=20261130-event-timeline-5';
+import {newForwardSession,FORWARD_SCHEMA} from './forward-core.js?v=xpz-c-whole-candidate-54-10-b35-effective1';
 export const REGISTERED_SCHEMA='XPZ_VO2_REGISTERED_FORWARD_V2';
 const LEGACY_SCHEMA='XPZ_VO2_REGISTERED_FORWARD_V1';
 export async function shaJSON(value){
@@ -87,25 +87,74 @@ export function toForwardWitness(pack,route){
     contextual:true,actualGameCertified:false,steps:route.steps};
 }
 
-// Reverse index of observed discoveries in independently replayed FORWARD traces.
-// This is a lookup over registered witnesses, not reverse prerequisite planning.
-export function buildRegisteredCoverage(pack){
-  const byResearch=new Map();
-  if(pack?.schema!==REGISTERED_SCHEMA)return byResearch;
-  for(const route of pack.routes){
-    const first=new Map(),activeAtEnd=new Set(route.finalActive);
-    for(const t of route.researchTrace)for(const id of t.added)if(!first.has(id))first.set(id,t.index+1);
-    for(const [id,step] of first){
-      const rows=byResearch.get(id)||[];
-      rows.push({candidateId:route.candidateId,profileId:route.profileId,name:route.name,step,
-        totalSteps:route.steps.length,activeAtEnd:activeAtEnd.has(id),allowedDifficulties:route.allowedDifficulties});
-      byResearch.set(id,rows);
-    }
+// Only actual replay products may supply first-discovery and end-state claims.
+// Imported trace fields remain lookup hints, never semantic certification.
+const replayEvidence=new WeakMap();
+const setOrder=xs=>[...xs].sort();
+const sameJSON=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const normalizedTrace=trace=>trace.map(t=>({index:t.index,type:t.type,id:t.id??null,added:setOrder(t.added),closed:setOrder(t.closed),reopened:setOrder(t.reopened)}));
+export function buildRegisteredHints(pack){
+ const index=new Map();
+ if(pack?.schema!==REGISTERED_SCHEMA)return index;
+ for(const route of pack.routes){
+  const ids=new Set(route.researchTrace.flatMap(t=>t.added));
+  for(const id of ids){
+   const rows=index.get(id)||[];rows.push(route);index.set(id,rows);
   }
-  for(const rows of byResearch.values())rows.sort((a,b)=>a.step-b.step||Number(b.activeAtEnd)-Number(a.activeAtEnd)||
-    a.totalSteps-b.totalSteps||a.candidateId.localeCompare(b.candidateId,'en'));
-  return byResearch;
+ }
+ for(const rows of index.values())rows.sort((a,b)=>a.steps.length-b.steps.length||a.candidateId.localeCompare(b.candidateId,'en'));
+ return index;
 }
+export async function auditRegisteredRoute(data,route,{yieldEvery=8,shouldContinue=()=>true,onProgress=()=>{}}={}){
+ // Full independent replay of ONE selected route, without changing live user session.
+ const guide=guideRegisteredRoute(data,route),researchTrace=[];
+ let conditional=false;
+ const unresolved=(reason,failedAt)=>({kind:'unresolved',reason,failedAt,actions:guide.cursor()});
+ for(let i=0;i<route.steps.length;i++){
+  if(!shouldContinue())return {kind:'cancelled',actions:guide.cursor()};
+  const step=route.steps[i],r=guide.advance();
+  if(!r.ok)return unresolved(r.reason,i+1);
+  const t=r.trace;
+  conditional ||= t.conditional===true;
+  if(t.added.length||t.closed.length||t.reopened.length)researchTrace.push({index:i,type:step.type,id:step.id||step.research||step.profile||step.transform||null,added:[...t.added],closed:[...t.closed],reopened:[...t.reopened]});
+  if((i+1)%yieldEvery===0){onProgress(i+1,route.steps.length);await new Promise(resolve=>setTimeout(resolve,0));}
+ }
+ if(!shouldContinue())return {kind:'cancelled',actions:guide.cursor()};
+ const world=guide.session.current();
+ if(world.pendingFree)return unresolved('경로 끝에 미처리 무료 연구 지급이 남아 있습니다',route.steps.length);
+ const finalDisabled=setOrder(world.disabled),finalActive=setOrder([...world.researched].filter(id=>!world.disabled.has(id)));
+ const claimed=validTrace(route,data.researchRules),mismatches=[];
+ if(!claimed)mismatches.push('저장 V2 증거 없음 또는 형식 불일치');
+ else{
+  if(!sameJSON(normalizedTrace(route.researchTrace),normalizedTrace(researchTrace)))mismatches.push('연구 발견·폐쇄·재개방 시점');
+  if(!sameJSON(setOrder(route.finalActive),finalActive))mismatches.push('종료 활성 연구');
+  if(!sameJSON(setOrder(route.finalDisabled),finalDisabled))mismatches.push('종료 폐쇄 연구');
+  if(route.conditional!==conditional)mismatches.push('조건부 가정');
+ }
+ // Recomputed facts may be used even when historical claims fail.
+ // Keep them in memory only for the exact route object and prepared data.
+ const evidence={kind:mismatches.length?'recomputed':'matched',mismatches,actions:guide.cursor()};
+ const frozenTrace=researchTrace.map(t=>Object.freeze({...t,added:Object.freeze(t.added),closed:Object.freeze(t.closed),reopened:Object.freeze(t.reopened)}));
+ replayEvidence.set(evidence,{route,data,routeHash:route.routeHash,researchTrace:frozenTrace,finalActive,finalDisabled,conditional});
+ return Object.freeze(evidence);
+}
+export function buildRegisteredCoverage(pack,audits=new Map(),data){
+ const byResearch=new Map();
+ for(const route of pack?.routes||[]){
+  const audit=audits.get(route.candidateId),actual=replayEvidence.get(audit);
+  if(!actual||actual.route!==route||actual.data!==data||actual.routeHash!==route.routeHash)continue;
+  const first=new Map(),activeAtEnd=new Set(actual.finalActive);
+  for(const t of actual.researchTrace)for(const id of t.added)if(!first.has(id))first.set(id,t.index+1);
+  for(const [id,step] of first){
+   const rows=byResearch.get(id)||[];
+   rows.push({candidateId:route.candidateId,profileId:route.profileId,name:route.name,step,totalSteps:route.steps.length,activeAtEnd:activeAtEnd.has(id),allowedDifficulties:route.allowedDifficulties,proof:audit.kind});
+   byResearch.set(id,rows);
+  }
+ }
+ for(const rows of byResearch.values())rows.sort((a,b)=>a.step-b.step||Number(b.activeAtEnd)-Number(a.activeAtEnd)||a.totalSteps-b.totalSteps||a.candidateId.localeCompare(b.candidateId,'en'));
+ return byResearch;
+}
+
 // Replay actual steps, never set a completed-research flag by hand.
 export function advanceGuideToResearch(guide,id){
   const active=()=>guide.session.current().researched.has(id)&&!guide.session.current().disabled.has(id);

@@ -1,0 +1,66 @@
+{
+  "schema": "XPZ_C_REV54_PRUNING_GATE_STAGE_V1",
+  "parent": "a93989f34dc5dd9f84908f8471043eea9ce47765",
+  "candidate": "7d4396a14a2f86060fc824097f613a5b1f77322d",
+  "tree": "34939843b05c320e5d751845e1d174e05847e184",
+  "changedPaths": {
+    "tools/check-soldier-modern-browser.mjs": "3a4849d4e96c0f8d3d5373525f14361942374369",
+    "tools/check-soldier-pruning-contract.mjs": "8398e171dfed06c6c84cdec4915b036b103b30b8"
+  },
+  "previousWrapper": "762e1c2b5b819ef6c0c80fc6e87f963f2e02c756",
+  "browserInput": "a93989f34dc5dd9f84908f8471043eea9ce47765",
+  "browserResult": "755fd362973ca76049043cb66a35cf64a0547bdc",
+  "fixture": "64ecfd1f1b193554c9a6490beaf599785c529897",
+  "test": "8398e171dfed06c6c84cdec4915b036b103b30b8",
+  "cases": [
+    {
+      "id": "valid",
+      "status": "validated",
+      "tampered": 0,
+      "counts": {
+        "single": 28,
+        "research": 25,
+        "inputs": 28,
+        "double": 4,
+        "triple": 0
+      },
+      "links": 28,
+      "normal": 4,
+      "chort": 16,
+      "births": 72
+    },
+    {
+      "id": "dependency",
+      "status": "rejected",
+      "tampered": 1,
+      "message": "훈련 생략 근거 표시 중단: 연구·재료 생략 항목과 원본의 종류·수량이 불일치",
+      "births": 72
+    },
+    {
+      "id": "iterative",
+      "status": "rejected",
+      "tampered": 1,
+      "message": "훈련 생략 근거 표시 중단: 추가 훈련 생략의 출발 후보 또는 단계 인덱스 무결성 오류",
+      "births": 72
+    }
+  ],
+  "requests": 324,
+  "verifiedAssets": 101,
+  "syntaxPassed": true,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "f8093a92bdc78708e9dcee48fc0159fc6921c79c",
+    "refs/heads/worker/c-0001": "cfff1487ff7c64ba5ffb03387c8ad8b0095f5a99",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "a93989f34dc5dd9f84908f8471043eea9ce47765"
+  },
+  "remaining": [
+    "default combined/original admission scope and body grouping",
+    "legacy branch tamper current panel",
+    "legacy positive pruning, education/acquisition/depth contracts",
+    "A adoption, full Pages gate and live verification"
+  ]
+}

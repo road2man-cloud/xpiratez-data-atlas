@@ -32,7 +32,7 @@
   const routeStatus=id=>!state.coverage?'unknown':!state.coverage.targets.has(id)?'outside':state.coverage.hits.has(id)?'stored':'missing';
   async function loadCoverage(){
     try{
-      const {RESEARCH_SEED_PACK:p}=await import(new URL('soldiers/modern/precomputed-research-seeds-v10.js?v=20',root).href);
+      const {RESEARCH_SEED_PACK:p}=await import(new URL('soldiers/modern/precomputed-research-seeds-v10.js?v=xpz-c-whole-candidate-54-10',root).href);
       const hash=state.meta.sourceFiles?.find(f=>f.path==='metadata.yml')?.sha256,i=p.prefixIndex;
       if(!hash||p.sourceVersion!=='v.o2'||p.sourceMetadataSha256!==hash||i?.sourceMetadataSha256!==hash||i.schema!=='ATLAS_RESEARCH_PREFIX_INDEX_V1'||i.requiresCurrentReplay!==true)throw Error('공통 원장 출처 불일치');
       const targets=new Set(p.targets),hits=new Map();
@@ -127,11 +127,24 @@
       const forwardLink=elt($('detail-links'),'a','이 시간순 경로를 재생하고 이어서 연구하기');
       forwardLink.href='./forward/?target='+encodeURIComponent(row.id);
       forwardLink.className='link-chip';
+      const recruitment=elt($('detail-links'),'details','','relation');recruitment.id='researchRecruitmentEntries';recruitment.style.display='block';
+      elt(recruitment,'summary','이 연구를 직접 요구하는 병종 출생·모집 조건');
+      const recruitmentHost=elt(recruitment,'div','펼치면 동일 버전의 출생처 원본을 확인합니다.');recruitmentHost.dataset.recruitmentContent='';recruitmentHost.dataset.recruitmentStatus='idle';
+      recruitment.addEventListener('toggle',()=>{if(!recruitment.open||recruitmentHost.dataset.recruitmentStatus!=='idle')return;recruitmentHost.dataset.recruitmentStatus='loading';recruitmentHost.textContent='출생 원본 확인 중…';
+        import(new URL('research-v2-recruitment.js?v=xpz-c-whole-candidate-54-10-recruitment1',root).href).then(({loadResearchRecruitmentEntries})=>{if(recruitmentHost.isConnected&&!$('detail').hidden)void loadResearchRecruitmentEntries(recruitmentHost,{row,meta:state.meta});}).catch(e=>{if(recruitmentHost.isConnected){recruitmentHost.dataset.recruitmentStatus='rejected';recruitmentHost.textContent='출생처 연결 중단: '+e.message;}});
+      });
     }
     if (kind === 'manufacture') {
       const plannerLink=elt($('detail-links'),'a','이 제조식의 다단계 조달 경로 계산하기');
       plannerLink.href='./planner/?id='+encodeURIComponent(row.id);
       plannerLink.className='link-chip';
+    }
+    if(kind==='research'){
+      const declared=elt($('detail-links'),'section','원본 연구 관계 연결 중…','relation');
+      declared.id='researchV2Relations';declared.dataset.researchRelationsStatus='loading';
+      import(new URL('research-v2-relations.js?v=xpz-c-whole-candidate-54-10-relation1',root).href).then(({mountResearchV2Relations})=>{
+        if(declared.isConnected&&!$('detail').hidden)mountResearchV2Relations(declared,{id:row.id,entries:state.entries,meta:state.meta});
+      }).catch(e=>{if(declared.isConnected){declared.dataset.researchRelationsStatus='rejected';declared.textContent='연구 관계 표시 중단: '+e.message;}});
     }
     const relations=elt($('detail-links'),'details','','relation');
     elt(relations,'summary','원본 선행·후속·아이템·제조 관계 (실행 순서 아님)');
@@ -148,7 +161,7 @@
       }
       if(refs.length>100)elt(wrap,'span','외 '+(refs.length-100)+'개','note');
     }
-    import(new URL('tech-research-chronology.js?v=20261202-primary-completion-2',root).href).then(({mountTechResearchChronology})=>{
+    import(new URL('tech-research-chronology.js?v=xpz-c-whole-candidate-54-10',root).href).then(({mountTechResearchChronology})=>{
       if(!chronologyHost.isConnected||$('detail').hidden)return;
       chronologyHost.replaceChildren();
       mountTechResearchChronology(chronologyHost,{sourceVersion:'v.o2',recipeId:kind==='manufacture'?row.id:null,
