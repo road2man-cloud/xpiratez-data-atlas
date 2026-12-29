@@ -2743,7 +2743,18 @@ function produceLogicalResearchGroupsPass(groups,data,{maxTotalAttempts=4200,max
  const replay=replayLogicalResearchRoute(accepted,data,{contextual:false});
  if(replay.kind!=='conditional-replayed'){
   const n=replay.history.length;
-  for(const g of stages)if(g.to>n||g.from>=n&&(g.ids.length||g.production)){g.status='unprocessed';g.remaining=g.ids;if(g.production)g.productionReplayed=false;}
+  // Discard milestone evidence beyond the accepted replay prefix, including
+  // stock-only and event-only checkpoints with no research IDs.
+  let invalid=false;
+  for(const g of stages){
+   if(g.to>n||g.from>=n||g.status==='unprocessed')invalid=true;
+   if(!invalid)continue;
+   g.status='unprocessed';g.remaining=[...g.ids];
+   g.from=Math.min(g.from??n,n);g.to=Math.min(g.to??n,n);
+   g.conflicts=[];g.closureRepair=[];g.windowCheck=null;
+   g.missingItems={...g.items};
+   if(g.production)g.productionReplayed=false;
+  }
  }
  return {...replay,kind:!failed&&replay.kind==='conditional-replayed'?'conditional-replayed':'unresolved',
    reason:replay.reason||reason,stages,scope:'research-gates-only',attempts,visits,
