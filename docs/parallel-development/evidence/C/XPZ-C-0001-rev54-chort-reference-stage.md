@@ -1,0 +1,19 @@
+# XPZ-C-0001 rev54 Chort eligibility and exact archived route reference
+
+- Parent candidate: f79a3a39fc0170f73bba9d8b0eb57970fc7a049c
+- Candidate: 09dfb1ffbe938e6f7144b296f00637aa46cdec39; tree d7ae752d3ea1b12700ffcb327601a90147f90c11
+- Exact Node source audit read 23 Git-verified assets and decoded the original 211MB archive; all 61 compatible Chort candidate hashes and conditional growth projections matched. 42 birth origins across 12 represented types; all 16 rule-allowed bodies retained separately, including 4 without registered origin: STR_SOLDIER_NEKOMIMI_H, STR_SOLDIER_W, STR_SOLDIER_SPECTRE, STR_SOLDIER_R. No new birth or rule was fabricated.
+- Initial Psi 17 fixed >=40 /25 individually check; source rule rank>=1, Psi>=40, REDM, reset and forbidden training checked. Source proof counts and best historical conditional growth: Theban assault catgirl 27 / 2130, assault clone 26 / 2131, Mrshan fighter 8 / 2133. Not game achievement or global optimum.
+- UI test: 7 requests, 4 Git assets, 390px width 390 with scroll shell 326 and table 980. All 42 source links ordinary scoped; 3 exact Chort links source-verified, search and filters tested. Mutated count snapshot rejected without leaking source rows or links.
+- Separate navigation test: 112 requests, 102 verified Git assets. Actual Theban clone representative row opened with correct q/origin/body/careerClass/routeStatus, conditional status, excluded by ordinary scope, then returned to Chort page through real link. Other two link parameters verified but not clicked end-to-end. No page, HTTP or server errors in successful fixtures.
+- Initial attempt failed 30s click during initial main load; second attempt timed out before a new result was saved. Both staged candidates and available raw failure artifacts preserved. Node source audit was separated from browser to avoid decoding the 211MB archive in browser. First standalone UI after split rejected because 16 permitted bodies had incorrectly been equated to the 12 birth-represented bodies; fixed by adding exact source-rule-derived permittedBodies to snapshot and builder. No prior snapshot field changed. Source and UI reverified after changed input; completed independent body/origin/scope/pruning contracts not repeated.
+- Existing mandatory standalone Chort gate calls the Node source audit and browser contract. Initial obsolete Chort and duplicate positive pruning block migrated in legacy wrapper. Remaining historical score12/originDetails and Chort detail assertions retained, not represented as passed.
+- Shared ledger, workflow, original game data and main/gh-pages unchanged. Only Chort generated snapshot gained a derived list. Generator syntax verified and snapshot source-verified; separate builder --check not run. Source, UI and navigation passed individually on identical tree, complete gate and production deployment not certified.
+
+## Next
+1. Migrate remaining legacy per-origin score12/provisional/current growth and originDetails education/acquisition controls; existing legacy wrapper has not passed
+2. Migrate remaining Chort detail/alternative/pruning interactions and archived branch-tamper rejection to current controls; do not delete historical assertions until equivalence is tested
+3. Run actual generator --check when touching the derived snapshot again; source checker already compared all previous fields and new permitted-body list, generator CLI was not run in this session
+4. A adoption, complete mandatory publication gate and operating Pages verification
+
+Recheck remote heads and active CI. Do not repeat unchanged focused checks; earliest remaining obsolete legacy selectors are the farmer score12, catalogMetric and originDetails education sequence. Preserve actual source witnesses and distinguish conditional historical proof from live replay. Promote only after A adoption and mandatory publication gates.

@@ -1,0 +1,515 @@
+{
+  "schema": "XPZ_C_REV54_SEED_ATTEMPT_IDENTITY_V1",
+  "main": "5e4535dbf8a4867157b6fbd1660c477034f5e55e",
+  "a": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "fast": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+  "c": "6ef353d3a6c786cd6bdfd46b35d9d057db192b41",
+  "pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "5e4535dbf8a4867157b6fbd1660c477034f5e55e",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "6ef353d3a6c786cd6bdfd46b35d9d057db192b41"
+  },
+  "checks": [
+    "actual stored attempt and prefix predicates evaluated without assuming a present skip",
+    "actual exhausted attempt suppresses cold JS search even with an engine fingerprint mismatch; reset enables cold call",
+    "counterfactual no-novel-prefix condition suppresses every search callback; reset control restores cold call"
+  ],
+  "productionChanged": false,
+  "actualGameCertified": false,
+  "fullArchiveReplay": false,
+  "broadSearch": false,
+  "identity": {
+    "declaredEngines": 18,
+    "mismatchedA": [
+      {
+        "path": "public/soldiers/modern/start-geography.mjs",
+        "declared": "c326d2b45da06f3f0ddea83ccc957a99d5adb722",
+        "actual": "890748bb27001bad2063c11eeb5831525d9bd2a7"
+      },
+      {
+        "path": "public/soldiers/modern/origin-campaign-context.js",
+        "declared": "fa1fb2fd0bbb8b03c4212322c7b291951d218b6e",
+        "actual": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8"
+      },
+      {
+        "path": "public/research-v2/forward/item-reward-replay.mjs",
+        "declared": "1913c057274d4e14d35e08ca75105dad8b6d299a",
+        "actual": "89361edd2fcedf1627da473719b6e9f06b3902dd"
+      },
+      {
+        "path": "public/soldiers/modern/logical-research-route.js",
+        "declared": "518b213c9ee77adec2bbd76aa3f526a4e67d41b0",
+        "actual": "7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7"
+      },
+      {
+        "path": "public/soldiers/modern/specimen-supply.js",
+        "declared": "a238130694810835b4a5ae62308f765314d4b913",
+        "actual": "09d50354f298399314a1948975908f3ba3ba3820"
+      },
+      {
+        "path": "public/soldiers/modern/research-completion-view-v6.js",
+        "declared": "5a98b0cc4eb7316fe97d12f749c94a1c12228715",
+        "actual": "7402588aff8513a9c6c3d309b7464323f9e01ddb"
+      },
+      {
+        "path": "public/research-v2/forward/forward-core.js",
+        "declared": "6a6080c975c25cf64b1358bbfe8ea89403487e99",
+        "actual": "229444f907104e9767b6c16a2f77a59d1f44e639"
+      },
+      {
+        "path": "public/soldiers/modern/origin-witness.js",
+        "declared": "803b225e9d6c5207ccd0341dcd898e2428ead435",
+        "actual": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+      },
+      {
+        "path": "public/soldiers/modern/event-chronology.js",
+        "declared": "78da0ec71f558bd4d5290ffd1ee61323a2e6f31a",
+        "actual": "5991b424aaa673e016cfae554d07ff4fd61207b4"
+      },
+      {
+        "path": "public/soldiers/modern/campaign-proof.js",
+        "declared": "94e12c37d076f9484ff616efd42a378724cd93cb",
+        "actual": "fe6849c5eb7802b8632f236510f6779b066fedb8"
+      },
+      {
+        "path": "public/soldiers/modern/auto-zero-cascade.js",
+        "declared": "3016d5d9c2d9764c228cb2b1bdc9ddf5fa543649",
+        "actual": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc"
+      }
+    ],
+    "schema": "ATLAS_CANONICAL_RESEARCH_SEEDS_V10",
+    "metadata": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e"
+  },
+  "scan": {
+    "missingUnderStoredIndex": 2408,
+    "storedAttempts": 404,
+    "exhaustedMissing": 3,
+    "noNovelPrefix": 0,
+    "hasNovelPrefix": 3,
+    "exhaustedSample": [
+      {
+        "id": "STR_ZOMBIE_EMBODIMENT",
+        "tries": 3,
+        "reason": "실행 가능한 획득 대안 미해결: STR_GLAMOUR_USE",
+        "availablePrefixes": 19,
+        "triedPrefixes": 8,
+        "novelPrefixes": 14,
+        "keys": [
+          "2d0d8a61e0419ad884f97a0bfad771d4d0b1d7baf9148f4aceae951509d1de1d",
+          "de0a5ae431f0029f0e0242d9b10cba9f61dc1da4eb05b0ece7817ed425d560cb",
+          "5a4008e04a46ee051676d8750e688d69678aceb4639c1c428afe2c8fc38722a6",
+          "f3a8cf8c2b5ca4662e8cc98ff7f77a59964fd7e5383a68112ec5bc4e8f0261b2",
+          "b86d26a070a94db16a630e0e9c0957804340836a032a31b2e890ae82eeaf664d",
+          "a917f11b63f0f558f5e536475ff6175233da88413b4a2f6f8cf26a7bba23e24c",
+          "588338933dbe930667596cb1ff775274ea006be2af15e77d004ab7ed6a40401e",
+          "8913c76f7c8803163df001efcb6eb089ea1e725e4b23156c8901d473b7dd737d",
+          "7f81d5e353c17c6cb982b31910983d5b35989a3f7b835d5b39ed7b783be50d9b",
+          "aef1b7d3e559902c841a3007ccc98cccbfcc3237a943b9136753c81c4020cf17",
+          "383df73cf15583ed67eb98228fc13269feb31677610336847160f3520283aadb",
+          "a7bd71d59b414c8dd33283c9342db3e8cc7a6115ef7ab7970578e5184c8f9bdb",
+          "5d5524040bda04477a1739d994599789d5cec674d2fcbe0ce39b5057bfa5262e",
+          "e70c00f5a30a124baf469cd33e07ed5b9994ec237fde0fbb4d5e99c559fb5408",
+          "80293f34a83d099f3fef66ff312278121be33c392c909c6496f1be24f8f4f45b",
+          "58529c9f6d20a2ff7113fe0cb4ed30d71880047500cbe717e28faed732655908",
+          "f11223415eb2dc0b64cf463c378f68c94f064b034e08cc2db2533a3cfd581dca",
+          "21f0287a9c5afea5b7d4b3fddbf9ec5b8498bb1e4ce6a00cbde9bc6f7b39d6df",
+          "297c4131d2d6149c522d70ecb2affdb4494bd1a935de76ec471e0e1a31e2f215"
+        ],
+        "shortest": 8
+      },
+      {
+        "id": "STR_SDD_CONTROL",
+        "tries": 4,
+        "reason": "미해결/순환/탐색 한도: STR_BASIC_ELECTRONICS",
+        "availablePrefixes": 14,
+        "triedPrefixes": 10,
+        "novelPrefixes": 6,
+        "keys": [
+          "f3a8cf8c2b5ca4662e8cc98ff7f77a59964fd7e5383a68112ec5bc4e8f0261b2",
+          "26d1219f8bf94c31ec2f993cf941d47ddc09a0516725c8694811c60051ae8805",
+          "86fe84bc0eaec0128c455f29fb5a5537cf3315508ee69c72f87dd8c850eb192b",
+          "40d54d3bd2c2c1e26dc7bd25b43fa24108c5acb6b43ec8df9b3fd513360f0fb8",
+          "990df3ba402def908bcfa14032a9a83dd7b1d0cc5ffd0bc1041f7645939438ad",
+          "400e6174c16fed8edd5b2b2667ee0b5e293cffcb56fc43f5471f6b65d801c752",
+          "4ccddee2c60f1d6b1c69a935839ecaf893796c0c427adc8218514adc8819d602",
+          "64e539e0731bee2e041c10b5986424d956c0da9a95f1fb9c4903ad429302e1a6",
+          "c0f42307bc7d6f3ad33650aef9f85ab15a373e736e2a367b1ee1d4717797a15c",
+          "8fa91ebe8e5d2c9487ffaf21dd35e3aca7fd7f1c2455465a18e327e96e4e08e4",
+          "216dd819671b6dea4b6d9807f1702d1729f7e7ca1244e060bf72d6fbf7665efc",
+          "58674de68bfe28bdf7a08aef44aaa34666acce0ea12c7955c7aa6052152909e3",
+          "e8a72b7b72b74b67931f758122f9c1d3fe0ab92e12765a5ce059d942bfae1567",
+          "4b5e59381d042210670293a3711759857f342655fbaee6d3a4060cbbcc0f1f75"
+        ],
+        "shortest": 11
+      },
+      {
+        "id": "STR_SDD_SUMMONING",
+        "tries": 3,
+        "reason": "미해결/순환/탐색 한도: STR_BASIC_ELECTRONICS",
+        "availablePrefixes": 13,
+        "triedPrefixes": 8,
+        "novelPrefixes": 7,
+        "keys": [
+          "f3a8cf8c2b5ca4662e8cc98ff7f77a59964fd7e5383a68112ec5bc4e8f0261b2",
+          "f941c5c1a55020af774de116ba89a183cbaf6689808097d841da0fe801851659",
+          "557e7c4a49ca7233161a0dbf2225d1f0a3e040c579a647445728d8703429aee3",
+          "4ccddee2c60f1d6b1c69a935839ecaf893796c0c427adc8218514adc8819d602",
+          "64e539e0731bee2e041c10b5986424d956c0da9a95f1fb9c4903ad429302e1a6",
+          "c0f42307bc7d6f3ad33650aef9f85ab15a373e736e2a367b1ee1d4717797a15c",
+          "8fa91ebe8e5d2c9487ffaf21dd35e3aca7fd7f1c2455465a18e327e96e4e08e4",
+          "216dd819671b6dea4b6d9807f1702d1729f7e7ca1244e060bf72d6fbf7665efc",
+          "58674de68bfe28bdf7a08aef44aaa34666acce0ea12c7955c7aa6052152909e3",
+          "e8a72b7b72b74b67931f758122f9c1d3fe0ab92e12765a5ce059d942bfae1567",
+          "4b5e59381d042210670293a3711759857f342655fbaee6d3a4060cbbcc0f1f75",
+          "26d1219f8bf94c31ec2f993cf941d47ddc09a0516725c8694811c60051ae8805",
+          "86fe84bc0eaec0128c455f29fb5a5537cf3315508ee69c72f87dd8c850eb192b"
+        ],
+        "shortest": 11
+      }
+    ],
+    "allAttemptsTries": {
+      "1": 364,
+      "2": 36,
+      "3": 2,
+      "4": 1,
+      "6": 1
+    },
+    "storedIndexRequiresCurrentReplay": true,
+    "firstTrial": "assert(skip.length) failed; no completely skipped candidate found under this stored index",
+    "matchingRegisteredTraces": 8,
+    "selected": "STR_ZOMBIE_EMBODIMENT"
+  },
+  "scheduling": {
+    "target": "STR_ZOMBIE_EMBODIMENT",
+    "selected": {
+      "id": "STR_ZOMBIE_EMBODIMENT",
+      "tries": 3,
+      "reason": "실행 가능한 획득 대안 미해결: STR_GLAMOUR_USE",
+      "availablePrefixes": 19,
+      "triedPrefixes": 8,
+      "novelPrefixes": 14,
+      "keys": [
+        "2d0d8a61e0419ad884f97a0bfad771d4d0b1d7baf9148f4aceae951509d1de1d",
+        "de0a5ae431f0029f0e0242d9b10cba9f61dc1da4eb05b0ece7817ed425d560cb",
+        "5a4008e04a46ee051676d8750e688d69678aceb4639c1c428afe2c8fc38722a6",
+        "f3a8cf8c2b5ca4662e8cc98ff7f77a59964fd7e5383a68112ec5bc4e8f0261b2",
+        "b86d26a070a94db16a630e0e9c0957804340836a032a31b2e890ae82eeaf664d",
+        "a917f11b63f0f558f5e536475ff6175233da88413b4a2f6f8cf26a7bba23e24c",
+        "588338933dbe930667596cb1ff775274ea006be2af15e77d004ab7ed6a40401e",
+        "8913c76f7c8803163df001efcb6eb089ea1e725e4b23156c8901d473b7dd737d",
+        "7f81d5e353c17c6cb982b31910983d5b35989a3f7b835d5b39ed7b783be50d9b",
+        "aef1b7d3e559902c841a3007ccc98cccbfcc3237a943b9136753c81c4020cf17",
+        "383df73cf15583ed67eb98228fc13269feb31677610336847160f3520283aadb",
+        "a7bd71d59b414c8dd33283c9342db3e8cc7a6115ef7ab7970578e5184c8f9bdb",
+        "5d5524040bda04477a1739d994599789d5cec674d2fcbe0ce39b5057bfa5262e",
+        "e70c00f5a30a124baf469cd33e07ed5b9994ec237fde0fbb4d5e99c559fb5408",
+        "80293f34a83d099f3fef66ff312278121be33c392c909c6496f1be24f8f4f45b",
+        "58529c9f6d20a2ff7113fe0cb4ed30d71880047500cbe717e28faed732655908",
+        "f11223415eb2dc0b64cf463c378f68c94f064b034e08cc2db2533a3cfd581dca",
+        "21f0287a9c5afea5b7d4b3fddbf9ec5b8498bb1e4ce6a00cbde9bc6f7b39d6df",
+        "297c4131d2d6149c522d70ecb2affdb4494bd1a935de76ec471e0e1a31e2f215"
+      ],
+      "shortest": 8
+    },
+    "historical": {
+      "tried": 1,
+      "added": 0,
+      "missing": 1,
+      "blockerTrials": 2,
+      "calls": [
+        {
+          "id": "STR_ZOMBIE_EMBODIMENT",
+          "continuation": true
+        },
+        {
+          "id": "STR_ZOMBIE_EMBODIMENT",
+          "continuation": true
+        }
+      ],
+      "attempt": {
+        "tries": 4,
+        "kind": "unresolved",
+        "reason": "실행 가능한 획득 대안 미해결: STR_GLAMOUR_USE",
+        "blockerReasons": [
+          "실행 가능한 획득 대안 미해결: STR_GLAMOUR_USE",
+          "미해결/순환/탐색 한도: STR_BASIC_ELECTRONICS"
+        ],
+        "triedPrefixes": [
+          "f3a8cf8c2b5ca4662e8cc98ff7f77a59964fd7e5383a68112ec5bc4e8f0261b2",
+          "ea0938d1ce1511abb23b2e6c05e73e78a43bcdf7c31a77133ae83c0021a6152b",
+          "4ccddee2c60f1d6b1c69a935839ecaf893796c0c427adc8218514adc8819d602",
+          "0742f4330558f11efc914f01b1debf250b296d4d1e2942255613e3ca1c2dd6a3",
+          "b86d26a070a94db16a630e0e9c0957804340836a032a31b2e890ae82eeaf664d",
+          "a917f11b63f0f558f5e536475ff6175233da88413b4a2f6f8cf26a7bba23e24c",
+          "2d0d8a61e0419ad884f97a0bfad771d4d0b1d7baf9148f4aceae951509d1de1d",
+          "de0a5ae431f0029f0e0242d9b10cba9f61dc1da4eb05b0ece7817ed425d560cb",
+          "5a4008e04a46ee051676d8750e688d69678aceb4639c1c428afe2c8fc38722a6",
+          "588338933dbe930667596cb1ff775274ea006be2af15e77d004ab7ed6a40401e"
+        ]
+      }
+    },
+    "fresh": {
+      "tried": 1,
+      "added": 0,
+      "missing": 1,
+      "blockerTrials": 3,
+      "calls": [
+        {
+          "id": "STR_ZOMBIE_EMBODIMENT",
+          "continuation": true
+        },
+        {
+          "id": "STR_ZOMBIE_EMBODIMENT",
+          "continuation": false
+        },
+        {
+          "id": "STR_ZOMBIE_EMBODIMENT",
+          "continuation": true
+        },
+        {
+          "id": "STR_ZOMBIE_EMBODIMENT",
+          "continuation": true
+        }
+      ],
+      "attempt": {
+        "tries": 1,
+        "kind": "unresolved",
+        "reason": "C-scheduling-probe-no-search",
+        "blockerReasons": [
+          "C-scheduling-probe-no-search"
+        ],
+        "triedPrefixes": [
+          "b86d26a070a94db16a630e0e9c0957804340836a032a31b2e890ae82eeaf664d",
+          "a917f11b63f0f558f5e536475ff6175233da88413b4a2f6f8cf26a7bba23e24c",
+          "4089ab543b87e91c2a066f921258ad019c94e598173ab2a7262500b189a54fc9"
+        ]
+      }
+    },
+    "allKnownCounterfactual": {
+      "tried": 0,
+      "added": 0,
+      "missing": 1,
+      "blockerTrials": 0,
+      "calls": [],
+      "attempt": {
+        "tries": 3,
+        "kind": "unresolved",
+        "reason": "실행 가능한 획득 대안 미해결: STR_GLAMOUR_USE",
+        "blockerReasons": [
+          "실행 가능한 획득 대안 미해결: STR_GLAMOUR_USE",
+          "미해결/순환/탐색 한도: STR_BASIC_ELECTRONICS"
+        ],
+        "triedPrefixes": [
+          "f3a8cf8c2b5ca4662e8cc98ff7f77a59964fd7e5383a68112ec5bc4e8f0261b2",
+          "ea0938d1ce1511abb23b2e6c05e73e78a43bcdf7c31a77133ae83c0021a6152b",
+          "4ccddee2c60f1d6b1c69a935839ecaf893796c0c427adc8218514adc8819d602",
+          "0742f4330558f11efc914f01b1debf250b296d4d1e2942255613e3ca1c2dd6a3",
+          "b86d26a070a94db16a630e0e9c0957804340836a032a31b2e890ae82eeaf664d",
+          "a917f11b63f0f558f5e536475ff6175233da88413b4a2f6f8cf26a7bba23e24c",
+          "2d0d8a61e0419ad884f97a0bfad771d4d0b1d7baf9148f4aceae951509d1de1d",
+          "de0a5ae431f0029f0e0242d9b10cba9f61dc1da4eb05b0ece7817ed425d560cb",
+          "5a4008e04a46ee051676d8750e688d69678aceb4639c1c428afe2c8fc38722a6",
+          "588338933dbe930667596cb1ff775274ea006be2af15e77d004ab7ed6a40401e",
+          "8913c76f7c8803163df001efcb6eb089ea1e725e4b23156c8901d473b7dd737d",
+          "7f81d5e353c17c6cb982b31910983d5b35989a3f7b835d5b39ed7b783be50d9b",
+          "aef1b7d3e559902c841a3007ccc98cccbfcc3237a943b9136753c81c4020cf17",
+          "383df73cf15583ed67eb98228fc13269feb31677610336847160f3520283aadb",
+          "a7bd71d59b414c8dd33283c9342db3e8cc7a6115ef7ab7970578e5184c8f9bdb",
+          "5d5524040bda04477a1739d994599789d5cec674d2fcbe0ce39b5057bfa5262e",
+          "e70c00f5a30a124baf469cd33e07ed5b9994ec237fde0fbb4d5e99c559fb5408",
+          "80293f34a83d099f3fef66ff312278121be33c392c909c6496f1be24f8f4f45b",
+          "58529c9f6d20a2ff7113fe0cb4ed30d71880047500cbe717e28faed732655908",
+          "f11223415eb2dc0b64cf463c378f68c94f064b034e08cc2db2533a3cfd581dca",
+          "21f0287a9c5afea5b7d4b3fddbf9ec5b8498bb1e4ce6a00cbde9bc6f7b39d6df",
+          "297c4131d2d6149c522d70ecb2affdb4494bd1a935de76ec471e0e1a31e2f215"
+        ]
+      }
+    },
+    "fullChars": 4014739,
+    "fixtureChars": 3909379,
+    "cap": 4000000,
+    "defaultBudget": {
+      "tried": 1,
+      "added": 0,
+      "missing": 1,
+      "blockerTrials": 3,
+      "calls": [
+        {
+          "id": "STR_ZOMBIE_EMBODIMENT",
+          "continuation": true
+        },
+        {
+          "id": "STR_ZOMBIE_EMBODIMENT",
+          "continuation": false
+        },
+        {
+          "id": "STR_ZOMBIE_EMBODIMENT",
+          "continuation": true
+        },
+        {
+          "id": "STR_ZOMBIE_EMBODIMENT",
+          "continuation": true
+        }
+      ],
+      "attempt": {
+        "tries": 1,
+        "kind": "unresolved",
+        "reason": "C-scheduling-probe-no-search",
+        "blockerReasons": [
+          "C-scheduling-probe-no-search"
+        ],
+        "triedPrefixes": [
+          "b86d26a070a94db16a630e0e9c0957804340836a032a31b2e890ae82eeaf664d",
+          "a917f11b63f0f558f5e536475ff6175233da88413b4a2f6f8cf26a7bba23e24c",
+          "4089ab543b87e91c2a066f921258ad019c94e598173ab2a7262500b189a54fc9"
+        ]
+      }
+    }
+  },
+  "realWitness": {
+    "candidate": "116a9d941bc241d5a240",
+    "profile": "manufacture:STR_ZOMBIE_EMBODIMENT",
+    "target": "STR_ZOMBIE_EMBODIMENT",
+    "end": 698,
+    "actionsReplayed": 1,
+    "failure": {
+      "at": 2,
+      "reason": "원본에 없는 물품/잘못된 수량: STR_CODEX_GREEN"
+    },
+    "active": false,
+    "pendingFree": false
+  },
+  "scope": "Actual JS scheduling functions with original attempt/index metadata, one target and a callback spy that performs no cold search. Stored prefix index is not freshly replayed; no claim of full current exhaustion. Completely skipped targets under stored index were not found; a separate all-known-prefix counterfactual is labelled. Optional genuine registered witness uses actual guide replay only.",
+  "next": "If A unchanged, independently verify supply attempt identity and retained pruning proof access or test a real missing target under a controlled current replay index. Do not duplicate broad A search. If integrated candidate selected, verify adopted identity and final gate.",
+  "ok": true,
+  "refsAfter": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "5e4535dbf8a4867157b6fbd1660c477034f5e55e",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "6ef353d3a6c786cd6bdfd46b35d9d057db192b41"
+  },
+  "refsUnchanged": true,
+  "objectsVerified": 29,
+  "inputPins": [
+    {
+      "path": "tools/build-canonical-research-prefix-index.mjs",
+      "blob": "eb17fa7486e35f85503e1e10673b469f9bfd643b"
+    },
+    {
+      "path": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+      "blob": "dbdfcbcbfa4b69abda66aebdf49ae7af24a08eb6"
+    },
+    {
+      "path": "public/data/soldiers-modern-index.json",
+      "blob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed"
+    },
+    {
+      "path": "public/data/soldier-source-catalog.json",
+      "blob": "4e761bbc46bfe65d1743d468dc3a44c696f809b7"
+    },
+    {
+      "path": "public/research-v2/forward/forward-core.js",
+      "blob": "229444f907104e9767b6c16a2f77a59d1f44e639"
+    },
+    {
+      "path": "public/soldiers/modern/item-only-event.js",
+      "blob": "fb087565c3620f78e597c61c772e563820966ea7"
+    },
+    {
+      "path": "public/soldiers/modern/origin-witness.js",
+      "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+    },
+    {
+      "path": "public/soldiers/modern/specimen-supply.js",
+      "blob": "09d50354f298399314a1948975908f3ba3ba3820"
+    },
+    {
+      "path": "public/soldiers/modern/event-chronology.js",
+      "blob": "5991b424aaa673e016cfae554d07ff4fd61207b4"
+    },
+    {
+      "path": "public/soldiers/modern/origin-campaign-context.js",
+      "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8"
+    },
+    {
+      "path": "public/research-v2/forward/item-reward-replay.mjs",
+      "blob": "89361edd2fcedf1627da473719b6e9f06b3902dd"
+    },
+    {
+      "path": "public/soldiers/modern/start-geography.mjs",
+      "blob": "890748bb27001bad2063c11eeb5831525d9bd2a7"
+    },
+    {
+      "path": "public/soldiers/modern/career-context-step.js",
+      "blob": "c97aa665bd4c5d69220310f364f497d9a88fe3a7"
+    },
+    {
+      "path": "public/soldiers/modern/facility-capability.js",
+      "blob": "dad53074154406139ce4c50f10885ff06eee7f4d"
+    },
+    {
+      "path": "public/soldiers/modern/campaign-proof.js",
+      "blob": "fe6849c5eb7802b8632f236510f6779b066fedb8"
+    },
+    {
+      "path": "public/soldiers/modern/eligibility.js",
+      "blob": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc"
+    },
+    {
+      "path": "public/soldiers/modern/auto-zero-cascade.js",
+      "blob": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc"
+    },
+    {
+      "path": "public/soldiers/modern/research-training-locks.js",
+      "blob": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2"
+    },
+    {
+      "path": "public/research-methods-v173.js",
+      "blob": "60ef9f8577cbc082792aff9077ce2bf8b72b023a"
+    },
+    {
+      "path": "public/soldiers/modern/research-method-choice-v174.js",
+      "blob": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1"
+    },
+    {
+      "path": "public/soldiers/modern/logical-research-route.js",
+      "blob": "7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7"
+    },
+    {
+      "path": "public/soldiers/modern/specimen-event-route.js",
+      "blob": "dd3e578e8370bce92c6f7e5190be1e5b93a5b4f5"
+    },
+    {
+      "path": "public/soldiers/modern/seed-supply-upgrade.js",
+      "blob": "a5f513d8510d83c44df9808bc32221a048dedda3"
+    },
+    {
+      "path": "public/soldiers/modern/research-seed-priority-prefixes.js",
+      "blob": "010a98af9a0e5726641b87a3aceeb01bb0c624ed"
+    },
+    {
+      "path": "public/soldiers/modern/research-root-tree.mjs",
+      "blob": "36f414505e6c750eae0f514a4774bb829ffc14f6"
+    },
+    {
+      "path": "public/soldiers/modern/research-completion-view-v6.js",
+      "blob": "7402588aff8513a9c6c3d309b7464323f9e01ddb"
+    },
+    {
+      "path": "public/soldiers/modern/research-prefix-repair.js",
+      "blob": "1a667e8a52ad16c395bff77a71ad41c87f417f07"
+    },
+    {
+      "path": "public/research-v2/forward/registered-routes.js",
+      "blob": "54714da258fac994f315255c72139c3ade6b9e80"
+    },
+    {
+      "path": "public/research-v2/forward/registered-routes.json",
+      "blob": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    }
+  ]
+}

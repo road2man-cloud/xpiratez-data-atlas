@@ -1,0 +1,120 @@
+{
+  "schema": "XPZ_C_REV54_ORIGIN_CHRONOLOGY_EVIDENCE_V1",
+  "parent": "e86e88b0c78e28ff599d3cfd7aa656f24562788c",
+  "candidate": "94c697a901ecc7cdba627201db63f30e52c6d3f8",
+  "tree": "5cb9d07a3ce2484f64b812c4d5cc0edced2a92d8",
+  "changes": {
+    "public/soldiers/modern/index.html": "8f0daec76fab6ff293026002ab45bf0d6331f1f4",
+    "public/soldiers/modern/comparison-main.js": "8d7b87e7c902ab01c48846c3e65247a90052629b",
+    "public/branch-soldier-atlas-career.js": "b8b6133245055bb338f125cf4d8302f84ede15ab",
+    "tools/check-soldier-modern-browser.mjs": "129cf399c619443cfd8747a72e58b070c40d7cb4",
+    "public/soldiers/modern/archived-branch-proof.js": "44a29498de763a6adbd0f7035e7534a556f55344",
+    "tools/check-soldier-origin-chronology-contract.mjs": "493d0b0cb0c88c25b81adb19a942aea2f2a334a3"
+  },
+  "stageResult": "0d85d61a57f41075291cfbaadfec20c64ac09b49",
+  "genuineResult": "8a0e721814ec1ff82838586e53322b404456c957",
+  "rehashResult": "7b821523413fa760519ec288dd1504b11858646b",
+  "priorProof": "0eb9c66ac9e405f4c1071cbfd6008a1889d2218b",
+  "genuine": {
+    "which": "genuine",
+    "ok": true,
+    "key": "origin-archive:direct:STR_SOLDIER_PEASANT:e48819ec35a600233111",
+    "sourceHash": "79093a2dc9711c262afdd31ba78eb9797ff2be07e87d7a7f66223d8de2a07168",
+    "actionHash": "2045ddb39587f57bce903c1bc557a7d950297243206806e8f66d8f492b73c73d",
+    "originalHash": "f5a0ad19e1f98cd11bc7d9f0f65ecc64fa6bb81bc02fa258db96ab83ef5b1436",
+    "fixtureHash": "f5a0ad19e1f98cd11bc7d9f0f65ecc64fa6bb81bc02fa258db96ab83ef5b1436",
+    "mutation": null,
+    "birth": {
+      "status": "conditional-replayed",
+      "actions": 1
+    },
+    "scoreLink": "http://127.0.0.1:5599/soldiers/modern/?q=origin-archive%3Adirect%3ASTR_SOLDIER_PEASANT%3Ae48819ec35a600233111&origin=direct%3ASTR_SOLDIER_PEASANT&body=STR_SOLDIER_PEASANT&careerClass=ordinary&routeStatus=all#originMaxima",
+    "live": {
+      "status": "conditional-replayed",
+      "actions": 119,
+      "timelineHash": "a7095cecc7cb3901d2b220b7687b434842417a5d3522b1590a33547bab249488"
+    },
+    "proofStatus": "matched",
+    "branches": 6,
+    "edges": 24,
+    "links": 30,
+    "researchDestination": "http://127.0.0.1:5599/research-v2/?id=STR_CAPTAIN_PUSSY",
+    "intercepted": 2,
+    "errors": []
+  },
+  "rehash": {
+    "which": "rehash",
+    "ok": true,
+    "key": "origin-archive:direct:STR_SOLDIER_PEASANT:e48819ec35a600233111",
+    "sourceHash": "79093a2dc9711c262afdd31ba78eb9797ff2be07e87d7a7f66223d8de2a07168",
+    "actionHash": "2045ddb39587f57bce903c1bc557a7d950297243206806e8f66d8f492b73c73d",
+    "originalHash": "f5a0ad19e1f98cd11bc7d9f0f65ecc64fa6bb81bc02fa258db96ab83ef5b1436",
+    "fixtureHash": "b514c5ffa3f2f43dd190693cfe4f684408a92e8dcd2e26a6ab78d89d3e443705",
+    "mutation": {
+      "branch": "STR_WE_NEED_MALE_TOUCH_PREQ",
+      "edge": "STR_CAT_PATH_PREQ",
+      "before": {
+        "id": "STR_CAT_PATH_PREQ",
+        "direction": "bidirectional",
+        "actuallyClosed": true,
+        "closedInStep": true,
+        "closedBeforeStep": false,
+        "firstClosedAt": 14,
+        "reopenedAt": null,
+        "closureTiming": "new-in-step",
+        "closedAtEnd": true,
+        "attribution": "shared-transition"
+      },
+      "after": {
+        "id": "STR_CAT_PATH_PREQ",
+        "direction": "oneway",
+        "actuallyClosed": true,
+        "closedInStep": true,
+        "closedBeforeStep": false,
+        "firstClosedAt": 14,
+        "reopenedAt": 15,
+        "closureTiming": "new-in-step",
+        "closedAtEnd": true,
+        "attribution": "shared-transition"
+      }
+    },
+    "birth": null,
+    "scoreLink": null,
+    "live": {
+      "status": "conditional-replayed",
+      "actions": 119,
+      "timelineHash": "a7095cecc7cb3901d2b220b7687b434842417a5d3522b1590a33547bab249488"
+    },
+    "proofStatus": "rejected",
+    "branches": 0,
+    "edges": 0,
+    "links": 0,
+    "researchDestination": null,
+    "intercepted": 1,
+    "errors": []
+  },
+  "requests": [
+    232,
+    110
+  ],
+  "verifiedAssets": [
+    113,
+    104
+  ],
+  "syntaxPassed": true,
+  "browserPassed": true,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/c-0001": "57466ec1b83a302736ceb862d8e28890fe5ab1aa",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "e86e88b0c78e28ff599d3cfd7aa656f24562788c"
+  },
+  "remaining": [
+    "Earliest retained obsolete selector: originDetails .branch-choice and researchDetail relationship modal. Migrate to real research-v2 detail, preserve exact incoming/outgoing prerequisite, dependency, unlock, grant and exclusion facts; selected Captain Pussy link already actually opens source detail, not its full semantic relation contract.",
+    "Migrate Ogre acquisition chronology and same-path entry, clone acquisition costs/events/scripts, training redirects, route-specific alternatives and remaining legacy checks.",
+    "Scoped proof rejection does not globally admit archived branch semantics; earlier 17-action closure mutation and new 119-action direction/reopening mutation are separate tests, not full archive scan. Actual positive reopening is absent in inspected 4325 ordinary archive candidates; keep as unobserved rather than inventing success.",
+    "A adoption, full mandatory publication gate and operating Pages verification remain incomplete."
+  ]
+}

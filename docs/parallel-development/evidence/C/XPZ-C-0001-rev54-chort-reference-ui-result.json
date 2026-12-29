@@ -1,0 +1,111 @@
+{
+  "schema": "XPZ_C_REV54_CHORT_REFERENCE_CONTRACT_V1",
+  "candidate": "09dfb1ffbe938e6f7144b296f00637aa46cdec39",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "gate": "95fa29e596cc96da9eeb1d8089d37508f909b6de",
+  "ok": true,
+  "scopeOnly": false,
+  "productionPublished": false,
+  "part": "ui",
+  "testBlob": "76283794540522f85836bff203baa94eb1031de6",
+  "module": "b52ca1f9ead7842f44c4de3fd992d3221d13acb1",
+  "style": "437bd21a19b961d42d7b3abcf394a835825c82b9",
+  "browser": "158.0.4370.33",
+  "sourceAuditBlob": "a1ed330ff5e95c30dc551c1fc6e57948f27c0d0f",
+  "cases": {
+    "ok": true,
+    "part": "ui",
+    "origins": 42,
+    "bodies": 16,
+    "representedBodies": 12,
+    "unrepresentedBodies": 4,
+    "birthProfiles": 72,
+    "initialPsi": [
+      17,
+      25
+    ],
+    "archive": 61,
+    "proofs": [
+      {
+        "origin": "manufacture:STR_THEBAN_ASSAULT_CATGIRL_RECRUITMENT",
+        "count": 27,
+        "total": 2130,
+        "key": "origin-archive:manufacture:STR_THEBAN_ASSAULT_CATGIRL_RECRUITMENT:c1843d71ef04802e786b"
+      },
+      {
+        "origin": "manufacture:STR_THEBAN_ASSAULT_CLONE",
+        "count": 26,
+        "total": 2131,
+        "key": "origin-archive:manufacture:STR_THEBAN_ASSAULT_CLONE:b6f71815d00481953550"
+      },
+      {
+        "origin": "event:STR_MRSHAN_FIGHTER_EVENT",
+        "count": 8,
+        "total": 2133,
+        "key": "origin-archive:event:STR_MRSHAN_FIGHTER_EVENT:0c25f76c5c59952bb5d5"
+      }
+    ],
+    "sourceHash": "79093a2dc9711c262afdd31ba78eb9797ff2be07e87d7a7f66223d8de2a07168",
+    "metadata": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+    "mobile": {
+      "viewport": 390,
+      "page": 390,
+      "table": 980,
+      "shell": 326
+    },
+    "negative": {
+      "tampered": 1,
+      "rejected": true
+    },
+    "navigation": null,
+    "errors": []
+  },
+  "serverErrors": [],
+  "httpErrors": [],
+  "requests": [
+    {
+      "p": "public/soldiers/modern/chort-readiness.html",
+      "query": "",
+      "blob": "437bd21a19b961d42d7b3abcf394a835825c82b9",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/chort-readiness.js",
+      "query": "?v=xpz-c-whole-candidate-54-10-chort1",
+      "blob": "b52ca1f9ead7842f44c4de3fd992d3221d13acb1",
+      "generated": false
+    },
+    {
+      "p": "public/data/soldier-chort-readiness.json",
+      "query": "",
+      "blob": "4a9a8cb348abf5e65aee011ec5488abf95b8a52d",
+      "generated": false
+    },
+    {
+      "p": "public/data/soldier-chort-readiness.json",
+      "query": "",
+      "blob": "4a9a8cb348abf5e65aee011ec5488abf95b8a52d",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/chort-readiness.html",
+      "query": "",
+      "blob": "437bd21a19b961d42d7b3abcf394a835825c82b9",
+      "generated": false
+    },
+    {
+      "p": "public/soldiers/modern/chort-readiness.js",
+      "query": "?v=xpz-c-whole-candidate-54-10-chort1",
+      "blob": "b52ca1f9ead7842f44c4de3fd992d3221d13acb1",
+      "generated": false
+    },
+    {
+      "p": "public/data/soldier-chort-readiness.json",
+      "query": "",
+      "blob": "4a9a8cb348abf5e65aee011ec5488abf95b8a52d",
+      "generated": false
+    }
+  ],
+  "verifiedAssets": 4,
+  "finishedAt": "2026-12-10T07:11:42.400Z"
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "XPZ_C_REV54_BRANCH_PROOF_BROWSER_V1",
+  "candidate": "3d79be6a3187350010b0b39ba74c83676bb91e73",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "gate": "95fa29e596cc96da9eeb1d8089d37508f909b6de",
+  "ok": false,
+  "scopeOnly": false,
+  "productionPublished": false,
+  "part": "link",
+  "module": "eb036eb182246e55ec7ca423a5fce77cf6a51977",
+  "witness": {
+    "id": "37e5e109f6dec5e4017f",
+    "profile": "event:STR_MRSHAN_FIGHTER_EVENT",
+    "actions": 166,
+    "originalHash": "8d15622d2b24650fbe81ded82909b090eb1b291aafeb6b4077087a7355e590d1",
+    "originalActionHash": "8fd37c0bcf1b206981e1b1d21b54e9b78861e7996e41583fb6b9741a0c8cc036"
+  },
+  "browser": "158.0.4370.33",
+  "ROW_REACHED": {
+    "key": "origin-archive:event:STR_MRSHAN_FIGHTER_EVENT:37e5e109f6dec5e4017f",
+    "url": "http://127.0.0.1:7367/soldiers/modern/?routeStatus=all&q=origin-archive%3Aevent%3ASTR_MRSHAN_FIGHTER_EVENT%3A37e5e109f6dec5e4017f&origin=event%3ASTR_MRSHAN_FIGHTER_EVENT&careerClass=chort#originMaxima",
+    "status": "conditional",
+    "body": "STR_SOLDIER_CHORT",
+    "class": "chort"
+  },
+  "LIVE_REPLAY": {
+    "status": "conditional-replayed",
+    "actions": 166,
+    "hash": "65e3bc2b42b11ace4bdacb8351342d5a8842e7b8ecbc3162cccee733f9779a34",
+    "line5": "행동 #5 · 연구실 처리 · 완료 기록 있음 · 우리의 문화 · STR_KULTUR · 조건부기록 완료 #8 · 연구 완료 · 우리의 문화 · STR_KULTUR충족된 선행 연구: 근처 마을 방문 + 해적 스타일기록 완료 #9 · 자동 연구 완료 · 해적 · STR_CLOTHING_UC ← 우리의 문화 · 조건부큐 등록 원천: 우리의 문화 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 우리의 문화기록 완료 #10 · 자동 연구 완료 · 전투 깃발 · STR_PIRATE_FLAG ← 우리의 문화 · 조건부큐 등록 원천: 우리의 문화 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 우리의 문화행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적 · 우리의 문화 · 전투 깃발처리 근거 및 조건 (3)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐("
+  },
+  "ARCHIVE_PROOF": {
+    "status": "matched",
+    "choices": 9,
+    "message": "저장된 연구 분기·폐쇄 시점 검증 (원본 감사)\n\n원본 감사와 일치 · 166행동 · 9개 분기 선택. 현재 게임 실행이나 최신 엔진의 종결 인증은 아닙니다.\n\n?슈퍼변이체 계집이 최고다? (STR_GALS_ARE_SUPERIOR_PREQ) · 행동 #39\n고양이와 함께 살기 (STR_CAT_PATH) · 일방향 · 최초 폐쇄 #39 · 마지막 재개방 없음 · 종료 시 폐쇄 · 이번 행동에서 폐쇄 · 복수 연구 동시 처리, 개별 원인 미확정\n?고양이와 함께 살기? (STR_CAT_PATH_PREQ) · 양방향 · 최초 폐쇄 #39 · 마지막 재개방 없음 · 종료 시 폐쇄 · 이번 행동에서 폐쇄 · 복수 연구 동시 처리, 개별 원인 미확정\n네코미미 네트워크 (STR_NEKOMIMI_NETWORK) · 일방향 · 최초 폐쇄 #39 · 마지막 재개방 없음 · 종료 시 폐쇄 · 이번 행동에서 폐쇄 · 복수 연구 동시 처리, 개별 원인 미확정\n남성 병사 (STR_WE_NEED_MALE_TOUCH) · 일방향 · 최초 폐쇄 #39 · 마지막 재개방 없음 · 종료 시 폐쇄 · 이번 행동에서 폐쇄 · 복수 연구 동시 처리, 개별 원인 미확정\n?우리는 남자가 필요해? (ST"
+  }
+}

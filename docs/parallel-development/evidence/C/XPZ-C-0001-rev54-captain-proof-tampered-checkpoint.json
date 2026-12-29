@@ -1,0 +1,194 @@
+{
+  "schema": "XPZ_C_REV54_CAPTAIN_PROOF_BROWSER_V1",
+  "candidate": "9a79925949952e69f786417b49abe43842498062",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "gate": "95fa29e596cc96da9eeb1d8089d37508f909b6de",
+  "ok": false,
+  "scopeOnly": false,
+  "productionPublished": false,
+  "part": "tampered",
+  "module": "4e03f77cac3cbe503a1e87f2f1ca1c001d4f23e6",
+  "app": "89f76246f75f0510fa471dec0ea1704dd13ab102",
+  "witness": {
+    "pid": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+    "cid": "65291e577f5ec6f51904",
+    "mid": "OC12:251208d1d633d162ab2c2758",
+    "wid": "ORIGINCAP12:a6f7998cb7d81fe5db4090a1",
+    "scope": "full-route",
+    "actions": 15,
+    "sourceModels": 75,
+    "actionSHA256": "c919a6b3bd333a6014ccf726852077863963ffa94c556d5462d4472a385a254c",
+    "archiveSHA256": "d7ea7f36753effde623bdf549cf98f1d62ab5c68961474f4a951e98fe120b0c2",
+    "sourceEvidenceCount": 4386,
+    "originalChoices": [
+      {
+        "id": "STR_CAPTAIN_PUSSY",
+        "at": 2,
+        "excludes": [
+          "STR_CAPTAIN_JACKASS",
+          "STR_CAPTAIN_DUMBASS",
+          "STR_CAPTAIN_LAZYASS",
+          "STR_CAPTAIN_SOREASS",
+          "STR_BULK_EXCAVATION",
+          "STR_DUNGEON_MASTER",
+          "STR_TACTICAL_CENTER",
+          "STR_HOTEL"
+        ]
+      },
+      {
+        "id": "STR_CAPTAIN_PRIEST",
+        "at": 4,
+        "excludes": [
+          "STR_CAPTAIN_THIEF",
+          "STR_CAPTAIN_MAGE",
+          "STR_CAPTAIN_RULER",
+          "STR_CAPTAIN_UNCLASSED_UP"
+        ]
+      },
+      {
+        "id": "STR_CAPTAIN_RED",
+        "at": 4,
+        "excludes": [
+          "STR_NONPROFIT_LAB"
+        ]
+      }
+    ]
+  },
+  "fixture": {
+    "kind": "single real model/route and linked witness subset, exact production DOM module",
+    "witnesses": 14,
+    "choices": [
+      {
+        "id": "STR_CAPTAIN_DUMBASS",
+        "at": 2,
+        "excludes": [
+          "STR_CAPTAIN_DUMBASS",
+          "STR_CAPTAIN_LAZYASS",
+          "STR_CAPTAIN_SOREASS",
+          "STR_BULK_EXCAVATION",
+          "STR_DUNGEON_MASTER",
+          "STR_TACTICAL_CENTER",
+          "STR_HOTEL"
+        ]
+      },
+      {
+        "id": "STR_CAPTAIN_PRIEST",
+        "at": 4,
+        "excludes": [
+          "STR_CAPTAIN_THIEF",
+          "STR_CAPTAIN_MAGE",
+          "STR_CAPTAIN_RULER",
+          "STR_CAPTAIN_UNCLASSED_UP"
+        ]
+      },
+      {
+        "id": "STR_CAPTAIN_RED",
+        "at": 4,
+        "excludes": [
+          "STR_NONPROFIT_LAB"
+        ]
+      }
+    ],
+    "archiveSHA256": "d7ea7f36753effde623bdf549cf98f1d62ab5c68961474f4a951e98fe120b0c2"
+  },
+  "browser": "158.0.4370.33",
+  "INITIAL": {
+    "origin": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+    "disabled": true,
+    "unverified": true,
+    "count": "1개 표시 벡터 / 1개 등록 벡터 · 1개 출생처. 기존 경로 삭제 없음."
+  },
+  "SOURCE_STATUS": {
+    "ocProofStatus": "",
+    "status": "linked",
+    "linked": "1",
+    "corrected": "1",
+    "rejected": "0",
+    "replayed": "0",
+    "text": "원본 연결 1 / 1개 · 저장 요약 대체 1개 · 연결 거부 0건 · 독립 재생 일치 0개. 원본 연결은 과거 기록 대조이며 현재 게임 인증이 아닙니다."
+  },
+  "SOURCE_CHOICES": {
+    "status": "source",
+    "text": "선택한 등록 연구 경로의 선장·배제 기록\n\n근거 ID 65291e577f5ec6f51904 · 전체 행동 기록 · 행동 15개\n\n저장 요약 불일치 · 원본 기록으로 대체 · 원본 기록 연결 대조 · 독립 재생 미검증\n\n?위와는 다른 선장? (STR_CAPTAIN_PUSSY) · 3번째 행동 · 종료 시 폐쇄 ?무모한 선장? / ?멍청한 선장? / ?게으른 선장? / ?소심한 선장? / 덩어리 캐내기 / 지하감옥 마스터 / 전술 센터 / 호텔\n\n?사제 계급 선장? (STR_CAPTAIN_PRIEST) · 5번째 행동 · 종료 시 폐쇄 ?도둑 계급 선장? / ?마법사 계급 선장? / ?지도자 계급 선장? / ?이 게임을 좋아하지 않는 선장?\n\n발상: 힘 (STR_CAPTAIN_RED) · 5번째 행동 · 종료 시 폐쇄 비영리 연구실\n\n선택 원본 행동 독립 재생",
+    "choices": [
+      {
+        "id": "STR_CAPTAIN_PUSSY",
+        "step": 3,
+        "closed": [
+          "STR_CAPTAIN_JACKASS",
+          "STR_CAPTAIN_DUMBASS",
+          "STR_CAPTAIN_LAZYASS",
+          "STR_CAPTAIN_SOREASS",
+          "STR_BULK_EXCAVATION",
+          "STR_DUNGEON_MASTER",
+          "STR_TACTICAL_CENTER",
+          "STR_HOTEL"
+        ]
+      },
+      {
+        "id": "STR_CAPTAIN_PRIEST",
+        "step": 5,
+        "closed": [
+          "STR_CAPTAIN_THIEF",
+          "STR_CAPTAIN_MAGE",
+          "STR_CAPTAIN_RULER",
+          "STR_CAPTAIN_UNCLASSED_UP"
+        ]
+      },
+      {
+        "id": "STR_CAPTAIN_RED",
+        "step": 5,
+        "closed": [
+          "STR_NONPROFIT_LAB"
+        ]
+      }
+    ]
+  },
+  "INDEPENDENT_REPLAY": {
+    "status": "matched",
+    "text": "선택한 등록 연구 경로의 선장·배제 기록\n\n근거 ID 65291e577f5ec6f51904 · 전체 행동 기록 · 행동 15개\n\n저장 요약 불일치 · 원본 기록으로 대체 · 원본 규칙 독립 재생 일치 (전체 15행동)\n\n?위와는 다른 선장? (STR_CAPTAIN_PUSSY) · 3번째 행동 · 종료 시 폐쇄 ?무모한 선장? / ?멍청한 선장? / ?게으른 선장? / ?소심한 선장? / 덩어리 캐내기 / 지하감옥 마스터 / 전술 센터 / 호텔\n\n?사제 계급 선장? (STR_CAPTAIN_PRIEST) · 5번째 행동 · 종료 시 폐쇄 ?도둑 계급 선장? / ?마법사 계급 선장? / ?지도자 계급 선장? / ?이 게임을 좋아하지 않는 선장?\n\n발상: 힘 (STR_CAPTAIN_RED) · 5번째 행동 · 종료 시 폐쇄 비영리 연구실",
+    "choices": [
+      {
+        "id": "STR_CAPTAIN_PUSSY",
+        "step": 3,
+        "closed": [
+          "STR_CAPTAIN_JACKASS",
+          "STR_CAPTAIN_DUMBASS",
+          "STR_CAPTAIN_LAZYASS",
+          "STR_CAPTAIN_SOREASS",
+          "STR_BULK_EXCAVATION",
+          "STR_DUNGEON_MASTER",
+          "STR_TACTICAL_CENTER",
+          "STR_HOTEL"
+        ]
+      },
+      {
+        "id": "STR_CAPTAIN_PRIEST",
+        "step": 5,
+        "closed": [
+          "STR_CAPTAIN_THIEF",
+          "STR_CAPTAIN_MAGE",
+          "STR_CAPTAIN_RULER",
+          "STR_CAPTAIN_UNCLASSED_UP"
+        ]
+      },
+      {
+        "id": "STR_CAPTAIN_RED",
+        "step": 5,
+        "closed": [
+          "STR_NONPROFIT_LAB"
+        ]
+      }
+    ]
+  },
+  "VERIFIED_FILTER": {
+    "count": "1개 표시 벡터 / 1개 등록 벡터 · 1개 출생처. 기존 경로 삭제 없음. 독립 재생 일치 범위만 비교. 미검증 후보 제외.",
+    "witness": "ORIGINCAP12:a6f7998cb7d81fe5db4090a1",
+    "options": [
+      "",
+      "STR_CAPTAIN_PRIEST",
+      "STR_CAPTAIN_PUSSY",
+      "STR_CAPTAIN_RED"
+    ]
+  }
+}

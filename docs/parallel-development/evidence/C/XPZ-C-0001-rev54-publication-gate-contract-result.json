@@ -1,0 +1,626 @@
+{
+  "schema": "XPZ_C_REV54_PUBLICATION_GATE_CONTRACT_V1",
+  "main": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+  "a": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "fast": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+  "c": "2740c0676942e23b99ce5bb779be4c48f7468ad4",
+  "pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "2740c0676942e23b99ce5bb779be4c48f7468ad4"
+  },
+  "checks": [
+    "all 11 Pages browser commands enumerated; 5 remaining MIME maps lack MJS; focused birth test not in publish gate",
+    "actual acquisition-tech gate preflight assertion executed and fails on main, A and exact C rollout before browser launch",
+    "legacy Soldier gate requires the same grouping control that the newer passing birth gate explicitly forbids; four gate scripts reference old originDetails",
+    "exact Research redirect script executed: unversioned legacy test navigates to v2; explicit legacy retains correct version",
+    "five exact historical A CI jobs/logs verified and reused; no tests rerun"
+  ],
+  "productionChanged": false,
+  "newBrowserTrials": 0,
+  "ciRerun": false,
+  "finalAdmission": false,
+  "actualGameCertified": false,
+  "gateAudit": [
+    {
+      "order": 1,
+      "path": "tools/check-site-browser.mjs",
+      "args": "--local",
+      "mainBlob": "d7f743f51eb3bbac402d180d09789415dddf0e8f",
+      "aBlob": "d7f743f51eb3bbac402d180d09789415dddf0e8f",
+      "changed": false,
+      "mainMjsMime": true,
+      "aMjsMime": true,
+      "usesModern": true,
+      "legacyOriginDetails": 0,
+      "legacyGrouping": 1
+    },
+    {
+      "order": 2,
+      "path": "tools/check-atlas-completion-browser.mjs",
+      "args": "",
+      "mainBlob": "9074c59e71e7f509ffc8784ed43ea7cc277ae41b",
+      "aBlob": "95fa29e596cc96da9eeb1d8089d37508f909b6de",
+      "changed": true,
+      "mainMjsMime": false,
+      "aMjsMime": true,
+      "usesModern": true,
+      "legacyOriginDetails": 0,
+      "legacyGrouping": 0
+    },
+    {
+      "order": 3,
+      "path": "tools/check-soldier-modern-browser.mjs",
+      "args": "",
+      "mainBlob": "e0bc5e691e9eca615dc2df3de3de5be402962175",
+      "aBlob": "0374eaddce94d8501a0714bf3ecf8dbdb0a4dbd2",
+      "changed": true,
+      "mainMjsMime": false,
+      "aMjsMime": true,
+      "usesModern": true,
+      "legacyOriginDetails": 64,
+      "legacyGrouping": 4
+    },
+    {
+      "order": 4,
+      "path": "tools/check-soldier-chort-readiness-browser.mjs",
+      "args": "",
+      "mainBlob": "224b9ce938bd1e0d36935f51828f3908d54b7f7e",
+      "aBlob": "7261aef5549e005a4c62fd9b216eebf82b46d91d",
+      "changed": true,
+      "mainMjsMime": false,
+      "aMjsMime": true,
+      "usesModern": true,
+      "legacyOriginDetails": 0,
+      "legacyGrouping": 0
+    },
+    {
+      "order": 5,
+      "path": "tools/check-atlas-reader-guide-browser.mjs",
+      "args": "",
+      "mainBlob": "c8894dfed706c105405281476a66201d17003c94",
+      "aBlob": "c8894dfed706c105405281476a66201d17003c94",
+      "changed": false,
+      "mainMjsMime": false,
+      "aMjsMime": false,
+      "usesModern": true,
+      "legacyOriginDetails": 8,
+      "legacyGrouping": 0
+    },
+    {
+      "order": 6,
+      "path": "tools/check-site-progressive-reader.mjs",
+      "args": "",
+      "mainBlob": "3be5b8ae06dd6281b0f520d18f84aa114548829b",
+      "aBlob": "3be5b8ae06dd6281b0f520d18f84aa114548829b",
+      "changed": false,
+      "mainMjsMime": false,
+      "aMjsMime": false,
+      "usesModern": true,
+      "legacyOriginDetails": 0,
+      "legacyGrouping": 0
+    },
+    {
+      "order": 7,
+      "path": "tools/check-acquisition-tech-view-browser.mjs",
+      "args": "",
+      "mainBlob": "24b39077c51e42ef98fd406fcb1e3f2820f2eb9d",
+      "aBlob": "24b39077c51e42ef98fd406fcb1e3f2820f2eb9d",
+      "changed": false,
+      "mainMjsMime": true,
+      "aMjsMime": true,
+      "usesModern": true,
+      "legacyOriginDetails": 2,
+      "legacyGrouping": 0
+    },
+    {
+      "order": 8,
+      "path": "tools/check-research-tech-browser.mjs",
+      "args": "",
+      "mainBlob": "0f171f21dd17ca257172b3f9f1866d944dedfd8d",
+      "aBlob": "0f171f21dd17ca257172b3f9f1866d944dedfd8d",
+      "changed": false,
+      "mainMjsMime": false,
+      "aMjsMime": false,
+      "usesModern": false,
+      "legacyOriginDetails": 0,
+      "legacyGrouping": 0
+    },
+    {
+      "order": 9,
+      "path": "tools/check-item-acquisition-tech-browser.mjs",
+      "args": "",
+      "mainBlob": "02c78252365310653f7b4d54f174ff71819e55a0",
+      "aBlob": "02c78252365310653f7b4d54f174ff71819e55a0",
+      "changed": false,
+      "mainMjsMime": false,
+      "aMjsMime": false,
+      "usesModern": false,
+      "legacyOriginDetails": 0,
+      "legacyGrouping": 0
+    },
+    {
+      "order": 10,
+      "path": "tools/check-origin-complete-condition-tree-browser.mjs",
+      "args": "",
+      "mainBlob": "dfa04ae443e64d68646d43aab3187e94c92b3207",
+      "aBlob": "dfa04ae443e64d68646d43aab3187e94c92b3207",
+      "changed": false,
+      "mainMjsMime": false,
+      "aMjsMime": false,
+      "usesModern": true,
+      "legacyOriginDetails": 11,
+      "legacyGrouping": 0
+    },
+    {
+      "order": 11,
+      "path": "tools/check-site-functional.mjs",
+      "args": "",
+      "mainBlob": "6c59b704fb1ba8a0f6e6b4f0e227767d142a2d9c",
+      "aBlob": "2637ea5b113740f0cca3ff911f2f2e93b6b546d9",
+      "changed": true,
+      "mainMjsMime": false,
+      "aMjsMime": true,
+      "usesModern": false,
+      "legacyOriginDetails": 0,
+      "legacyGrouping": 0
+    }
+  ],
+  "missingMjsCandidate": [
+    "tools/check-atlas-reader-guide-browser.mjs",
+    "tools/check-site-progressive-reader.mjs",
+    "tools/check-research-tech-browser.mjs",
+    "tools/check-item-acquisition-tech-browser.mjs",
+    "tools/check-origin-complete-condition-tree-browser.mjs"
+  ],
+  "acquisitionPreflight": [
+    {
+      "target": "main",
+      "keys": [
+        null,
+        "20261125-origin-joint-suffix-1520",
+        "20261201-four-root-5"
+      ],
+      "ok": false,
+      "error": "Entry script, tech viewer JS and CSS must share a fresh cache key: [null,\"20261125-origin-joint-suffix-1520\",\"20261201-four-root-5\"]",
+      "entry": "comparison-main.js?v=20261202-alt4-forward-10"
+    },
+    {
+      "target": "A hardened",
+      "keys": [
+        null,
+        "20261125-origin-joint-suffix-1520",
+        "20261201-four-root-5"
+      ],
+      "ok": false,
+      "error": "Entry script, tech viewer JS and CSS must share a fresh cache key: [null,\"20261125-origin-joint-suffix-1520\",\"20261201-four-root-5\"]",
+      "entry": "comparison-main.js?v=20261206-origin-integrity-2"
+    },
+    {
+      "target": "C hypothetical cache rollout",
+      "keys": [
+        null,
+        "20261125-origin-joint-suffix-1520",
+        "xpz-c-whole-candidate-54-2"
+      ],
+      "ok": false,
+      "error": "Entry script, tech viewer JS and CSS must share a fresh cache key: [null,\"20261125-origin-joint-suffix-1520\",\"xpz-c-whole-candidate-54-2\"]",
+      "entry": "comparison-main.js?v=xpz-c-whole-candidate-54-2"
+    }
+  ],
+  "legacyGate": {
+    "firstObsoleteAssertion": [
+      {
+        "line": 20,
+        "text": "assert.match(await page.locator('#rowCount').innerText(),/0개 완결 조합/);"
+      }
+    ],
+    "missingLiteralDomIds": [
+      "catalogGrouping",
+      "originDetails",
+      "researchDialog",
+      "catalogMetric",
+      "bsTargetPanel",
+      "chortTarget",
+      "integratedCaps"
+    ],
+    "birthExplicitAbsence": [
+      {
+        "line": 68,
+        "text": "assert.equal(await page.locator('input[type=file],#catalogGrouping,#legacyMaximaArchive').count(),0);"
+      }
+    ],
+    "currentMount": [
+      {
+        "line": 3,
+        "text": "import {mountRouteTable} from '../../branch-soldier-atlas-career.js?v=20261202-alt4-forward-10';"
+      },
+      {
+        "line": 7,
+        "text": "import {mountTerminalCareerDetails} from './terminal-career-details.js?v=1';"
+      },
+      {
+        "line": 133,
+        "text": "if(!mountTerminalCareerDetails({host:$('terminalResearchProgress'),modern,catalog,registry}))$('terminalResearchProgress').textContent='기존 상세 원장 자료 미연결';"
+      },
+      {
+        "line": 135,
+        "text": "const table=mountRouteTable({modern,catalog,registry,isActive:()=>true,group:()=> 'routes',legacyRows:()=>archive.rows,initialErrors:archive.errors,loadNormalized});"
+      }
+    ],
+    "currentDetail": [
+      {
+        "line": 23,
+        "text": "const aliases={q:'search',status:'rowCount',errors:'routeErrors',tableScroll:'originTableScroll',reset:'routeReset',researchDialog:'routeResearchDialog',researchTitle:'routeResearchTitle',researchClose:'routeResearchClose',researchContent:'routeResearchContent'};"
+      },
+      {
+        "line": 352,
+        "text": "function showBirthResearch(r){"
+      },
+      {
+        "line": 358,
+        "text": "try{mountProfileResearchChronology(host,{profile,data:modern,catalog,name});}catch(e){if(token===dialogToken){host.replaceChildren(el('p','미해결: '+e.message));}}"
+      },
+      {
+        "line": 360,
+        "text": "async function showResearch(r){"
+      }
+    ],
+    "legacyDetailGatePaths": [
+      {
+        "path": "tools/check-soldier-modern-browser.mjs",
+        "lines": 64
+      },
+      {
+        "path": "tools/check-atlas-reader-guide-browser.mjs",
+        "lines": 8
+      },
+      {
+        "path": "tools/check-acquisition-tech-view-browser.mjs",
+        "lines": 2
+      },
+      {
+        "path": "tools/check-origin-complete-condition-tree-browser.mjs",
+        "lines": 11
+      }
+    ]
+  },
+  "researchNavigation": {
+    "currentTestURL": "https://atlas.invalid/research/#research=STR_SDD_CONTROL",
+    "actualRedirect": "https://atlas.invalid/research-v2/?id=STR_SDD_CONTROL",
+    "explicitLegacy": "https://atlas.invalid/research/?version=legacy#research=STR_SDD_CONTROL",
+    "legacyDialogIdInV2": false
+  },
+  "historical": [
+    {
+      "id": 47553034462,
+      "job": 145776831406,
+      "kind": "old modern failure",
+      "expected": "0개 완결 조합",
+      "status": "failure",
+      "headSha": "d7b8de087446eec5e0db4fb2d165669805bf3e93",
+      "selectedLog": [
+        "browser (check-soldier-modern-browser.mjs)\tUNKNOWN STEP\t2026-12-05T18:20:49.8117495Z AssertionError [ERR_ASSERTION]: The input did not match the regular expression /0개 완결 조합/. Input:",
+        "browser (check-soldier-modern-browser.mjs)\tUNKNOWN STEP\t2026-12-05T18:20:49.8122414Z   expected: /0개 완결 조합/,"
+      ]
+    },
+    {
+      "id": 47573120069,
+      "job": 145840271944,
+      "kind": "completion and terminal",
+      "expected": "A0003_SCOPE_CHECK",
+      "status": "success",
+      "headSha": "a33389843313c9ab1daa13087e6456c5a448b9b3",
+      "selectedLog": [
+        "details\tUNKNOWN STEP\t2026-12-05T21:49:22.5262304Z A0003_SCOPE_CHECK {\"combined\":20625,\"originalAdmissions\":173,\"birthOrigins\":72,\"scopes\":[\"combined\",\"complete\",\"birth\",\"conditional\",\"all\"],\"errors\":[]}"
+      ]
+    },
+    {
+      "id": 47576151847,
+      "job": 145849814549,
+      "kind": "birth controls",
+      "expected": "A0003_BIRTH_TABLE",
+      "status": "success",
+      "headSha": "b0065c454ead6d23380252f82b0734cd88d41e96",
+      "selectedLog": [
+        "birth\tUNKNOWN STEP\t2026-12-05T22:19:50.0243751Z A0003_BIRTH_TABLE {\"origins\":72,\"stats\":12,\"verifiedCells\":1872,\"paging\":true,\"sorting\":true,\"selection\":true,\"mobile\":{\"pageWidth\":390,\"viewport\":390,\"table\":3394,\"panel\":368,\"sticky\":\"sticky\",\"nameWidth\":110},\"errors\":[]}"
+      ]
+    },
+    {
+      "id": 47573120080,
+      "job": 145840271928,
+      "kind": "source identity",
+      "expected": "A0003_SOURCE_REJECT",
+      "status": "success",
+      "headSha": "a33389843313c9ab1daa13087e6456c5a448b9b3",
+      "selectedLog": [
+        "source\tUNKNOWN STEP\t2026-12-05T21:48:06.1422619Z A0003_SOURCE_REJECT {\"id\":\"catalog-version\",\"intercepted\":1,\"errors\":[]}",
+        "source\tUNKNOWN STEP\t2026-12-05T21:48:16.6883864Z A0003_SOURCE_REJECT {\"id\":\"catalog-hash\",\"intercepted\":1,\"errors\":[]}",
+        "source\tUNKNOWN STEP\t2026-12-05T21:48:29.7018857Z A0003_SOURCE_REJECT {\"id\":\"origin-proof\",\"intercepted\":1,\"errors\":[]}"
+      ]
+    },
+    {
+      "id": 47577393435,
+      "job": 145853736196,
+      "kind": "candidate integrity",
+      "expected": "A0003_CANDIDATE_REJECT",
+      "status": "success",
+      "headSha": "c85b1c2a62cfd2f3d38dddf9bccb4c8a8ac5bebb",
+      "selectedLog": [
+        "integrity\tUNKNOWN STEP\t2026-12-05T22:32:47.2897529Z A0003_CANDIDATE_REJECT {\"id\":\"candidate-stats\",\"intercepted\":1,\"errors\":[]}",
+        "integrity\tUNKNOWN STEP\t2026-12-05T22:33:02.5248271Z A0003_CANDIDATE_REJECT {\"id\":\"candidate-context\",\"intercepted\":1,\"errors\":[]}"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "area": "complete versus current replay, 72 origins, terminal and captain detail",
+      "status": "historical PASS, final pin unverified",
+      "evidence": [
+        47573120069
+      ]
+    },
+    {
+      "area": "birth stats 12x72 min/max plus total, paging sorting selection and mobile",
+      "status": "historical PASS, current workflow still omits focused test",
+      "evidence": [
+        47576151847
+      ]
+    },
+    {
+      "area": "source version/hash and origin archive hash",
+      "status": "historical PASS",
+      "evidence": [
+        47573120080
+      ]
+    },
+    {
+      "area": "candidate stats tamper and impossible difficulty",
+      "status": "historical PASS",
+      "evidence": [
+        47577393435
+      ]
+    },
+    {
+      "area": "branch closure tamper with recomputed resultHash",
+      "status": "unmapped old browser assertion; requires explicit replacement or proof not consumed"
+    },
+    {
+      "area": "corrupted dependency and iterative pruning proofs",
+      "status": "unmapped old browser assertions; retired app consumed these; modern primary init does not directly fetch them; static producer checks remain"
+    },
+    {
+      "area": "birth acquisition graph, 22 start choices, education, alternate routes, tradeoffs, original detail UI",
+      "status": "not certified by focused birth/terminal tests; map to live endpoints before changing gates"
+    },
+    {
+      "area": "legacy Research graph",
+      "status": "deterministic redirect mismatch; explicit version required"
+    },
+    {
+      "area": "acquisition viewer cache gate",
+      "status": "deterministic failing legacy entry preflight; use actual entry/import closure rather than app.js or skip"
+    }
+  ],
+  "integritySourceEvidence": {
+    "old": [
+      {
+        "line": 517,
+        "text": "edge.closedInStep=!edge.closedInStep;"
+      },
+      {
+        "line": 536,
+        "text": "await corruptedDependency.route('**/soldier-route-dependency-audit.json*',async route=>{"
+      },
+      {
+        "line": 546,
+        "text": "await corruptedIterative.route('**/soldier-route-iterative-audit.json*',async route=>{"
+      }
+    ],
+    "currentArchive": [
+      {
+        "line": 52,
+        "text": "if(c.resultHash!==await hashJSON({steps:c.steps,raw:c.raw,stats:c.stats,total:c.total,branches:c.branchChoices}))throw Error('등록 후보 결과 지문 불일치: '+c.id);"
+      },
+      {
+        "line": 53,
+        "text": "const context=auditOriginCampaignContext(c.steps,modern);"
+      }
+    ],
+    "legacyBranchReplay": [
+      {
+        "line": 1251,
+        "text": "if(JSON.stringify(researchBranchEvidence(replay,DATA.researchRules))!==JSON.stringify(c.branchChoices)){"
+      }
+    ]
+  },
+  "ok": true,
+  "refsAfter": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "2740c0676942e23b99ce5bb779be4c48f7468ad4"
+  },
+  "refsUnchanged": true,
+  "inputPins": [
+    {
+      "path": ".github/workflows/pages.yml",
+      "ref": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+      "blob": "214599a3d322130ef1168f8114fd294e560f54a6"
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "4a7febc0766ca928dd00df32a56275efa29cb363"
+    },
+    {
+      "path": "tools/check-site-browser.mjs",
+      "ref": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+      "blob": "d7f743f51eb3bbac402d180d09789415dddf0e8f"
+    },
+    {
+      "path": "tools/check-site-browser.mjs",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "d7f743f51eb3bbac402d180d09789415dddf0e8f"
+    },
+    {
+      "path": "tools/check-atlas-completion-browser.mjs",
+      "ref": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+      "blob": "9074c59e71e7f509ffc8784ed43ea7cc277ae41b"
+    },
+    {
+      "path": "tools/check-atlas-completion-browser.mjs",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "95fa29e596cc96da9eeb1d8089d37508f909b6de"
+    },
+    {
+      "path": "tools/check-soldier-modern-browser.mjs",
+      "ref": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+      "blob": "e0bc5e691e9eca615dc2df3de3de5be402962175"
+    },
+    {
+      "path": "tools/check-soldier-modern-browser.mjs",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "0374eaddce94d8501a0714bf3ecf8dbdb0a4dbd2"
+    },
+    {
+      "path": "tools/check-soldier-chort-readiness-browser.mjs",
+      "ref": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+      "blob": "224b9ce938bd1e0d36935f51828f3908d54b7f7e"
+    },
+    {
+      "path": "tools/check-soldier-chort-readiness-browser.mjs",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "7261aef5549e005a4c62fd9b216eebf82b46d91d"
+    },
+    {
+      "path": "tools/check-atlas-reader-guide-browser.mjs",
+      "ref": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+      "blob": "c8894dfed706c105405281476a66201d17003c94"
+    },
+    {
+      "path": "tools/check-atlas-reader-guide-browser.mjs",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "c8894dfed706c105405281476a66201d17003c94"
+    },
+    {
+      "path": "tools/check-site-progressive-reader.mjs",
+      "ref": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+      "blob": "3be5b8ae06dd6281b0f520d18f84aa114548829b"
+    },
+    {
+      "path": "tools/check-site-progressive-reader.mjs",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "3be5b8ae06dd6281b0f520d18f84aa114548829b"
+    },
+    {
+      "path": "tools/check-acquisition-tech-view-browser.mjs",
+      "ref": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+      "blob": "24b39077c51e42ef98fd406fcb1e3f2820f2eb9d"
+    },
+    {
+      "path": "tools/check-acquisition-tech-view-browser.mjs",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "24b39077c51e42ef98fd406fcb1e3f2820f2eb9d"
+    },
+    {
+      "path": "tools/check-research-tech-browser.mjs",
+      "ref": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+      "blob": "0f171f21dd17ca257172b3f9f1866d944dedfd8d"
+    },
+    {
+      "path": "tools/check-research-tech-browser.mjs",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "0f171f21dd17ca257172b3f9f1866d944dedfd8d"
+    },
+    {
+      "path": "tools/check-item-acquisition-tech-browser.mjs",
+      "ref": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+      "blob": "02c78252365310653f7b4d54f174ff71819e55a0"
+    },
+    {
+      "path": "tools/check-item-acquisition-tech-browser.mjs",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "02c78252365310653f7b4d54f174ff71819e55a0"
+    },
+    {
+      "path": "tools/check-origin-complete-condition-tree-browser.mjs",
+      "ref": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+      "blob": "dfa04ae443e64d68646d43aab3187e94c92b3207"
+    },
+    {
+      "path": "tools/check-origin-complete-condition-tree-browser.mjs",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "dfa04ae443e64d68646d43aab3187e94c92b3207"
+    },
+    {
+      "path": "tools/check-site-functional.mjs",
+      "ref": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+      "blob": "6c59b704fb1ba8a0f6e6b4f0e227767d142a2d9c"
+    },
+    {
+      "path": "tools/check-site-functional.mjs",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "2637ea5b113740f0cca3ff911f2f2e93b6b546d9"
+    },
+    {
+      "path": "public/soldiers/modern/index.html",
+      "ref": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+      "blob": "c285490d4c06003f7394446cb279a61870c50f1f"
+    },
+    {
+      "path": "public/soldiers/modern/index.html",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "ab2469db422e2d061c8cad656467e6a99675c783"
+    },
+    {
+      "path": "public/soldiers/modern/app.js",
+      "ref": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+      "blob": "aca48b523d21fefb11c5988c82d7b893724e7900"
+    },
+    {
+      "path": "public/soldiers/modern/app.js",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "68e4d765e84c402ae43f7cf498235b7f8b41ee4c"
+    },
+    {
+      "path": "tools/test-parallel-XPZ-A-0003-birth-table.mjs",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "ab3e98241ae673e08d7fce7df6b8024a3e901c80"
+    },
+    {
+      "path": "public/soldiers/modern/comparison-main.js",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "347d6874c7e37cc5612fe1f9efafba740d7a50e7"
+    },
+    {
+      "path": "public/branch-soldier-atlas-career.js",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "2d13c0b0ce946b95eece768906acfaa9b75f997a"
+    },
+    {
+      "path": "public/research/index.html",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "1b19e9e0e2202bc39babe652d51310c91154e82f"
+    },
+    {
+      "path": "public/research-v2/index.html",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "1f01b035dd547206901a4adeb56c36d41f98ecc9"
+    },
+    {
+      "path": "tools/test-parallel-XPZ-A-0003-candidate-integrity.mjs",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "e0e73bf8e6a9ad447f7111ff6afa5751fc44b75f"
+    },
+    {
+      "path": "tools/test-parallel-XPZ-A-0003-source-identity.mjs",
+      "ref": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+      "blob": "f894735bf61a2337cf5143f5be11a98ec2fc4971"
+    }
+  ]
+}

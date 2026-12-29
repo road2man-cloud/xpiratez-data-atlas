@@ -1,0 +1,25 @@
+{
+  "schema": "XPZ_C_REV54_CHORT_REFERENCE_STAGE_V1",
+  "old": "f79a3a39fc0170f73bba9d8b0eb57970fc7a049c",
+  "candidate": "cec804b6f1075c9613b118d3c82a74847651d50f",
+  "tree": "b62b066efb6f3faed802b6f5a822fb45b4a7ec53",
+  "changes": {
+    "public/soldiers/modern/chort-readiness.html": "437bd21a19b961d42d7b3abcf394a835825c82b9",
+    "public/soldiers/modern/chort-readiness.js": "5d235aed33db109341f3083acbba9048fa83de36",
+    "tools/check-soldier-chort-readiness-browser.mjs": "f70fdd5f728ee482cae0dbe723248240cb74a05a",
+    "tools/check-soldier-modern-browser.mjs": "e17d5bf4036d1acb48c68cdb0aff44e1836f4764",
+    "tools/check-soldier-chort-reference-contract.mjs": "496ebe25ff33e010d5ec0db1736d0f6d81dc3012",
+    "tools/check-soldier-chort-source-contract.mjs": "90247e68aeae983ee07b311da0a5519157fab872"
+  },
+  "token": "xpz-c-whole-candidate-54-10-chort1",
+  "syntaxPassed": true,
+  "browserPassed": false,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "refs": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/c-0001": "5f6ad6d8f32e23de9b86de627586cb352b42132c",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "f79a3a39fc0170f73bba9d8b0eb57970fc7a049c"
+  }
+}

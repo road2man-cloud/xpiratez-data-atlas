@@ -1,0 +1,69 @@
+ let shown=[],chosen=null,page=0;const pageSize=50;
+ const proofMode=el("[data-oc-proof-mode]"),proofButton=el("[data-oc-verify-origin]"),proofStatus=el("[data-oc-proof-status]");
+ let source=null,sourcePromise=null,proofModule=null,busy=null;
+ const audits=new Map();
+ const selectedAudit=()=>audits.get(origin.value);
+ const choices=(x,c)=>proofModule?.captainProofChoices(audits.get(x.r.profileId),x.m,c,proofMode.value==="replay")||[];
+ const linked=(x,c)=>audits.get(x.r.profileId)?.models.get(x.m.id)?.includes(c)===true;
+ const evidence=x=>{
+  const candidates=x.m.candidates||[],audit=audits.get(x.r.profileId);
+  const eligible=candidates.filter(c=>(!audit||linked(x,c))&&(!captain.value||choices(x,c).some(y=>y.id===captain.value)));
+  return eligible.find(c=>c.scope==="full-route")||eligible[0];
+ };
+ function updateProofControls(){
+  const audit=selectedAudit(),previous=captain.value;
+  const ids=audit?[...new Set(Object.values(o.models).filter(m=>m.profileId===origin.value).flatMap(m=>(m.candidates||[]).flatMap(c=>proofModule.captainProofChoices(audit,m,c,proofMode.value==="replay").map(x=>x.id).filter(id=>id.startsWith("STR_CAPTAIN_")))))].sort():[];
+  captain.innerHTML=list([["","전체"],...ids.map(id=>[id,label(id)])],ids.includes(previous)?previous:"");
+  captain.disabled=!audit||!!busy;proofMode.disabled=!audit||!!busy;proofButton.disabled=!origin.value||!!audit||!!busy;
+  proofStatus.dataset.status=busy?"loading":audit?"linked":"idle";
+  proofStatus.dataset.linked=String(audit?.candidates.size||0);
+  proofStatus.dataset.corrected=String(audit?.corrected||0);
+  proofStatus.dataset.rejected=String(audit?.rejected.length||0);
+  proofStatus.dataset.replayed=String(audit?[...audit.verified.values()].filter(x=>x.kind==="matched").length:0);
+  proofStatus.textContent=busy?"선택 범위의 원본 연결 또는 행동 재생 검증 중…":audit?"원본 연결 "+audit.candidates.size+" / "+audit.used+"개 · 저장 요약 대체 "+audit.corrected+"개 · 연결 거부 "+audit.rejected.length+"건 · 독립 재생 일치 "+proofStatus.dataset.replayed+"개. 원본 연결은 과거 기록 대조이며 현재 게임 인증이 아닙니다.":"출생처를 선택하고 원본 대조를 실행하세요. 검증 전에는 저장 선장·폐쇄 요약을 표시하거나 필터에 사용하지 않습니다.";
+ }
+ async function verifyOrigin(){
+  if(!origin.value||busy||selectedAudit())return;
+  const pid=origin.value,token={pid};busy=token;updateProofControls();detail(chosen);
+  try{
+   proofModule??=await import("./captain-origin-proof.js?v=TOKEN");
+   sourcePromise??=proofModule.loadCaptainArchiveSource(db).catch(e=>{sourcePromise=null;throw e});
+   source=await sourcePromise;
+   const audit=await proofModule.auditCaptainOrigin(source,pid);audits.set(pid,audit);
+  }catch(error){token.error=error.message;}
+  finally{
+   if(busy===token){busy=null;updateProofControls();draw();if(token.error){proofStatus.dataset.status="rejected";proofStatus.textContent="원본 선장 기록 표시 중단: "+token.error;}}
+  }
+ }
+ async function verifyRoute(x,e){
+  const audit=audits.get(x?.r.profileId);
+  if(!audit||!e||busy||!linked(x,e)||audit.verified.has(e.id))return;
+  const token={pid:audit.pid};busy=token;updateProofControls();detail(chosen);
+  try{await proofModule.replayCaptainProof(source,audit,e.id);}
+  catch(error){audit.verified.set(e.id,{kind:"unresolved",reason:error.message});}
+  finally{if(busy===token){busy=null;updateProofControls();draw(false);}}
+ }
+ function detail(x){
+  if(!x){el("[data-oc-detail]").innerHTML="<p>선택한 조건에 등록된 후보가 없습니다. 미검증 경로의 부재나 실제 불가능 판정이 아닙니다.</p>";return;}
+  const e=evidence(x),audit=audits.get(x.r.profileId),entry=e&&linked(x,e)?audit.candidates.get(e.id):null,actual=entry?audit.verified.get(e.id):null;
+  let trace="";
+  if(e){
+   const status=!entry?"unverified":actual?.kind||"source";
+   let body='<p>근거 ID <code>'+esc(e.id)+'</code> · '+(e.scope==="birth-prefix"?"출생까지의 접두부":"전체 행동 기록")+' · 행동 '+n(e.actionEnd)+'개</p>';
+   if(!entry)body+='<p>원본 연결 전 미검증 · 선장 선택과 폐쇄 기록 표시 보류</p>';
+   else if(actual&&actual.kind!=="matched")body+='<p>독립 재생 '+esc(actual.kind)+' · '+esc(actual.reason||"분기 증거 불일치")+' · 선장 기록 표시 및 필터 보류</p>';
+   else{
+    body+='<p>'+(!entry.matches?"저장 요약 불일치 · 원본 기록으로 대체 · ":"저장 요약과 원본 일치 · ")+(actual?"원본 규칙 독립 재생 일치 (전체 "+n(actual.actions)+"행동)":"원본 기록 연결 대조 · 독립 재생 미검증")+'</p>';
+    for(const y of proofModule.captainProofChoices(audit,x.m,e,false)){
+     body+='<p data-oc-branch-choice="'+esc(y.id)+'" data-oc-branch-step="'+esc(y.at+1)+'">'+esc(label(y.id))+' ('+esc(y.id)+') · '+n(y.at+1)+'번째 행동';
+     if(e.scope==="full-route")body+=' · 종료 시 폐쇄 '+(y.excludes.map(id=>'<span data-oc-closed-research="'+esc(id)+'">'+esc(label(id))+'</span>').join(" / ")||"없음");
+     body+='</p>';
+    }
+    if(!actual)body+='<button type="button" data-oc-replay-proof="'+esc(e.id)+'"'+(busy?' disabled':'')+'>선택 원본 행동 독립 재생</button>';
+   }
+   trace='<details data-oc-branch-proof="'+esc(status)+'" data-oc-proof-candidate="'+esc(e.id)+'"><summary>선택한 등록 연구 경로의 선장·배제 기록</summary>'+body+'</details>';
+  }else trace='<p data-oc-branch-proof="unverified">현재 선택 모델에 연결된 원본 선장 증거 없음</p>';
+  const oldDetail=el("[data-oc-detail]"),wasOpen=oldDetail.querySelector("details[data-oc-branch-proof]")?.open;
+  oldDetail.innerHTML='<h4>'+esc(x.r.soldierName+" · "+x.r.name)+' → '+esc(label(x.w.body))+'</h4>'+renderAllOriginCap(db,x.r.profileId,x.id,names)+trace;
+  if(wasOpen){const panel=oldDetail.querySelector("details[data-oc-branch-proof]");if(panel)panel.open=true;}
+ }

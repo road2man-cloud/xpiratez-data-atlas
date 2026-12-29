@@ -1,0 +1,155 @@
+name: Validate XPZ-C-0001 successful ALT4 historical continuations
+on:
+  push:
+    branches: [worker/c-0001]
+    paths: [.github/workflows/validate-xpz-c-0001-success-paths.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: xpz-c-0001-success-paths
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/worker/c-0001'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MAIN_SHA: 15eb9fd68c1f3a81b2b09218882eb98d825c1f72
+      C_SHA: b4ea5c8c658bfe527c9362858d9d4789e9da059b
+      ATLAS_PRODUCTION_SOURCE: 15eb9fd68c1f3a81b2b09218882eb98d825c1f72
+      PLANNER: public/soldiers/modern/logical-research-route.js
+      OLD_BLOB: 1cd4b19942f12500b2e052fcea279f6c9a8e9134
+      NEW_BLOB: 7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7
+      WORKFLOW_BLOB: 89c1bd6a47f9185f9a7d83590fb6144cc28ef690
+      CHECKPOINT_BLOB: e8d7bf731baca63dcb54f453c5fab15726784efd
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 15eb9fd68c1f3a81b2b09218882eb98d825c1f72
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Verify pinned inputs and extract production bootstrap
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/xpz-c-success"
+          git fetch --no-tags --depth=1 origin "$C_SHA"
+          test "$(git rev-parse HEAD)" = "$MAIN_SHA"
+          test "$(git hash-object "$PLANNER")" = "$OLD_BLOB"
+          test "$(git rev-parse "$C_SHA:$PLANNER")" = "$NEW_BLOB"
+          test "$(git hash-object .github/workflows/produce-soldier-chronology.yml)" = "$WORKFLOW_BLOB"
+          test "$(git hash-object public/data/soldier-career-normalized-v1-direct.js)" = "$CHECKPOINT_BLOB"
+          python3 - "$RUNNER_TEMP/xpz-c-success/test.mjs" <<'PY'
+          import pathlib, sys
+          lines=pathlib.Path('.github/workflows/produce-soldier-chronology.yml').read_text().splitlines()
+          starts=[i for i,l in enumerate(lines) if l.strip()=="if ! timeout 840s node --input-type=module - \"$out\" <<'JS'"]
+          ends=[i for i,l in enumerate(lines) if l.strip()=='const canonicalCount=session.actionCount(),canonicalWorld=session.current();']
+          assert len(starts)==len(ends)==1 and starts[0]<ends[0]
+          pathlib.Path(sys.argv[1]).write_text('\n'.join(lines[starts[0]+1:ends[0]+1])+'\n')
+          PY
+          cat >> "$RUNNER_TEMP/xpz-c-success/test.mjs" <<'JS'
+          const {default:assert}=await import('node:assert/strict');
+          assert.equal(canonicalCount,2108);
+          assert.equal(metadata,'a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e');
+          assert.equal(session.current().researched.size,1414);
+          const stable=v=>v instanceof Set?[...v].sort():v instanceof Map?Object.fromEntries([...v].sort(([a],[b])=>String(a).localeCompare(String(b))).map(([k,x])=>[k,stable(x)])):Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v;
+          const digest=v=>createHash('sha256').update(JSON.stringify(stable(v))).digest('hex');
+          const actions=()=>session.history().map(x=>x.step);
+          const cases=[
+           {base:2104,end:2106,target:'STR_ZOMBIE_CARRIE_CORPSE',added:['STR_ZOMBIE_CARRIE_CORPSE','ZOMBIE_CARRIE_ARMOR']},
+           {base:2072,end:2073,target:'STR_MAD_SCRIBBLINGS',added:['STR_MAD_SCRIBBLINGS']},
+           {base:2068,end:2072,target:'STR_LASER_PISTOL_LT',added:['STR_LASER_PISTOL_LT']}
+          ];
+          const reports=[];
+          const undoTo=n=>{assert(session.actionCount()>=n);while(session.actionCount()>n)session.undo();assert.equal(session.actionCount(),n);};
+          const goals=(checkpoint.goalResearch||[]).map(x=>x.id);
+          for(const c of cases){
+           const e=row.extensionReplay.forwardExtensionHistory.find(x=>x.baseActions===c.base&&x.replayedActions===c.end);
+           assert(e,'missing recorded historical extension');assert.deepEqual([...e.newResearch].sort(),[...c.added].sort());
+           undoTo(c.base);
+           const prefix=row.actions.slice(0,c.base);
+           assert.equal(digest(actions()),digest(prefix),'prefix mismatch');
+           const initial=session.current(),initialHash=digest(initial),initialResearch=new Set(initial.researched);
+           assert(!active(initial,c.target),'target already active');
+           assert(!initial.pendingFree,'unsettled prefix');
+           const protectedGoals=[...new Set([...goals,'STR_CAPTAIN_GOLD','STR_CAPTAIN_SOREASS'])].filter(id=>active(initial,id));
+           const initialActive=[...initial.researched].filter(id=>active(initial,id));
+           const issue=()=>{
+             const w=session.current(),suffix=session.history().slice(c.base);
+             if(!suffix.length||suffix.length>64)return 'unsafe-or-empty-extension';
+             if(w.pendingFree)return 'unsettled-free-award';
+             if(protectedGoals.some(id=>!active(w,id)))return 'tracked-goal-lost';
+             const closed=new Set(suffix.flatMap(x=>x.trace?.closed||[]));
+             if(initialActive.some(id=>!active(w,id)&&!closed.has(id)))return 'unexplained-active-research-loss';
+             return null;
+           };
+           const guard=step=>{
+             if(session.actionCount()-c.base>=64)return 'extension-action-limit';
+             if(!allowed.has(step?.type)&&!isAbstractFundsStep(step)&&!isFacilityCapabilityStep(step)){
+               if(!mapStep(step))return 'forbidden-new-action';
+               if(indexedFiniteSupply(data,step.mapLootEvidence.item))return 'finite-supply-map-recovery-forbidden';
+               if(!checkMapSpecimenAssumption(session.current(),step,data).ok)return 'indexed-map-recovery-gates-unmet';
+               if(session.history().some(x=>mapStep(x.step)&&mapEvidenceKey(x.step)===mapEvidenceKey(step)))return 'same-map-placement-month-already-claimed';
+             }
+             return null;
+           };
+           const append=step=>{const reason=guard(step);return reason?{ok:false,reason}:session.append(step);};
+           // Independently replay the already recorded positive suffix; this is the oracle,
+           // not a planner result and not evidence of new production.
+           for(const step of row.actions.slice(c.base,c.end)){const r=append(step);assert(r.ok,r.reason);}
+           assert(active(session.current(),c.target),'recorded suffix not successful');
+           assert.equal(issue(),null);
+           const knownAdded=[...session.current().researched].filter(id=>!initialResearch.has(id)).sort();
+           assert.deepEqual(knownAdded,[...c.added].sort());
+           const known={actions:digest(actions().slice(c.base)),state:digest(session.current()),added:knownAdded};
+           undoTo(c.base);assert.equal(digest(session.current()),initialHash,'rollback changed world');assert.equal(digest(actions()),digest(prefix));
+           // Generate a route afresh in the real planner, with no forced success action.
+           const guardedSession={...session,append};
+           const deadlineMs=Date.now()+90000;
+           const result=produceLogicalResearchRoute(c.target,data,{newSession:()=>guardedSession,trustedForwardSession:true,allowIndexedRandomManufacture:true,randomManufactureRules,maxAttempts:500,maxVisits:1600,maxDepth:40,maxMethods:24,maxChoiceRetries:3,maxDependencyOrders:16,deadlineMs,retainChoicePoints:true,priorityGoals:[...new Set([c.target,...protectedGoals])],preferOpen:goals,completionIssue:issue,requireAcquiredSpecimens:true});
+           assert(!result.deadlineStopped&&Date.now()<deadlineMs,'deadline-limited sample');
+           assert(Number.isSafeInteger(result.attempts)&&Number.isSafeInteger(result.visits),'missing counters');
+           const ok=result.kind==='conditional-replayed';
+           const final=session.current(),suffix=actions().slice(c.base);
+           assert.equal(digest(actions().slice(0,c.base)),digest(prefix),'planner rewrote prefix');
+           if(ok){assert(active(final,c.target),'claimed success without target');assert.equal(issue(),null);}
+           else {assert.equal(suffix.length,0,'failed planner retained new actions');assert.equal(digest(final),initialHash,'failed planner changed world');}
+           const planned={kind:result.kind,reason:result.reason??null,attempts:result.attempts,visits:result.visits,cachedActionFailures:result.cachedActionFailures??0,steps:suffix,actions:digest(suffix),state:digest(final),added:[...final.researched].filter(id=>!initialResearch.has(id)).sort()};
+           const report={...c,prefix:digest(prefix),initial:initialHash,known,planned,matchesRecordedSuffix:planned.actions===known.actions&&planned.state===known.state};
+           console.log(JSON.stringify(report));reports.push(report);
+           undoTo(c.base);assert.equal(digest(session.current()),initialHash,'post-plan rollback changed world');
+          }
+          await writeFile(process.argv[2],JSON.stringify({metadata,key,canonicalCount,reports,production:false,actualGameCertified:false},null,2)+'\n');
+          JS
+          node --check --input-type=module < "$RUNNER_TEMP/xpz-c-success/test.mjs"
+      - name: Generate successful research continuations from historical prefixes
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'git restore -- "$PLANNER"' EXIT
+          export NODE_OPTIONS=--max-old-space-size=6144
+          D="$RUNNER_TEMP/xpz-c-success"
+          timeout 450s node --input-type=module - "$D/old.json" < "$D/test.mjs" 2>&1 | tee "$D/old.log"
+          git show "$C_SHA:$PLANNER" > "$PLANNER"
+          test "$(git hash-object "$PLANNER")" = "$NEW_BLOB"
+          timeout 450s node --input-type=module - "$D/new.json" < "$D/test.mjs" 2>&1 | tee "$D/new.log"
+          node --input-type=module - "$D" <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const d=process.argv[2],load=n=>JSON.parse(readFileSync(d+'/'+n+'.json','utf8'));
+          const a=load('old'),b=load('new');
+          assert.deepEqual(a,b,'planner semantic reports differ');
+          const successes=a.reports.filter(r=>r.planned.kind==='conditional-replayed');
+          assert(successes.length>=2 && successes.some(r=>r.planned.steps.length>1),'insufficient successful planner-generated paths');
+          console.log(JSON.stringify({status:'matched-successful-paths',successes:successes.map(r=>({target:r.target,steps:r.planned.steps.length,added:r.planned.added,matchesRecordedSuffix:r.matchesRecordedSuffix})),cases:a.reports.length,production:false,actualGameCertified:false}));
+          JS
+      - name: Preserve reports and diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xpz-c-0001-success-paths-${{ github.run_id }}
+          path: ${{ runner.temp }}/xpz-c-success/
+          if-no-files-found: warn
