@@ -1,0 +1,1264 @@
+{
+  "schema": "XPZ_B_GDX_DOCTOR_DUEL_CONTINUATION_V1",
+  "source": {
+    "main": "5ed6e15c88f3d890e908ffb16aca079cfe431e8f",
+    "b": "258cb84bdac828db94ffe54140892a0c5ce18cb2",
+    "aArtifactCommit": "8971f1a10458b94e9051959b2dedd334c705f23f",
+    "ledger": 42,
+    "artifactId": 16043431797,
+    "artifactSha256": "9b5b436efcf84b35431ce640133572a71f4969cba2122272252a20a780b54e86",
+    "pins": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/forward-core.js": "3d32a3dbab22f0d3fa310447eacb8254f699baf4",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b",
+      "public/soldiers/modern/logical-research-route.js": "1cd4b19942f12500b2e052fcea279f6c9a8e9134"
+    },
+    "aGuard": "229444f907104e9767b6c16a2f77a59d1f44e639",
+    "aStateKey": "518c00bf9584319ce5db69b66bd2edd48bbdac262e49daf7ea3e367af8e384e6",
+    "ruleSha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "rawPins": {
+      "Piratez_Planet.rul": "8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a",
+      "Piratez_Mapscripts.rul": "3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b",
+      "Piratez_Factions.rul": "c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95",
+      "Piratez_Globals.rul": "edb8bcb32e37592bade81150e2cc7b42f3ec8b85b9a892cc015698a5168f2104"
+    }
+  },
+  "start": {
+    "actions": 2044,
+    "research": 1371,
+    "month": 30,
+    "difficulty": 1,
+    "pending": null
+  },
+  "end": {
+    "actions": 2052,
+    "research": 1374,
+    "month": 30,
+    "difficulty": 1,
+    "pending": null
+  },
+  "added": [
+    "STR_DOCTOR_X",
+    "STR_GDX_011",
+    "STR_LOC_GDX_DUEL_DONE"
+  ],
+  "lost": [],
+  "negative": [
+    "doctor without specimen",
+    "two specimens from one unit",
+    "wrong race rank",
+    "wrong month",
+    "wrong source script",
+    "duplicate recovery STR_DOCTOR_X",
+    "duplicate recovery STR_OCCULAR",
+    "duplicate recovery STR_ACADEMY_CORPSE",
+    "duplicate recovery STR_GDXCAR_ITEM",
+    "duplicate recovery STR_LINGERIE",
+    "duplicate recovery STR_GRAVBALL_OUTFIT",
+    "duplicate mission completion",
+    "capture after mission closure",
+    "second doctor research without specimen",
+    "knight-oriented choice still gated"
+  ],
+  "log": [
+    {
+      "tag": "doctor without specimen",
+      "step": {
+        "type": "research",
+        "id": "STR_DOCTOR_X"
+      },
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_DOCTOR_X",
+      "added": [],
+      "beforeActions": 2044,
+      "afterActions": 2044,
+      "month": 30
+    },
+    {
+      "tag": "two specimens from one unit",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_DOCTOR_X": 2
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_DOCTOR_X",
+          "placement": "deploymentLiveCapture",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "race": "STR_RACE_QUEST",
+          "wave": 1,
+          "oncePerCampaign": true,
+          "captureUnit": "STR_DOCTOR_X",
+          "captureRank": 20,
+          "month": 30
+        }
+      },
+      "ok": false,
+      "reason": "지도 표본 출처·수량·임무 연구/아이템 조건 미충족",
+      "added": [],
+      "beforeActions": 2044,
+      "afterActions": 2044,
+      "month": 30
+    },
+    {
+      "tag": "wrong race rank",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_DOCTOR_X": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_DOCTOR_X",
+          "placement": "deploymentLiveCapture",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "race": "STR_RACE_QUEST",
+          "wave": 1,
+          "oncePerCampaign": true,
+          "captureUnit": "STR_DOCTOR_X",
+          "captureRank": 21,
+          "month": 30
+        }
+      },
+      "ok": false,
+      "reason": "지도 표본 출처·수량·임무 연구/아이템 조건 미충족",
+      "added": [],
+      "beforeActions": 2044,
+      "afterActions": 2044,
+      "month": 30
+    },
+    {
+      "tag": "wrong month",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_DOCTOR_X": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_DOCTOR_X",
+          "placement": "deploymentLiveCapture",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "race": "STR_RACE_QUEST",
+          "wave": 1,
+          "oncePerCampaign": true,
+          "captureUnit": "STR_DOCTOR_X",
+          "captureRank": 20,
+          "month": 31
+        }
+      },
+      "ok": false,
+      "reason": "지도 표본 확보 가정의 물품·월·무료 지급 조건 불일치",
+      "added": [],
+      "beforeActions": 2044,
+      "afterActions": 2044,
+      "month": 30
+    },
+    {
+      "tag": "wrong source script",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_DOCTOR_X": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_DOCTOR_X",
+          "placement": "deploymentLiveCapture",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxPrisonMission",
+          "race": "STR_RACE_QUEST",
+          "wave": 1,
+          "oncePerCampaign": true,
+          "captureUnit": "STR_DOCTOR_X",
+          "captureRank": 20,
+          "month": 30
+        }
+      },
+      "ok": false,
+      "reason": "지도 표본 출처·수량·임무 연구/아이템 조건 미충족",
+      "added": [],
+      "beforeActions": 2044,
+      "afterActions": 2044,
+      "month": 30
+    },
+    {
+      "tag": "same duel recovery STR_DOCTOR_X",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_DOCTOR_X": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_DOCTOR_X",
+          "placement": "deploymentLiveCapture",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "race": "STR_RACE_QUEST",
+          "wave": 1,
+          "oncePerCampaign": true,
+          "captureUnit": "STR_DOCTOR_X",
+          "captureRank": 20,
+          "month": 30
+        }
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2044,
+      "afterActions": 2045,
+      "month": 30
+    },
+    {
+      "tag": "duplicate recovery STR_DOCTOR_X",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_DOCTOR_X": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_DOCTOR_X",
+          "placement": "deploymentLiveCapture",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "race": "STR_RACE_QUEST",
+          "wave": 1,
+          "oncePerCampaign": true,
+          "captureUnit": "STR_DOCTOR_X",
+          "captureRank": 20,
+          "month": 30
+        }
+      },
+      "ok": false,
+      "reason": "이미 회수한 지도 표본 증거: [\"STR_DOCTOR_X\",null,null,\"STR_LOC_GDX_DUEL\",\"STR_LOC_GDX_DUEL\",null,null]",
+      "added": [],
+      "beforeActions": 2045,
+      "afterActions": 2045,
+      "month": 30
+    },
+    {
+      "tag": "same duel recovery STR_OCCULAR",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_OCCULAR": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_OCCULAR",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "race": "STR_RACE_QUEST",
+          "wave": 1,
+          "oncePerCampaign": true,
+          "month": 30
+        }
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2045,
+      "afterActions": 2046,
+      "month": 30
+    },
+    {
+      "tag": "duplicate recovery STR_OCCULAR",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_OCCULAR": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_OCCULAR",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "race": "STR_RACE_QUEST",
+          "wave": 1,
+          "oncePerCampaign": true,
+          "month": 30
+        }
+      },
+      "ok": false,
+      "reason": "이미 회수한 지도 표본 증거: [\"STR_OCCULAR\",null,null,\"STR_LOC_GDX_DUEL\",\"STR_LOC_GDX_DUEL\",null,null]",
+      "added": [],
+      "beforeActions": 2046,
+      "afterActions": 2046,
+      "month": 30
+    },
+    {
+      "tag": "same duel recovery STR_ACADEMY_CORPSE",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_ACADEMY_CORPSE": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_ACADEMY_CORPSE",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "race": "STR_RACE_QUEST",
+          "wave": 1,
+          "oncePerCampaign": true,
+          "month": 30
+        }
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2046,
+      "afterActions": 2047,
+      "month": 30
+    },
+    {
+      "tag": "duplicate recovery STR_ACADEMY_CORPSE",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_ACADEMY_CORPSE": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_ACADEMY_CORPSE",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "race": "STR_RACE_QUEST",
+          "wave": 1,
+          "oncePerCampaign": true,
+          "month": 30
+        }
+      },
+      "ok": false,
+      "reason": "이미 회수한 지도 표본 증거: [\"STR_ACADEMY_CORPSE\",null,null,\"STR_LOC_GDX_DUEL\",\"STR_LOC_GDX_DUEL\",null,null]",
+      "added": [],
+      "beforeActions": 2047,
+      "afterActions": 2047,
+      "month": 30
+    },
+    {
+      "tag": "same duel recovery STR_GDXCAR_ITEM",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_GDXCAR_ITEM": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_GDXCAR_ITEM",
+          "terrain": "GDX_DUEL",
+          "block": "DUEL_00",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "month": 30
+        }
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2047,
+      "afterActions": 2048,
+      "month": 30
+    },
+    {
+      "tag": "duplicate recovery STR_GDXCAR_ITEM",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_GDXCAR_ITEM": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_GDXCAR_ITEM",
+          "terrain": "GDX_DUEL",
+          "block": "DUEL_00",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "month": 30
+        }
+      },
+      "ok": false,
+      "reason": "이미 회수한 지도 표본 증거: [\"STR_GDXCAR_ITEM\",\"GDX_DUEL\",\"DUEL_00\",\"STR_LOC_GDX_DUEL\",\"STR_LOC_GDX_DUEL\",\"gdxDuelMission\",30]",
+      "added": [],
+      "beforeActions": 2048,
+      "afterActions": 2048,
+      "month": 30
+    },
+    {
+      "tag": "same duel recovery STR_LINGERIE",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_LINGERIE": 2
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_LINGERIE",
+          "terrain": "GDX_DUEL",
+          "block": "DUEL_00",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "month": 30
+        }
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2048,
+      "afterActions": 2049,
+      "month": 30
+    },
+    {
+      "tag": "duplicate recovery STR_LINGERIE",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_LINGERIE": 2
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_LINGERIE",
+          "terrain": "GDX_DUEL",
+          "block": "DUEL_00",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "month": 30
+        }
+      },
+      "ok": false,
+      "reason": "이미 회수한 지도 표본 증거: [\"STR_LINGERIE\",\"GDX_DUEL\",\"DUEL_00\",\"STR_LOC_GDX_DUEL\",\"STR_LOC_GDX_DUEL\",\"gdxDuelMission\",30]",
+      "added": [],
+      "beforeActions": 2049,
+      "afterActions": 2049,
+      "month": 30
+    },
+    {
+      "tag": "same duel recovery STR_GRAVBALL_OUTFIT",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_GRAVBALL_OUTFIT": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_GRAVBALL_OUTFIT",
+          "terrain": "GDX_DUEL",
+          "block": "DUEL_00",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "month": 30
+        }
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2049,
+      "afterActions": 2050,
+      "month": 30
+    },
+    {
+      "tag": "duplicate recovery STR_GRAVBALL_OUTFIT",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_GRAVBALL_OUTFIT": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_GRAVBALL_OUTFIT",
+          "terrain": "GDX_DUEL",
+          "block": "DUEL_00",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "month": 30
+        }
+      },
+      "ok": false,
+      "reason": "이미 회수한 지도 표본 증거: [\"STR_GRAVBALL_OUTFIT\",\"GDX_DUEL\",\"DUEL_00\",\"STR_LOC_GDX_DUEL\",\"STR_LOC_GDX_DUEL\",\"gdxDuelMission\",30]",
+      "added": [],
+      "beforeActions": 2050,
+      "afterActions": 2050,
+      "month": 30
+    },
+    {
+      "tag": "same duel victory research",
+      "step": {
+        "type": "missionResearch",
+        "deployment": "STR_LOC_GDX_DUEL",
+        "script": "gdxDuelMission",
+        "research": "STR_LOC_GDX_DUEL_DONE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_LOC_GDX_DUEL_DONE"
+      ],
+      "beforeActions": 2050,
+      "afterActions": 2051,
+      "month": 30
+    },
+    {
+      "tag": "duplicate mission completion",
+      "step": {
+        "type": "missionResearch",
+        "deployment": "STR_LOC_GDX_DUEL",
+        "script": "gdxDuelMission",
+        "research": "STR_LOC_GDX_DUEL_DONE",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "동일 임무 승리 보상 중복 사용: STR_LOC_GDX_DUEL",
+      "added": [],
+      "beforeActions": 2051,
+      "afterActions": 2051,
+      "month": 30
+    },
+    {
+      "tag": "capture after mission closure",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_DOCTOR_X": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_DOCTOR_X",
+          "placement": "deploymentLiveCapture",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "race": "STR_RACE_QUEST",
+          "wave": 1,
+          "oncePerCampaign": true,
+          "captureUnit": "STR_DOCTOR_X",
+          "captureRank": 20,
+          "month": 30
+        }
+      },
+      "ok": false,
+      "reason": "이미 회수한 지도 표본 증거: [\"STR_DOCTOR_X\",null,null,\"STR_LOC_GDX_DUEL\",\"STR_LOC_GDX_DUEL\",null,null]",
+      "added": [],
+      "beforeActions": 2051,
+      "afterActions": 2051,
+      "month": 30
+    },
+    {
+      "tag": "consume live Doctor X specimen",
+      "step": {
+        "type": "research",
+        "id": "STR_DOCTOR_X"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_DOCTOR_X",
+        "STR_GDX_011"
+      ],
+      "beforeActions": 2051,
+      "afterActions": 2052,
+      "month": 30
+    },
+    {
+      "tag": "second doctor research without specimen",
+      "step": {
+        "type": "research",
+        "id": "STR_DOCTOR_X"
+      },
+      "ok": false,
+      "reason": "이미 완료된 연구의 신규 보상·반복 연구 조건 없음: STR_DOCTOR_X; 필수 실물 미확인: STR_DOCTOR_X",
+      "added": [],
+      "beforeActions": 2052,
+      "afterActions": 2052,
+      "month": 30
+    },
+    {
+      "tag": "knight-oriented choice still gated",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_013"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_LINGERIE_SET; 필수 dependencies 미완료: STR_LFS_002",
+      "added": [],
+      "beforeActions": 2052,
+      "afterActions": 2052,
+      "month": 30
+    }
+  ],
+  "claims": [
+    {
+      "id": "STR_DOCTOR_X",
+      "count": 1,
+      "key": "[\"STR_DOCTOR_X\",null,null,\"STR_LOC_GDX_DUEL\",\"STR_LOC_GDX_DUEL\",null,null]",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_DOCTOR_X": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_DOCTOR_X",
+          "placement": "deploymentLiveCapture",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "race": "STR_RACE_QUEST",
+          "wave": 1,
+          "oncePerCampaign": true,
+          "captureUnit": "STR_DOCTOR_X",
+          "captureRank": 20,
+          "month": 30
+        }
+      }
+    },
+    {
+      "id": "STR_OCCULAR",
+      "count": 1,
+      "key": "[\"STR_OCCULAR\",null,null,\"STR_LOC_GDX_DUEL\",\"STR_LOC_GDX_DUEL\",null,null]",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_OCCULAR": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_OCCULAR",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "race": "STR_RACE_QUEST",
+          "wave": 1,
+          "oncePerCampaign": true,
+          "month": 30
+        }
+      }
+    },
+    {
+      "id": "STR_ACADEMY_CORPSE",
+      "count": 1,
+      "key": "[\"STR_ACADEMY_CORPSE\",null,null,\"STR_LOC_GDX_DUEL\",\"STR_LOC_GDX_DUEL\",null,null]",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_ACADEMY_CORPSE": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_ACADEMY_CORPSE",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "race": "STR_RACE_QUEST",
+          "wave": 1,
+          "oncePerCampaign": true,
+          "month": 30
+        }
+      }
+    },
+    {
+      "id": "STR_GDXCAR_ITEM",
+      "count": 1,
+      "key": "[\"STR_GDXCAR_ITEM\",\"GDX_DUEL\",\"DUEL_00\",\"STR_LOC_GDX_DUEL\",\"STR_LOC_GDX_DUEL\",\"gdxDuelMission\",30]",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_GDXCAR_ITEM": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_GDXCAR_ITEM",
+          "terrain": "GDX_DUEL",
+          "block": "DUEL_00",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "month": 30
+        }
+      }
+    },
+    {
+      "id": "STR_LINGERIE",
+      "count": 2,
+      "key": "[\"STR_LINGERIE\",\"GDX_DUEL\",\"DUEL_00\",\"STR_LOC_GDX_DUEL\",\"STR_LOC_GDX_DUEL\",\"gdxDuelMission\",30]",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_LINGERIE": 2
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_LINGERIE",
+          "terrain": "GDX_DUEL",
+          "block": "DUEL_00",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "month": 30
+        }
+      }
+    },
+    {
+      "id": "STR_GRAVBALL_OUTFIT",
+      "count": 1,
+      "key": "[\"STR_GRAVBALL_OUTFIT\",\"GDX_DUEL\",\"DUEL_00\",\"STR_LOC_GDX_DUEL\",\"STR_LOC_GDX_DUEL\",\"gdxDuelMission\",30]",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_GRAVBALL_OUTFIT": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+        "mapLootEvidence": {
+          "item": "STR_GRAVBALL_OUTFIT",
+          "terrain": "GDX_DUEL",
+          "block": "DUEL_00",
+          "deployment": "STR_LOC_GDX_DUEL",
+          "mission": "STR_LOC_GDX_DUEL",
+          "script": "gdxDuelMission",
+          "month": 30
+        }
+      }
+    }
+  ],
+  "projections": [
+    {
+      "id": "STR_GDXCAR_ITEM",
+      "count": 1,
+      "terrain": "GDX_DUEL",
+      "block": "DUEL_00",
+      "script": "gdxDuelMission",
+      "month": 30,
+      "monthWeights": [
+        {
+          "month": 0,
+          "weight": 100
+        },
+        {
+          "month": 30,
+          "weight": 100
+        }
+      ]
+    },
+    {
+      "id": "STR_LINGERIE",
+      "count": 2,
+      "terrain": "GDX_DUEL",
+      "block": "DUEL_00",
+      "script": "gdxDuelMission",
+      "month": 30,
+      "monthWeights": [
+        {
+          "month": 0,
+          "weight": 100
+        },
+        {
+          "month": 30,
+          "weight": 100
+        }
+      ]
+    },
+    {
+      "id": "STR_GRAVBALL_OUTFIT",
+      "count": 1,
+      "terrain": "GDX_DUEL",
+      "block": "DUEL_00",
+      "script": "gdxDuelMission",
+      "month": 30,
+      "monthWeights": [
+        {
+          "month": 0,
+          "weight": 100
+        },
+        {
+          "month": 30,
+          "weight": 100
+        }
+      ]
+    }
+  ],
+  "raw": {
+    "rawScript": "  - type: gdxDuelMission\n    missionWeights:\n      0:\n        STR_LOC_GDX_DUEL: 100\n    regionWeights:\n      0:\n        REGION_LOC_GDX_DUEL: 100\n    researchTriggers:\n      STR_GDX_010: true\n      STR_LOC_GDX_DUEL_DONE: false\n    useTable: false\n    executionOdds: 70\n    maxRuns: 3\n    avoidRepeats: 3\n    varName: VAR_GDX_DUEL\n    startDelay: 1000\n    randomDelay: 20000\n",
+    "rawRace": "  - id: STR_RACE_QUEST\n    members:\n      - STR_ADRONE_TERRORIST\n      - STR_ADRONE_TERRORIST\n      - STR_ADRONE_TERRORIST\n      - STR_ADRONE_TERRORIST\n      - STR_ADRONE_TERRORIST\n      - STR_ADRONE_TERRORIST\n      - STR_CYBERDISC_TERRORIST\n      - STR_CYBERDISC_TERRORIST\n      - STR_ADRONE_TERRORIST\n      - STR_ADRONE_TERRORIST\n      - STR_ADRONE_TERRORIST\n      - STR_ADRONE_TERRORIST\n      - STR_ADRONE_TERRORIST\n      - STR_ADRONE_TERRORIST\n      - STR_CYBERDISC_TERRORIST\n      - STR_CYBERDISC_TERRORIST\n      - STR_ADRONE_TERRORIST\n      - STR_ADRONE_TERRORIST\n      - STR_ADRONE_TERRORIST\n      - STR_ADRONE_TERRORIST\n      - STR_DOCTOR_X\n      - STR_ZBOSS\n    retaliationAggression: -100",
+    "rawMission": "  - type: STR_LOC_GDX_DUEL\n    objective: 3\n    spawnZone: 0\n    raceWeights:\n      0:\n          STR_RACE_QUEST: 100\n    waves: *dummyWave",
+    "rawDeployment": "  - type: STR_LOC_GDX_DUEL\n    startingCondition: STR_STARCON_DISC_DUEL\n    alert: STR_ALERT_GDX_DUEL\n    alertDescription: STR_LOC_GDX_DUEL_BRIEFING\n    alertBackground: DUEL_BACKGROUND.SCR\n    music:\n      - GMTACTIC3\n    briefing:\n      palette: 4\n      music: GMTACTIC4\n      background: DUEL_BACKGROUND.SCR\n      showTarget: false\n      title: STR_LOC_GDX_DUEL\n      desc: STR_LOC_GDX_DUEL_BRIEFING_2\n    markerName: STR_MARKER_GDX_DUEL\n    duration: [25, 50]\n    unlockedResearch: STR_LOC_GDX_DUEL_DONE\n    missionBountyItem: STR_GRAVBALL_OUTFIT\n    despawnPenalty: -200\n    loseCutscene: GudrunDuelLost\n    keepCraftAfterFailedMission: true\n    shade: 15\n    width: 40\n    length: 40\n    height: 6\n    terrains:\n      - GDX_DUEL\n    data:\n      - alienRank: 20\n        lowQty: 1\n        highQty: 1\n        dQty: 0\n        percentageOutsideUfo: 0\n        itemSets:\n          -\n            - STR_DAZZLING_DISC\n            - STR_OCCULAR\n            - STR_CIGS\n            - STR_ACADEMY_CORPSE\n          -\n            - STR_DAZZLING_DISC\n            - STR_OCCULAR\n            - STR_CIGS\n            - STR_ACADEMY_CORPSE\n          -\n            - STR_DAZZLING_DISC\n            - STR_OCCULAR\n            - STR_CIGS\n            - STR_ACADEMY_CORPSE\n          -\n            - STR_DAZZLING_DISC\n            - STR_OCCULAR\n            - STR_CIGS\n            - STR_ACADEMY_CORPSE\n          -\n            - STR_DAZZLING_DISC\n            - STR_OCCULAR\n            - STR_CIGS\n            - STR_ACADEMY_CORPSE",
+    "unit": "  - type: STR_DOCTOR_X\n    race: STR_RACE_HUMAN\n    rank: STR_LIVE_COMMANDER\n    stats:\n      tu: 90\n      stamina: 120\n      health: 110\n      bravery: 90\n      reactions: 80\n      firing: 90\n      throwing: 95\n      strength: 40\n      psiStrength: 85\n      psiSkill: 0\n      melee: 125\n      mana: 100\n    armor: GDX_ARMOR_GRAVBALL\n    meleeWeapon: STR_UNARMED_GAUNTLET_PLUS\n    standHeight: 21\n    kneelHeight: 14\n    value: 50\n    deathSound: 42\n    energyRecovery: 42\n    intelligence: 9\n    aggression: 7\n    canSurrender: true",
+    "item": "  - type: STR_DOCTOR_X\n    categories: [STR_BAT_CAT_PEOPLE]\n    costSell: 500000\n    size: 0.0\n    recover: true\n    liveAlien: true",
+    "terrain": "  - name: GDX_DUEL\n    mapDataSets:\n      - BLANKS\n      - ARENA\n    script: GDX_DUEL\n    mapBlocks:\n      - name: DUEL_00\n        width: 40\n        length: 40\n        items:\n          STR_RAYGUN:\n            - [0, 20, 3]\n          STR_RAYGUN_CLIP:\n            - [0, 20, 3]\n            - [0, 20, 3]\n            - [0, 20, 3]\n            - [0, 20, 3]\n          STR_GDXCAR_ITEM:\n            - [0, 20, 3]\n          STR_GRAVBALL_OUTFIT:\n            - [0, 20, 3]\n          STR_LINGERIE:\n            - [0, 20, 3]\n            - [0, 20, 3]\n          STR_CIGS:\n            - [39, 20, 3]\n          STR_DAZZLING_DISC:\n            - [39, 20, 3]",
+    "mapScript": "  - type: GDX_DUEL\n    commands:\n    - type: addBlock\n      groups: 0\n      size: 4",
+    "starting": "  - type: STR_STARCON_DISC_DUEL\n    allowedSoldierTypes:\n      - STR_SOLDIER\n      - STR_SOLDIER_W\n    defaultArmor:\n      STR_SOLDIER:\n        BOXX_ARMOR: 100\n      STR_SOLDIER_W:\n        BOXX_ARMOR: 100\n    allowedArmors:\n      - STR_GRAVBALL_OUTFIT_UC\n      - BOXX_ARMOR\n    allowedItems:\n      - STR_DAZZLING_DISC\n    allowedVehicles:\n      - STR_NONE\n    allowedCraft:\n      - STR_PIRANHA_AIRBIKE\n      - STR_JETBIKE\n      - STR_SABRE\n      - STR_BRAVE_WHALER\n      - STR_BARACUDA\n      - STR_HIGHWAY_STAR\n      - STR_WAR_BIKE\n      - STR_BALOON\n      - STR_RAIL_POD\n      - STR_MRSHAN_FIGHTER",
+    "rawBranches": {
+      "STR_GDX_012": "  - name: STR_GDX_012\n    lookup: STR_GDX_020\n    cost: 10\n    dependencies:\n      - STR_GDX_011\n      - STR_HONOR\n    disables:\n      - STR_GDX_013\n      - STR_GDX_014\n      - STR_GDX_015\n      - STR_GDX_016\n      - STR_GDXCAR_EX\n      - STR_GDX_017\n      - STR_WIZ_112\n    spawnedItem: STR_DOCTOR_X_HIRE",
+      "STR_GDX_013": "  - name: STR_GDX_013\n    lookup: STR_GDX_030\n    cost: 5\n    dependencies:\n      - STR_GDX_011\n      - STR_LINGERIE_SET\n      - STR_LFS_002\n      - STR_CREATIVITY\n    unlocks:\n      - STR_GDXCAR_EX_PREQ\n    disables:\n      - STR_GDX_012\n      - STR_GDX_014\n      - STR_GDX_015\n      - STR_GDX_016\n      - STR_GDX_017\n      - STR_WIZ_112\n      - STR_WIZ_181\n    spawnedItem: STR_DOCTOR_X_A35",
+      "STR_GDX_014": "  - name: STR_GDX_014\n    lookup: STR_GDX_040\n    cost: 5\n    dependencies:\n      - STR_GDX_011\n      - STR_ZOMBIE_SUSTENANCE\n      - STR_INTERROGATION\n      - STR_JUSTICE\n    unlocks:\n      - STR_GDXCAR_EX_PREQ\n    disables:\n      - STR_GDX_012\n      - STR_GDX_013\n      - STR_GDX_015\n      - STR_GDX_016\n      - STR_GDX_017\n    spawnedItem: STR_DOCTOR_X_C50",
+      "STR_GDX_015": "  - name: STR_GDX_015\n    lookup: STR_GDX_050\n    spawnedItem: STR_MYSTERY_BOX\n    cost: 5\n    dependencies:\n      - STR_GDX_011\n      - STR_NEC_001\n    unlocks:\n      - STR_GDXCAR_EX_PREQ\n    disables:\n      - STR_GDX_012\n      - STR_GDX_013\n      - STR_GDX_014\n      - STR_GDX_016\n      - STR_GDX_017",
+      "STR_GDX_016": "  - name: STR_GDX_016\n    lookup: STR_GDX_060\n    cost: 20\n    dependencies:\n      - STR_GDX_011\n      - STR_PLOTTING\n      - STR_CAPTAINS_RANK_05\n      - STR_SAVVYNESS\n    unlocks:\n      - STR_GDXCAR_EX_PREQ\n    disables:\n      - STR_GDX_012\n      - STR_GDX_013\n      - STR_GDX_014\n      - STR_GDX_015\n      - STR_GDX_017\n    spawnedItem: STR_DOCTOR_X_SALE",
+      "STR_GDX_017": "  - name: STR_GDX_017\n    cost: 1\n    lookup: STR_WIZ_127\n    dependencies:\n      - STR_GDX_011\n      - STR_WIZ_102\n    unlocks:\n      - STR_GDXCAR_EX_PREQ\n    disables:\n      - STR_GDX_012\n      - STR_GDX_013\n      - STR_GDX_014\n      - STR_GDX_015\n      - STR_GDX_016\n      - STR_WIZ_112",
+      "STR_GDX_018": "  - name: STR_GDX_018\n    cost: 1\n    lookup: STR_GDX_053\n    dependencies:\n      - STR_GDX_011\n      - STR_TEC_168\n    unlocks:\n      - STR_GDXCAR_EX_PREQ",
+      "STR_GDX_066": "  - name: STR_GDX_066\n    cost: 3\n    points: 25\n    dependencies:\n      - STR_GDX_064\n      - STR_DOCTOR_X_A40\n      - STR_EMANCIPATION\n      - STR_HONOR\n    disables:\n      - STR_GDX_065\n      - STR_GDX_067\n      - STR_TEC_081",
+      "STR_DOCTOR_X_A40": "  - name: STR_DOCTOR_X_A40\n    lookup: STR_GDX_031\n    points: 25\n    cost: 10\n    needItem: true\n    dependencies:\n      - STR_GDX_013\n    getOneFree:\n      - STR_OCCULAR\n      - STR_GDXCAR_ITEM\n      - STR_HUMANIST_ORIGINS\n      - STR_CHRYSSALID_LEGACY\n      - STR_GDX_102\n      - STR_GDX_103\n      - STR_GDX_104\n      - STR_GDX_105\n      - STR_GDX_106\n      - STR_GDX_107\n      - STR_GDX_108\n      - STR_GDX_109\n      - STR_GDX_110\n    getOneFreeProtected:\n      STR_GDX_070:\n        - STR_TENTACLEHIVE_TERRORIST\n      STR_GDX_110:\n        - STR_SHADOW_DESCENT\n      STR_LOC_GDX_HOUSE_DONE:\n        - STR_BLACK_SUN_CULT\n      STR_GDX_064_PREQ:\n        - STR_GDX_064\n      STR_GDX_103:\n        - STR_ORDER_OF_HERMES",
+      "STR_KNIGHT_DR_X": "  - name: STR_KNIGHT_DR_X\n    category: STR_SPECIAL_PROJECT\n    requires:\n      - STR_GDX_066\n    space: 0\n    time: 10\n    cost: 0\n    requiredItems:\n      STR_DOCTOR_X_A40: 1\n      STR_FOWLER_SWORD: 1\n    producedItems:\n      STR_DOCTOR_X_KNIGHT_50: 1\n    refund: true",
+      "STR_DOCTOR_X_KNIGHT_50": "  - name: STR_DOCTOR_X_KNIGHT_50\n    lookup: STR_GDX_126\n    points: 500\n    cost: 10\n    needItem: true\n    getOneFree:\n      - STR_GDX_130\n    getOneFreeProtected:\n      STR_GDX_070:\n        - STR_TENTACLEHIVE_TERRORIST\n      STR_GDX_110:\n        - STR_SHADOW_DESCENT\n      STR_GDX_111_PREQ:\n        - STR_GDX_111\n      STR_BLACK_SUN_ORDERS:\n        - STR_GDX_132\n      STR_GDX_112:\n        - STR_GDX_113\n      STR_BLACK_SUN_DATABASE_ZZZ:\n        - STR_GDX_133\n      STR_GDX_129_PREQ:\n        - STR_GDX_129\n      STR_CORPSE_DOCTOR_X_KNIGHT_GEO:\n        - STR_GDX_100\n      STR_GDX_134_PREQ:\n        - STR_GDX_134\n      STR_GDX_103:\n        - STR_ORDER_OF_HERMES\n      STR_ZAN_01:\n        - STR_GDX_136\n    unlocks:\n      - STR_GUDRUN_AUX",
+      "STR_DOCTOR_X_KNIGHT_60": "  - name: STR_DOCTOR_X_KNIGHT_60\n    cost: 10\n    needItem: true\n    getOneFree:\n      - STR_ARMOR_DOCTOR_X_KNIGHT\n    getOneFreeProtected:\n      STR_GDX_070:\n        - STR_TENTACLEHIVE_TERRORIST\n      STR_GDX_110:\n        - STR_SHADOW_DESCENT\n      STR_BLACK_SUN_ORDERS:\n        - STR_GDX_132\n      STR_GDX_112:\n        - STR_GDX_113\n      STR_BLACK_SUN_DATABASE_ZZZ:\n        - STR_GDX_133\n      STR_GDX_129_PREQ:\n        - STR_GDX_129\n      STR_CORPSE_DOCTOR_X_KNIGHT_GEO:\n        - STR_GDX_100\n      STR_GDX_134_PREQ:\n        - STR_GDX_134\n      STR_GDX_103:\n        - STR_ORDER_OF_HERMES\n      STR_ZAN_01:\n        - STR_GDX_136",
+      "STR_ARMOR_DOCTOR_X_KNIGHT": "  - name: STR_ARMOR_DOCTOR_X_KNIGHT\n    points: 50\n    cost: 25\n    dependencies:\n      - STR_GDX_126\n      - STR_POWER_SUIT\n      - STR_PIR_STORM_ARMOR\n      - STR_GLITTER_ARMOR\n      - STR_CYBERNETIC_INTERFACE",
+      "STR_GDX_121": "  - name: STR_GDX_121\n    cost: 75\n    points: -1000\n    dependencies:\n      - STR_GDX_105\n      - STR_GDX_106\n    spawnedItem: STR_GDX_LAB_BLUEPRINT",
+      "STR_GDX_LAB_BLUEPRINT": "  - name: STR_GDX_LAB_BLUEPRINT\n    lookup: STR_GDX_LAB\n    cost: 15\n    needItem: true\n    destroyItem: false"
+    }
+  },
+  "endingAudit": [
+    {
+      "id": "STR_GDX_012",
+      "disabled": false,
+      "missing": [],
+      "disables": [
+        "STR_GDX_013",
+        "STR_GDX_014",
+        "STR_GDX_015",
+        "STR_GDX_016",
+        "STR_GDXCAR_EX",
+        "STR_GDX_017",
+        "STR_WIZ_112"
+      ],
+      "raw": "  - name: STR_GDX_012\n    lookup: STR_GDX_020\n    cost: 10\n    dependencies:\n      - STR_GDX_011\n      - STR_HONOR\n    disables:\n      - STR_GDX_013\n      - STR_GDX_014\n      - STR_GDX_015\n      - STR_GDX_016\n      - STR_GDXCAR_EX\n      - STR_GDX_017\n      - STR_WIZ_112\n    spawnedItem: STR_DOCTOR_X_HIRE"
+    },
+    {
+      "id": "STR_GDX_013",
+      "disabled": false,
+      "missing": [
+        "STR_LINGERIE_SET",
+        "STR_LFS_002"
+      ],
+      "disables": [
+        "STR_GDX_012",
+        "STR_GDX_014",
+        "STR_GDX_015",
+        "STR_GDX_016",
+        "STR_GDX_017",
+        "STR_WIZ_112",
+        "STR_WIZ_181"
+      ],
+      "raw": "  - name: STR_GDX_013\n    lookup: STR_GDX_030\n    cost: 5\n    dependencies:\n      - STR_GDX_011\n      - STR_LINGERIE_SET\n      - STR_LFS_002\n      - STR_CREATIVITY\n    unlocks:\n      - STR_GDXCAR_EX_PREQ\n    disables:\n      - STR_GDX_012\n      - STR_GDX_014\n      - STR_GDX_015\n      - STR_GDX_016\n      - STR_GDX_017\n      - STR_WIZ_112\n      - STR_WIZ_181\n    spawnedItem: STR_DOCTOR_X_A35"
+    },
+    {
+      "id": "STR_GDX_014",
+      "disabled": false,
+      "missing": [
+        "STR_ZOMBIE_SUSTENANCE"
+      ],
+      "disables": [
+        "STR_GDX_012",
+        "STR_GDX_013",
+        "STR_GDX_015",
+        "STR_GDX_016",
+        "STR_GDX_017"
+      ],
+      "raw": "  - name: STR_GDX_014\n    lookup: STR_GDX_040\n    cost: 5\n    dependencies:\n      - STR_GDX_011\n      - STR_ZOMBIE_SUSTENANCE\n      - STR_INTERROGATION\n      - STR_JUSTICE\n    unlocks:\n      - STR_GDXCAR_EX_PREQ\n    disables:\n      - STR_GDX_012\n      - STR_GDX_013\n      - STR_GDX_015\n      - STR_GDX_016\n      - STR_GDX_017\n    spawnedItem: STR_DOCTOR_X_C50"
+    },
+    {
+      "id": "STR_GDX_015",
+      "disabled": false,
+      "missing": [
+        "STR_NEC_001"
+      ],
+      "disables": [
+        "STR_GDX_012",
+        "STR_GDX_013",
+        "STR_GDX_014",
+        "STR_GDX_016",
+        "STR_GDX_017"
+      ],
+      "raw": "  - name: STR_GDX_015\n    lookup: STR_GDX_050\n    spawnedItem: STR_MYSTERY_BOX\n    cost: 5\n    dependencies:\n      - STR_GDX_011\n      - STR_NEC_001\n    unlocks:\n      - STR_GDXCAR_EX_PREQ\n    disables:\n      - STR_GDX_012\n      - STR_GDX_013\n      - STR_GDX_014\n      - STR_GDX_016\n      - STR_GDX_017"
+    },
+    {
+      "id": "STR_GDX_016",
+      "disabled": false,
+      "missing": [],
+      "disables": [
+        "STR_GDX_012",
+        "STR_GDX_013",
+        "STR_GDX_014",
+        "STR_GDX_015",
+        "STR_GDX_017"
+      ],
+      "raw": "  - name: STR_GDX_016\n    lookup: STR_GDX_060\n    cost: 20\n    dependencies:\n      - STR_GDX_011\n      - STR_PLOTTING\n      - STR_CAPTAINS_RANK_05\n      - STR_SAVVYNESS\n    unlocks:\n      - STR_GDXCAR_EX_PREQ\n    disables:\n      - STR_GDX_012\n      - STR_GDX_013\n      - STR_GDX_014\n      - STR_GDX_015\n      - STR_GDX_017\n    spawnedItem: STR_DOCTOR_X_SALE"
+    },
+    {
+      "id": "STR_GDX_017",
+      "disabled": false,
+      "missing": [
+        "STR_WIZ_102"
+      ],
+      "disables": [
+        "STR_GDX_012",
+        "STR_GDX_013",
+        "STR_GDX_014",
+        "STR_GDX_015",
+        "STR_GDX_016",
+        "STR_WIZ_112"
+      ],
+      "raw": "  - name: STR_GDX_017\n    cost: 1\n    lookup: STR_WIZ_127\n    dependencies:\n      - STR_GDX_011\n      - STR_WIZ_102\n    unlocks:\n      - STR_GDXCAR_EX_PREQ\n    disables:\n      - STR_GDX_012\n      - STR_GDX_013\n      - STR_GDX_014\n      - STR_GDX_015\n      - STR_GDX_016\n      - STR_WIZ_112"
+    },
+    {
+      "id": "STR_GDX_018",
+      "disabled": false,
+      "missing": [
+        "STR_TEC_168"
+      ],
+      "disables": [],
+      "raw": "  - name: STR_GDX_018\n    cost: 1\n    lookup: STR_GDX_053\n    dependencies:\n      - STR_GDX_011\n      - STR_TEC_168\n    unlocks:\n      - STR_GDXCAR_EX_PREQ"
+    }
+  ],
+  "stockBefore": {
+    "STR_DOCTOR_X": 0,
+    "STR_OCCULAR": 0,
+    "STR_ACADEMY_CORPSE": 3,
+    "STR_GDXCAR_ITEM": 0,
+    "STR_LINGERIE": 5,
+    "STR_GRAVBALL_OUTFIT": 0
+  },
+  "stockAfter": {
+    "STR_DOCTOR_X": 0,
+    "STR_OCCULAR": 1,
+    "STR_ACADEMY_CORPSE": 4,
+    "STR_GDXCAR_ITEM": 1,
+    "STR_LINGERIE": 7,
+    "STR_GRAVBALL_OUTFIT": 1
+  },
+  "bountyDelta": 0,
+  "priorALostResearch": [
+    "ARMOR_NARLOCK_SOLDIER",
+    "ETHEREAL_ARMOR2",
+    "FLOATER_ARMOR_P3",
+    "RETBANDIT_ARMOR_P0",
+    "RETICULAN_ARMOR_P0",
+    "RETICULAN_ARMOR_P2",
+    "STR_ACADEMY_COM_KNOWHOW",
+    "STR_AIR_SUPREMACY",
+    "STR_BOW_NEON",
+    "STR_CAPTAINS_RANK_11",
+    "STR_CINDERELLA_PROJECT",
+    "STR_CINDERELLA_PROJECT_PREQ",
+    "STR_CODE_GOVT_RET",
+    "STR_CODE_GOVT_RET_ENABLE",
+    "STR_CONTACT_GNOME_MUSEUM",
+    "STR_CONTACT_MERCENARIES",
+    "STR_CONTACT_MERCENARIES_ZZZ",
+    "STR_CONTACT_RETICULANS",
+    "STR_CONTACT_RETICULANS_PREQ",
+    "STR_DIPLOMACY",
+    "STR_DREAM_ECHO",
+    "STR_ETHEREAL_COMMANDER",
+    "STR_FROG_INTERCEPTOR",
+    "STR_GODS_E7",
+    "STR_GODS_G1",
+    "STR_GODS_SUMMARY",
+    "STR_GODS_SUMMARY_PREQ1",
+    "STR_HURICANE_INTERCEPTOR",
+    "STR_HYPERJET_DESIGN",
+    "STR_HYPERJET_PREQ",
+    "STR_KEYCARD_BLUE",
+    "STR_KEYCARD_RED",
+    "STR_KRUGER",
+    "STR_LIBER_OCCULTIS_TRANSLATED",
+    "STR_MARSEC_BODYGUARD",
+    "STR_MARS_TUNNELS",
+    "STR_MIG_INTERCEPTOR",
+    "STR_MISSION_DEMON_BAIT",
+    "STR_MISSION_DEMON_BAIT_PREQ",
+    "STR_MISSION_UAC_VAULTS_PREQ",
+    "STR_MUTANT_MG",
+    "STR_MUTON_COMMANDER",
+    "STR_NARLOCK_SOLDIER",
+    "STR_NEURAL_SCANNER",
+    "STR_OMEGA_RIFLE",
+    "STR_OTHER_DIMENSIONS",
+    "STR_PERSON_OF_CULTURE_TRAINING",
+    "STR_PRECISION_MANUFACTURING",
+    "STR_RED_BARON_INTERCEPTOR",
+    "STR_REJECT_THE_POWER",
+    "STR_RETICULAN_GENETICS",
+    "STR_RET_COMMANDO",
+    "STR_RET_HYBRID_BANDIT",
+    "STR_RET_PEON",
+    "STR_RET_SIREN",
+    "STR_RIFLE_ADV",
+    "STR_RUGER",
+    "STR_SCHOOLING_2_B",
+    "STR_SECTOID_COMMANDER",
+    "STR_SHADOWLANDS_MODE",
+    "STR_SUBSPACE",
+    "STR_UAC_BLUEPRINTS",
+    "STR_UAC_PLASMAGUN",
+    "STR_UAC_SPACE_SUIT",
+    "STR_UAC_SPACE_SUIT_SEA_UC",
+    "STR_UAC_SPACE_SUIT_SPACE_UC",
+    "STR_VIP_KIDNAPPING",
+    "STR_X35_INTERCEPTOR"
+  ],
+  "priorALossCount": 68,
+  "mapClaims": {
+    "total": 23,
+    "distinct": 23
+  },
+  "suffix": [
+    {
+      "type": "externalInputs",
+      "items": {
+        "STR_DOCTOR_X": 1
+      },
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+      "mapLootEvidence": {
+        "item": "STR_DOCTOR_X",
+        "placement": "deploymentLiveCapture",
+        "deployment": "STR_LOC_GDX_DUEL",
+        "deploymentRow": 1,
+        "mission": "STR_LOC_GDX_DUEL",
+        "script": "gdxDuelMission",
+        "race": "STR_RACE_QUEST",
+        "wave": 1,
+        "oncePerCampaign": true,
+        "captureUnit": "STR_DOCTOR_X",
+        "captureRank": 20,
+        "month": 30
+      }
+    },
+    {
+      "type": "externalInputs",
+      "items": {
+        "STR_OCCULAR": 1
+      },
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+      "mapLootEvidence": {
+        "item": "STR_OCCULAR",
+        "placement": "deploymentItemSet",
+        "deployment": "STR_LOC_GDX_DUEL",
+        "deploymentRow": 1,
+        "mission": "STR_LOC_GDX_DUEL",
+        "script": "gdxDuelMission",
+        "race": "STR_RACE_QUEST",
+        "wave": 1,
+        "oncePerCampaign": true,
+        "month": 30
+      }
+    },
+    {
+      "type": "externalInputs",
+      "items": {
+        "STR_ACADEMY_CORPSE": 1
+      },
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+      "mapLootEvidence": {
+        "item": "STR_ACADEMY_CORPSE",
+        "placement": "deploymentItemSet",
+        "deployment": "STR_LOC_GDX_DUEL",
+        "deploymentRow": 1,
+        "mission": "STR_LOC_GDX_DUEL",
+        "script": "gdxDuelMission",
+        "race": "STR_RACE_QUEST",
+        "wave": 1,
+        "oncePerCampaign": true,
+        "month": 30
+      }
+    },
+    {
+      "type": "externalInputs",
+      "items": {
+        "STR_GDXCAR_ITEM": 1
+      },
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+      "mapLootEvidence": {
+        "item": "STR_GDXCAR_ITEM",
+        "terrain": "GDX_DUEL",
+        "block": "DUEL_00",
+        "deployment": "STR_LOC_GDX_DUEL",
+        "mission": "STR_LOC_GDX_DUEL",
+        "script": "gdxDuelMission",
+        "month": 30
+      }
+    },
+    {
+      "type": "externalInputs",
+      "items": {
+        "STR_LINGERIE": 2
+      },
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+      "mapLootEvidence": {
+        "item": "STR_LINGERIE",
+        "terrain": "GDX_DUEL",
+        "block": "DUEL_00",
+        "deployment": "STR_LOC_GDX_DUEL",
+        "mission": "STR_LOC_GDX_DUEL",
+        "script": "gdxDuelMission",
+        "month": 30
+      }
+    },
+    {
+      "type": "externalInputs",
+      "items": {
+        "STR_GRAVBALL_OUTFIT": 1
+      },
+      "functions": [],
+      "funds": 0,
+      "assumption": true,
+      "reason": "Conditional recovery from the same successful GDX duel, pinned original source",
+      "mapLootEvidence": {
+        "item": "STR_GRAVBALL_OUTFIT",
+        "terrain": "GDX_DUEL",
+        "block": "DUEL_00",
+        "deployment": "STR_LOC_GDX_DUEL",
+        "mission": "STR_LOC_GDX_DUEL",
+        "script": "gdxDuelMission",
+        "month": 30
+      }
+    },
+    {
+      "type": "missionResearch",
+      "deployment": "STR_LOC_GDX_DUEL",
+      "script": "gdxDuelMission",
+      "research": "STR_LOC_GDX_DUEL_DONE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_DOCTOR_X"
+    }
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "finalAdmission": false,
+  "limitations": [
+    "Old pinned local runtime plus exact A guard copied separately, not exact full A CI version/state identity.",
+    "Mission generation, eligible craft/soldier/weapon, combat, live capture, extraction and containment assumed, not executed.",
+    "Fixed-map month extension isolated in-memory for three raw constant-weight sources, no production patch.",
+    "Six recoveries from same conditional duel; other unclaimed equipment not credited. Mission bounty not fabricated if absent from model.",
+    "No exclusive ending selected. Previous A branch losses 68 remain."
+  ]
+}

@@ -1,0 +1,4390 @@
+{
+  "schema": "XPZ_B_GDX_CODEX_PROTECTED_V1",
+  "source": {
+    "main": "28e92941da97d35adf5f0dbdf8b6dbf7e674a465",
+    "a": "e87b8ae81ac223b583ce013c8ed9a12452ed4e8b",
+    "b": "20f4a71373ef078c20f36798b1d1cf31639601c5",
+    "artifactId": 16002053942,
+    "artifactSha256": "7122e0161adba3529c51c78402e7a02d78ff569eff6c71f6589cb65fa1a486c4",
+    "pins": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/forward-core.js": "3d32a3dbab22f0d3fa310447eacb8254f699baf4",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b",
+      "public/soldiers/modern/logical-research-route.js": "1cd4b19942f12500b2e052fcea279f6c9a8e9134"
+    },
+    "enginePins": {
+      "Savegame/SavedGame.cpp": "ea740bca12f3fc678f4122bedcb1c14c8c4f0f1ad3cb3494805723125d747bd5",
+      "Geoscape/GeoscapeState.cpp": "1a2f7181917954c750c1cd6b54b3f55ffd55e8a025c120133cb84b8887ff3027",
+      "Basescape/NewResearchListState.cpp": "51981b30d4f64298d1a538434eb310fadf0d864ef4e57bc899fed80b76ce7b97"
+    },
+    "ruleSha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6"
+  },
+  "rawCodices": {
+    "STR_CODEX_GOLD": "  - name: STR_CODEX_GOLD\n    requiresBaseFunc: [CPU]\n    cost: 6\n    points: 100\n    needItem: true\n    lookup: STR_QUEEN_GOLD\n    unlocks:\n      - STR_CODEX_REDGOLD\n      - STR_CODEX_GR_GD\n      - STR_CODEX_GY_GD\n      - STR_CODEX_GOLD_EXP\n      - STR_CODEX_GRAY_EXP\n      - STR_CODEX_GREEN_EXP\n      - STR_CROWNING_UC\n    disables:\n      - STR_CODEX_GRAY\n      - STR_CODEX_GREEN\n      - STR_CODEX_RED\n    getOneFree:\n        - STR_SHADOW_PLOT\n    getOneFreeProtected:\n      STR_SHADOW_PLOT:\n        - STR_GODS_E8\n        - STR_GODS_E1\n        - STR_GODS_E2\n      STR_SHADOW_CHASING:\n        - STR_DARK_STAR",
+    "STR_CODEX_GRAY": "  - name: STR_CODEX_GRAY\n    requiresBaseFunc: [CPU]\n    cost: 7\n    points: 100\n    needItem: true\n    lookup: STR_QUEEN_GRAY\n    unlocks:\n      - STR_CODEX_GRAYGREEN\n      - STR_CODEX_GY_GD\n      - STR_CODEX_GY_RD\n      - STR_CODEX_GOLD_EXP\n      - STR_CODEX_GRAY_EXP\n      - STR_CODEX_RED_EXP\n      - STR_CROWNING_UC\n    disables:\n      - STR_CODEX_RED\n      - STR_CODEX_GREEN\n      - STR_CODEX_GOLD\n    getOneFree:\n        - STR_SHADOW_PLOT\n    getOneFreeProtected:\n      STR_SHADOW_PLOT:\n        - STR_GODS_E6\n        - STR_GODS_E7\n        - STR_GODS_E8\n      STR_SHADOW_CHASING:\n        - STR_DARK_STAR",
+    "STR_CODEX_GREEN": "  - name: STR_CODEX_GREEN\n    requiresBaseFunc: [CPU]\n    cost: 9\n    points: 100\n    needItem: true\n    lookup: STR_QUEEN_GREEN\n    unlocks:\n      - STR_CODEX_GRAYGREEN\n      - STR_CODEX_GR_GD\n      - STR_CODEX_GR_RD\n      - STR_CODEX_GOLD_EXP\n      - STR_CODEX_RED_EXP\n      - STR_CODEX_GREEN_EXP\n      - STR_CROWNING_UC\n    disables:\n      - STR_CODEX_GRAY\n      - STR_CODEX_RED\n      - STR_CODEX_GOLD\n    getOneFree:\n        - STR_SHADOW_PLOT\n    getOneFreeProtected:\n      STR_SHADOW_PLOT:\n        - STR_HEALING_GEL\n        - STR_GODS_E2\n        - STR_GODS_E3\n        - STR_GODS_E4\n      STR_SHADOW_CHASING:\n        - STR_DARK_STAR",
+    "STR_CODEX_RED": "  - name: STR_CODEX_RED\n    requiresBaseFunc: [CPU]\n    cost: 8\n    points: 100\n    needItem: true\n    lookup: STR_QUEEN_RED\n    unlocks:\n      - STR_CODEX_REDGOLD\n      - STR_CODEX_GR_RD\n      - STR_CODEX_GY_RD\n      - STR_CODEX_RED_EXP\n      - STR_CODEX_GRAY_EXP\n      - STR_CODEX_GREEN_EXP\n      - STR_CROWNING_UC\n    disables:\n      - STR_CODEX_GRAY\n      - STR_CODEX_GREEN\n      - STR_CODEX_GOLD\n    getOneFree:\n        - STR_SHADOW_PLOT\n    getOneFreeProtected:\n      STR_SHADOW_PLOT:\n        - STR_GODS_E4\n        - STR_GODS_E5\n        - STR_GODS_E6\n      STR_SHADOW_CHASING:\n        - STR_DARK_STAR\n      STR_CODEX_RED_AWAKENED:\n        - STR_KILL_IT_WITH_FIRE"
+  },
+  "originalChoiceIndex": 392,
+  "shadowIndex": 1825,
+  "forkStart": {
+    "actions": 392,
+    "research": 476,
+    "month": 18,
+    "difficulty": 1
+  },
+  "forkEnd": {
+    "actions": 539,
+    "research": 639,
+    "month": 20,
+    "difficulty": 1,
+    "active": {
+      "STR_REJECT_THE_POWER": false,
+      "STR_EMBRACE_THE_POWER": true,
+      "STR_SHADOW_CHASING": false,
+      "STR_DARK_STAR": false,
+      "STR_SHADOW_CHASING_DEP": false,
+      "STR_HYPERWAVE_MYSTICISM": false,
+      "STR_CODEX_GOLD": true,
+      "STR_SHADOWTECH": false
+    },
+    "goldStock": 1,
+    "pending": null,
+    "lostFromPrefix": []
+  },
+  "firstOriginalBlock": {
+    "index": 539,
+    "step": {
+      "type": "eventItem",
+      "event": "STR_SCHOOLBUS_EVENT",
+      "script": "STR_SCHOOLBUS_EVENT",
+      "assumeOutcome": true
+    },
+    "reason": "필수 연구 미완료: STR_REJECT_THE_POWER"
+  },
+  "forkLog": [
+    {
+      "tag": "separate original choice",
+      "step": {
+        "type": "research",
+        "id": "STR_EMBRACE_THE_POWER"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 393,
+      "added": [
+        "STR_EMBRACE_THE_POWER"
+      ]
+    },
+    {
+      "tag": "unchanged original action 393",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_FEMALE_4",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 394,
+      "added": [
+        "HUMAN_ARMOR_F4",
+        "STR_HUMAN_FEMALE_4"
+      ]
+    },
+    {
+      "tag": "unchanged original action 394",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_FEMALE_4",
+        "research": "STR_TECHNOCRACY",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 395,
+      "added": [
+        "STR_TECHNOCRACY"
+      ]
+    },
+    {
+      "tag": "unchanged original action 395",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_MASTER",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 396,
+      "added": [
+        "HUMAN_ARMOR_M10",
+        "STR_HUMAN_MASTER",
+        "STR_PSI_LAB_PREQ"
+      ]
+    },
+    {
+      "tag": "unchanged original action 396",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_MASTER",
+        "research": "STR_BRIEFCASE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 397,
+      "added": [
+        "STR_BRIEFCASE"
+      ]
+    },
+    {
+      "tag": "unchanged original action 397",
+      "step": {
+        "type": "research",
+        "id": "STR_PSI_LAB"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 398,
+      "added": [
+        "STR_PSI_LAB"
+      ]
+    },
+    {
+      "tag": "unchanged original action 398",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+        "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+        "research": "STR_CIVILIAN_TRIBAL",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 399,
+      "added": [
+        "CIV_ARMOR_TRIBAL",
+        "STR_CIVILIAN_TRIBAL"
+      ]
+    },
+    {
+      "tag": "unchanged original action 399",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_CIVILIAN_TRIBAL",
+        "research": "STR_LOBSTERMAN_HIDE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 400,
+      "added": [
+        "STR_CHITIN_KNIFE",
+        "STR_LOBSTERMAN_HIDE"
+      ]
+    },
+    {
+      "tag": "unchanged original action 400",
+      "step": {
+        "type": "research",
+        "id": "STR_LOKNAR_SLAYER_ARMOR"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 401,
+      "added": [
+        "AUX_SMALL_SHIELD",
+        "STR_LOKNAR_SLAYER_ARMOR",
+        "STR_LOKNAR_SLAYER_S_UC"
+      ]
+    },
+    {
+      "tag": "unchanged original action 401",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_CITY_GIRL",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 402,
+      "added": [
+        "HUMAN_ARMOR_F8",
+        "STR_HUMAN_CITY_GIRL"
+      ]
+    },
+    {
+      "tag": "unchanged original action 402",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_CITY_GIRL",
+        "research": "STR_MISSION_SUPERVISION",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 403,
+      "added": [
+        "STR_MISSION_SUPERVISION"
+      ]
+    },
+    {
+      "tag": "unchanged original action 403",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_SHARP_GUY",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 404,
+      "added": [
+        "HUMAN_ARMOR_M9",
+        "STR_HUMAN_SHARP_GUY"
+      ]
+    },
+    {
+      "tag": "unchanged original action 404",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_SHARP_GUY",
+        "research": "STR_MISSION_SWAY_GOVT",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 405,
+      "added": [
+        "STR_MISSION_SWAY_GOVT"
+      ]
+    },
+    {
+      "tag": "unchanged original action 405",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_BANDIT_DRIFTER",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 406,
+      "added": [
+        "BANDIT_ARMOR_P3",
+        "STR_BANDIT",
+        "STR_BANDIT_DRIFTER"
+      ]
+    },
+    {
+      "tag": "unchanged original action 406",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_BANDIT_DRIFTER",
+        "research": "STR_MONSTER_EYE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 407,
+      "added": [
+        "STR_MONSTER_EYE"
+      ]
+    },
+    {
+      "tag": "unchanged original action 407",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_NOBLEWOMAN",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 408,
+      "added": [
+        "HUMAN_ARMOR_F11",
+        "STR_HIDDEN_DESIRES_PREQ",
+        "STR_HUMAN_NOBLEWOMAN"
+      ]
+    },
+    {
+      "tag": "unchanged original action 408",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_NOBLEWOMAN",
+        "research": "STR_ARCANE_BOOK",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 409,
+      "added": [
+        "STR_ARCANE_BOOK",
+        "STR_ESOTERICA_PLUS"
+      ]
+    },
+    {
+      "tag": "unchanged original action 409",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_RET_HYBRID",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 410,
+      "added": [
+        "RETICULAN_ARMOR_P1",
+        "STR_RETICULAN",
+        "STR_RET_HYBRID"
+      ]
+    },
+    {
+      "tag": "unchanged original action 410",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_RET_HYBRID",
+        "research": "STR_LIFTER",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 411,
+      "added": [
+        "STR_LIFTER"
+      ]
+    },
+    {
+      "tag": "unchanged original action 411",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_SMUGGLER_CATGIRL",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 412,
+      "added": [
+        "SMUGGLER_ARMOR_P2",
+        "STR_SMUGGLER_CATGIRL"
+      ]
+    },
+    {
+      "tag": "unchanged original action 412",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_CATGIRL",
+        "research": "STR_SILVER_BAR",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 413,
+      "added": [
+        "STR_SILVER_BAR"
+      ]
+    },
+    {
+      "tag": "unchanged original action 413",
+      "step": {
+        "type": "research",
+        "id": "STR_NEKOMIMI"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 414,
+      "added": [
+        "STR_NEKOMIMI"
+      ]
+    },
+    {
+      "tag": "unchanged original action 414",
+      "step": {
+        "type": "research",
+        "id": "STR_PEREGRINES"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 415,
+      "added": [
+        "STR_PEREGRINES"
+      ]
+    },
+    {
+      "tag": "unchanged original action 415",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_MP",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 416,
+      "added": [
+        "GOVT_ARMOR_P5",
+        "STR_GOVT_MP"
+      ]
+    },
+    {
+      "tag": "unchanged original action 416",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GOVT_MP",
+        "research": "STR_ECLIPSE_INTERCEPTOR",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 417,
+      "added": [
+        "STR_ECLIPSE_INTERCEPTOR",
+        "STR_JETFIGHTER_LOOTED"
+      ]
+    },
+    {
+      "tag": "unchanged original action 417",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_FATMAN",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 418,
+      "added": [
+        "HUMAN_ARMOR_M5",
+        "STR_HUMAN_FATMAN"
+      ]
+    },
+    {
+      "tag": "unchanged original action 418",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_FATMAN",
+        "research": "STR_ITALY",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 419,
+      "added": [
+        "STR_ITALY",
+        "STR_ONSEN_PREQ"
+      ]
+    },
+    {
+      "tag": "unchanged original action 419",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_HOE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 420,
+      "added": [
+        "HOE_ARMOR_P1",
+        "STR_HUMAN_HOE"
+      ]
+    },
+    {
+      "tag": "unchanged original action 420",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_HOE",
+        "research": "STR_LINGERIE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 421,
+      "added": [
+        "STR_LINGERIE"
+      ]
+    },
+    {
+      "tag": "unchanged original action 421",
+      "step": {
+        "type": "research",
+        "id": "STR_WENCH_OUTFIT"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 422,
+      "added": [
+        "AUX_BAD_TOUCH",
+        "AUX_GOOD_TOUCH",
+        "STR_WENCH_OUTFIT"
+      ]
+    },
+    {
+      "tag": "unchanged original action 422",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_LABOURER",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 423,
+      "added": [
+        "HUMAN_ARMOR_M6",
+        "STR_HUMAN_LABOURER"
+      ]
+    },
+    {
+      "tag": "unchanged original action 423",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_LABOURER",
+        "research": "STR_ORE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 424,
+      "added": [
+        "STR_ORE"
+      ]
+    },
+    {
+      "tag": "unchanged original action 424",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_LABOURER_FEM",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 425,
+      "added": [
+        "HUMAN_ARMOR_F7",
+        "STR_HUMAN_LABOURER_FEM"
+      ]
+    },
+    {
+      "tag": "unchanged original action 425",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_LABOURER_FEM",
+        "research": "STR_PINUP_132",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 426,
+      "added": [
+        "STR_FLAK_TOWER_PREQ",
+        "STR_PINUP_132"
+      ]
+    },
+    {
+      "tag": "unchanged original action 426",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_SHARP_GIRL",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 427,
+      "added": [
+        "HUMAN_ARMOR_F12",
+        "STR_HUMAN_SHARP_GIRL"
+      ]
+    },
+    {
+      "tag": "unchanged original action 427",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_SHARP_GIRL",
+        "research": "STR_APPLE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 428,
+      "added": [
+        "STR_APPLE"
+      ]
+    },
+    {
+      "tag": "unchanged original action 428",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_ROYAL_GUARD",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 429,
+      "added": [
+        "SOLDIER_ARMOR_P3",
+        "STR_ROYAL_GUARD"
+      ]
+    },
+    {
+      "tag": "unchanged original action 429",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_ROYAL_GUARD",
+        "research": "STR_UFO_POWER_SOURCE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 430,
+      "added": [
+        "STR_UFO_POWER_SOURCE"
+      ]
+    },
+    {
+      "tag": "unchanged original action 430",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_COOKING_EVENT_RECIPES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_SHROOM_RED",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 431,
+      "added": [
+        "STR_SHROOM_RED"
+      ]
+    },
+    {
+      "tag": "unchanged original action 431",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_COOKING_EVENT_RECIPES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_SHROOM_WHITE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 432,
+      "added": [
+        "STR_SHROOM_WHITE"
+      ]
+    },
+    {
+      "tag": "unchanged original action 432",
+      "step": {
+        "type": "research",
+        "id": "STR_SHROOM_BAG"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 433,
+      "added": [
+        "STR_SHROOM_BAG"
+      ]
+    },
+    {
+      "tag": "unchanged original action 433",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_SMUGGLER_GOON",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 434,
+      "added": [
+        "SMUGGLER_ARMOR_P1",
+        "STR_SMUGGLER_GOON"
+      ]
+    },
+    {
+      "tag": "unchanged original action 434",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_GOON",
+        "research": "STR_SMUGGLED_ELECTRONICS",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 435,
+      "added": [
+        "STR_SMUGGLED_ELECTRONICS"
+      ]
+    },
+    {
+      "tag": "unchanged original action 435",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_AIR_BANDITS_EVENT",
+        "script": "STR_AIR_BANDITS_EVENT",
+        "research": "STR_VESSEL_RUSTFIGHTER3",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 436,
+      "added": [
+        "STR_VESSEL_RUSTFIGHTER3"
+      ]
+    },
+    {
+      "tag": "unchanged original action 436",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_CAR_CORPSE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 437,
+      "added": [
+        "ARMORED_CAR_ARMOR",
+        "STR_CAR_CORPSE"
+      ]
+    },
+    {
+      "tag": "unchanged original action 437",
+      "step": {
+        "type": "research",
+        "id": "STR_TAKE_ME_TO_YOUR_DEALER"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 438,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 438",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_TAKE_ME_TO_YOUR_DEALER",
+        "research": "CIVILIAN_MUT_3",
+        "assumeOutcome": false
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 439,
+      "added": [
+        "CIVILIAN_MUT_3",
+        "CIV_ARMOR_MUT_3",
+        "STR_TAKE_ME_TO_YOUR_DEALER"
+      ]
+    },
+    {
+      "tag": "unchanged original action 439",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GNOME_TECH_EVENT",
+        "script": "STR_GNOME_TECH_EVENT",
+        "research": "STR_MACHINEGUN_LIGHT",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 440,
+      "added": [
+        "STR_MACHINEGUN_LIGHT"
+      ]
+    },
+    {
+      "tag": "unchanged original action 440",
+      "step": {
+        "type": "research",
+        "id": "STR_LMG2_VV"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 441,
+      "added": [
+        "STR_LMG2_VV"
+      ]
+    },
+    {
+      "tag": "unchanged original action 441",
+      "step": {
+        "type": "research",
+        "id": "STR_WAR_BIKE_ADVANCE"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 442,
+      "added": [
+        "STR_WAR_BIKE_ADVANCE"
+      ]
+    },
+    {
+      "tag": "unchanged original action 442",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 443,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 443",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "STR_GOVT_ROGUE_COLONEL",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 444,
+      "added": [
+        "GOVT_ARMOR_P10",
+        "STR_GOVT_ROGUE_COLONEL"
+      ]
+    },
+    {
+      "tag": "unchanged original action 444",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 445,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 445",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "STR_HUMAN_GOLDEN_BOY",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 446,
+      "added": [
+        "HUMAN_ARMOR_M14",
+        "STR_HUMAN_GOLDEN_BOY"
+      ]
+    },
+    {
+      "tag": "unchanged original action 446",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 447,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 447",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "STR_RCF_TROOPER",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 448,
+      "added": [
+        "RCF_TROOPER_ARMOR",
+        "STR_RCF_TROOPER"
+      ]
+    },
+    {
+      "tag": "unchanged original action 448",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 449,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 449",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "STR_RCF_VETERAN",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 450,
+      "added": [
+        "RCF_VETERAN_ARMOR",
+        "STR_RCF_VETERAN"
+      ]
+    },
+    {
+      "tag": "unchanged original action 450",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 451,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 451",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "STR_MEGAPOL_WOLFMAN",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 452,
+      "added": [
+        "MEGAPOL_ARMOR_P0",
+        "STR_MEGAPOL",
+        "STR_MEGAPOL_WOLFMAN"
+      ]
+    },
+    {
+      "tag": "unchanged original action 452",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 453,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 453",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "STR_VIP_020",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 454,
+      "added": [
+        "STR_VIP_020"
+      ]
+    },
+    {
+      "tag": "unchanged original action 454",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 455,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 455",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "STR_BANDIT_BOY",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 456,
+      "added": [
+        "BANDIT_ARMOR_P9",
+        "STR_BANDIT_BOY"
+      ]
+    },
+    {
+      "tag": "unchanged original action 456",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 457,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 457",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "ARMOR_BRUTE_SAILOR",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 458,
+      "added": [
+        "ARMOR_BRUTE_SAILOR",
+        "STR_OGRE_RECRUITMENT_PREQ"
+      ]
+    },
+    {
+      "tag": "unchanged original action 458",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 459,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 459",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "STR_OGRE_KONVIKT",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 460,
+      "added": [
+        "OGRE_KONVIKT_ARMOR",
+        "STR_OGRE_GNOME_RESONANCE_PREQ",
+        "STR_OGRE_KONVIKT"
+      ]
+    },
+    {
+      "tag": "unchanged original action 460",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 461,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 461",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "STR_GOVT_EXTERMINATOR",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 462,
+      "added": [
+        "STR_GOVT_EXTERMINATOR"
+      ]
+    },
+    {
+      "tag": "unchanged original action 462",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 463,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 463",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "STR_NUNITY",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 464,
+      "added": [
+        "STR_MUTANT_ALLIANCE_LORE",
+        "STR_NUNITY"
+      ]
+    },
+    {
+      "tag": "unchanged original action 464",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 465,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 465",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "ARMOR_PIRATE_CIV",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 466,
+      "added": [
+        "ARMOR_PIRATE_CIV"
+      ]
+    },
+    {
+      "tag": "unchanged original action 466",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 467,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 467",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "CIV_ARMOR_LOKNAR_2",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 468,
+      "added": [
+        "CIV_ARMOR_LOKNAR_2"
+      ]
+    },
+    {
+      "tag": "unchanged original action 468",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 469,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 469",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "CIVILIAN_DORF",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 470,
+      "added": [
+        "CIVILIAN_DORF",
+        "CIV_ARMOR_DORF"
+      ]
+    },
+    {
+      "tag": "unchanged original action 470",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 471,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 471",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "CIVILIAN_MUT_4",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 472,
+      "added": [
+        "CIVILIAN_MUT_4",
+        "CIV_ARMOR_MUT_4"
+      ]
+    },
+    {
+      "tag": "unchanged original action 472",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_DOUBLEGRAY_SEE_THE_WORLD",
+        "script": "STR_DOUBLEGRAY_SEE_THE_WORLD_ANTARCTICA_EVENT",
+        "research": "STR_EGYPT",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 473,
+      "added": [
+        "STR_EGYPT"
+      ]
+    },
+    {
+      "tag": "unchanged original action 473",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 474,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 474",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "STR_THEBAN_CLONE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 475,
+      "added": [
+        "STR_THEBAN_CLONE",
+        "THEBAN_CLONE_ARMOR"
+      ]
+    },
+    {
+      "tag": "unchanged original action 475",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 476,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 476",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "CIVILIAN_MUT_5",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 477,
+      "added": [
+        "CIVILIAN_MUT_5",
+        "CIV_ARMOR_MUT_5"
+      ]
+    },
+    {
+      "tag": "unchanged original action 477",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 478,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 478",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "CIVILIAN_MUT_7",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 479,
+      "added": [
+        "CIVILIAN_MUT_7",
+        "CIV_ARMOR_MUT_7"
+      ]
+    },
+    {
+      "tag": "unchanged original action 479",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 480,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 480",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "FEMALE_CIVILIAN",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 481,
+      "added": [
+        "CIV_ARMOR_F1",
+        "FEMALE_CIVILIAN"
+      ]
+    },
+    {
+      "tag": "unchanged original action 481",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SOCIALIZING",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 482,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 482",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SOCIALIZING",
+        "research": "MALE_CIVILIAN",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 483,
+      "added": [
+        "CIV_ARMOR_M1",
+        "MALE_CIVILIAN"
+      ]
+    },
+    {
+      "tag": "unchanged original action 483",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_FEMALE_4",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 484,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 484",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_FEMALE_4",
+        "research": "STR_GRENADE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 485,
+      "added": [
+        "STR_GRENADE"
+      ]
+    },
+    {
+      "tag": "unchanged original action 485",
+      "step": {
+        "type": "research",
+        "id": "STR_INCENDIARY_GRENADE"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 486,
+      "added": [
+        "STR_INCENDIARY_GRENADE"
+      ]
+    },
+    {
+      "tag": "unchanged original action 486",
+      "step": {
+        "type": "research",
+        "id": "STR_PIRATEZ_COOKING"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 487,
+      "added": [
+        "STR_BARREL_BOMB",
+        "STR_PIRATEZ_COOKING"
+      ]
+    },
+    {
+      "tag": "unchanged original action 487",
+      "step": {
+        "type": "research",
+        "id": "STR_STICK_BOMB"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 488,
+      "added": [
+        "STR_STICK_BOMB"
+      ]
+    },
+    {
+      "tag": "unchanged original action 488",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_FEMALE_4",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 489,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 489",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_FEMALE_4",
+        "research": "STR_DB_SHOTGUN",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 490,
+      "added": [
+        "STR_DB_SHOTGUN"
+      ]
+    },
+    {
+      "tag": "unchanged original action 490",
+      "step": {
+        "type": "research",
+        "id": "STR_SHOTGUNS_SUMMARY"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 491,
+      "added": [
+        "STR_BUCKSHOT_HV",
+        "STR_SHOTGUNS_SUMMARY"
+      ]
+    },
+    {
+      "tag": "unchanged original action 491",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_FEMALE_4",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 492,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 492",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_FEMALE_4",
+        "research": "STR_SHOTGUN_PA",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 493,
+      "added": [
+        "STR_SHOTGUN_PA"
+      ]
+    },
+    {
+      "tag": "unchanged original action 493",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_AGENT",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 494,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 494",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GOVT_AGENT",
+        "research": "STR_GOVT_ROGUE_OFFICER",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 495,
+      "added": [
+        "GOVT_ARMOR_P11",
+        "STR_GOVT_ROGUE_OFFICER"
+      ]
+    },
+    {
+      "tag": "unchanged original action 495",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_AGENT",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 496,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 496",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GOVT_AGENT",
+        "research": "STR_DOOM_HUMAN_AUTOPSY",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 497,
+      "added": [
+        "STR_DOOM_HUMAN_AUTOPSY"
+      ]
+    },
+    {
+      "tag": "unchanged original action 497",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_AGENT",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 498,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 498",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GOVT_AGENT",
+        "research": "STR_GOVT_MAGNUM",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 499,
+      "added": [
+        "STR_GOVT_MAGNUM"
+      ]
+    },
+    {
+      "tag": "unchanged original action 499",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "research",
+        "source": "STR_TAKE_ME_TO_YOUR_DEALER",
+        "sourceIndex": 438,
+        "receiptKey": "research:STR_TAKE_ME_TO_YOUR_DEALER",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 500,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 500",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_AGENT",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 501,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 501",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GOVT_AGENT",
+        "research": "STR_MINI_SMG",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 502,
+      "added": [
+        "STR_MINI_SMG"
+      ]
+    },
+    {
+      "tag": "unchanged original action 502",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_AGENT",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 503,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 503",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GOVT_AGENT",
+        "research": "STR_MP",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 504,
+      "added": [
+        "STR_MP"
+      ]
+    },
+    {
+      "tag": "unchanged original action 504",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_AGENT",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 505,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 505",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GOVT_AGENT",
+        "research": "STR_PISTOL",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 506,
+      "added": [
+        "STR_PISTOL"
+      ]
+    },
+    {
+      "tag": "unchanged original action 506",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_AGENT",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 507,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 507",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GOVT_AGENT",
+        "research": "STR_PISTOL_BM",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 508,
+      "added": [
+        "STR_PISTOL_BM"
+      ]
+    },
+    {
+      "tag": "unchanged original action 508",
+      "step": {
+        "type": "advanceMonth",
+        "month": 20,
+        "assumeContinuity": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 509,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 509",
+      "step": {
+        "type": "manufacture",
+        "item": "STR_DATA_DISK_B",
+        "recipe": "STR_DATA_DISK_B",
+        "count": 1
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 510,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 510",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_DATA_DISK_B",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 511,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 511",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DATA_DISK_B",
+        "research": "STR_ATG_RIFLE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 512,
+      "added": [
+        "STR_ATG_RIFLE"
+      ]
+    },
+    {
+      "tag": "unchanged original action 512",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_ENFORCER",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 513,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 513",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GOVT_ENFORCER",
+        "research": "STR_AUTO_CANNON",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 514,
+      "added": [
+        "STR_AUTO_CANNON",
+        "STR_AUTO_CANNON_PLUS",
+        "STR_CANNONS_MANUFACTURING_PREQ"
+      ]
+    },
+    {
+      "tag": "unchanged original action 514",
+      "step": {
+        "type": "research",
+        "id": "STR_CANNONS_MANUFACTURING_1"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 515,
+      "added": [
+        "STR_CANNONS_MANUFACTURING_1",
+        "STR_EXPLOSIVE_AMMO_PREQ"
+      ]
+    },
+    {
+      "tag": "unchanged original action 515",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_MEGAPOL_WOLFMAN",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 516,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 516",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_MEGAPOL_WOLFMAN",
+        "research": "STR_EVENT_001",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 517,
+      "added": [
+        "STR_EVENT_001"
+      ]
+    },
+    {
+      "tag": "unchanged original action 517",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_SMUGGLER_GOON",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 518,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 518",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_GOON",
+        "research": "STR_LMG",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 519,
+      "added": [
+        "STR_LMG"
+      ]
+    },
+    {
+      "tag": "unchanged original action 519",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_ENFORCER",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 520,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 520",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_GOVT_ENFORCER",
+        "research": "STR_MINIGUN",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 521,
+      "added": [
+        "STR_CANNON_PREQ",
+        "STR_MINIGUN",
+        "STR_MINIGUN_PLUS"
+      ]
+    },
+    {
+      "tag": "unchanged original action 521",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_FATMAN",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 522,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 522",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_FATMAN",
+        "research": "STR_MUTANT_EGG",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 523,
+      "added": [
+        "STR_MUTANT_EGG"
+      ]
+    },
+    {
+      "tag": "unchanged original action 523",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_RCF_TROOPER",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 524,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 524",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_RCF_TROOPER",
+        "research": "STR_RECOILLESS_RIFLE",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 525,
+      "added": [
+        "STR_RECOILLESS_RIFLE"
+      ]
+    },
+    {
+      "tag": "unchanged original action 525",
+      "step": {
+        "type": "eventResearch",
+        "research": "STR_WASTELAND_GIRL",
+        "event": "STR_REVOLUTIONARY_REINFORCEMENTS_3",
+        "script": "STR_REVOLUTIONARY_REINFORCEMENTS_B",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 526,
+      "added": [
+        "STR_WASTELAND_GIRL"
+      ]
+    },
+    {
+      "tag": "unchanged original action 526",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_REVOLUTIONARY_REINFORCEMENTS_3",
+        "sourceIndex": 525,
+        "script": "STR_REVOLUTIONARY_REINFORCEMENTS_B",
+        "receiptKey": "event:STR_REVOLUTIONARY_REINFORCEMENTS_3",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 527,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 527",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_GAMBLING_NIGHT_WIN",
+        "script": "STR_NOGREEN_YESGOLD_EVENTS",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 528,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 528",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GAMBLING_NIGHT_WIN",
+        "sourceIndex": 527,
+        "script": "STR_NOGREEN_YESGOLD_EVENTS",
+        "receiptKey": "event:STR_GAMBLING_NIGHT_WIN",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 529,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 529",
+      "step": {
+        "type": "manufacture",
+        "item": "STR_WASTELANDER_BACKPACK",
+        "recipe": "STR_WASTELAND_GIRL_RECRUITMENT",
+        "count": 1
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 530,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 530",
+      "step": {
+        "type": "research",
+        "id": "STR_WASTELANDER_BACKPACK"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 531,
+      "added": [
+        "STR_WASTELANDER_BACKPACK"
+      ]
+    },
+    {
+      "tag": "unchanged original action 531",
+      "step": {
+        "type": "research",
+        "id": "STR_DURATHREAD_BACKPACK"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 532,
+      "added": [
+        "STR_DURATHREAD_BACKPACK"
+      ]
+    },
+    {
+      "tag": "unchanged original action 532",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_KNOCK_KNOCK_CATGIRL",
+        "script": "STR_KNOCK_KNOCK_0",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 533,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 533",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_KNOCK_KNOCK_CATGIRL",
+        "sourceIndex": 532,
+        "script": "STR_KNOCK_KNOCK_0",
+        "receiptKey": "event:STR_KNOCK_KNOCK_CATGIRL",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 534,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 534",
+      "step": {
+        "type": "research",
+        "id": "STR_CATGIRL_VICTIM"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 535,
+      "added": [
+        "STR_CATGIRL_VICTIM"
+      ]
+    },
+    {
+      "tag": "unchanged original action 535",
+      "step": {
+        "type": "research",
+        "id": "STR_SOLDIER_TYPE_NEKOMIMI"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 536,
+      "added": [
+        "STR_NEKOMIMI_OPINIONS",
+        "STR_NEKO_CAMO_PAINT_UC",
+        "STR_NEKO_CLAWS",
+        "STR_NEKO_PATIENT_OUTFIT_UC",
+        "STR_SOLDIER_TYPE_NEKOMIMI"
+      ]
+    },
+    {
+      "tag": "unchanged original action 536",
+      "step": {
+        "type": "research",
+        "id": "STR_CONTACT_NEKOMIMI"
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 537,
+      "added": [
+        "STR_CONTACT_NEKOMIMI"
+      ]
+    },
+    {
+      "tag": "unchanged original action 537",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_RET_HYBRID",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 538,
+      "added": []
+    },
+    {
+      "tag": "unchanged original action 538",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_RET_HYBRID",
+        "research": "STR_RIFLE_AK",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "actions": 539,
+      "added": [
+        "STR_RIFLE_AK",
+        "STR_RIFLE_AK_B"
+      ]
+    },
+    {
+      "tag": "unchanged original action 539",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_SCHOOLBUS_EVENT",
+        "script": "STR_SCHOOLBUS_EVENT",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "필수 연구 미완료: STR_REJECT_THE_POWER",
+      "actions": 539,
+      "added": []
+    }
+  ],
+  "forkNewSteps": [
+    {
+      "type": "research",
+      "id": "STR_EMBRACE_THE_POWER"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_FEMALE_4",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_FEMALE_4",
+      "research": "STR_TECHNOCRACY",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_MASTER",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_MASTER",
+      "research": "STR_BRIEFCASE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_PSI_LAB"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+      "script": "STR_SOUTH_AMERICA_MEDITATION_EVENT",
+      "research": "STR_CIVILIAN_TRIBAL",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_CIVILIAN_TRIBAL",
+      "research": "STR_LOBSTERMAN_HIDE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_LOKNAR_SLAYER_ARMOR"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_CITY_GIRL",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_CITY_GIRL",
+      "research": "STR_MISSION_SUPERVISION",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_SHARP_GUY",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_SHARP_GUY",
+      "research": "STR_MISSION_SWAY_GOVT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_BANDIT_DRIFTER",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_BANDIT_DRIFTER",
+      "research": "STR_MONSTER_EYE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_NOBLEWOMAN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_NOBLEWOMAN",
+      "research": "STR_ARCANE_BOOK",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_RET_HYBRID",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_RET_HYBRID",
+      "research": "STR_LIFTER",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_SMUGGLER_CATGIRL",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SMUGGLER_CATGIRL",
+      "research": "STR_SILVER_BAR",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_NEKOMIMI"
+    },
+    {
+      "type": "research",
+      "id": "STR_PEREGRINES"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_GOVT_MP",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GOVT_MP",
+      "research": "STR_ECLIPSE_INTERCEPTOR",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_FATMAN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_FATMAN",
+      "research": "STR_ITALY",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_HOE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_HOE",
+      "research": "STR_LINGERIE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_WENCH_OUTFIT"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_LABOURER",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_LABOURER",
+      "research": "STR_ORE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_LABOURER_FEM",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_LABOURER_FEM",
+      "research": "STR_PINUP_132",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_SHARP_GIRL",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_SHARP_GIRL",
+      "research": "STR_APPLE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_ROYAL_GUARD",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_ROYAL_GUARD",
+      "research": "STR_UFO_POWER_SOURCE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_COOKING_EVENT_RECIPES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_SHROOM_RED",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_COOKING_EVENT_RECIPES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_SHROOM_WHITE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_SHROOM_BAG"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_SMUGGLER_GOON",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SMUGGLER_GOON",
+      "research": "STR_SMUGGLED_ELECTRONICS",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_AIR_BANDITS_EVENT",
+      "script": "STR_AIR_BANDITS_EVENT",
+      "research": "STR_VESSEL_RUSTFIGHTER3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GNOME_TECH_EVENT",
+      "script": "STR_GNOME_TECH_EVENT",
+      "research": "STR_CAR_CORPSE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_TAKE_ME_TO_YOUR_DEALER"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_TAKE_ME_TO_YOUR_DEALER",
+      "research": "CIVILIAN_MUT_3",
+      "assumeOutcome": false
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GNOME_TECH_EVENT",
+      "script": "STR_GNOME_TECH_EVENT",
+      "research": "STR_MACHINEGUN_LIGHT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_LMG2_VV"
+    },
+    {
+      "type": "research",
+      "id": "STR_WAR_BIKE_ADVANCE"
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "STR_GOVT_ROGUE_COLONEL",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "STR_HUMAN_GOLDEN_BOY",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "STR_RCF_TROOPER",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "STR_RCF_VETERAN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "STR_MEGAPOL_WOLFMAN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "STR_VIP_020",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "STR_BANDIT_BOY",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "ARMOR_BRUTE_SAILOR",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "STR_OGRE_KONVIKT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "STR_GOVT_EXTERMINATOR",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "STR_NUNITY",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "ARMOR_PIRATE_CIV",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "CIV_ARMOR_LOKNAR_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "CIVILIAN_DORF",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "CIVILIAN_MUT_4",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_DOUBLEGRAY_SEE_THE_WORLD",
+      "script": "STR_DOUBLEGRAY_SEE_THE_WORLD_ANTARCTICA_EVENT",
+      "research": "STR_EGYPT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "STR_THEBAN_CLONE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "CIVILIAN_MUT_5",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "CIVILIAN_MUT_7",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "FEMALE_CIVILIAN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_SOCIALIZING",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SOCIALIZING",
+      "research": "MALE_CIVILIAN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_FEMALE_4",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_FEMALE_4",
+      "research": "STR_GRENADE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_INCENDIARY_GRENADE"
+    },
+    {
+      "type": "research",
+      "id": "STR_PIRATEZ_COOKING"
+    },
+    {
+      "type": "research",
+      "id": "STR_STICK_BOMB"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_FEMALE_4",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_FEMALE_4",
+      "research": "STR_DB_SHOTGUN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_SHOTGUNS_SUMMARY"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_FEMALE_4",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_FEMALE_4",
+      "research": "STR_SHOTGUN_PA",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_GOVT_AGENT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GOVT_AGENT",
+      "research": "STR_GOVT_ROGUE_OFFICER",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_GOVT_AGENT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GOVT_AGENT",
+      "research": "STR_DOOM_HUMAN_AUTOPSY",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_GOVT_AGENT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GOVT_AGENT",
+      "research": "STR_GOVT_MAGNUM",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "research",
+      "source": "STR_TAKE_ME_TO_YOUR_DEALER",
+      "sourceIndex": 438,
+      "receiptKey": "research:STR_TAKE_ME_TO_YOUR_DEALER",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_GOVT_AGENT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GOVT_AGENT",
+      "research": "STR_MINI_SMG",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_GOVT_AGENT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GOVT_AGENT",
+      "research": "STR_MP",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_GOVT_AGENT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GOVT_AGENT",
+      "research": "STR_PISTOL",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_GOVT_AGENT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GOVT_AGENT",
+      "research": "STR_PISTOL_BM",
+      "assumeOutcome": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 20,
+      "assumeContinuity": true
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_DATA_DISK_B",
+      "recipe": "STR_DATA_DISK_B",
+      "count": 1
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_DATA_DISK_B",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_DATA_DISK_B",
+      "research": "STR_ATG_RIFLE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_GOVT_ENFORCER",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GOVT_ENFORCER",
+      "research": "STR_AUTO_CANNON",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_CANNONS_MANUFACTURING_1"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_MEGAPOL_WOLFMAN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_MEGAPOL_WOLFMAN",
+      "research": "STR_EVENT_001",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_SMUGGLER_GOON",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_SMUGGLER_GOON",
+      "research": "STR_LMG",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_GOVT_ENFORCER",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GOVT_ENFORCER",
+      "research": "STR_MINIGUN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_HUMAN_FATMAN",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_HUMAN_FATMAN",
+      "research": "STR_MUTANT_EGG",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_RCF_TROOPER",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_RCF_TROOPER",
+      "research": "STR_RECOILLESS_RIFLE",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "research": "STR_WASTELAND_GIRL",
+      "event": "STR_REVOLUTIONARY_REINFORCEMENTS_3",
+      "script": "STR_REVOLUTIONARY_REINFORCEMENTS_B",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_REVOLUTIONARY_REINFORCEMENTS_3",
+      "sourceIndex": 525,
+      "script": "STR_REVOLUTIONARY_REINFORCEMENTS_B",
+      "receiptKey": "event:STR_REVOLUTIONARY_REINFORCEMENTS_3",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_GAMBLING_NIGHT_WIN",
+      "script": "STR_NOGREEN_YESGOLD_EVENTS",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_GAMBLING_NIGHT_WIN",
+      "sourceIndex": 527,
+      "script": "STR_NOGREEN_YESGOLD_EVENTS",
+      "receiptKey": "event:STR_GAMBLING_NIGHT_WIN",
+      "assumeDelivery": true
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_WASTELANDER_BACKPACK",
+      "recipe": "STR_WASTELAND_GIRL_RECRUITMENT",
+      "count": 1
+    },
+    {
+      "type": "research",
+      "id": "STR_WASTELANDER_BACKPACK"
+    },
+    {
+      "type": "research",
+      "id": "STR_DURATHREAD_BACKPACK"
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_KNOCK_KNOCK_CATGIRL",
+      "script": "STR_KNOCK_KNOCK_0",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_KNOCK_KNOCK_CATGIRL",
+      "sourceIndex": 532,
+      "script": "STR_KNOCK_KNOCK_0",
+      "receiptKey": "event:STR_KNOCK_KNOCK_CATGIRL",
+      "assumeDelivery": true
+    },
+    {
+      "type": "research",
+      "id": "STR_CATGIRL_VICTIM"
+    },
+    {
+      "type": "research",
+      "id": "STR_SOLDIER_TYPE_NEKOMIMI"
+    },
+    {
+      "type": "research",
+      "id": "STR_CONTACT_NEKOMIMI"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_RET_HYBRID",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_RET_HYBRID",
+      "research": "STR_RIFLE_AK",
+      "assumeOutcome": true
+    }
+  ],
+  "fixture": {
+    "kind": "isolated prerequisite regression, not full campaign",
+    "observedCheckpointResearch": 1416,
+    "seededIds": [
+      "STR_CODEX_GOLD",
+      "STR_QUEEN_GOLD",
+      "STR_SHADOW_PLOT",
+      "STR_GODS_E8",
+      "STR_GODS_E1",
+      "STR_GODS_E2",
+      "STR_QUESTION_OF_DRILL",
+      "STR_SHADOWTECH",
+      "STR_SHADOWS",
+      "STR_LOKNAR_RECRUITMENT",
+      "STR_LOKNAR_ORIGINS",
+      "STR_HYPERWAVES",
+      "STR_SOULSENSE",
+      "STR_ANUS",
+      "STR_SECTOWEED",
+      "STR_UK"
+    ],
+    "stock": 1,
+    "CPU": true,
+    "tickets": [
+      {
+        "id": "STR_DARK_STAR",
+        "guard": "STR_SHADOW_CHASING"
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "STR_DARK_STAR",
+        "ticketCount": 1,
+        "totalTickets": 1,
+        "probability": 1,
+        "conditional": false,
+        "sequential": false,
+        "provenanceKnown": true,
+        "direct": false,
+        "guards": [
+          "STR_SHADOW_CHASING"
+        ]
+      }
+    ],
+    "beforeDark": {
+      "depActive": true,
+      "hyperGate": []
+    },
+    "afterDark": {
+      "depActive": true,
+      "hyperGate": []
+    },
+    "hyperApplied": true,
+    "tests": [
+      {
+        "name": "no protected guard: repeat unavailable",
+        "kind": "blocked",
+        "trace": [
+          {
+            "index": 1,
+            "type": "repeatResearch",
+            "id": "STR_CODEX_GOLD",
+            "kind": "blocked",
+            "reason": [
+              "현재 해금되어 남아 있는 무료 연구 보상 또는 보호 해금이 없음"
+            ],
+            "notes": []
+          }
+        ],
+        "message": "첫 미승인 단계에서 재생 중단. 이전 단계는 순서대로 적용됨."
+      },
+      {
+        "name": "direct Dark Star without priestess4",
+        "kind": "blocked",
+        "trace": [
+          {
+            "index": 1,
+            "type": "research",
+            "id": "STR_DARK_STAR",
+            "kind": "blocked",
+            "reason": [
+              "필수 dependencies 미완료: STR_WASTELAND_PRIESTESS_4"
+            ],
+            "notes": []
+          }
+        ],
+        "message": "첫 미승인 단계에서 재생 중단. 이전 단계는 순서대로 적용됨."
+      },
+      {
+        "name": "no pending reward: direct free injection",
+        "kind": "blocked",
+        "trace": [
+          {
+            "index": 1,
+            "type": "freeResearch",
+            "id": "STR_DARK_STAR",
+            "kind": "blocked",
+            "reason": [
+              "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_CODEX_GOLD"
+            ],
+            "notes": []
+          }
+        ],
+        "message": "첫 미승인 단계에서 재생 중단. 이전 단계는 순서대로 적용됨."
+      },
+      {
+        "name": "Reject choice negative control",
+        "kind": "conditional",
+        "trace": [
+          {
+            "index": 1,
+            "type": "research",
+            "id": "STR_REJECT_THE_POWER",
+            "kind": "applied",
+            "reason": [],
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CINDERELLA_PROJECT_PREQ ← STR_REJECT_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CODEX_GOLD_EXP ← STR_REJECT_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CODEX_GRAY_EXP ← STR_REJECT_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CODEX_GREEN_EXP ← STR_REJECT_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CODEX_GR_GD ← STR_REJECT_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CODEX_GY_GD ← STR_REJECT_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CODEX_REDGOLD ← STR_REJECT_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CROWNING_UC ← STR_REJECT_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_FLAME_CANNON_REPORT ← STR_REJECT_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_GODS_SUMMARY_PREQ2 ← STR_REJECT_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_LOKNAR_RECRUITMENT_ZZZ ← STR_REJECT_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_OFFICERS_BATON ← STR_REJECT_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_TANKP_PREQ ← STR_REJECT_THE_POWER"
+            ]
+          }
+        ],
+        "chronology": [
+          [
+            {
+              "kind": "complete",
+              "id": "STR_REJECT_THE_POWER",
+              "method": "research",
+              "source": null,
+              "conditional": false,
+              "disables": [
+                "STR_EMBRACE_THE_POWER",
+                "STR_TINY_DRILL_INVESTIGATION"
+              ],
+              "reenables": [],
+              "unlocks": [
+                "STR_CINDERELLA_PROJECT_PREQ"
+              ],
+              "eligibility": {
+                "kind": "lab",
+                "dependencies": [
+                  "STR_QUESTION_OF_DRILL"
+                ],
+                "dependenciesMet": true,
+                "unlockSources": [],
+                "requires": []
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_CINDERELLA_PROJECT_PREQ",
+              "method": "auto-zero",
+              "source": "STR_REJECT_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_GNOME_TOME_3",
+                  "STR_GNOME_TOME_5",
+                  "STR_GNOME_TOME_6",
+                  "STR_GNOME_TOME_9",
+                  "STR_REJECT_THE_POWER",
+                  "STR_GNOME_TOME_13"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_REJECT_THE_POWER"
+                ],
+                "requires": [],
+                "trigger": "STR_REJECT_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_CODEX_GOLD_EXP",
+              "method": "auto-zero",
+              "source": "STR_REJECT_THE_POWER",
+              "conditional": true,
+              "disables": [
+                "STR_BERSERKER_ARMOR",
+                "STR_POWERED_BY_RAGE",
+                "STR_AGGRESSOR_ARMOR_PRODUCTION"
+              ],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_CODEX_GRAY",
+                  "STR_CODEX_GOLD",
+                  "STR_CODEX_GREEN"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_CODEX_GOLD"
+                ],
+                "requires": [],
+                "trigger": "STR_REJECT_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_CODEX_GRAY_EXP",
+              "method": "auto-zero",
+              "source": "STR_REJECT_THE_POWER",
+              "conditional": true,
+              "disables": [
+                "STR_ZOMBIE_MEDICINE",
+                "STR_MUSHROOM_MEDICINE"
+              ],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_CODEX_GRAY",
+                  "STR_CODEX_RED",
+                  "STR_CODEX_GOLD"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_CODEX_GOLD"
+                ],
+                "requires": [],
+                "trigger": "STR_REJECT_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_CODEX_GREEN_EXP",
+              "method": "auto-zero",
+              "source": "STR_REJECT_THE_POWER",
+              "conditional": true,
+              "disables": [
+                "STR_ASTROSENSORIUM",
+                "STR_MUTANT_MAGIC",
+                "STR_GRIMOIRE"
+              ],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_CODEX_RED",
+                  "STR_CODEX_GOLD",
+                  "STR_CODEX_GREEN"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_CODEX_GOLD"
+                ],
+                "requires": [],
+                "trigger": "STR_REJECT_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_CODEX_GR_GD",
+              "method": "auto-zero",
+              "source": "STR_REJECT_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_CODEX_GREEN",
+                  "STR_CODEX_GOLD"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_CODEX_GOLD"
+                ],
+                "requires": [],
+                "trigger": "STR_REJECT_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_CODEX_GY_GD",
+              "method": "auto-zero",
+              "source": "STR_REJECT_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_CODEX_GRAY",
+                  "STR_CODEX_GOLD"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_CODEX_GOLD"
+                ],
+                "requires": [],
+                "trigger": "STR_REJECT_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_CODEX_REDGOLD",
+              "method": "auto-zero",
+              "source": "STR_REJECT_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_CODEX_RED",
+                  "STR_CODEX_GOLD"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_CODEX_GOLD"
+                ],
+                "requires": [],
+                "trigger": "STR_REJECT_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_CROWNING_UC",
+              "method": "auto-zero",
+              "source": "STR_REJECT_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_CODEX_GOLD",
+                  "STR_CODEX_GRAY",
+                  "STR_CODEX_GREEN",
+                  "STR_CODEX_RED",
+                  "STR_QUEEN_SAVAGE"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_CODEX_GOLD"
+                ],
+                "requires": [],
+                "trigger": "STR_REJECT_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_FLAME_CANNON_REPORT",
+              "method": "auto-zero",
+              "source": "STR_REJECT_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_CODEX_GOLD"
+                ],
+                "dependenciesMet": true,
+                "unlockSources": [],
+                "requires": [],
+                "trigger": "STR_REJECT_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_GODS_SUMMARY_PREQ2",
+              "method": "auto-zero",
+              "source": "STR_REJECT_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_GODS_E1",
+                  "STR_GODS_E2",
+                  "STR_GODS_E3",
+                  "STR_GODS_E4",
+                  "STR_GODS_E5",
+                  "STR_GODS_E6",
+                  "STR_GODS_E7",
+                  "STR_GODS_E8"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_GODS_E1",
+                  "STR_GODS_E2",
+                  "STR_GODS_E8"
+                ],
+                "requires": [],
+                "trigger": "STR_REJECT_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_LOKNAR_RECRUITMENT_ZZZ",
+              "method": "auto-zero",
+              "source": "STR_REJECT_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_LOKNAR_RECRUITMENT"
+                ],
+                "dependenciesMet": true,
+                "unlockSources": [],
+                "requires": [],
+                "trigger": "STR_REJECT_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_OFFICERS_BATON",
+              "method": "auto-zero",
+              "source": "STR_REJECT_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_CODEX_GOLD"
+                ],
+                "dependenciesMet": true,
+                "unlockSources": [],
+                "requires": [],
+                "trigger": "STR_REJECT_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_TANKP_PREQ",
+              "method": "auto-zero",
+              "source": "STR_REJECT_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_PEASANT_MILITIA",
+                  "STR_QUAD_ARMOR",
+                  "STR_HYBRID_RECRUITMENT_ZZZ",
+                  "STR_LOKNAR_RECRUITMENT"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_LOKNAR_RECRUITMENT"
+                ],
+                "requires": [],
+                "trigger": "STR_REJECT_THE_POWER"
+              }
+            }
+          ]
+        ],
+        "pending": null
+      },
+      {
+        "name": "Embrace blocked after Reject",
+        "kind": "blocked",
+        "trace": [
+          {
+            "index": 1,
+            "type": "research",
+            "id": "STR_EMBRACE_THE_POWER",
+            "kind": "blocked",
+            "reason": [
+              "비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_EMBRACE_THE_POWER"
+            ],
+            "notes": []
+          }
+        ],
+        "message": "첫 미승인 단계에서 재생 중단. 이전 단계는 순서대로 적용됨."
+      },
+      {
+        "name": "Shadow Chasing blocked after Reject",
+        "kind": "blocked",
+        "trace": [
+          {
+            "index": 1,
+            "type": "research",
+            "id": "STR_SHADOW_CHASING",
+            "kind": "blocked",
+            "reason": [
+              "필수 dependencies 미완료: STR_EMBRACE_THE_POWER"
+            ],
+            "notes": []
+          }
+        ],
+        "message": "첫 미승인 단계에서 재생 중단. 이전 단계는 순서대로 적용됨."
+      },
+      {
+        "name": "Embrace choice",
+        "kind": "conditional",
+        "trace": [
+          {
+            "index": 1,
+            "type": "research",
+            "id": "STR_EMBRACE_THE_POWER",
+            "kind": "applied",
+            "reason": [],
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CODEX_GOLD_EXP ← STR_EMBRACE_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CODEX_GRAY_EXP ← STR_EMBRACE_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CODEX_GREEN_EXP ← STR_EMBRACE_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CODEX_GR_GD ← STR_EMBRACE_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CODEX_GY_GD ← STR_EMBRACE_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CODEX_REDGOLD ← STR_EMBRACE_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_CROWNING_UC ← STR_EMBRACE_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_FLAME_CANNON_REPORT ← STR_EMBRACE_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_GODS_SUMMARY_PREQ2 ← STR_EMBRACE_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_LOKNAR_RECRUITMENT_ZZZ ← STR_EMBRACE_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_OFFICERS_BATON ← STR_EMBRACE_THE_POWER",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_TANKP_PREQ ← STR_EMBRACE_THE_POWER"
+            ]
+          }
+        ],
+        "chronology": [
+          [
+            {
+              "kind": "complete",
+              "id": "STR_EMBRACE_THE_POWER",
+              "method": "research",
+              "source": null,
+              "conditional": false,
+              "disables": [
+                "STR_REJECT_THE_POWER"
+              ],
+              "reenables": [],
+              "unlocks": [],
+              "eligibility": {
+                "kind": "lab",
+                "dependencies": [
+                  "STR_QUESTION_OF_DRILL"
+                ],
+                "dependenciesMet": true,
+                "unlockSources": [],
+                "requires": []
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_CODEX_GOLD_EXP",
+              "method": "auto-zero",
+              "source": "STR_EMBRACE_THE_POWER",
+              "conditional": true,
+              "disables": [
+                "STR_BERSERKER_ARMOR",
+                "STR_POWERED_BY_RAGE",
+                "STR_AGGRESSOR_ARMOR_PRODUCTION"
+              ],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_CODEX_GRAY",
+                  "STR_CODEX_GOLD",
+                  "STR_CODEX_GREEN"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_CODEX_GOLD"
+                ],
+                "requires": [],
+                "trigger": "STR_EMBRACE_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_CODEX_GRAY_EXP",
+              "method": "auto-zero",
+              "source": "STR_EMBRACE_THE_POWER",
+              "conditional": true,
+              "disables": [
+                "STR_ZOMBIE_MEDICINE",
+                "STR_MUSHROOM_MEDICINE"
+              ],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_CODEX_GRAY",
+                  "STR_CODEX_RED",
+                  "STR_CODEX_GOLD"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_CODEX_GOLD"
+                ],
+                "requires": [],
+                "trigger": "STR_EMBRACE_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_CODEX_GREEN_EXP",
+              "method": "auto-zero",
+              "source": "STR_EMBRACE_THE_POWER",
+              "conditional": true,
+              "disables": [
+                "STR_ASTROSENSORIUM",
+                "STR_MUTANT_MAGIC",
+                "STR_GRIMOIRE"
+              ],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_CODEX_RED",
+                  "STR_CODEX_GOLD",
+                  "STR_CODEX_GREEN"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_CODEX_GOLD"
+                ],
+                "requires": [],
+                "trigger": "STR_EMBRACE_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_CODEX_GR_GD",
+              "method": "auto-zero",
+              "source": "STR_EMBRACE_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_CODEX_GREEN",
+                  "STR_CODEX_GOLD"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_CODEX_GOLD"
+                ],
+                "requires": [],
+                "trigger": "STR_EMBRACE_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_CODEX_GY_GD",
+              "method": "auto-zero",
+              "source": "STR_EMBRACE_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_CODEX_GRAY",
+                  "STR_CODEX_GOLD"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_CODEX_GOLD"
+                ],
+                "requires": [],
+                "trigger": "STR_EMBRACE_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_CODEX_REDGOLD",
+              "method": "auto-zero",
+              "source": "STR_EMBRACE_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_CODEX_RED",
+                  "STR_CODEX_GOLD"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_CODEX_GOLD"
+                ],
+                "requires": [],
+                "trigger": "STR_EMBRACE_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_CROWNING_UC",
+              "method": "auto-zero",
+              "source": "STR_EMBRACE_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_CODEX_GOLD",
+                  "STR_CODEX_GRAY",
+                  "STR_CODEX_GREEN",
+                  "STR_CODEX_RED",
+                  "STR_QUEEN_SAVAGE"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_CODEX_GOLD"
+                ],
+                "requires": [],
+                "trigger": "STR_EMBRACE_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_FLAME_CANNON_REPORT",
+              "method": "auto-zero",
+              "source": "STR_EMBRACE_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_CODEX_GOLD"
+                ],
+                "dependenciesMet": true,
+                "unlockSources": [],
+                "requires": [],
+                "trigger": "STR_EMBRACE_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_GODS_SUMMARY_PREQ2",
+              "method": "auto-zero",
+              "source": "STR_EMBRACE_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_GODS_E1",
+                  "STR_GODS_E2",
+                  "STR_GODS_E3",
+                  "STR_GODS_E4",
+                  "STR_GODS_E5",
+                  "STR_GODS_E6",
+                  "STR_GODS_E7",
+                  "STR_GODS_E8"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_GODS_E1",
+                  "STR_GODS_E2",
+                  "STR_GODS_E8"
+                ],
+                "requires": [],
+                "trigger": "STR_EMBRACE_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_LOKNAR_RECRUITMENT_ZZZ",
+              "method": "auto-zero",
+              "source": "STR_EMBRACE_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_LOKNAR_RECRUITMENT"
+                ],
+                "dependenciesMet": true,
+                "unlockSources": [],
+                "requires": [],
+                "trigger": "STR_EMBRACE_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_OFFICERS_BATON",
+              "method": "auto-zero",
+              "source": "STR_EMBRACE_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_CODEX_GOLD"
+                ],
+                "dependenciesMet": true,
+                "unlockSources": [],
+                "requires": [],
+                "trigger": "STR_EMBRACE_THE_POWER"
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_TANKP_PREQ",
+              "method": "auto-zero",
+              "source": "STR_EMBRACE_THE_POWER",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_PEASANT_MILITIA",
+                  "STR_QUAD_ARMOR",
+                  "STR_HYBRID_RECRUITMENT_ZZZ",
+                  "STR_LOKNAR_RECRUITMENT"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_LOKNAR_RECRUITMENT"
+                ],
+                "requires": [],
+                "trigger": "STR_EMBRACE_THE_POWER"
+              }
+            }
+          ]
+        ],
+        "pending": null
+      },
+      {
+        "name": "Reject blocked after Embrace",
+        "kind": "blocked",
+        "trace": [
+          {
+            "index": 1,
+            "type": "research",
+            "id": "STR_REJECT_THE_POWER",
+            "kind": "blocked",
+            "reason": [
+              "비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_REJECT_THE_POWER"
+            ],
+            "notes": []
+          }
+        ],
+        "message": "첫 미승인 단계에서 재생 중단. 이전 단계는 순서대로 적용됨."
+      },
+      {
+        "name": "Shadow Chasing with all original prerequisites",
+        "kind": "conditional",
+        "trace": [
+          {
+            "index": 1,
+            "type": "research",
+            "id": "STR_SHADOW_CHASING",
+            "kind": "applied",
+            "reason": [],
+            "notes": [
+              "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+              "조건부 자동 연구 큐(엔진 실행 미검증): STR_SHADOW_CHASING_DEP ← STR_SHADOW_CHASING"
+            ]
+          }
+        ],
+        "chronology": [
+          [
+            {
+              "kind": "complete",
+              "id": "STR_SHADOW_CHASING",
+              "method": "research",
+              "source": null,
+              "conditional": false,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [
+                "STR_SHADOW_CHASING_DEP"
+              ],
+              "eligibility": {
+                "kind": "lab",
+                "dependencies": [
+                  "STR_SHADOWTECH",
+                  "STR_SHADOWS",
+                  "STR_LOKNAR_RECRUITMENT",
+                  "STR_LOKNAR_ORIGINS",
+                  "STR_EMBRACE_THE_POWER"
+                ],
+                "dependenciesMet": true,
+                "unlockSources": [],
+                "requires": []
+              }
+            },
+            {
+              "kind": "auto-zero",
+              "id": "STR_SHADOW_CHASING_DEP",
+              "method": "auto-zero",
+              "source": "STR_SHADOW_CHASING",
+              "conditional": true,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "disabledWhenPopped": false,
+              "eligibility": {
+                "kind": "auto",
+                "dependencies": [
+                  "STR_SHADOW_CHASING",
+                  "STR_DARK_STAR"
+                ],
+                "dependenciesMet": false,
+                "unlockSources": [
+                  "STR_SHADOW_CHASING"
+                ],
+                "requires": [],
+                "trigger": "STR_SHADOW_CHASING"
+              }
+            }
+          ]
+        ],
+        "pending": null
+      },
+      {
+        "name": "repeat without lab availability assumption",
+        "kind": "conditional",
+        "trace": [
+          {
+            "index": 1,
+            "type": "repeatResearch",
+            "id": "STR_CODEX_GOLD",
+            "kind": "conditional",
+            "reason": [
+              "반복 연구실 실행을 명시적으로 가정해야 함"
+            ],
+            "notes": []
+          }
+        ],
+        "message": "첫 미승인 단계에서 재생 중단. 이전 단계는 순서대로 적용됨."
+      },
+      {
+        "name": "missing physical codex",
+        "kind": "blocked",
+        "trace": [
+          {
+            "index": 1,
+            "type": "repeatResearch",
+            "id": "STR_CODEX_GOLD",
+            "kind": "blocked",
+            "reason": [
+              "필수 실물 미확인: STR_CODEX_GOLD"
+            ],
+            "notes": []
+          }
+        ],
+        "message": "첫 미승인 단계에서 재생 중단. 이전 단계는 순서대로 적용됨."
+      },
+      {
+        "name": "missing CPU",
+        "kind": "blocked",
+        "trace": [
+          {
+            "index": 1,
+            "type": "repeatResearch",
+            "id": "STR_CODEX_GOLD",
+            "kind": "blocked",
+            "reason": [
+              "필수 기지 기능 미확인: CPU"
+            ],
+            "notes": []
+          }
+        ],
+        "message": "첫 미승인 단계에서 재생 중단. 이전 단계는 순서대로 적용됨."
+      },
+      {
+        "name": "codex already under research",
+        "kind": "conditional",
+        "trace": [
+          {
+            "index": 1,
+            "type": "repeatResearch",
+            "id": "STR_CODEX_GOLD",
+            "kind": "conditional",
+            "reason": [
+              "동일 기지에서 진행 중인 연구 여부 미확인 또는 이미 진행 중"
+            ],
+            "notes": []
+          }
+        ],
+        "message": "첫 미승인 단계에서 재생 중단. 이전 단계는 순서대로 적용됨."
+      },
+      {
+        "name": "repeat gold codex with protected free reward",
+        "kind": "conditional",
+        "trace": [
+          {
+            "index": 1,
+            "type": "repeatResearch",
+            "id": "STR_CODEX_GOLD",
+            "kind": "applied",
+            "reason": [],
+            "notes": [
+              "일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_DARK_STAR",
+              "원본 남은 getOneFree 후보·보호 조건·연구실 표본/시설을 확인한 반복 연구 가정. 실제 연구 기간·완료·추첨은 미검증"
+            ]
+          }
+        ],
+        "chronology": [
+          [
+            {
+              "kind": "free-pending",
+              "id": "STR_CODEX_GOLD",
+              "phase": "before-source",
+              "choices": [
+                "STR_DARK_STAR"
+              ],
+              "sequential": false,
+              "eligibility": {
+                "kind": "lab",
+                "dependencies": [],
+                "dependenciesMet": true,
+                "unlockSources": [],
+                "requires": []
+              },
+              "tickets": [
+                {
+                  "id": "STR_DARK_STAR",
+                  "guard": "STR_SHADOW_CHASING"
+                }
+              ]
+            }
+          ]
+        ],
+        "pending": {
+          "source": "STR_CODEX_GOLD",
+          "choices": [
+            "STR_DARK_STAR"
+          ],
+          "tickets": [
+            {
+              "id": "STR_DARK_STAR",
+              "guard": "STR_SHADOW_CHASING"
+            }
+          ],
+          "sequential": false,
+          "phase": "before-source",
+          "eligibility": {
+            "kind": "lab",
+            "dependencies": [],
+            "dependenciesMet": true,
+            "unlockSources": [],
+            "requires": []
+          }
+        }
+      },
+      {
+        "name": "wrong free source",
+        "kind": "blocked",
+        "trace": [
+          {
+            "index": 1,
+            "type": "freeResearch",
+            "id": "STR_DARK_STAR",
+            "kind": "blocked",
+            "reason": [
+              "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_CODEX_RED"
+            ],
+            "notes": []
+          }
+        ],
+        "message": "첫 미승인 단계에서 재생 중단. 이전 단계는 순서대로 적용됨."
+      },
+      {
+        "name": "protected Dark Star award",
+        "kind": "conditional",
+        "trace": [
+          {
+            "index": 1,
+            "type": "freeResearch",
+            "id": "STR_DARK_STAR",
+            "kind": "applied",
+            "reason": [],
+            "notes": [
+              "OXCE lookup 재실행: STR_CODEX_GOLD → STR_QUEEN_GOLD"
+            ]
+          }
+        ],
+        "chronology": [
+          [
+            {
+              "kind": "complete",
+              "id": "STR_DARK_STAR",
+              "method": "free",
+              "source": "STR_CODEX_GOLD",
+              "conditional": false,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [
+                "STR_SHADOW_CHASING_DEP"
+              ],
+              "eligibility": {
+                "kind": "free",
+                "id": "STR_DARK_STAR",
+                "ticketCount": 1,
+                "totalTickets": 1,
+                "probability": 1,
+                "conditional": false,
+                "sequential": false,
+                "provenanceKnown": true,
+                "direct": false,
+                "guards": [
+                  "STR_SHADOW_CHASING"
+                ],
+                "phase": "before-source"
+              }
+            },
+            {
+              "kind": "repeat",
+              "id": "STR_CODEX_GOLD",
+              "method": "lab-after-free",
+              "source": "STR_DARK_STAR",
+              "conditional": false,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "eligibility": {
+                "kind": "lab",
+                "dependencies": [],
+                "dependenciesMet": true,
+                "unlockSources": [],
+                "requires": []
+              }
+            },
+            {
+              "kind": "repeat",
+              "id": "STR_QUEEN_GOLD",
+              "method": "lookup",
+              "source": "STR_CODEX_GOLD",
+              "conditional": false,
+              "disables": [],
+              "reenables": [],
+              "unlocks": []
+            }
+          ]
+        ],
+        "pending": null
+      },
+      {
+        "name": "duplicate Dark Star award",
+        "kind": "blocked",
+        "trace": [
+          {
+            "index": 1,
+            "type": "freeResearch",
+            "id": "STR_DARK_STAR",
+            "kind": "blocked",
+            "reason": [
+              "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_CODEX_GOLD"
+            ],
+            "notes": []
+          }
+        ],
+        "message": "첫 미승인 단계에서 재생 중단. 이전 단계는 순서대로 적용됨."
+      },
+      {
+        "name": "hyperwave mysticism after reward",
+        "kind": "ruleset-consistent",
+        "trace": [
+          {
+            "index": 1,
+            "type": "research",
+            "id": "STR_HYPERWAVE_MYSTICISM",
+            "kind": "applied",
+            "reason": [],
+            "notes": []
+          }
+        ],
+        "chronology": [
+          [
+            {
+              "kind": "complete",
+              "id": "STR_HYPERWAVE_MYSTICISM",
+              "method": "research",
+              "source": null,
+              "conditional": false,
+              "disables": [],
+              "reenables": [],
+              "unlocks": [],
+              "eligibility": {
+                "kind": "lab",
+                "dependencies": [
+                  "STR_HYPERWAVES",
+                  "STR_SHADOW_CHASING_DEP",
+                  "STR_SOULSENSE",
+                  "STR_ANUS",
+                  "STR_SECTOWEED",
+                  "STR_UK"
+                ],
+                "dependenciesMet": true,
+                "unlockSources": [],
+                "requires": []
+              }
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "actualGameCertified": false,
+  "fullCampaignReplayed": false,
+  "productionChanged": false,
+  "missingOptionalGzip": [
+    "public/data/soldiers-modern-index.json.gz"
+  ]
+}

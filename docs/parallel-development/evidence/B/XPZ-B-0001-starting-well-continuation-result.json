@@ -1,0 +1,1009 @@
+{
+  "schema": "XPZ_B_STARTING_WELL_CONTINUATION_V1",
+  "A": "20e2eef844bfe93fde567cc867d083821c22bccd",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "rawPins": {
+    "Piratez.rul": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "Piratez_Events.rul": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6"
+  },
+  "wellPatch": {
+    "file": "public/soldiers/modern/facility-capability.js",
+    "beforeBlob": "dad53074154406139ce4c50f10885ff06eee7f4d",
+    "afterBlob": "3d67a43afafed18645b846e7010bdf089e987ab5",
+    "afterSha256": "b1855c5983279703505f8060735a3a11bad806ee85b98ef3cc2ad03e9d5a4c9f",
+    "rawHash": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "scope": "Conditional recognition of default starting well, retained and operational; difficulty1, no construction or inventory/funds credit, no claim of actual base state."
+  },
+  "start": {
+    "actions": 50,
+    "research": 90,
+    "month": 5,
+    "difficulty": 1,
+    "funds": 0,
+    "score": null,
+    "glamour": 15,
+    "functions": [],
+    "met": [
+      "STR_SOULSENSE",
+      "STR_SECTOWEED",
+      "STR_UK"
+    ],
+    "unmet": [
+      "STR_HYPERWAVES",
+      "STR_SHADOW_CHASING_DEP",
+      "STR_ANUS"
+    ],
+    "cloak": true,
+    "embrace": true,
+    "rejectDisabled": true,
+    "pending": null
+  },
+  "end": {
+    "actions": 67,
+    "research": 112,
+    "month": 5,
+    "difficulty": 1,
+    "funds": 0,
+    "score": null,
+    "glamour": 15,
+    "functions": [
+      "WELL",
+      "SHOP"
+    ],
+    "met": [
+      "STR_SOULSENSE",
+      "STR_SECTOWEED",
+      "STR_UK"
+    ],
+    "unmet": [
+      "STR_HYPERWAVES",
+      "STR_SHADOW_CHASING_DEP",
+      "STR_ANUS"
+    ],
+    "cloak": true,
+    "embrace": true,
+    "rejectDisabled": true,
+    "pending": null
+  },
+  "checks": [
+    {
+      "id": "exact_50_prefix",
+      "pass": true
+    },
+    {
+      "id": "both_priestess_scripts_blocked_by_reject",
+      "pass": true,
+      "verdicts": [
+        {
+          "script": "STR_BLESSINGS_2",
+          "verdict": {
+            "kind": "blocked",
+            "blocked": [
+              "필수 연구 미완료: STR_REJECT_THE_POWER",
+              "필수 연구 미완료: STR_SHADOWTECH",
+              "필수 연구 미완료: STR_CHRONICLES_001",
+              "필수 연구 미완료: STR_MONSTER_HUNT",
+              "필수 연구 미완료: STR_SIVALINGA_RESURRECTION",
+              "금지 연구 완료 상태: STR_CAPTAIN_DOUBLEGREEN"
+            ],
+            "pending": [
+              "실행 확률 42%의 무작위 통과 필요"
+            ],
+            "unknown": [],
+            "month": 5,
+            "weight": 100,
+            "totalWeight": 100,
+            "eligibleIfConditionsMet": false
+          }
+        },
+        {
+          "script": "STR_BLESSINGS_2B",
+          "verdict": {
+            "kind": "blocked",
+            "blocked": [
+              "필수 연구 미완료: STR_REJECT_THE_POWER",
+              "필수 연구 미완료: STR_SHADOWTECH",
+              "필수 연구 미완료: STR_CHRONICLES_001",
+              "필수 연구 미완료: STR_MONSTER_HUNT",
+              "필수 연구 미완료: STR_SIVALINGA_RESURRECTION"
+            ],
+            "pending": [
+              "실행 확률 77%의 무작위 통과 필요"
+            ],
+            "unknown": [],
+            "month": 5,
+            "weight": 100,
+            "totalWeight": 100,
+            "eligibleIfConditionsMet": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "no_indexed_reenable_for_reject",
+      "pass": true,
+      "reenable": []
+    },
+    {
+      "id": "reject_after_embrace",
+      "pass": true,
+      "reason": "비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_REJECT_THE_POWER"
+    },
+    {
+      "id": "priestess_event_blocked",
+      "pass": true,
+      "reason": "필수 연구 미완료: STR_REJECT_THE_POWER; 필수 연구 미완료: STR_SHADOWTECH; 필수 연구 미완료: STR_CHRONICLES_001; 필수 연구 미완료: STR_MONSTER_HUNT; 필수 연구 미완료: STR_SIVALINGA_RESURRECTION"
+    },
+    {
+      "id": "inspect_without_shop",
+      "pass": true,
+      "reason": "필수 기지 기능 미확인: SHOP"
+    },
+    {
+      "id": "not_new_well_construction",
+      "pass": true,
+      "reason": "시설 건설 선행 연구 미충족: STR_WELL"
+    },
+    {
+      "id": "wrong_start_coordinates",
+      "pass": true,
+      "reason": "invalid original starting well evidence"
+    },
+    {
+      "id": "wrong_raw_hash",
+      "pass": true,
+      "reason": "invalid original starting well evidence"
+    },
+    {
+      "id": "extra_function",
+      "pass": true,
+      "reason": "invalid original starting well evidence"
+    },
+    {
+      "id": "funds_mixed",
+      "pass": true,
+      "reason": "invalid original starting well evidence"
+    },
+    {
+      "id": "item_mixed",
+      "pass": true,
+      "reason": "invalid original starting well evidence"
+    },
+    {
+      "id": "retention_assumption_missing",
+      "pass": true,
+      "reason": "invalid original starting well evidence"
+    },
+    {
+      "id": "source_bound_starting_well_functions",
+      "pass": true
+    },
+    {
+      "id": "duplicate_well_claim",
+      "pass": true,
+      "reason": "starting well context unknown, already recognized, or pending reward"
+    },
+    {
+      "id": "radio_prerequisite",
+      "pass": true
+    },
+    {
+      "id": "agriculture_prerequisite",
+      "pass": true
+    },
+    {
+      "id": "well_still_retained_after_research",
+      "pass": true
+    },
+    {
+      "id": "duplicate_well_after_research",
+      "pass": true,
+      "reason": "starting well context unknown, already recognized, or pending reward"
+    },
+    {
+      "id": "original_route_preserved",
+      "pass": true
+    }
+  ],
+  "verdicts": [
+    {
+      "script": "STR_BLESSINGS_2",
+      "verdict": {
+        "kind": "blocked",
+        "blocked": [
+          "필수 연구 미완료: STR_REJECT_THE_POWER",
+          "필수 연구 미완료: STR_SHADOWTECH",
+          "필수 연구 미완료: STR_CHRONICLES_001",
+          "필수 연구 미완료: STR_MONSTER_HUNT",
+          "필수 연구 미완료: STR_SIVALINGA_RESURRECTION",
+          "금지 연구 완료 상태: STR_CAPTAIN_DOUBLEGREEN"
+        ],
+        "pending": [
+          "실행 확률 42%의 무작위 통과 필요"
+        ],
+        "unknown": [],
+        "month": 5,
+        "weight": 100,
+        "totalWeight": 100,
+        "eligibleIfConditionsMet": false
+      }
+    },
+    {
+      "script": "STR_BLESSINGS_2B",
+      "verdict": {
+        "kind": "blocked",
+        "blocked": [
+          "필수 연구 미완료: STR_REJECT_THE_POWER",
+          "필수 연구 미완료: STR_SHADOWTECH",
+          "필수 연구 미완료: STR_CHRONICLES_001",
+          "필수 연구 미완료: STR_MONSTER_HUNT",
+          "필수 연구 미완료: STR_SIVALINGA_RESURRECTION"
+        ],
+        "pending": [
+          "실행 확률 77%의 무작위 통과 필요"
+        ],
+        "unknown": [],
+        "month": 5,
+        "weight": 100,
+        "totalWeight": 100,
+        "eligibleIfConditionsMet": false
+      }
+    }
+  ],
+  "frontier": [
+    {
+      "id": "STR_LARGE_RADAR_SYSTEM",
+      "active": false,
+      "cost": 25,
+      "needItem": false,
+      "neededItem": "STR_LARGE_RADAR_SYSTEM",
+      "missing": [
+        "STR_BASIC_ELECTRONICS"
+      ],
+      "functions": [],
+      "events": []
+    },
+    {
+      "id": "STR_BASIC_ELECTRONICS",
+      "active": false,
+      "cost": 15,
+      "needItem": false,
+      "neededItem": "STR_BASIC_ELECTRONICS",
+      "missing": [
+        "STR_ACADEMY_CORPSE",
+        "STR_STUN_BATON",
+        "STR_GOVT_CORPSE",
+        "STR_PADD"
+      ],
+      "functions": [],
+      "events": []
+    },
+    {
+      "id": "STR_TACTICS",
+      "active": false,
+      "cost": 15,
+      "needItem": false,
+      "neededItem": "STR_TACTICS",
+      "missing": [
+        "STR_PRIMITIVE_WEAPONS",
+        "STR_FIREARMS_SUMMARY"
+      ],
+      "functions": [],
+      "events": []
+    },
+    {
+      "id": "STR_PRIMITIVE_WEAPONS",
+      "active": false,
+      "cost": 15,
+      "needItem": false,
+      "neededItem": "STR_PRIMITIVE_WEAPONS",
+      "missing": [
+        "STR_BOWS_SUMMARY"
+      ],
+      "functions": [],
+      "events": []
+    },
+    {
+      "id": "STR_FIREARMS_SUMMARY",
+      "active": false,
+      "cost": 0,
+      "needItem": false,
+      "neededItem": "STR_FIREARMS_SUMMARY",
+      "missing": [
+        "STR_PISTOLS_SUMMARY",
+        "STR_SMGS_SUMMARY",
+        "STR_RIFLES_SUMMARY"
+      ],
+      "functions": [],
+      "events": []
+    },
+    {
+      "id": "STR_BOW_H",
+      "active": false,
+      "cost": 3,
+      "needItem": false,
+      "neededItem": "STR_BOW_H",
+      "missing": [],
+      "functions": [],
+      "events": []
+    },
+    {
+      "id": "STR_PARTY_DEP",
+      "active": false,
+      "cost": 0,
+      "needItem": false,
+      "neededItem": "STR_PARTY_DEP",
+      "missing": [
+        "STR_PARTY",
+        "STR_BONDING_CEREMONY",
+        "STR_PEASANT_PARTY",
+        "STR_CAT_PATH",
+        "STR_HYBRID_PATH"
+      ],
+      "functions": [],
+      "events": []
+    },
+    {
+      "id": "STR_LOKNAR_RECRUITMENT",
+      "active": false,
+      "cost": 10,
+      "needItem": false,
+      "neededItem": "STR_LOKNAR_RECRUITMENT",
+      "missing": [
+        "STR_PARTY_DEP"
+      ],
+      "functions": [],
+      "events": []
+    },
+    {
+      "id": "STR_LOKNAR_ORIGINS",
+      "active": false,
+      "cost": 10,
+      "needItem": false,
+      "neededItem": "STR_LOKNAR_ORIGINS",
+      "missing": [
+        "STR_LOKNAR_RECRUITMENT",
+        "STR_NARLOCK_SOLDIER",
+        "STR_NARLOCK_LEADER",
+        "STR_NINJA_GAL",
+        "STR_NINJA_WARRIOR",
+        "STR_NINJA_ASSAULT",
+        "STR_NINJA_MEDIC",
+        "STR_LOKNAR_SCRIPTURES"
+      ],
+      "functions": [],
+      "events": []
+    },
+    {
+      "id": "STR_SHADOWTECH",
+      "active": false,
+      "cost": 10,
+      "needItem": false,
+      "neededItem": "STR_SHADOWTECH",
+      "missing": [
+        "STR_GOLDHAWK_PROCUREMENT",
+        "STR_SAKURABUS_PROCUREMENT",
+        "STR_WHITEWORM_PROCUREMENT",
+        "STR_SCARAB_PROCUREMENT",
+        "STR_MI2400_PROCUREMENT",
+        "STR_VERDANT_SNAKE_PROCUREMENT",
+        "STR_SAPPHIRE_JELLYFISH_PROCUREMENT",
+        "STR_SHADOWBAT_PROCUREMENT"
+      ],
+      "functions": [],
+      "events": []
+    },
+    {
+      "id": "STR_SHADOW_CHASING",
+      "active": false,
+      "cost": 15,
+      "needItem": false,
+      "neededItem": "STR_SHADOW_CHASING",
+      "missing": [
+        "STR_SHADOWTECH",
+        "STR_LOKNAR_RECRUITMENT",
+        "STR_LOKNAR_ORIGINS"
+      ],
+      "functions": [],
+      "events": []
+    },
+    {
+      "id": "STR_HYPERWAVE_MYSTICISM",
+      "active": false,
+      "cost": 25,
+      "needItem": false,
+      "neededItem": "STR_HYPERWAVE_MYSTICISM",
+      "missing": [
+        "STR_HYPERWAVES",
+        "STR_SHADOW_CHASING_DEP",
+        "STR_ANUS"
+      ],
+      "functions": [],
+      "events": []
+    },
+    {
+      "id": "STR_MENACING_HULL",
+      "active": false,
+      "cost": 3,
+      "needItem": true,
+      "neededItem": "STR_MENACING_HULL",
+      "missing": [],
+      "functions": [],
+      "events": []
+    },
+    {
+      "id": "STR_TINY_DRILL_INVESTIGATION",
+      "active": false,
+      "cost": 5,
+      "needItem": false,
+      "neededItem": "STR_TINY_DRILL_INVESTIGATION",
+      "missing": [
+        "STR_MENACING_HULL"
+      ],
+      "functions": [],
+      "events": []
+    },
+    {
+      "id": "STR_ANUS",
+      "active": false,
+      "cost": 6,
+      "needItem": false,
+      "neededItem": "STR_ANUS",
+      "missing": [
+        "STR_PEASANT_MILITIA"
+      ],
+      "functions": [],
+      "events": []
+    }
+  ],
+  "record": {
+    "schema": "XPZ_VO2_FORWARD_WITNESS_V1",
+    "sourceVersion": "v.o2",
+    "sourceHashes": [
+      {
+        "file": "HitFX-basic.rul",
+        "sha256": "bd166fb81b7a140ea67310c15cafaf9b4716fef2bdd0896f6025e8295f511ecf"
+      },
+      {
+        "file": "Piratez_Armors.rul",
+        "sha256": "4c8956ae97ea267a6545cc2456fb677373a9148a951a6a154db3829ceac294bc"
+      },
+      {
+        "file": "Piratez_BaseNames.rul",
+        "sha256": "d2d3c491dcb137a64950e7ecf0c31a29144f12420c01d6ff1262720905c2ecff"
+      },
+      {
+        "file": "Piratez_Bonuses.rul",
+        "sha256": "8566d58e82482a948bf2d5bc89651e7a82c852b6583ca94de10f3f8f94e85f23"
+      },
+      {
+        "file": "Piratez_Events.rul",
+        "sha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6"
+      },
+      {
+        "file": "Piratez_Factions.rul",
+        "sha256": "c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95"
+      },
+      {
+        "file": "Piratez_Globals.rul",
+        "sha256": "edb8bcb32e37592bade81150e2cc7b42f3ec8b85b9a892cc015698a5168f2104"
+      },
+      {
+        "file": "Piratez_Mapscripts.rul",
+        "sha256": "3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b"
+      },
+      {
+        "file": "Piratez_Planet.rul",
+        "sha256": "8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a"
+      },
+      {
+        "file": "Piratez_Resources.rul",
+        "sha256": "c9d76d02fe0bde44dda89d98fe8af017700fbb8e6f1fd4fad30727b47487e79c"
+      },
+      {
+        "file": "Piratez_Transformations.rul",
+        "sha256": "de399e11b6eb17fc2b40c7c6f1a823063d497991ef50a83800dd5ceb8e55b6ba"
+      },
+      {
+        "file": "Piratez_Wardrobe.rul",
+        "sha256": "2fd217f762570eaa67dba1d7ef53f6f4727b590cce223d4b4f5e8949f991a503"
+      },
+      {
+        "file": "Piratez.rul",
+        "sha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6"
+      },
+      {
+        "file": "Recolr.rul",
+        "sha256": "d1b8b6187fc630b9905a4411ce2b070ce03ec2e6bc268f6098be428832da25c0"
+      },
+      {
+        "file": "Shotguns_Rebalance.rul",
+        "sha256": "2d14a888bfb9535f21c2dfe18feed3df66b45215fa01af4c229a14f99243751b"
+      },
+      {
+        "file": "Yankes_Scripts.rul",
+        "sha256": "3371c170d9196397c500f87cfdd7b88fffff03c33f1d85e5ad0f9910ca22da3f"
+      }
+    ],
+    "steps": [
+      {
+        "type": "campaignContext",
+        "difficulty": 1,
+        "assumption": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_CAPTAIN_PERSONALITY_TEST",
+        "script": "STR_CAPTAIN_PERSONALITY_TEST",
+        "research": "STR_CAPTAIN_PERSONALITY_TEST",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_CAPTAIN_PUSSY"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_CAPTAIN_PERSONALITY_TEST2",
+        "script": "STR_CAPTAIN_PERSONALITY_TEST2",
+        "research": "STR_CAPTAIN_PUSSY_UP",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_CAPTAIN_PRIEST"
+      },
+      {
+        "type": "advanceMonth",
+        "month": 5,
+        "assumeContinuity": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_BLESSINGS",
+        "script": "STR_BLESSINGS_ACCEL",
+        "research": "STR_WASTELAND_PRIESTESS",
+        "assumeOutcome": true
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_NEWSPAPER": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Indexed deployment equipment recovery; mission generation/victory/recovery conditional",
+        "mapLootEvidence": {
+          "item": "STR_NEWSPAPER",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_ATTACK_BANDIT_RAID",
+          "deploymentRow": 4,
+          "mission": "STR_MUTANT_POGROM_DISTRESS_NO_PENALTY",
+          "script": "recurringTerrorNoPenalty1",
+          "race": "STR_BANDIT",
+          "wave": 2,
+          "month": 5
+        }
+      },
+      {
+        "type": "research",
+        "id": "STR_NEWSPAPER"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_NEWSPAPER",
+        "research": "STR_NEWSPAPER_001",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_WAT_DO"
+      },
+      {
+        "type": "research",
+        "id": "STR_PIRATE_STYLE"
+      },
+      {
+        "type": "research",
+        "id": "STR_JACKSTOWN_SCOUTING"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_JACKSTOWN_SCOUTING",
+        "research": "CIV_ARMOR_LOKNAR_1",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_KULTUR"
+      },
+      {
+        "type": "research",
+        "id": "STR_VIOLENCE"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_CAPTAINS_RANK_01",
+        "script": "STR_CAPTAINS_RANK_01",
+        "research": "STR_CAPTAINS_RANK_01",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_BOUNTY_HUNTING"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Original D bounty deployment equipment recovery; actual mission occurrence and victory assumed",
+        "mapLootEvidence": {
+          "item": "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_LOC_KKK_HOUSE",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_KKK_HOUSE",
+          "script": "humanistHouse1",
+          "race": "STR_MIXED_KKK",
+          "wave": 1,
+          "month": 5
+        }
+      },
+      {
+        "type": "research",
+        "id": "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE"
+      },
+      {
+        "type": "research",
+        "id": "STR_SURVIVAL"
+      },
+      {
+        "type": "research",
+        "id": "STR_WEIRDNESS"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_WEIRDNESS",
+        "research": "STR_LABORATORY",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_CUNNING"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_CUNNING",
+        "research": "STR_GROG_BARREL",
+        "assumeOutcome": false
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_AGENT",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GOVT_AGENT",
+        "research": "STR_SHADOWS",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_ALIEN_ORIGINS"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_CAPTAINS_RANK_02",
+        "script": "STR_CAPTAINS_RANK_02",
+        "research": "STR_CAPTAINS_RANK_02",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_CAPTAINS_RANK_03",
+        "script": "STR_CAPTAINS_RANK_03",
+        "research": "STR_CAPTAINS_RANK_03",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_CAPTAINS_RANK_04",
+        "script": "STR_CAPTAINS_RANK_04",
+        "research": "STR_CAPTAINS_RANK_04",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_CLOAKING_DEVICE"
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 25,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES",
+        "assumeDelivery": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_HUMAN_MASTER",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_HUMAN_MASTER",
+        "research": "STR_UK",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_SMUGGLER_ENGINEER",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_ENGINEER",
+        "research": "STR_SECTOWEED",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_MUTANT_ABILITIES"
+      },
+      {
+        "type": "research",
+        "id": "STR_PSI_LAB"
+      },
+      {
+        "type": "research",
+        "id": "STR_SOULSENSE"
+      },
+      {
+        "type": "research",
+        "id": "STR_QUESTION_OF_DRILL"
+      },
+      {
+        "type": "research",
+        "id": "STR_EMBRACE_THE_POWER"
+      },
+      {
+        "type": "research",
+        "id": "STR_RECRUIT_PEASANTS"
+      },
+      {
+        "type": "research",
+        "id": "STR_HARDWARE_SHOPPING"
+      },
+      {
+        "type": "research",
+        "id": "STR_SMITHING"
+      },
+      {
+        "type": "research",
+        "id": "STR_SCHOOLING_1"
+      },
+      {
+        "type": "research",
+        "id": "STR_CAMOUFLAGE"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_CAMOUFLAGE",
+        "research": "STR_CAMO_PAINT",
+        "assumeOutcome": false
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 33,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:2",
+        "assumeDelivery": true
+      },
+      {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "sourceIndex": 35,
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "receiptKey": "event:STR_GOLD_AT_SEANS_NEW_FACES:run:3",
+        "assumeDelivery": true
+      },
+      {
+        "type": "externalInputs",
+        "items": {},
+        "functions": [
+          "WELL",
+          "SHOP"
+        ],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Retained original starting-base well, not newly constructed",
+        "facilityEvidence": {
+          "facility": "STR_WELL",
+          "mode": "starting-base-retained-v1",
+          "rawSha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+          "x": 3,
+          "y": 3
+        }
+      },
+      {
+        "type": "research",
+        "id": "STR_INSPECT_MACHINERY"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_INSPECT_MACHINERY",
+        "research": "STR_WELL",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_SMALL_RADAR_SYSTEM"
+      },
+      {
+        "type": "research",
+        "id": "STR_COMMUNICATIONS"
+      },
+      {
+        "type": "research",
+        "id": "STR_SCI_REP"
+      },
+      {
+        "type": "research",
+        "id": "STR_CONTACT_BUILDERS"
+      },
+      {
+        "type": "research",
+        "id": "STR_UBER_WHEAT"
+      },
+      {
+        "type": "research",
+        "id": "STR_FARMING"
+      },
+      {
+        "type": "research",
+        "id": "STR_THE_PHARMACIST"
+      },
+      {
+        "type": "research",
+        "id": "STR_GUN_SHOPPING"
+      },
+      {
+        "type": "research",
+        "id": "STR_CONTACT_GENERAL_SUPPLIES"
+      },
+      {
+        "type": "research",
+        "id": "STR_CONTACT_TIGER_TRANSPORT"
+      },
+      {
+        "type": "research",
+        "id": "STR_LOOT_DISTRIBUTION"
+      },
+      {
+        "type": "research",
+        "id": "STR_RECRUITMENT"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_RECRUITMENT",
+        "research": "STR_DIVERGING_PATHS",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_MELEE_SUMMARY"
+      }
+    ],
+    "contextual": true,
+    "actualGameCertified": false
+  },
+  "suffix": [
+    {
+      "type": "externalInputs",
+      "items": {},
+      "functions": [
+        "WELL",
+        "SHOP"
+      ],
+      "funds": 0,
+      "assumption": true,
+      "reason": "Retained original starting-base well, not newly constructed",
+      "facilityEvidence": {
+        "facility": "STR_WELL",
+        "mode": "starting-base-retained-v1",
+        "rawSha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+        "x": 3,
+        "y": 3
+      }
+    },
+    {
+      "type": "research",
+      "id": "STR_INSPECT_MACHINERY"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_INSPECT_MACHINERY",
+      "research": "STR_WELL",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_SMALL_RADAR_SYSTEM"
+    },
+    {
+      "type": "research",
+      "id": "STR_COMMUNICATIONS"
+    },
+    {
+      "type": "research",
+      "id": "STR_SCI_REP"
+    },
+    {
+      "type": "research",
+      "id": "STR_CONTACT_BUILDERS"
+    },
+    {
+      "type": "research",
+      "id": "STR_UBER_WHEAT"
+    },
+    {
+      "type": "research",
+      "id": "STR_FARMING"
+    },
+    {
+      "type": "research",
+      "id": "STR_THE_PHARMACIST"
+    },
+    {
+      "type": "research",
+      "id": "STR_GUN_SHOPPING"
+    },
+    {
+      "type": "research",
+      "id": "STR_CONTACT_GENERAL_SUPPLIES"
+    },
+    {
+      "type": "research",
+      "id": "STR_CONTACT_TIGER_TRANSPORT"
+    },
+    {
+      "type": "research",
+      "id": "STR_LOOT_DISTRIBUTION"
+    },
+    {
+      "type": "research",
+      "id": "STR_RECRUITMENT"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_RECRUITMENT",
+      "research": "STR_DIVERGING_PATHS",
+      "assumeOutcome": false
+    },
+    {
+      "type": "research",
+      "id": "STR_MELEE_SUMMARY"
+    }
+  ],
+  "routeSha256": "9dc73192959e841c231712933c77bf3ad64808899577179c75994365c62f096d",
+  "missing": [],
+  "scope": "Retained default starting well at selected base assumed, not actual construction or observed native retention. Priestess branch blocked in current state; no forced reversal. No stock or score injection.",
+  "actualGameCertified": false,
+  "productionChanged": false
+}

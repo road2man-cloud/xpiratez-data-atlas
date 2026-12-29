@@ -1,0 +1,257 @@
+{
+  "schema": "XPZ_B_GRAPE_FOREST_PREFIX_V1",
+  "priorCommit": "6690059af14f0df6f73c416ad76322a34a834cc3",
+  "routeSource": {
+    "main": "b4d4aedfa25fefe47649248843100384647924be",
+    "worker": "7fecc20a706151fbacc2ed85f0c45e8d36d48b2f",
+    "pin": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    "id": "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+  },
+  "source": {
+    "item": "STR_GRAPES",
+    "mission": "STR_LOC_ZOMBIE_OUTBREAK",
+    "script": "zombieOutbreak",
+    "terrain": "FOREST",
+    "block": "FOREST02",
+    "window": [
+      1,
+      10
+    ],
+    "odds": 18,
+    "perPlacementDraw": "1/17",
+    "originalWeightBucket": {
+      "month": 0,
+      "weight": 100
+    }
+  },
+  "rawPins": {
+    "Piratez_Factions.rul": "c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95",
+    "Piratez_Mapscripts.rul": "3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b",
+    "Piratez_Planet.rul": "8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a"
+  },
+  "enginePins": {
+    "Mod/RuleMissionScript.cpp": "c0515eee2ad45166b0b5d41c067342eb42787c1ab6238235386d93250cf8a87a",
+    "Battlescape/BattlescapeGenerator.cpp": "74c9ba9aebfb88b402204bb569f94ae4a75f98c1cc9acc06c68c0a24fe264db3",
+    "Geoscape/GeoscapeState.cpp": "1a2f7181917954c750c1cd6b54b3f55ffd55e8a025c120133cb84b8887ff3027"
+  },
+  "projection": {
+    "ok": true,
+    "added": 1
+  },
+  "negativeTests": [
+    "wrong version",
+    "wrong source hash",
+    "missing catalog item",
+    "wrong draw pool",
+    "wrong mission window"
+  ],
+  "baseline": {
+    "actions": 575,
+    "month": 20,
+    "research": 642,
+    "funds": 40000
+  },
+  "reservedMonths": [],
+  "blockedSourceActions": [],
+  "inserted": [
+    {
+      "index": 160,
+      "month": 1,
+      "key": "[\"STR_GRAPES\",\"FOREST\",\"FOREST02\",\"STR_LOC_ZOMBIE_OUTBREAK\",\"STR_LOC_ZOMBIE_OUTBREAK\",\"zombieOutbreak\",1]",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_GRAPES": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional mission loot: one grape from verified FOREST02 draw",
+        "mapLootEvidence": {
+          "item": "STR_GRAPES",
+          "terrain": "FOREST",
+          "block": "FOREST02",
+          "deployment": "STR_LOC_ZOMBIE_OUTBREAK",
+          "mission": "STR_LOC_ZOMBIE_OUTBREAK",
+          "script": "zombieOutbreak",
+          "placement": "randomOnBlock",
+          "month": 1
+        }
+      }
+    },
+    {
+      "index": 170,
+      "month": 2,
+      "key": "[\"STR_GRAPES\",\"FOREST\",\"FOREST02\",\"STR_LOC_ZOMBIE_OUTBREAK\",\"STR_LOC_ZOMBIE_OUTBREAK\",\"zombieOutbreak\",2]",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_GRAPES": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional mission loot: one grape from verified FOREST02 draw",
+        "mapLootEvidence": {
+          "item": "STR_GRAPES",
+          "terrain": "FOREST",
+          "block": "FOREST02",
+          "deployment": "STR_LOC_ZOMBIE_OUTBREAK",
+          "mission": "STR_LOC_ZOMBIE_OUTBREAK",
+          "script": "zombieOutbreak",
+          "placement": "randomOnBlock",
+          "month": 2
+        }
+      }
+    },
+    {
+      "index": 192,
+      "month": 3,
+      "key": "[\"STR_GRAPES\",\"FOREST\",\"FOREST02\",\"STR_LOC_ZOMBIE_OUTBREAK\",\"STR_LOC_ZOMBIE_OUTBREAK\",\"zombieOutbreak\",3]",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_GRAPES": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional mission loot: one grape from verified FOREST02 draw",
+        "mapLootEvidence": {
+          "item": "STR_GRAPES",
+          "terrain": "FOREST",
+          "block": "FOREST02",
+          "deployment": "STR_LOC_ZOMBIE_OUTBREAK",
+          "mission": "STR_LOC_ZOMBIE_OUTBREAK",
+          "script": "zombieOutbreak",
+          "placement": "randomOnBlock",
+          "month": 3
+        }
+      }
+    },
+    {
+      "index": 196,
+      "month": 4,
+      "key": "[\"STR_GRAPES\",\"FOREST\",\"FOREST02\",\"STR_LOC_ZOMBIE_OUTBREAK\",\"STR_LOC_ZOMBIE_OUTBREAK\",\"zombieOutbreak\",4]",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_GRAPES": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional mission loot: one grape from verified FOREST02 draw",
+        "mapLootEvidence": {
+          "item": "STR_GRAPES",
+          "terrain": "FOREST",
+          "block": "FOREST02",
+          "deployment": "STR_LOC_ZOMBIE_OUTBREAK",
+          "mission": "STR_LOC_ZOMBIE_OUTBREAK",
+          "script": "zombieOutbreak",
+          "placement": "randomOnBlock",
+          "month": 4
+        }
+      }
+    },
+    {
+      "index": 233,
+      "month": 5,
+      "key": "[\"STR_GRAPES\",\"FOREST\",\"FOREST02\",\"STR_LOC_ZOMBIE_OUTBREAK\",\"STR_LOC_ZOMBIE_OUTBREAK\",\"zombieOutbreak\",5]",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_GRAPES": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional mission loot: one grape from verified FOREST02 draw",
+        "mapLootEvidence": {
+          "item": "STR_GRAPES",
+          "terrain": "FOREST",
+          "block": "FOREST02",
+          "deployment": "STR_LOC_ZOMBIE_OUTBREAK",
+          "mission": "STR_LOC_ZOMBIE_OUTBREAK",
+          "script": "zombieOutbreak",
+          "placement": "randomOnBlock",
+          "month": 5
+        }
+      }
+    },
+    {
+      "index": 239,
+      "month": 6,
+      "key": "[\"STR_GRAPES\",\"FOREST\",\"FOREST02\",\"STR_LOC_ZOMBIE_OUTBREAK\",\"STR_LOC_ZOMBIE_OUTBREAK\",\"zombieOutbreak\",6]",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_GRAPES": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional mission loot: one grape from verified FOREST02 draw",
+        "mapLootEvidence": {
+          "item": "STR_GRAPES",
+          "terrain": "FOREST",
+          "block": "FOREST02",
+          "deployment": "STR_LOC_ZOMBIE_OUTBREAK",
+          "mission": "STR_LOC_ZOMBIE_OUTBREAK",
+          "script": "zombieOutbreak",
+          "placement": "randomOnBlock",
+          "month": 6
+        }
+      }
+    },
+    {
+      "index": 249,
+      "month": 7,
+      "key": "[\"STR_GRAPES\",\"FOREST\",\"FOREST02\",\"STR_LOC_ZOMBIE_OUTBREAK\",\"STR_LOC_ZOMBIE_OUTBREAK\",\"zombieOutbreak\",7]",
+      "step": {
+        "type": "externalInputs",
+        "items": {
+          "STR_GRAPES": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Conditional mission loot: one grape from verified FOREST02 draw",
+        "mapLootEvidence": {
+          "item": "STR_GRAPES",
+          "terrain": "FOREST",
+          "block": "FOREST02",
+          "deployment": "STR_LOC_ZOMBIE_OUTBREAK",
+          "mission": "STR_LOC_ZOMBIE_OUTBREAK",
+          "script": "zombieOutbreak",
+          "placement": "randomOnBlock",
+          "month": 7
+        }
+      }
+    }
+  ],
+  "reboundCount": 50,
+  "end": {
+    "actions": 583,
+    "month": 20,
+    "research": 642,
+    "grapes": 7,
+    "pepper": 7,
+    "funds": 37200,
+    "gamb": false
+  },
+  "allOriginalPrefixActionsPreserved": true,
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "limitations": [
+    "One distinct assumed mission and one grape receipt per month, enforced by this test, not by general replay",
+    "Mission generation, terrain/block RNG, geography and recovery time not simulated",
+    "No full suffix or rank/difficulty replan; construction and budget remain unresolved"
+  ]
+}

@@ -1,0 +1,5 @@
+# XPZ-B-0001 followup-17
+
+2026-12-06, ledger 34. Prior B HEAD e8ddd79ffa83941810a4271686d13cfb4601216e. New isolated conditional replay: 2196 actions, 1427 research, month 30, 27 months saved vs month 57. First STR_CROWNING_UC acquired at original index 7 month 0. All 2137 original actions preserved, 326 receipt indices rebound, 24 sacrifice receipts (one existing), 24 duplicates rejected. 74 blessings before manufacturing, 5 after, zero research lost. Original event rules and engine source hashes verified. Existing jumps split when gate active; first attempt failed on inherited month jump, corrected and replay passed. RNG, within-month delivery and full historical calendar not certified; fixed food projection gap remains. No production modifications.
+
+Next: check A difficulty-1 candidate and integrate B suffix only if independently verified; otherwise inspect independent GDX gates and original fixed sacrifice rewards gap, coordinate shared module work with A/C. Do not repeat successful replay absent input change. Consider explicit delivery-time ordering and check research active gate before declaring actual calendar certification.

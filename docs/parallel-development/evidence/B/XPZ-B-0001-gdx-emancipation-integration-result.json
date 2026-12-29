@@ -1,0 +1,501 @@
+{
+  "schema": "XPZ_B_EMANCIPATION_INTEGRATION_V1",
+  "ledger": 54,
+  "priorSha": "8adf301f3ad09ebcf9ec7587dcd9e0820e2d7b9f5e3ea01a74f7c424040300f6",
+  "sourceA": {
+    "artifact": 16073282827,
+    "run": 47851946756,
+    "commit": "cfcbd5743e7dd06819f3db6a3ca9ef5dd1374b19",
+    "zipSHA256": "8ec69d965258ac6d8df2a71bc21239acd01340c3e23a810dcb4a7bc5b516e554",
+    "jsonSHA256": "6ae34a8d21bfccc1ab52ae5006d74f4e91f0bf6be499ec75870be6ca6ad5a690",
+    "startAction": 2126,
+    "endActionExclusive": 2131,
+    "sourceRouteMatched": true
+  },
+  "aSteps": [
+    {
+      "type": "repeatResearch",
+      "id": "STR_GNOME",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GNOME",
+      "research": "STR_GNOME_TOME_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_CONTACT_GNOME_MUSEUM"
+    },
+    {
+      "type": "research",
+      "id": "STR_PERSON_OF_CULTURE_TRAINING"
+    },
+    {
+      "type": "research",
+      "id": "STR_DIPLOMACY"
+    }
+  ],
+  "tickets39": [],
+  "start": {
+    "actions": 2169,
+    "research": 1444
+  },
+  "end": {
+    "actions": 2169,
+    "research": 1444,
+    "month": 34,
+    "difficulty": 1
+  },
+  "added": [],
+  "lost": [],
+  "log": [
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_EMANCIPATION"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_CIVILIZATION",
+      "added": []
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_GDX_066"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_EMANCIPATION",
+      "added": []
+    },
+    {
+      "a": {
+        "type": "repeatResearch",
+        "id": "STR_GNOME",
+        "assumeAvailability": true
+      },
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_GNOME",
+      "added": []
+    }
+  ],
+  "suffix": [],
+  "goals": [
+    {
+      "id": "STR_GNOME_TOME_3",
+      "active": false,
+      "missing": [
+        "STR_GNOME_TOME_3"
+      ],
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [
+          "STR_CINDERELLA_PROJECT_PREQ"
+        ],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GNOME_TOME_3",
+        "requiresBaseFunc": [],
+        "cost": 0
+      }
+    },
+    {
+      "id": "STR_CINDERELLA_PROJECT_PREQ",
+      "active": false,
+      "missing": [
+        "STR_GNOME_TOME_3",
+        "STR_GNOME_TOME_5",
+        "STR_GNOME_TOME_6",
+        "STR_GNOME_TOME_9",
+        "STR_REJECT_THE_POWER",
+        "STR_GNOME_TOME_13",
+        "STR_CINDERELLA_PROJECT_PREQ"
+      ],
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_GNOME_TOME_3",
+          "STR_GNOME_TOME_5",
+          "STR_GNOME_TOME_6",
+          "STR_GNOME_TOME_9",
+          "STR_REJECT_THE_POWER",
+          "STR_GNOME_TOME_13"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_CINDERELLA_PROJECT_PREQ",
+        "requiresBaseFunc": [],
+        "cost": 0
+      }
+    },
+    {
+      "id": "STR_CONTACT_GNOME_MUSEUM",
+      "active": false,
+      "missing": [
+        "STR_GNOME_TOME_3",
+        "STR_GNOME_TOME_5",
+        "STR_GNOME_TOME_6",
+        "STR_GNOME_TOME_9",
+        "STR_REJECT_THE_POWER",
+        "STR_GNOME_TOME_13",
+        "STR_CINDERELLA_PROJECT_PREQ",
+        "STR_CONTACT_GNOME_MUSEUM"
+      ],
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_CAPTAINS_LOG_01",
+          "STR_SCHOOLING_1",
+          "STR_NO_CIVILIAN_TRAFFIC",
+          "STR_CINDERELLA_PROJECT_PREQ",
+          "STR_NEWSPAPER",
+          "STR_BIG_BONE",
+          "STR_AMPHORE",
+          "STR_OLD_BOOKS"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_CONTACT_GNOME_MUSEUM",
+        "requiresBaseFunc": [],
+        "cost": 10
+      }
+    },
+    {
+      "id": "STR_PERSON_OF_CULTURE_TRAINING",
+      "active": false,
+      "missing": [
+        "STR_GNOME_TOME_3",
+        "STR_GNOME_TOME_5",
+        "STR_GNOME_TOME_6",
+        "STR_GNOME_TOME_9",
+        "STR_REJECT_THE_POWER",
+        "STR_GNOME_TOME_13",
+        "STR_CINDERELLA_PROJECT_PREQ",
+        "STR_CONTACT_GNOME_MUSEUM",
+        "STR_PERSON_OF_CULTURE_TRAINING"
+      ],
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_LIBRARY",
+          "STR_CHRONICLES_001",
+          "STR_CONTACT_GNOME_MUSEUM",
+          "STR_AMMO_MANUFACTURING_1",
+          "STR_METAL_ARMOR",
+          "STR_MOST_COMMON_POWER",
+          "STR_NEPOTISM",
+          "STR_SOCIALIZING",
+          "STR_LINGERIE",
+          "STR_BIKINI_PRODUCTION"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_PERSON_OF_CULTURE_TRAINING",
+        "requiresBaseFunc": [],
+        "cost": 10
+      }
+    },
+    {
+      "id": "STR_DIPLOMACY",
+      "active": false,
+      "missing": [
+        "STR_GNOME_TOME_3",
+        "STR_GNOME_TOME_5",
+        "STR_GNOME_TOME_6",
+        "STR_GNOME_TOME_9",
+        "STR_REJECT_THE_POWER",
+        "STR_GNOME_TOME_13",
+        "STR_CINDERELLA_PROJECT_PREQ",
+        "STR_CONTACT_GNOME_MUSEUM",
+        "STR_PERSON_OF_CULTURE_TRAINING",
+        "STR_DIPLOMACY"
+      ],
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_CONTACT_SMUGGLERS",
+          "STR_CONTACT_DEALERS",
+          "STR_CONTACT_THEBAN",
+          "STR_CONTACT_ROMANICA",
+          "STR_PERSON_OF_CULTURE_TRAINING",
+          "STR_PLOTTING",
+          "STR_BEASTMEN",
+          "STR_HUMANS",
+          "STR_SCHOOLING_2",
+          "STR_CROWNING_UC",
+          "STR_ART_PIECE",
+          "STR_RECRUITMENT_DEP",
+          "STR_CAPTAINS_LOG_02",
+          "STR_CAPTAINS_RANK_06",
+          "STR_HELLERIUM_ECONOMY"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_DIPLOMACY",
+        "requiresBaseFunc": [],
+        "cost": 40
+      }
+    },
+    {
+      "id": "STR_SCHOOLING_2_B",
+      "active": false,
+      "missing": [
+        "STR_GNOME_TOME_3",
+        "STR_GNOME_TOME_5",
+        "STR_GNOME_TOME_6",
+        "STR_GNOME_TOME_9",
+        "STR_REJECT_THE_POWER",
+        "STR_GNOME_TOME_13",
+        "STR_CINDERELLA_PROJECT_PREQ",
+        "STR_CONTACT_GNOME_MUSEUM",
+        "STR_PERSON_OF_CULTURE_TRAINING",
+        "STR_DIPLOMACY",
+        "STR_SCHOOLING_2_B"
+      ],
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_SCHOOLING_2",
+          "STR_ANALYTICS",
+          "STR_OPTRONICS",
+          "STR_POWER_SOURCE_TWEAKING",
+          "STR_CHEMISTRY",
+          "STR_QUANTUM_MECHANICS",
+          "STR_SC_WIRE_USE",
+          "STR_MUTANT_PHYSIOLOGY",
+          "STR_HYPERWAVES",
+          "STR_ENGINEER_PLUS",
+          "STR_WINE",
+          "STR_CHOCOLATE",
+          "STR_MAGNETOHARMONICS",
+          "STR_DIPLOMACY",
+          "STR_EXOSUITS",
+          "STR_ADVANCED_WEAPONS",
+          "STR_SISTER_VICTIM_RECRUITMENT_BRAINER"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_SCHOOLING_2_B",
+        "requiresBaseFunc": [
+          "LIB",
+          "STUDY",
+          "ANAL"
+        ],
+        "cost": 500
+      }
+    },
+    {
+      "id": "STR_CIVILIZATION",
+      "active": false,
+      "missing": [
+        "STR_GNOME_TOME_3",
+        "STR_GNOME_TOME_5",
+        "STR_GNOME_TOME_6",
+        "STR_GNOME_TOME_9",
+        "STR_REJECT_THE_POWER",
+        "STR_GNOME_TOME_13",
+        "STR_CINDERELLA_PROJECT_PREQ",
+        "STR_CONTACT_GNOME_MUSEUM",
+        "STR_PERSON_OF_CULTURE_TRAINING",
+        "STR_DIPLOMACY",
+        "STR_SCHOOLING_2_B",
+        "STR_CIVILIZATION"
+      ],
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_SCHOOLING_2_B",
+          "STR_ANALYTICS",
+          "STR_LUXURY_SPA",
+          "STR_LINGERIE_SET",
+          "STR_INDUSTRIAL_PRINTER",
+          "STR_GOVT_HACKING",
+          "STR_MINING_SHIP_ADVANCE",
+          "STR_GLAMOUR_USE",
+          "STR_PIRATEY_LINGERIE",
+          "STR_GLADIATOR_TRAINING",
+          "STR_ACADEMY_LEGACY",
+          "STR_ARISTOCRACY",
+          "STR_PIRATE_HAT",
+          "STR_CIGAR",
+          "STR_CONTACT_GNOME_MUSEUM",
+          "STR_JUDICAL_EDUCATION",
+          "STR_SIMPLETON_TRAINING",
+          "STR_CAPTAINS_RANK_08"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_CIVILIZATION",
+        "requiresBaseFunc": [
+          "LIB",
+          "CULT",
+          "ANAL"
+        ],
+        "cost": 100
+      }
+    },
+    {
+      "id": "STR_EMANCIPATION",
+      "active": false,
+      "missing": [
+        "STR_GNOME_TOME_3",
+        "STR_GNOME_TOME_5",
+        "STR_GNOME_TOME_6",
+        "STR_GNOME_TOME_9",
+        "STR_REJECT_THE_POWER",
+        "STR_GNOME_TOME_13",
+        "STR_CINDERELLA_PROJECT_PREQ",
+        "STR_CONTACT_GNOME_MUSEUM",
+        "STR_PERSON_OF_CULTURE_TRAINING",
+        "STR_DIPLOMACY",
+        "STR_SCHOOLING_2_B",
+        "STR_CIVILIZATION",
+        "STR_EMANCIPATION"
+      ],
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_CIVILIZATION",
+          "STR_SLAVE_SKILLED_TRAINING",
+          "STR_CROWNING_UC"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_EMANCIPATION",
+        "requiresBaseFunc": [
+          "CULT"
+        ],
+        "cost": 20
+      }
+    },
+    {
+      "id": "STR_GDX_066",
+      "active": false,
+      "missing": [
+        "STR_GNOME_TOME_3",
+        "STR_GNOME_TOME_5",
+        "STR_GNOME_TOME_6",
+        "STR_GNOME_TOME_9",
+        "STR_REJECT_THE_POWER",
+        "STR_GNOME_TOME_13",
+        "STR_CINDERELLA_PROJECT_PREQ",
+        "STR_CONTACT_GNOME_MUSEUM",
+        "STR_PERSON_OF_CULTURE_TRAINING",
+        "STR_DIPLOMACY",
+        "STR_SCHOOLING_2_B",
+        "STR_CIVILIZATION",
+        "STR_EMANCIPATION",
+        "STR_GDX_066"
+      ],
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_GDX_064",
+          "STR_DOCTOR_X_A40",
+          "STR_EMANCIPATION",
+          "STR_HONOR"
+        ],
+        "disables": [
+          "STR_GDX_065",
+          "STR_GDX_067",
+          "STR_TEC_081"
+        ],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GDX_066",
+        "requiresBaseFunc": [],
+        "cost": 3
+      }
+    }
+  ],
+  "stocks": {
+    "STR_DOCTOR_X_A40": 1,
+    "STR_FOWLER_SWORD": 1,
+    "STR_GDX_LAB_BLUEPRINT": 1,
+    "STR_GNOME": 0
+  },
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "next": "Resolve first failed action using native-backed source; preserve exact A and B candidates."
+}

@@ -1,0 +1,616 @@
+{
+  "schema": "XPZ_B_ALIEN_SHADOWS_CLOAK_REPLAY_V1",
+  "A": "20e2eef844bfe93fde567cc867d083821c22bccd",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "rawPins": {
+    "Piratez.rul": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "Piratez_Events.rul": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6"
+  },
+  "start": {
+    "actions": 25,
+    "month": 5,
+    "difficulty": 1,
+    "research": 55,
+    "funds": 0,
+    "score": null,
+    "glamour": 0,
+    "agentStock": 0,
+    "agent": false,
+    "alien": false,
+    "shadows": false,
+    "ranks": [
+      false,
+      false,
+      false
+    ],
+    "cloak": false,
+    "pending": null
+  },
+  "afterEvent": {
+    "actions": 26,
+    "month": 5,
+    "difficulty": 1,
+    "research": 57,
+    "funds": 0,
+    "score": null,
+    "glamour": 0,
+    "agentStock": 0,
+    "agent": true,
+    "alien": false,
+    "shadows": false,
+    "ranks": [
+      false,
+      false,
+      false
+    ],
+    "cloak": false,
+    "pending": "STR_GOVT_AGENT"
+  },
+  "end": {
+    "actions": 32,
+    "month": 5,
+    "difficulty": 1,
+    "research": 63,
+    "funds": 0,
+    "score": null,
+    "glamour": 0,
+    "agentStock": 0,
+    "agent": true,
+    "alien": true,
+    "shadows": true,
+    "ranks": [
+      true,
+      true,
+      true
+    ],
+    "cloak": true,
+    "pending": null
+  },
+  "checks": [
+    {
+      "id": "exact_25_action_restore",
+      "pass": true
+    },
+    {
+      "id": "original_event_eligible",
+      "pass": true,
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "unknown": [],
+        "month": 5,
+        "weight": 150,
+        "totalWeight": 995,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "id": "cloak_before_dependencies",
+      "pass": true,
+      "reason": "필수 dependencies 미완료: STR_SHADOWS; 필수 dependencies 미완료: STR_CAPTAINS_RANK_04"
+    },
+    {
+      "id": "agent_lab_without_sample",
+      "pass": true,
+      "reason": "필수 실물 미확인: STR_GOVT_AGENT"
+    },
+    {
+      "id": "unrelated_event_research",
+      "pass": true,
+      "reason": "동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[],\"unknown\":[{\"at\":25,\"source\":\"STR_GOLD_AT_SEANS_NEW_FACES\",\"script\":\"STR_CAPTAIN_GOLD_EVENTS_1\",\"reason\":\"Original event or mission script unavailable\"}]}"
+    },
+    {
+      "id": "agent_event_no_specimen_injection",
+      "pass": true,
+      "trace": {
+        "added": [
+          "GOVT_ARMOR_P1",
+          "STR_GOVT_AGENT"
+        ],
+        "removed": [],
+        "closed": [],
+        "reopened": [],
+        "conditional": true,
+        "notes": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함",
+          "이벤트 실행 및 연구 지급 추첨 결과를 가정",
+          "이벤트 스케줄러의 실제 발생 시점·결과는 세이브 없이 증명되지 않음",
+          "가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료",
+          "조건부 자동 연구 큐(엔진 실행 미검증): GOVT_ARMOR_P1 ← STR_GOVT_AGENT",
+          "이벤트·임무 원천·lookup 완료 후 무료 연구 후보 STR_HUMANS, STR_ARISTOCRACY, STR_MEGAPOL, STR_MARSEC, STR_NUNITY, STR_NINJA, STR_JILLSVILLE, STR_LAMIA_ENCLAVES, STR_ALIEN_RESEARCH, STR_ALIEN_HARVEST, STR_ALIEN_ABDUCTION, STR_MISSION_SWAY_GOVT, STR_ALIEN_BASE, STR_ALIEN_TERROR, STR_ALIEN_RETALIATION, STR_ALIEN_SUPPLY, STR_MISSION_FREIGHT, STR_MISSION_GOLD_TRANSPORT, STR_MISSION_MINING, STR_MISSION_MILITARY_SUPPLY, STR_MISSION_COURIER, STR_MISSION_PASSENGER, STR_ALIEN_INFILTRATION, STR_MISSION_SURVEY, STR_MISSION_DIPLOMACY, STR_MISSION_CONVERSION, STR_MISSION_SUPERVISION, STR_MISSION_MERCENARY_ASSIGNMENT, STR_MISSION_RAID, STR_MISSION_SMUGGLING, STR_SHADOWS, STR_OLD_BOOKS, STR_BRIEFCASE, STR_WRENCH, STR_CRACK, STR_VODKA, STR_BEER, STR_SLAVE, STR_PADD, STR_CASH_BAG, STR_MONEY_PURSE, STR_GOVT_CORPSE, STR_BATON, STR_SUPER_STAPLER, STR_UAC_SHOTGUN, STR_UAC_CARBINE, STR_UAC_RIFLE, STR_PISTOL, STR_PISTOL_BM, STR_REVOLVER, STR_REVOLVER_POLICE, STR_SNUBBY, STR_GOVT_MAGNUM, STR_SMG_10MM, STR_MP, STR_MINI_SMG, STR_SHOTGUN_POLICE, STR_SMALL_MEDIPACK, STR_SILVER_BAR, STR_GOVT_ROGUE_OFFICER, STR_GOVT_ROGUE_COLONEL, STR_GOVT_GENERAL, STR_SMUGGLER, STR_RODELHIA, STR_PEREGRINES, STR_RIMRIDERS, STR_NUBIRAN, STR_DEEP_ONE, STR_AQUATOID, STR_DOOM_HUMAN_AUTOPSY, STR_ALIEN_ABDUCTION_PIR, STR_GOVT_CORRUPTION, STR_LIFTER, STR_MARS_BACKGROUND, STR_RAIDER_SUBCONTRACTING, STR_VESSEL_BANDIT_MOSQUITO, STR_VESSEL_BANDIT_WASP, STR_VESSEL_BANDIT_COBRA, STR_VESSEL_POL_PATROL, STR_VESSEL_MILCONVOY, STR_VESSEL_BANDIT_ZEPP, STR_DOLLAR_BRIEFCASE, STR_GRAVBALL_LEAGUE, STR_HELLERIUM_ECONOMY, STR_STARGOD_TIME, STR_PINUP_068, STR_PINUP_072, STR_PINUP_090, STR_PINUP_130, STR_PINUP_114, STR_PINUP_115, STR_PINUP_122, STR_PINUP_134, STR_PINUP_143, STR_PINUP_151, STR_PINUP_152, STR_PINUP_153, STR_PINUP_154, STR_PINUP_155, STR_VIP_009, STR_VIP_022"
+        ]
+      },
+      "choice": {
+        "id": "STR_SHADOWS",
+        "ticketCount": 1,
+        "totalTickets": 101,
+        "probability": 0.009900990099009901,
+        "conditional": true,
+        "sequential": false,
+        "provenanceKnown": true,
+        "direct": true,
+        "guards": []
+      },
+      "glamour": 0
+    },
+    {
+      "id": "wrong_free_award",
+      "pass": true,
+      "reason": "원천 연구 완료 시점의 무료 연구 보상 목록에 없음: STR_CLOAKING_DEVICE"
+    },
+    {
+      "id": "shadows_via_real_free_award",
+      "pass": true
+    },
+    {
+      "id": "alien_origins_unlocked_and_researched",
+      "pass": true
+    },
+    {
+      "id": "rank_2_research_gates_met_score_unknown",
+      "pass": true,
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [],
+        "unknown": [
+          "평가 점수 미확인"
+        ],
+        "month": 5,
+        "weight": 100,
+        "totalWeight": 100,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "id": "rank_3_research_gates_met_score_unknown",
+      "pass": true,
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [],
+        "unknown": [
+          "평가 점수 미확인"
+        ],
+        "month": 5,
+        "weight": 100,
+        "totalWeight": 100,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "id": "rank_4_research_gates_met_score_unknown",
+      "pass": true,
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [],
+        "unknown": [
+          "평가 점수 미확인"
+        ],
+        "month": 5,
+        "weight": 100,
+        "totalWeight": 100,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "id": "ordinary_cloak_at_difficulty_1",
+      "pass": true
+    },
+    {
+      "id": "no_dream_only_event",
+      "pass": true
+    }
+  ],
+  "record": {
+    "schema": "XPZ_VO2_FORWARD_WITNESS_V1",
+    "sourceVersion": "v.o2",
+    "sourceHashes": [
+      {
+        "file": "HitFX-basic.rul",
+        "sha256": "bd166fb81b7a140ea67310c15cafaf9b4716fef2bdd0896f6025e8295f511ecf"
+      },
+      {
+        "file": "Piratez_Armors.rul",
+        "sha256": "4c8956ae97ea267a6545cc2456fb677373a9148a951a6a154db3829ceac294bc"
+      },
+      {
+        "file": "Piratez_BaseNames.rul",
+        "sha256": "d2d3c491dcb137a64950e7ecf0c31a29144f12420c01d6ff1262720905c2ecff"
+      },
+      {
+        "file": "Piratez_Bonuses.rul",
+        "sha256": "8566d58e82482a948bf2d5bc89651e7a82c852b6583ca94de10f3f8f94e85f23"
+      },
+      {
+        "file": "Piratez_Events.rul",
+        "sha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6"
+      },
+      {
+        "file": "Piratez_Factions.rul",
+        "sha256": "c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95"
+      },
+      {
+        "file": "Piratez_Globals.rul",
+        "sha256": "edb8bcb32e37592bade81150e2cc7b42f3ec8b85b9a892cc015698a5168f2104"
+      },
+      {
+        "file": "Piratez_Mapscripts.rul",
+        "sha256": "3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b"
+      },
+      {
+        "file": "Piratez_Planet.rul",
+        "sha256": "8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a"
+      },
+      {
+        "file": "Piratez_Resources.rul",
+        "sha256": "c9d76d02fe0bde44dda89d98fe8af017700fbb8e6f1fd4fad30727b47487e79c"
+      },
+      {
+        "file": "Piratez_Transformations.rul",
+        "sha256": "de399e11b6eb17fc2b40c7c6f1a823063d497991ef50a83800dd5ceb8e55b6ba"
+      },
+      {
+        "file": "Piratez_Wardrobe.rul",
+        "sha256": "2fd217f762570eaa67dba1d7ef53f6f4727b590cce223d4b4f5e8949f991a503"
+      },
+      {
+        "file": "Piratez.rul",
+        "sha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6"
+      },
+      {
+        "file": "Recolr.rul",
+        "sha256": "d1b8b6187fc630b9905a4411ce2b070ce03ec2e6bc268f6098be428832da25c0"
+      },
+      {
+        "file": "Shotguns_Rebalance.rul",
+        "sha256": "2d14a888bfb9535f21c2dfe18feed3df66b45215fa01af4c229a14f99243751b"
+      },
+      {
+        "file": "Yankes_Scripts.rul",
+        "sha256": "3371c170d9196397c500f87cfdd7b88fffff03c33f1d85e5ad0f9910ca22da3f"
+      }
+    ],
+    "steps": [
+      {
+        "type": "campaignContext",
+        "difficulty": 1,
+        "assumption": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_CAPTAIN_PERSONALITY_TEST",
+        "script": "STR_CAPTAIN_PERSONALITY_TEST",
+        "research": "STR_CAPTAIN_PERSONALITY_TEST",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_CAPTAIN_PUSSY"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_CAPTAIN_PERSONALITY_TEST2",
+        "script": "STR_CAPTAIN_PERSONALITY_TEST2",
+        "research": "STR_CAPTAIN_PUSSY_UP",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_CAPTAIN_PRIEST"
+      },
+      {
+        "type": "advanceMonth",
+        "month": 5,
+        "assumeContinuity": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_BLESSINGS",
+        "script": "STR_BLESSINGS_ACCEL",
+        "research": "STR_WASTELAND_PRIESTESS",
+        "assumeOutcome": true
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_NEWSPAPER": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Indexed deployment equipment recovery; mission generation/victory/recovery conditional",
+        "mapLootEvidence": {
+          "item": "STR_NEWSPAPER",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_ATTACK_BANDIT_RAID",
+          "deploymentRow": 4,
+          "mission": "STR_MUTANT_POGROM_DISTRESS_NO_PENALTY",
+          "script": "recurringTerrorNoPenalty1",
+          "race": "STR_BANDIT",
+          "wave": 2,
+          "month": 5
+        }
+      },
+      {
+        "type": "research",
+        "id": "STR_NEWSPAPER"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_NEWSPAPER",
+        "research": "STR_NEWSPAPER_001",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_WAT_DO"
+      },
+      {
+        "type": "research",
+        "id": "STR_PIRATE_STYLE"
+      },
+      {
+        "type": "research",
+        "id": "STR_JACKSTOWN_SCOUTING"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_JACKSTOWN_SCOUTING",
+        "research": "CIV_ARMOR_LOKNAR_1",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_KULTUR"
+      },
+      {
+        "type": "research",
+        "id": "STR_VIOLENCE"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_CAPTAINS_RANK_01",
+        "script": "STR_CAPTAINS_RANK_01",
+        "research": "STR_CAPTAINS_RANK_01",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_BOUNTY_HUNTING"
+      },
+      {
+        "type": "externalInputs",
+        "items": {
+          "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE": 1
+        },
+        "functions": [],
+        "funds": 0,
+        "assumption": true,
+        "reason": "Original D bounty deployment equipment recovery; actual mission occurrence and victory assumed",
+        "mapLootEvidence": {
+          "item": "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE",
+          "placement": "deploymentItemSet",
+          "deployment": "STR_LOC_KKK_HOUSE",
+          "deploymentRow": 1,
+          "mission": "STR_LOC_KKK_HOUSE",
+          "script": "humanistHouse1",
+          "race": "STR_MIXED_KKK",
+          "wave": 1,
+          "month": 5
+        }
+      },
+      {
+        "type": "research",
+        "id": "STR_TROPHY_TARGET_50_MUTANT_ALLIANCE"
+      },
+      {
+        "type": "research",
+        "id": "STR_SURVIVAL"
+      },
+      {
+        "type": "research",
+        "id": "STR_WEIRDNESS"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_WEIRDNESS",
+        "research": "STR_LABORATORY",
+        "assumeOutcome": false
+      },
+      {
+        "type": "research",
+        "id": "STR_CUNNING"
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_CUNNING",
+        "research": "STR_GROG_BARREL",
+        "assumeOutcome": false
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+        "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+        "research": "STR_GOVT_AGENT",
+        "assumeOutcome": true
+      },
+      {
+        "type": "freeResearch",
+        "source": "STR_GOVT_AGENT",
+        "research": "STR_SHADOWS",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_ALIEN_ORIGINS"
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_CAPTAINS_RANK_02",
+        "script": "STR_CAPTAINS_RANK_02",
+        "research": "STR_CAPTAINS_RANK_02",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_CAPTAINS_RANK_03",
+        "script": "STR_CAPTAINS_RANK_03",
+        "research": "STR_CAPTAINS_RANK_03",
+        "assumeOutcome": true
+      },
+      {
+        "type": "eventResearch",
+        "event": "STR_CAPTAINS_RANK_04",
+        "script": "STR_CAPTAINS_RANK_04",
+        "research": "STR_CAPTAINS_RANK_04",
+        "assumeOutcome": true
+      },
+      {
+        "type": "research",
+        "id": "STR_CLOAKING_DEVICE"
+      }
+    ],
+    "contextual": true,
+    "actualGameCertified": false
+  },
+  "suffix": [
+    {
+      "type": "eventResearch",
+      "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+      "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+      "research": "STR_GOVT_AGENT",
+      "assumeOutcome": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_GOVT_AGENT",
+      "research": "STR_SHADOWS",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_ALIEN_ORIGINS"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_CAPTAINS_RANK_02",
+      "script": "STR_CAPTAINS_RANK_02",
+      "research": "STR_CAPTAINS_RANK_02",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_CAPTAINS_RANK_03",
+      "script": "STR_CAPTAINS_RANK_03",
+      "research": "STR_CAPTAINS_RANK_03",
+      "assumeOutcome": true
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_CAPTAINS_RANK_04",
+      "script": "STR_CAPTAINS_RANK_04",
+      "research": "STR_CAPTAINS_RANK_04",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_CLOAKING_DEVICE"
+    }
+  ],
+  "routeSha256": "22c1d13c1e630d730d93ff4f9b6ea5ee9b469c76eaef6f8b80c240a66d3413b3",
+  "eventVerdict": {
+    "kind": "conditional",
+    "blocked": [],
+    "pending": [
+      "실행 확률 15%의 무작위 통과 필요",
+      "월간 이벤트 가중치 추첨에서 선택되어야 함"
+    ],
+    "unknown": [],
+    "month": 5,
+    "weight": 150,
+    "totalWeight": 995,
+    "eligibleIfConditionsMet": true
+  },
+  "rankVerdicts": [
+    {
+      "id": "STR_CAPTAINS_RANK_02",
+      "minScore": 3000,
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [],
+        "unknown": [
+          "평가 점수 미확인"
+        ],
+        "month": 5,
+        "weight": 100,
+        "totalWeight": 100,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "id": "STR_CAPTAINS_RANK_03",
+      "minScore": 4000,
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [],
+        "unknown": [
+          "평가 점수 미확인"
+        ],
+        "month": 5,
+        "weight": 100,
+        "totalWeight": 100,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "id": "STR_CAPTAINS_RANK_04",
+      "minScore": 5000,
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [],
+        "unknown": [
+          "평가 점수 미확인"
+        ],
+        "month": 5,
+        "weight": 100,
+        "totalWeight": 100,
+        "eligibleIfConditionsMet": true
+      }
+    }
+  ],
+  "cloakRule": {
+    "requires": [],
+    "dependencies": [
+      "STR_SHADOWS",
+      "STR_CAPTAINS_RANK_04"
+    ],
+    "disables": [],
+    "reenables": [],
+    "unlocks": [],
+    "lookup": null,
+    "getOneFree": [],
+    "getOneFreeProtected": {},
+    "sequentialGetOneFree": false,
+    "repeatable": false,
+    "needItem": false,
+    "destroyItem": false,
+    "returnsItem": false,
+    "neededItem": "STR_CLOAKING_DEVICE",
+    "requiresBaseFunc": [],
+    "cost": 20
+  },
+  "missing": [],
+  "scope": "Conditional research replay, no actual mission/event RNG or score/calendar certification; direct event research rather than capture. No inventory or score injection.",
+  "actualGameCertified": false,
+  "productionChanged": false
+}

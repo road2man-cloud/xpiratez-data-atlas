@@ -1,0 +1,214 @@
+{
+    "schema":  "XPZ_B_EVIDENCE_REGISTRATION_V1",
+    "ledgerRevision":  54,
+    "parent":  "6dfec81baad9cdaece8f5e51e1f7d8f3dcd413bd",
+    "replayBase":  "b4d4aedfa25fefe47649248843100384647924be",
+    "candidate":  {
+                      "actions":  2211,
+                      "research":  1480,
+                      "month":  34,
+                      "difficulty":  1,
+                      "knight60":  1,
+                      "funds":  574981000,
+                      "actualGameCertified":  false,
+                      "productionChanged":  false,
+                      "finalResultSha256":  "80041db02f6b8df6b2aebb2fdff2580b664bafa6ea9e8437532e3480126f7dc5"
+                  },
+    "files":  [
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-attempt-1-followup-40.md",
+                      "sha256":  "7d4c1070e3e2c0cbdb5ebfc93427d5b17538380c69a999e2af370f3bae64c1ff",
+                      "gitBlob":  "6cc78187af25b55bbe70a7545ac95e651014f93a",
+                      "bytes":  1120
+                  },
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-attempt-1-followup-42.md",
+                      "sha256":  "813134276ee972043bebb00e38979f0a007c724fb5a15d54de9ad2efe62b8bdb",
+                      "gitBlob":  "02a4b5872a1bc9fbcb805ce35f7cbf9021af7762",
+                      "bytes":  1273
+                  },
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-attempt-1-followup-49.md",
+                      "sha256":  "3a0193767747aeeff02d7e5a3cc832e2b17d651f4708dfe0dea8e042f79dd589",
+                      "gitBlob":  "34b3a8407025f7cb6ff51b7736dd45a8c2bb652d",
+                      "bytes":  1261
+                  },
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-attempt-1-followup-51.md",
+                      "sha256":  "4ec5d6a5af6aacf35bb3336f3130e50c813b0687cad3bb5e8c4aee57bd9574dc",
+                      "gitBlob":  "bd5cff79087ca11c6614594c2421e545dafc42f5",
+                      "bytes":  1353
+                  },
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-attempt-1-followup-53.md",
+                      "sha256":  "6a4ab31dc0adbb1ebbdd2b8c46f63e83d8d70d4056b7a13a4b8c1bb7688df741",
+                      "gitBlob":  "7f7254edb6fef6426590c74f62a859e81e3257bc",
+                      "bytes":  1084
+                  },
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-attempt-1-followup-54.md",
+                      "sha256":  "8e77d90b338a078944cb34b6f4c00f1a53b396bf73f01a2d79dc0474500d80dc",
+                      "gitBlob":  "c1f471f8c6d9d525aeda55499da141495d96be43",
+                      "bytes":  1370
+                  },
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-attempt-1-followup-54b.md",
+                      "sha256":  "9403a049627bd1f06cc204ab3f8e212e2674284a0ccb84091368da19fc412a76",
+                      "gitBlob":  "4559ccf8f32b1f6059daca2194c7fc092ec0a8eb",
+                      "bytes":  864
+                  },
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-attempt-1-followup-55.md",
+                      "sha256":  "9636494c2f3702b147fa84398569587c6b0c17d00e288eb30a0623129d3b31e8",
+                      "gitBlob":  "6b82b4e4cfc28ec69777bf59f922f4259254aa17",
+                      "bytes":  958
+                  },
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-attempt-1-followup-56.md",
+                      "sha256":  "385b5a6368c5c9bac46f473d53a0d24e8401a701da7b554dc64401d5e6d1f833",
+                      "gitBlob":  "560e2825e9b140a58d58527cd3be03fe8bd72755",
+                      "bytes":  1696
+                  },
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-gdx-emancipation-integration-result.json",
+                      "sha256":  "677f6021c652abdda0acefca8244a0f3df000a9ac154b40c0d8286bdd629103e",
+                      "gitBlob":  "351ca41491ff813bfe22a7418e6bac4b203945c7",
+                      "bytes":  12923
+                  },
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-gdx-gnome-emancipation-recovery-result.json",
+                      "sha256":  "a2025c47d2b79f7dea8924692331f537fd9edaf1977a4ccaf369c9d1f9c67768",
+                      "gitBlob":  "f26c2f319317d61ccf76a5350c909a5ee9e25db0",
+                      "bytes":  15886
+                  },
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-gdx-knight60-final-result.json",
+                      "sha256":  "80041db02f6b8df6b2aebb2fdff2580b664bafa6ea9e8437532e3480126f7dc5",
+                      "gitBlob":  "6eedafb6ebf47f18c759e718b2498c9eca880050",
+                      "bytes":  10540
+                  },
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-gdx-knight-armor-frontier-result.json",
+                      "sha256":  "90fee0fbccfeaeca8678394f2aaebea35eb76aab622360751a67694b613b0989",
+                      "gitBlob":  "f9efe9714eb53cf518c60c269ba6edc195b93c56",
+                      "bytes":  53004
+                  },
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-gdx-knight-electric-supply-result.json",
+                      "sha256":  "f83c1841a6618ad0430e24ac87964cafe49ae3ee395277b910a6123c1c4f85d7",
+                      "gitBlob":  "c7eb5e1d2cbbb9fe2243fb532014e14d598ff65f",
+                      "bytes":  60736
+                  },
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-gdx-knight-gate-frontier-result.json",
+                      "sha256":  "b541c16fa65217b8135b62475d23b33d6bb43228cd90f38cce3d50a219fa74b9",
+                      "gitBlob":  "964272991131bf8716e9de1bba0e2982543d60c4",
+                      "bytes":  193081
+                  },
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-gdx-knight-jacklazy-disk-result.json",
+                      "sha256":  "40bb77dd28aafa9a78b5e07ea472e0d9b953073fe3a51da3da0f8afccd8d4478",
+                      "gitBlob":  "2fc64a707ef0996efe945e92a568e7e5de74f37c",
+                      "bytes":  8814
+                  },
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-gdx-knight-laser-armor-result.json",
+                      "sha256":  "6e98a6d3eb74aeaf154dda5b02897a4aca2f7d9609fc3ff1c356cf44fc314094",
+                      "gitBlob":  "741249b2255b4b382cbf9b06a0de341550c2ebc3",
+                      "bytes":  202116
+                  },
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-gdx-knight-laser-gauss-result.json",
+                      "sha256":  "afded2cd93efb33c315c1487d5067c1f9c9f2c2570a65df5875fe149d576b77f",
+                      "gitBlob":  "c11230cc1a1e61a3d90a8ffd771ab6c5194ab673",
+                      "bytes":  4198
+                  },
+                  {
+                      "path":  "docs/parallel-development/evidence/B/XPZ-B-0001-gdx-knight-manufacture-result.json",
+                      "sha256":  "44e919839de429cbe6638343a35935fb5e5a7dae838859e1451d44503c76e821",
+                      "gitBlob":  "9a099f8d86e943c622e02a5de81ad0511167db6f",
+                      "bytes":  117215
+                  },
+                  {
+                      "path":  "tools/test-parallel-XPZ-B-0001-gdx-emancipation-integration.mjs",
+                      "sha256":  "bd45addf0c38954bb015650e7e0bddce923c552ed2d03fec650698aecfddedbc",
+                      "gitBlob":  "3829a6d0b4c73972655ccad8449dee97e019a71d",
+                      "bytes":  24121
+                  },
+                  {
+                      "path":  "tools/test-parallel-XPZ-B-0001-gdx-gnome-emancipation-recovery.mjs",
+                      "sha256":  "a835eb61fd767526329da8663eba58e30d990b7253c0d070718a4472d6368a6b",
+                      "gitBlob":  "f92f038c277eb551108c385b6dc1bfe0c4d9d4cb",
+                      "bytes":  25546
+                  },
+                  {
+                      "path":  "tools/test-parallel-XPZ-B-0001-gdx-knight60-final.mjs",
+                      "sha256":  "8f7906bc011642a5101903260bbb5de62e08c09ba15397b8bb2b258f1dbef0e2",
+                      "gitBlob":  "850ebfc20c5a805a6710ed0984b480d3a57de125",
+                      "bytes":  34324
+                  },
+                  {
+                      "path":  "tools/test-parallel-XPZ-B-0001-gdx-knight-armor-frontier.mjs",
+                      "sha256":  "b0754ce83b31443acf348413dd0e102d9742f88078aec4c03b591aba2895f54f",
+                      "gitBlob":  "de3de8df70cb0380959ea34680b72fb345bea421",
+                      "bytes":  25736
+                  },
+                  {
+                      "path":  "tools/test-parallel-XPZ-B-0001-gdx-knight-electric-supply.mjs",
+                      "sha256":  "62ba058f15e1dab2678921ba07413a1ee1e24fa06a2f6ef138c41732d0dbfe92",
+                      "gitBlob":  "b8736856e34188d9f58ae686575f0fcf7e1064df",
+                      "bytes":  27469
+                  },
+                  {
+                      "path":  "tools/test-parallel-XPZ-B-0001-gdx-knight-gate-frontier.mjs",
+                      "sha256":  "4d9d89911b16d4ebdb58f0d3e102c79e4489d19172056968e6432ca4f2287525",
+                      "gitBlob":  "5cb22e744f2b9e3fb83ece3b1020cfebca9a27a5",
+                      "bytes":  29770
+                  },
+                  {
+                      "path":  "tools/test-parallel-XPZ-B-0001-gdx-knight-jacklazy-disk.mjs",
+                      "sha256":  "34c0faa75e0790bce7546f03b2eb8d7bde56ff765c7c20d2b08f1b04fb2b4454",
+                      "gitBlob":  "861f9d6f821c8eb0eea1cbe93e0d0fe29feb9d9a",
+                      "bytes":  31613
+                  },
+                  {
+                      "path":  "tools/test-parallel-XPZ-B-0001-gdx-knight-laser-armor.mjs",
+                      "sha256":  "7cfd95c6731cd39e1d744906c8f32770587ac464393edb73ef330f1831dd28a5",
+                      "gitBlob":  "0a7e61d7c77fa66469280c48f9c5f13fea54524c",
+                      "bytes":  32831
+                  },
+                  {
+                      "path":  "tools/test-parallel-XPZ-B-0001-gdx-knight-laser-gauss.mjs",
+                      "sha256":  "7c0e039bfde4cba89d641a8deba406830253d752161fc27093aa237548996755",
+                      "gitBlob":  "03116baae9e02f714dc2dbc6862c3130ef49752a",
+                      "bytes":  31603
+                  },
+                  {
+                      "path":  "tools/test-parallel-XPZ-B-0001-gdx-knight-manufacture.mjs",
+                      "sha256":  "faf49d405d15bce3e4eafbd2162e8f43b3e3254da73b73a63e0b266d2e293609",
+                      "gitBlob":  "9fe81a839222fe22de76169a225e0467c7e9c74c",
+                      "bytes":  26038
+                  }
+              ],
+    "diagnosticOnly":  [
+                           "docs/parallel-development/evidence/B/XPZ-B-0001-gdx-emancipation-integration-result.json",
+                           "tools/test-parallel-XPZ-B-0001-gdx-emancipation-integration.mjs"
+                       ],
+    "excluded":  [
+                     "tools/test-parallel-XPZ-B-0001-gdx-gnome-stock-probe.mjs",
+                     "public/db-runtime.js",
+                     "public/soldiers/modern/specimen-supply.js"
+                 ],
+    "integrationBlocker":  {
+                               "path":  "public/research-v2/forward/forward-core-a-guard-b31.mjs",
+                               "gitBlob":  "229444f907104e9767b6c16a2f77a59d1f44e639",
+                               "presentOnWorkerParent":  false,
+                               "owner":  "A",
+                               "note":  "Local pinned guard, raw rules and native sources needed. Historical evidence is not standalone CI proof."
+                           },
+    "baseArtifact":  {
+                         "id":  "16046913545",
+                         "sha256":  "92514bf8c004cd09e186cbdd98148356d9e9a67cce75d1011992fb6d3f6b3a2d"
+                     },
+    "next":  "Verify remote fast-forward and file blobs; coordinate A-owned engine integration and actual game gates. Restore evidence JSON to root filenames for replay. Preserve month30 alternative; do not repeat successful candidate unless sources change."
+}

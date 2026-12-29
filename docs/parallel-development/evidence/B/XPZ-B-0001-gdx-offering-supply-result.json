@@ -1,0 +1,1891 @@
+{
+  "schema": "XPZ_B_GDX_OFFERING_A40_CONTINUATION_V1",
+  "source": {
+    "main": "ca2da38ff560d51e9ad98fd565507e7ab794997e",
+    "b": "b38c39ab49035ae66623efa5f5e01a849de9d205",
+    "aCommit": "8c38aa9c0571da59253aca2ce52e34d6242fef06",
+    "ledger": 44,
+    "artifactId": 16046913545,
+    "artifactSha256": "92514bf8c004cd09e186cbdd98148356d9e9a67cce75d1011992fb6d3f6b3a2d",
+    "previousDuelReportSha256": "0f2113730759a32c92b8d466528d50a74a16337f09a9483d0e069c29b321ee3d",
+    "pins": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/forward-core.js": "3d32a3dbab22f0d3fa310447eacb8254f699baf4",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b",
+      "public/soldiers/modern/logical-research-route.js": "1cd4b19942f12500b2e052fcea279f6c9a8e9134"
+    },
+    "aGuard": "229444f907104e9767b6c16a2f77a59d1f44e639",
+    "aStateKey": "98ff32011e5c7241da10714fa594925be955c1b5e4d0718ce85002cb5070c2ea",
+    "ruleSha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "eventSha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6",
+    "partialResultSha256": "5c185caa8569193580835aaf4f31f64e415b8d4c2aad75f6d7f44d6d972045e6"
+  },
+  "start": {
+    "actions": 2063,
+    "research": 1383,
+    "month": 30,
+    "difficulty": 1,
+    "pending": null
+  },
+  "end": {
+    "actions": 2104,
+    "research": 1395,
+    "month": 34,
+    "difficulty": 1,
+    "pending": null
+  },
+  "added": [
+    "STR_DOCTOR_X_A40",
+    "STR_GDXCAR_EX_PREQ",
+    "STR_GDXCAR_ITEM",
+    "STR_GDX_013",
+    "STR_GDX_030",
+    "STR_GDX_031",
+    "STR_GDX_105",
+    "STR_LFS_002",
+    "STR_OCCULAR",
+    "STR_OFFERING_TO_PURPLE_BLOOM",
+    "STR_VOID_PALM",
+    "STR_WHITE_DRESS"
+  ],
+  "lost": [],
+  "disabledAdded": [
+    "STR_GDX_012",
+    "STR_GDX_014",
+    "STR_GDX_015",
+    "STR_GDX_016",
+    "STR_GDX_017",
+    "STR_WIZ_112",
+    "STR_WIZ_181"
+  ],
+  "negative": [
+    "offering before 69 blessings",
+    "message 2 before offering",
+    "duplicate blessing receipt",
+    "wrong A35 source index",
+    "duplicate A35 delivery",
+    "exclusive ending STR_GDX_012",
+    "exclusive ending STR_GDX_014",
+    "exclusive ending STR_GDX_015",
+    "exclusive ending STR_GDX_016",
+    "exclusive ending STR_GDX_017",
+    "duplicate manufacture without A35",
+    "duplicate A40 award",
+    "remaining knight gate"
+  ],
+  "log": [
+    {
+      "tag": "offering before 69 blessings",
+      "step": {
+        "type": "manufacture",
+        "item": "STR_OFFERING_TO_PURPLE_BLOOM",
+        "recipe": "STR_OFFERING_TO_PURPLE_BLOOM",
+        "count": 1
+      },
+      "ok": false,
+      "reason": "필수 제조 재료 부족: STR_MUTANT_BLESSINGS",
+      "added": [],
+      "beforeActions": 2063,
+      "afterActions": 2063,
+      "month": 30
+    },
+    {
+      "tag": "white dress prerequisite",
+      "step": {
+        "type": "research",
+        "id": "STR_WHITE_DRESS"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_VOID_PALM",
+        "STR_WHITE_DRESS"
+      ],
+      "beforeActions": 2063,
+      "afterActions": 2064,
+      "month": 30
+    },
+    {
+      "tag": "message 2 before offering",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_LFS_002",
+        "script": "STR_LFS_002",
+        "research": "STR_LFS_002",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "필수 연구 미완료: STR_OFFERING_TO_PURPLE_BLOOM",
+      "added": [],
+      "beforeActions": 2064,
+      "afterActions": 2064,
+      "month": 30
+    },
+    {
+      "tag": "distinct monthly blessing event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2064,
+      "afterActions": 2065,
+      "month": 30
+    },
+    {
+      "tag": "source-bound blessing receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2064,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:2",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2065,
+      "afterActions": 2066,
+      "month": 30
+    },
+    {
+      "tag": "duplicate blessing receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2064,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:2",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "added": [],
+      "beforeActions": 2066,
+      "afterActions": 2066,
+      "month": 30
+    },
+    {
+      "tag": "distinct monthly blessing event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2066,
+      "afterActions": 2067,
+      "month": 30
+    },
+    {
+      "tag": "source-bound blessing receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2066,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:3",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2067,
+      "afterActions": 2068,
+      "month": 30
+    },
+    {
+      "tag": "distinct monthly blessing event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2068,
+      "afterActions": 2069,
+      "month": 30
+    },
+    {
+      "tag": "source-bound blessing receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2068,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:4",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2069,
+      "afterActions": 2070,
+      "month": 30
+    },
+    {
+      "tag": "next monthly event opportunity",
+      "step": {
+        "type": "advanceMonth",
+        "month": 31
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2070,
+      "afterActions": 2071,
+      "month": 31
+    },
+    {
+      "tag": "distinct monthly blessing event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2071,
+      "afterActions": 2072,
+      "month": 31
+    },
+    {
+      "tag": "source-bound blessing receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2071,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:5",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2072,
+      "afterActions": 2073,
+      "month": 31
+    },
+    {
+      "tag": "distinct monthly blessing event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2073,
+      "afterActions": 2074,
+      "month": 31
+    },
+    {
+      "tag": "source-bound blessing receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2073,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:6",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2074,
+      "afterActions": 2075,
+      "month": 31
+    },
+    {
+      "tag": "distinct monthly blessing event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2075,
+      "afterActions": 2076,
+      "month": 31
+    },
+    {
+      "tag": "source-bound blessing receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2075,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:7",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2076,
+      "afterActions": 2077,
+      "month": 31
+    },
+    {
+      "tag": "next monthly event opportunity",
+      "step": {
+        "type": "advanceMonth",
+        "month": 32
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2077,
+      "afterActions": 2078,
+      "month": 32
+    },
+    {
+      "tag": "distinct monthly blessing event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2078,
+      "afterActions": 2079,
+      "month": 32
+    },
+    {
+      "tag": "source-bound blessing receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2078,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:8",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2079,
+      "afterActions": 2080,
+      "month": 32
+    },
+    {
+      "tag": "distinct monthly blessing event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2080,
+      "afterActions": 2081,
+      "month": 32
+    },
+    {
+      "tag": "source-bound blessing receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2080,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:9",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2081,
+      "afterActions": 2082,
+      "month": 32
+    },
+    {
+      "tag": "distinct monthly blessing event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2082,
+      "afterActions": 2083,
+      "month": 32
+    },
+    {
+      "tag": "source-bound blessing receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2082,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:10",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2083,
+      "afterActions": 2084,
+      "month": 32
+    },
+    {
+      "tag": "next monthly event opportunity",
+      "step": {
+        "type": "advanceMonth",
+        "month": 33
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2084,
+      "afterActions": 2085,
+      "month": 33
+    },
+    {
+      "tag": "distinct monthly blessing event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2085,
+      "afterActions": 2086,
+      "month": 33
+    },
+    {
+      "tag": "source-bound blessing receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2085,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:11",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2086,
+      "afterActions": 2087,
+      "month": 33
+    },
+    {
+      "tag": "distinct monthly blessing event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2087,
+      "afterActions": 2088,
+      "month": 33
+    },
+    {
+      "tag": "source-bound blessing receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2087,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:12",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2088,
+      "afterActions": 2089,
+      "month": 33
+    },
+    {
+      "tag": "distinct monthly blessing event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2089,
+      "afterActions": 2090,
+      "month": 33
+    },
+    {
+      "tag": "source-bound blessing receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2089,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:13",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2090,
+      "afterActions": 2091,
+      "month": 33
+    },
+    {
+      "tag": "next monthly event opportunity",
+      "step": {
+        "type": "advanceMonth",
+        "month": 34
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2091,
+      "afterActions": 2092,
+      "month": 34
+    },
+    {
+      "tag": "distinct monthly blessing event",
+      "step": {
+        "type": "eventItem",
+        "event": "STR_RED_WANDERING_MONSTERS",
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2092,
+      "afterActions": 2093,
+      "month": 34
+    },
+    {
+      "tag": "source-bound blessing receipt",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2092,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:14",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2093,
+      "afterActions": 2094,
+      "month": 34
+    },
+    {
+      "tag": "offering fixed manufacture",
+      "step": {
+        "type": "manufacture",
+        "item": "STR_OFFERING_TO_PURPLE_BLOOM",
+        "recipe": "STR_OFFERING_TO_PURPLE_BLOOM",
+        "count": 1
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2094,
+      "afterActions": 2095,
+      "month": 34
+    },
+    {
+      "tag": "offering retained research",
+      "step": {
+        "type": "research",
+        "id": "STR_OFFERING_TO_PURPLE_BLOOM"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_OFFERING_TO_PURPLE_BLOOM"
+      ],
+      "beforeActions": 2095,
+      "afterActions": 2096,
+      "month": 34
+    },
+    {
+      "tag": "message 2 source event",
+      "step": {
+        "type": "eventResearch",
+        "event": "STR_LFS_002",
+        "script": "STR_LFS_002",
+        "research": "STR_LFS_002",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_LFS_002"
+      ],
+      "beforeActions": 2096,
+      "afterActions": 2097,
+      "month": 34
+    },
+    {
+      "tag": "ocular research before use",
+      "step": {
+        "type": "research",
+        "id": "STR_OCCULAR"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_OCCULAR"
+      ],
+      "beforeActions": 2097,
+      "afterActions": 2098,
+      "month": 34
+    },
+    {
+      "tag": "aircar retained research",
+      "step": {
+        "type": "research",
+        "id": "STR_GDXCAR_ITEM"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDXCAR_ITEM"
+      ],
+      "beforeActions": 2098,
+      "afterActions": 2099,
+      "month": 34
+    },
+    {
+      "tag": "knight-oriented exclusive choice",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_013"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDXCAR_EX_PREQ",
+        "STR_GDX_013",
+        "STR_GDX_030"
+      ],
+      "beforeActions": 2099,
+      "afterActions": 2100,
+      "month": 34
+    },
+    {
+      "tag": "wrong A35 source index",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "research",
+        "source": "STR_GDX_013",
+        "sourceIndex": 2098,
+        "receiptKey": "research:STR_GDX_013",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "added": [],
+      "beforeActions": 2100,
+      "afterActions": 2100,
+      "month": 34
+    },
+    {
+      "tag": "source-bound A35 delivery",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "research",
+        "source": "STR_GDX_013",
+        "sourceIndex": 2099,
+        "receiptKey": "research:STR_GDX_013",
+        "assumeDelivery": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2100,
+      "afterActions": 2101,
+      "month": 34
+    },
+    {
+      "tag": "duplicate A35 delivery",
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "research",
+        "source": "STR_GDX_013",
+        "sourceIndex": 2099,
+        "receiptKey": "research:STR_GDX_013",
+        "assumeDelivery": true
+      },
+      "ok": false,
+      "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+      "added": [],
+      "beforeActions": 2101,
+      "afterActions": 2101,
+      "month": 34
+    },
+    {
+      "tag": "exclusive ending STR_GDX_012",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_012"
+      },
+      "ok": false,
+      "reason": "비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_GDX_012",
+      "added": [],
+      "beforeActions": 2101,
+      "afterActions": 2101,
+      "month": 34
+    },
+    {
+      "tag": "exclusive ending STR_GDX_014",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_014"
+      },
+      "ok": false,
+      "reason": "비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_GDX_014",
+      "added": [],
+      "beforeActions": 2101,
+      "afterActions": 2101,
+      "month": 34
+    },
+    {
+      "tag": "exclusive ending STR_GDX_015",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_015"
+      },
+      "ok": false,
+      "reason": "비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_GDX_015",
+      "added": [],
+      "beforeActions": 2101,
+      "afterActions": 2101,
+      "month": 34
+    },
+    {
+      "tag": "exclusive ending STR_GDX_016",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_016"
+      },
+      "ok": false,
+      "reason": "비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_GDX_016",
+      "added": [],
+      "beforeActions": 2101,
+      "afterActions": 2101,
+      "month": 34
+    },
+    {
+      "tag": "exclusive ending STR_GDX_017",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_017"
+      },
+      "ok": false,
+      "reason": "비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_GDX_017",
+      "added": [],
+      "beforeActions": 2101,
+      "afterActions": 2101,
+      "month": 34
+    },
+    {
+      "tag": "A40 fixed manufacture",
+      "step": {
+        "type": "manufacture",
+        "item": "STR_DOCTOR_X_A40",
+        "recipe": "STR_APPEASE_DR_X",
+        "count": 1
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2101,
+      "afterActions": 2102,
+      "month": 34
+    },
+    {
+      "tag": "duplicate manufacture without A35",
+      "step": {
+        "type": "manufacture",
+        "item": "STR_DOCTOR_X_A40",
+        "recipe": "STR_APPEASE_DR_X",
+        "count": 1
+      },
+      "ok": false,
+      "reason": "필수 제조 재료 부족: STR_DOCTOR_X_A35",
+      "added": [],
+      "beforeActions": 2102,
+      "afterActions": 2102,
+      "month": 34
+    },
+    {
+      "tag": "A40 retained specimen research",
+      "step": {
+        "type": "research",
+        "id": "STR_DOCTOR_X_A40"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2102,
+      "afterActions": 2103,
+      "month": 34
+    },
+    {
+      "tag": "source-bound A40 knowledge",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DOCTOR_X_A40",
+        "research": "STR_GDX_105",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_DOCTOR_X_A40",
+        "STR_GDX_031",
+        "STR_GDX_105"
+      ],
+      "beforeActions": 2103,
+      "afterActions": 2104,
+      "month": 34
+    },
+    {
+      "tag": "duplicate A40 award",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DOCTOR_X_A40",
+        "research": "STR_GDX_105",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_DOCTOR_X_A40",
+      "added": [],
+      "beforeActions": 2104,
+      "afterActions": 2104,
+      "month": 34
+    },
+    {
+      "tag": "remaining knight gate",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_066"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_GDX_064; 필수 dependencies 미완료: STR_EMANCIPATION",
+      "added": [],
+      "beforeActions": 2104,
+      "afterActions": 2104,
+      "month": 34
+    }
+  ],
+  "receipts": [
+    {
+      "month": 30,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "index": 2064,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2064,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:2",
+        "assumeDelivery": true
+      },
+      "qty": 5
+    },
+    {
+      "month": 30,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "index": 2066,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2066,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:3",
+        "assumeDelivery": true
+      },
+      "qty": 5
+    },
+    {
+      "month": 30,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "index": 2068,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2068,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:4",
+        "assumeDelivery": true
+      },
+      "qty": 5
+    },
+    {
+      "month": 31,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "index": 2071,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2071,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:5",
+        "assumeDelivery": true
+      },
+      "qty": 5
+    },
+    {
+      "month": 31,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "index": 2073,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2073,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:6",
+        "assumeDelivery": true
+      },
+      "qty": 5
+    },
+    {
+      "month": 31,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "index": 2075,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2075,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:7",
+        "assumeDelivery": true
+      },
+      "qty": 5
+    },
+    {
+      "month": 32,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "index": 2078,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2078,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:8",
+        "assumeDelivery": true
+      },
+      "qty": 5
+    },
+    {
+      "month": 32,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "index": 2080,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2080,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:9",
+        "assumeDelivery": true
+      },
+      "qty": 5
+    },
+    {
+      "month": 32,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "index": 2082,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2082,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:10",
+        "assumeDelivery": true
+      },
+      "qty": 5
+    },
+    {
+      "month": 33,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "index": 2085,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2085,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:11",
+        "assumeDelivery": true
+      },
+      "qty": 5
+    },
+    {
+      "month": 33,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "index": 2087,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2087,
+        "script": "STR_CAPTAIN_RED_EVENTS_2",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:12",
+        "assumeDelivery": true
+      },
+      "qty": 5
+    },
+    {
+      "month": 33,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "index": 2089,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2089,
+        "script": "STR_CAPTAIN_RED_EVENTS_3",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:13",
+        "assumeDelivery": true
+      },
+      "qty": 5
+    },
+    {
+      "month": 34,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "index": 2092,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_RED_WANDERING_MONSTERS",
+        "sourceIndex": 2092,
+        "script": "STR_CAPTAIN_RED_EVENTS_1",
+        "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:14",
+        "assumeDelivery": true
+      },
+      "qty": 5
+    }
+  ],
+  "eventChecks": [
+    {
+      "month": 30,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "unknown": [],
+        "month": 30,
+        "weight": 100,
+        "totalWeight": 800,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "month": 30,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "unknown": [],
+        "month": 30,
+        "weight": 100,
+        "totalWeight": 800,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "month": 30,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "unknown": [],
+        "month": 30,
+        "weight": 100,
+        "totalWeight": 800,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "month": 31,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "unknown": [],
+        "month": 31,
+        "weight": 100,
+        "totalWeight": 800,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "month": 31,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "unknown": [],
+        "month": 31,
+        "weight": 100,
+        "totalWeight": 800,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "month": 31,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "unknown": [],
+        "month": 31,
+        "weight": 100,
+        "totalWeight": 800,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "month": 32,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "unknown": [],
+        "month": 32,
+        "weight": 100,
+        "totalWeight": 800,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "month": 32,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "unknown": [],
+        "month": 32,
+        "weight": 100,
+        "totalWeight": 800,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "month": 32,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "unknown": [],
+        "month": 32,
+        "weight": 100,
+        "totalWeight": 800,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "month": 33,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "unknown": [],
+        "month": 33,
+        "weight": 100,
+        "totalWeight": 800,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "month": 33,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "unknown": [],
+        "month": 33,
+        "weight": 100,
+        "totalWeight": 800,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "month": 33,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "unknown": [],
+        "month": 33,
+        "weight": 100,
+        "totalWeight": 800,
+        "eligibleIfConditionsMet": true
+      }
+    },
+    {
+      "month": 34,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "verdict": {
+        "kind": "conditional",
+        "blocked": [],
+        "pending": [
+          "실행 확률 15%의 무작위 통과 필요",
+          "월간 이벤트 가중치 추첨에서 선택되어야 함"
+        ],
+        "unknown": [],
+        "month": 34,
+        "weight": 100,
+        "totalWeight": 800,
+        "eligibleIfConditionsMet": true
+      }
+    }
+  ],
+  "rawOffer": "  - name: STR_OFFERING_TO_PURPLE_BLOOM\n    cost: 3\n    points: 690\n    needItem: true",
+  "rawOfferRecipe": "  - name: STR_OFFERING_TO_PURPLE_BLOOM\n    category: STR_TROPHIES\n    requiresBaseFunc: [CULT]\n    requires:\n      - STR_MUTANT_BLESSINGS\n    space: 0\n    time: 200\n    cost: 0\n    requiredItems:\n      STR_MUTANT_BLESSINGS: 69\n    producedItems:\n      STR_OFFERING_TO_PURPLE_BLOOM: 1\n      STR_TROPHY_CREDIT_MUTANT_ALLIANCE: 300\n    refund: true",
+  "rawRedScripts": {
+    "STR_CAPTAIN_RED_EVENTS_1": "  - type: STR_CAPTAIN_RED_EVENTS_1\n    eventWeights: &RedEvents\n      0:\n        STR_ASSASSINATION_ATTEMPT_DUEL: 100\n        STR_RED_REIGN_AND_RULE: 100\n        STR_RED_OLD_MINES_RATS: 100\n        STR_RED_DOCTOR_AWAY: 50\n        STR_RED_THIEF: 50\n        STR_RED_WAY_OF_THE_SWORD: 175\n        STR_RED_WANDERING_MONSTERS: 100\n        STR_HYBRID_OF_TWILIGHT_EVENT: 25\n        STR_TRAIN_YOUR_BODY_EVENT: 100\n    researchTriggers:\n       STR_CAPTAIN_RED: true\n    executionOdds: 15",
+    "STR_CAPTAIN_RED_EVENTS_2": "  - type: STR_CAPTAIN_RED_EVENTS_2\n    eventWeights: *RedEvents\n    researchTriggers:\n       STR_CAPTAIN_RED: true\n    executionOdds: 15",
+    "STR_CAPTAIN_RED_EVENTS_3": "  - type: STR_CAPTAIN_RED_EVENTS_3\n    eventWeights: *RedEvents\n    researchTriggers:\n       STR_CAPTAIN_RED: true\n    executionOdds: 15"
+  },
+  "redRaw": "  - name: STR_RED_WANDERING_MONSTERS\n    description: STR_RED_WANDERING_MONSTERS_DESCRIPTION\n    background: MONSTERSLAYER_BACKGROUND.SCR\n    music: GMINTER08\n    points: 200\n    everyMultiItemList:\n      STR_MUTANT_BLESSINGS: 5\n      STR_MUTANT_COMPLAINT: 3\n    timer: 60\n    timerRandom: 43400",
+  "rawEvents": {
+    "STR_LFS_001": {
+      "event": "  - name: STR_LFS_001\n    description: STR_LFS_DESCRIPTION\n    background: SAKURA_BACKGROUND.SCR\n    music: SAKURA\n    researchList: [STR_LFS_001]\n    points: 50\n    timer: 60\n    timerRandom: 43400",
+      "script": "  - type: STR_LFS_001\n    eventWeights:\n      0:\n        STR_LFS_001: 100\n    firstMonth: 6\n    minDifficulty: 1\n    researchTriggers:\n       STR_LFS_001: false\n       STR_SAT_NETWORK: true\n       STR_QUESTION_OF_DRILL: true\n       STR_RIBBON: true\n       STR_MUTANT_COMPLAINT: true\n       STR_CAPTAINS_RANK_01: true\n    executionOdds: 66"
+    },
+    "STR_LFS_002": {
+      "event": "  - name: STR_LFS_002\n    description: STR_LFS_DESCRIPTION\n    background: SAKURA_BACKGROUND.SCR\n    music: SAKURA\n    researchList: [STR_LFS_002]\n    points: 50\n    timer: 60\n    timerRandom: 43400",
+      "script": "  - type: STR_LFS_002\n    eventWeights:\n      0:\n        STR_LFS_002: 100\n    firstMonth: 12\n    minDifficulty: 1\n    researchTriggers:\n       STR_LFS_002: false\n       STR_LFS_001: true\n       STR_GODS_E2: true\n       STR_OPTRONICS: true\n       STR_CUISINE: true\n       STR_DARK_STAR: true\n       STR_CLOAKING_DEVICE_INVESTIGATION: true\n       STR_OFFERING_TO_PURPLE_BLOOM: true\n       STR_GLAMOUR: true\n       STR_WHITE_DRESS: true\n       STR_CAPTAINS_RANK_04: true\n    executionOdds: 54"
+    }
+  },
+  "rawResearch": {
+    "STR_LFS_001": "  - name: STR_LFS_001\n    needItem: true",
+    "STR_LFS_002": "  - name: STR_LFS_002\n    needItem: true",
+    "STR_CLOAKING_DEVICE_INVESTIGATION": "  - name: STR_CLOAKING_DEVICE_INVESTIGATION\n    requiresBaseFunc: [CULT]\n    cost: 25\n    points: -200\n    dependencies:\n      - STR_LFS_001\n      - STR_CLOAKING_DEVICE",
+    "STR_LINGERIE_SET": "  - name: STR_LINGERIE_SET\n    cost: 15\n    points: 50\n    dependencies:\n      - AUX_SEDUCTION\n      - STR_PARTY_DRESS\n      - STR_WINE\n      - STR_GOVT_CORPSE\n      - STR_SCHOOLING_2\n      - STR_WENCH_OUTFIT\n      - STR_MEIDO_OUTFIT\n      - STR_BIKINI\n      - STR_BIKINI_PRODUCTION\n      - STR_BEASTMEN_TAMING\n      - STR_BARBED_STOCKINGS\n      - STR_SENSOVISION\n      - STR_HIDDEN_DESIRES",
+    "STR_GDX_013": "  - name: STR_GDX_013\n    lookup: STR_GDX_030\n    cost: 5\n    dependencies:\n      - STR_GDX_011\n      - STR_LINGERIE_SET\n      - STR_LFS_002\n      - STR_CREATIVITY\n    unlocks:\n      - STR_GDXCAR_EX_PREQ\n    disables:\n      - STR_GDX_012\n      - STR_GDX_014\n      - STR_GDX_015\n      - STR_GDX_016\n      - STR_GDX_017\n      - STR_WIZ_112\n      - STR_WIZ_181\n    spawnedItem: STR_DOCTOR_X_A35",
+    "STR_DOCTOR_X_A40": "  - name: STR_DOCTOR_X_A40\n    lookup: STR_GDX_031\n    points: 25\n    cost: 10\n    needItem: true\n    dependencies:\n      - STR_GDX_013\n    getOneFree:\n      - STR_OCCULAR\n      - STR_GDXCAR_ITEM\n      - STR_HUMANIST_ORIGINS\n      - STR_CHRYSSALID_LEGACY\n      - STR_GDX_102\n      - STR_GDX_103\n      - STR_GDX_104\n      - STR_GDX_105\n      - STR_GDX_106\n      - STR_GDX_107\n      - STR_GDX_108\n      - STR_GDX_109\n      - STR_GDX_110\n    getOneFreeProtected:\n      STR_GDX_070:\n        - STR_TENTACLEHIVE_TERRORIST\n      STR_GDX_110:\n        - STR_SHADOW_DESCENT\n      STR_LOC_GDX_HOUSE_DONE:\n        - STR_BLACK_SUN_CULT\n      STR_GDX_064_PREQ:\n        - STR_GDX_064\n      STR_GDX_103:\n        - STR_ORDER_OF_HERMES",
+    "STR_OCCULAR": "  - name: STR_OCCULAR\n    cost: 20\n    points: 50\n    needItem: true\n    destroyItem: false",
+    "STR_GDXCAR_ITEM": "  - name: STR_GDXCAR_ITEM\n    cost: 7\n    points: 30\n    needItem: true\n    destroyItem: false",
+    "STR_APPEASE_DR_X": "  - name: STR_APPEASE_DR_X\n    category: STR_SPECIAL_PROJECT\n    requires:\n      - STR_GDX_030\n    space: 0\n    time: 400\n    cost: 0\n    requiredItems:\n      STR_DOCTOR_X_A35: 1\n      STR_OCCULAR: 1\n      STR_ACADEMY_CORPSE: 1\n      STR_AY_GOGGLES: 1\n      STR_LINGERIE: 2\n    producedItems:\n      STR_DOCTOR_X_A40: 1\n    refund: true",
+    "STR_GDX_064_PREQ": "  - name: STR_GDX_064_PREQ\n    dependencies:\n      - STR_CROWNING_UC\n      - STR_LOC_GDX_HOUSE_DONE\n      - STR_BOOK_OF_SORCERY\n      - STR_FOWLER_SWORD\n      - STR_HUMANIST_ORIGINS\n      - STR_BLACK_SUN_CULT\n      - STR_OCCULAR\n      - STR_GDX_102\n      - STR_GDX_103\n      - STR_GDX_105\n      - STR_GDX_107\n      - STR_GDX_108\n      - STR_GDX_109\n      - STR_GDX_110",
+    "STR_GDX_066": "  - name: STR_GDX_066\n    cost: 3\n    points: 25\n    dependencies:\n      - STR_GDX_064\n      - STR_DOCTOR_X_A40\n      - STR_EMANCIPATION\n      - STR_HONOR\n    disables:\n      - STR_GDX_065\n      - STR_GDX_067\n      - STR_TEC_081"
+  },
+  "projectedDumbLazy": {
+    "event": "STR_DUMBLAZY_BLESSINGS",
+    "script": "STR_DUMBLAZY_BLESSINGS",
+    "rawEvent": "  - name: STR_DUMBLAZY_BLESSINGS\n    description: STR_DUMBLAZY_BLESSINGS_DESCRIPTION\n    background: SAKURA_BACKGROUND.SCR\n    points: 50\n    everyMultiItemList:\n      STR_MUTANT_BLESSINGS: 9\n    timer: 60\n    timerRandom: 43400",
+    "rawScript": "  - type: STR_DUMBLAZY_BLESSINGS\n    eventWeights:\n      0:\n        STR_DUMBLAZY_BLESSINGS: 100\n    researchTriggers:\n       STR_CAPTAIN_DUMBLAZY: true\n       STR_WASTELAND_PRIESTESS: true\n    firstMonth: 1\n    executionOdds: 23",
+    "scriptRoute": {
+      "script": "STR_DUMBLAZY_BLESSINGS",
+      "mode": "weighted",
+      "monthWeights": [
+        {
+          "month": 0,
+          "weight": 100,
+          "totalWeight": 100
+        }
+      ],
+      "firstMonth": 1,
+      "lastMonth": null,
+      "executionOdds": 23,
+      "researchPositive": [
+        "STR_CAPTAIN_DUMBLAZY",
+        "STR_WASTELAND_PRIESTESS"
+      ],
+      "researchNegative": [],
+      "itemPositive": [],
+      "itemNegative": [],
+      "facilityPositive": [],
+      "facilityNegative": [],
+      "otherConditions": {}
+    }
+  },
+  "initialBlessings": 6,
+  "preOffer": 71,
+  "postOffer": 2,
+  "creditDelta": 300,
+  "monthsAdvanced": 4,
+  "lfs2verdict": {
+    "kind": "conditional",
+    "blocked": [],
+    "pending": [
+      "실행 확률 54%의 무작위 통과 필요"
+    ],
+    "unknown": [],
+    "month": 34,
+    "weight": 100,
+    "totalWeight": 100,
+    "eligibleIfConditionsMet": true
+  },
+  "materialAudit": [
+    {
+      "id": "STR_DOCTOR_X_A35",
+      "consumed": 1,
+      "before": 1,
+      "after": 0
+    },
+    {
+      "id": "STR_OCCULAR",
+      "consumed": 1,
+      "before": 1,
+      "after": 0
+    },
+    {
+      "id": "STR_ACADEMY_CORPSE",
+      "consumed": 1,
+      "before": 4,
+      "after": 3
+    },
+    {
+      "id": "STR_AY_GOGGLES",
+      "consumed": 1,
+      "before": 1,
+      "after": 0
+    },
+    {
+      "id": "STR_LINGERIE",
+      "consumed": 2,
+      "before": 7,
+      "after": 5
+    }
+  ],
+  "ticket": {
+    "id": "STR_GDX_105",
+    "ticketCount": 1,
+    "totalTickets": 10,
+    "probability": 0.1,
+    "conditional": true,
+    "sequential": false,
+    "provenanceKnown": true,
+    "direct": true,
+    "guards": []
+  },
+  "frontier": [
+    {
+      "id": "STR_GDX_064_PREQ",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": [
+        "STR_LOC_GDX_HOUSE_DONE",
+        "STR_BOOK_OF_SORCERY",
+        "STR_FOWLER_SWORD",
+        "STR_BLACK_SUN_CULT",
+        "STR_GDX_102",
+        "STR_GDX_103",
+        "STR_GDX_107",
+        "STR_GDX_108",
+        "STR_GDX_109",
+        "STR_GDX_110"
+      ]
+    },
+    {
+      "id": "STR_GDX_064",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": []
+    },
+    {
+      "id": "STR_GDX_066",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": [
+        "STR_GDX_064",
+        "STR_EMANCIPATION"
+      ]
+    },
+    {
+      "id": "STR_EMANCIPATION",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": [
+        "STR_CIVILIZATION",
+        "STR_SLAVE_SKILLED_TRAINING"
+      ]
+    },
+    {
+      "id": "STR_FOWLER_SWORD",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": []
+    },
+    {
+      "id": "STR_GDX_105",
+      "active": true,
+      "stock": 0,
+      "disabled": false,
+      "missing": []
+    },
+    {
+      "id": "STR_GDX_106",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": []
+    },
+    {
+      "id": "STR_GDX_121",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": [
+        "STR_GDX_106"
+      ]
+    },
+    {
+      "id": "STR_DOCTOR_X_KNIGHT_50",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": []
+    },
+    {
+      "id": "STR_DOCTOR_X_KNIGHT_60",
+      "active": false,
+      "stock": 0,
+      "disabled": false,
+      "missing": []
+    }
+  ],
+  "stockBefore": {
+    "STR_DOCTOR_X_A35": 0,
+    "STR_OCCULAR": 1,
+    "STR_ACADEMY_CORPSE": 4,
+    "STR_AY_GOGGLES": 1,
+    "STR_LINGERIE": 7,
+    "STR_DOCTOR_X_A40": 0,
+    "STR_GDXCAR_ITEM": 1,
+    "STR_MUTANT_BLESSINGS": 6,
+    "STR_OFFERING_TO_PURPLE_BLOOM": 0
+  },
+  "stockAfter": {
+    "STR_DOCTOR_X_A35": 0,
+    "STR_OCCULAR": 0,
+    "STR_ACADEMY_CORPSE": 3,
+    "STR_AY_GOGGLES": 0,
+    "STR_LINGERIE": 5,
+    "STR_DOCTOR_X_A40": 1,
+    "STR_GDXCAR_ITEM": 1,
+    "STR_MUTANT_BLESSINGS": 2,
+    "STR_OFFERING_TO_PURPLE_BLOOM": 1
+  },
+  "mapClaims": {
+    "total": 23,
+    "distinct": 23
+  },
+  "suffix": [
+    {
+      "type": "research",
+      "id": "STR_WHITE_DRESS"
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2064,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:2",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2066,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:3",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2068,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:4",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 31
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2071,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:5",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2073,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:6",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2075,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:7",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 32
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2078,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:8",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2080,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:9",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2082,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:10",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 33
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2085,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:11",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2087,
+      "script": "STR_CAPTAIN_RED_EVENTS_2",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:12",
+      "assumeDelivery": true
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2089,
+      "script": "STR_CAPTAIN_RED_EVENTS_3",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:13",
+      "assumeDelivery": true
+    },
+    {
+      "type": "advanceMonth",
+      "month": 34
+    },
+    {
+      "type": "eventItem",
+      "event": "STR_RED_WANDERING_MONSTERS",
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "assumeOutcome": true
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "event",
+      "source": "STR_RED_WANDERING_MONSTERS",
+      "sourceIndex": 2092,
+      "script": "STR_CAPTAIN_RED_EVENTS_1",
+      "receiptKey": "event:STR_RED_WANDERING_MONSTERS:run:14",
+      "assumeDelivery": true
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_OFFERING_TO_PURPLE_BLOOM",
+      "recipe": "STR_OFFERING_TO_PURPLE_BLOOM",
+      "count": 1
+    },
+    {
+      "type": "research",
+      "id": "STR_OFFERING_TO_PURPLE_BLOOM"
+    },
+    {
+      "type": "eventResearch",
+      "event": "STR_LFS_002",
+      "script": "STR_LFS_002",
+      "research": "STR_LFS_002",
+      "assumeOutcome": true
+    },
+    {
+      "type": "research",
+      "id": "STR_OCCULAR"
+    },
+    {
+      "type": "research",
+      "id": "STR_GDXCAR_ITEM"
+    },
+    {
+      "type": "research",
+      "id": "STR_GDX_013"
+    },
+    {
+      "type": "collectItemReward",
+      "sourceType": "research",
+      "source": "STR_GDX_013",
+      "sourceIndex": 2099,
+      "receiptKey": "research:STR_GDX_013",
+      "assumeDelivery": true
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_DOCTOR_X_A40",
+      "recipe": "STR_APPEASE_DR_X",
+      "count": 1
+    },
+    {
+      "type": "research",
+      "id": "STR_DOCTOR_X_A40"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_DOCTOR_X_A40",
+      "research": "STR_GDX_105",
+      "assumeOutcome": true
+    }
+  ],
+  "actualGameCertified": false,
+  "finalAdmission": false,
+  "productionChanged": false,
+  "limitations": [
+    "Conditional independent monthly event draws, not guaranteed or expected elapsed time. No same-month duplicate script used.",
+    "Isolated raw-backed DumbLazy source projection if eligible, not production normalization.",
+    "Pinned older runtime + A guard and refreshed A route; exact A full state identity not asserted.",
+    "Delivery and research/manufacturing duration abstract, no native game. Exclusive GDX013 only in new separate candidate."
+  ]
+}

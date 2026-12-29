@@ -1,0 +1,794 @@
+{
+  "schema": "XPZ_B_GDX_REJECT_MAGICAL_SUPPLY_V1",
+  "source": {
+    "main": "774755aa10f160b7e6356819c9113c9a0d892d31",
+    "aArtifactCommit": "55c0e3806b283aa5dab519b33d5241a5fcd38967",
+    "aBranch": "c4336f17ceadb92a2c2464d1887e26abf41df3a4",
+    "b": "5e92630a1d6ef2601d10aa1fd2db431cf883b9f5",
+    "ledger": 40,
+    "artifactId": 16038711537,
+    "artifactSha256": "6f0df88542154953440996fab7c8eda3611dae5234fca666211af449d8b792ae",
+    "pins": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/forward-core.js": "3d32a3dbab22f0d3fa310447eacb8254f699baf4",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b",
+      "public/soldiers/modern/logical-research-route.js": "1cd4b19942f12500b2e052fcea279f6c9a8e9134"
+    },
+    "aPins": {
+      "public/data/soldier-career-normalized-v1-direct.js": "2140a395e8ddfae6d430045b84b185a51a78cc22",
+      "public/soldiers/modern/precomputed-research-seeds-v10.js": "ea427199777c68d207c7ae6fe3e471c39cfb94ab",
+      "public/research-v2/forward/forward-core.js": "229444f907104e9767b6c16a2f77a59d1f44e639",
+      "public/soldiers/modern/logical-research-route.js": "7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7",
+      ".github/workflows/produce-soldier-chronology.yml": "f55199fb6fa50b7fcb317aa95cd28ad61bd91b83"
+    },
+    "aStateKey": "66fb2b92637507685ea8e2002356fa769facedd88fe5c9bd5fb9af16b1cd6b22",
+    "ruleSha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "eventSha256": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6"
+  },
+  "start": {
+    "actions": 2137,
+    "research": 1429,
+    "month": 30,
+    "difficulty": 1,
+    "pending": null
+  },
+  "end": {
+    "actions": 2140,
+    "research": 1430,
+    "month": 30,
+    "difficulty": 1,
+    "pending": null
+  },
+  "added": [
+    "STR_SLAVE_MAGICAL"
+  ],
+  "lost": [],
+  "negative": [
+    "magical specimen not yet available",
+    "no pending free reward",
+    "wrong recipe",
+    "zero quantity",
+    "no repeat without specimen",
+    "hostage still blocked by Hyperwave on Reject branch"
+  ],
+  "log": [
+    {
+      "tag": "magical specimen not yet available",
+      "step": {
+        "type": "research",
+        "id": "STR_SLAVE_MAGICAL"
+      },
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_SLAVE_MAGICAL",
+      "added": [],
+      "beforeActions": 2137,
+      "afterActions": 2137,
+      "month": 30
+    },
+    {
+      "tag": "no pending free reward",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SMUGGLER_CATGIRL",
+        "research": "STR_SLAVE_MAGICAL",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_SMUGGLER_CATGIRL",
+      "added": [],
+      "beforeActions": 2137,
+      "afterActions": 2137,
+      "month": 30
+    },
+    {
+      "tag": "wrong recipe",
+      "step": {
+        "type": "manufacture",
+        "item": "STR_SLAVE_MAGICAL",
+        "recipe": "STR_SECTOID_LEADER",
+        "count": 1
+      },
+      "ok": false,
+      "reason": "선택한 제조법이 해당 아이템을 생산하지 않음",
+      "added": [],
+      "beforeActions": 2137,
+      "afterActions": 2137,
+      "month": 30
+    },
+    {
+      "tag": "funding assumption",
+      "step": {
+        "type": "externalInputs",
+        "items": {},
+        "functions": [],
+        "funds": 5000,
+        "assumption": true,
+        "reason": "User assumption sufficient funds, raw fixed recipe cost only"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2137,
+      "afterActions": 2138,
+      "month": 30
+    },
+    {
+      "tag": "zero quantity",
+      "step": {
+        "type": "manufacture",
+        "item": "STR_SLAVE_MAGICAL",
+        "recipe": "STR_SECTOID_LEADER_SALVAGE",
+        "count": 0
+      },
+      "ok": false,
+      "reason": "제조 횟수 범위 오류",
+      "added": [],
+      "beforeActions": 2138,
+      "afterActions": 2138,
+      "month": 30
+    },
+    {
+      "tag": "fixed source-bound manufacture",
+      "step": {
+        "type": "manufacture",
+        "item": "STR_SLAVE_MAGICAL",
+        "recipe": "STR_SECTOID_LEADER_SALVAGE",
+        "count": 1
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2138,
+      "afterActions": 2139,
+      "month": 30
+    },
+    {
+      "tag": "normal research consumes manufactured specimen",
+      "step": {
+        "type": "research",
+        "id": "STR_SLAVE_MAGICAL"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_SLAVE_MAGICAL"
+      ],
+      "beforeActions": 2139,
+      "afterActions": 2140,
+      "month": 30
+    },
+    {
+      "tag": "no repeat without specimen",
+      "step": {
+        "type": "research",
+        "id": "STR_SLAVE_MAGICAL"
+      },
+      "ok": false,
+      "reason": "이미 완료된 연구의 신규 보상·반복 연구 조건 없음: STR_SLAVE_MAGICAL; 필수 실물 미확인: STR_SLAVE_MAGICAL",
+      "added": [],
+      "beforeActions": 2140,
+      "afterActions": 2140,
+      "month": 30
+    },
+    {
+      "tag": "hostage still blocked by Hyperwave on Reject branch",
+      "step": {
+        "type": "research",
+        "id": "STR_HOSTAGE_LOVER_OF_DR_X"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_HYPERWAVE_MYSTICISM",
+      "added": [],
+      "beforeActions": 2140,
+      "afterActions": 2140,
+      "month": 30
+    }
+  ],
+  "recipeAudit": [
+    {
+      "id": "STR_SECTOID_LEADER",
+      "recipe": "STR_SECTOID_LEADER_SALVAGE",
+      "raw": "  - name: STR_SECTOID_LEADER_SALVAGE\n    category: STR_SALVAGE\n    requires:\n      - STR_SECTOID_LEADER\n      - STR_GLAMOUR\n    space: 0\n    time: 200\n    cost: 5000\n    requiredItems:\n      STR_SECTOID_LEADER: 1\n    producedItems:\n      STR_SECURITY_CORPSE: 1\n      STR_ACADEMY_CORPSE: 2\n      STR_ALIEN_ENTERTAINMENT: 1\n      STR_BANDAGE: 1\n      STR_GLAMOUR: 10\n      STR_SLAVE_MAGICAL: 1\n    refund: true",
+      "outputs": {
+        "STR_SECURITY_CORPSE": 1,
+        "STR_ACADEMY_CORPSE": 2,
+        "STR_ALIEN_ENTERTAINMENT": 1,
+        "STR_BANDAGE": 1,
+        "STR_GLAMOUR": 10,
+        "STR_SLAVE_MAGICAL": 1
+      },
+      "stock": 1,
+      "available": true
+    },
+    {
+      "id": "STR_SECTOID_COMMANDER",
+      "recipe": "STR_SECTOID_COMMANDER_SALVAGE",
+      "raw": "  - name: STR_SECTOID_COMMANDER_SALVAGE\n    category: STR_SALVAGE\n    requires:\n      - STR_SECTOID_COMMANDER\n      - STR_GLAMOUR\n    space: 0\n    time: 200\n    cost: 5000\n    requiredItems:\n      STR_SECTOID_COMMANDER: 1\n    producedItems:\n      STR_PBA_CORPSE: 1\n      STR_ACADEMY_CORPSE: 3\n      STR_GRAV_CORPSE: 2\n      STR_ALIEN_ALLOYS: 3\n      STR_ELERIUM_115: 3\n      STR_ALIEN_ENTERTAINMENT: 2\n      STR_MEDICAL_SUPPLIES: 1\n      STR_LINGERIE: 1\n      STR_GLAMOUR: 20\n      STR_SLAVE_MAGICAL: 1\n    refund: true",
+      "outputs": {
+        "STR_PBA_CORPSE": 1,
+        "STR_ACADEMY_CORPSE": 3,
+        "STR_GRAV_CORPSE": 2,
+        "STR_ALIEN_ALLOYS": 3,
+        "STR_ELERIUM_115": 3,
+        "STR_ALIEN_ENTERTAINMENT": 2,
+        "STR_MEDICAL_SUPPLIES": 1,
+        "STR_LINGERIE": 1,
+        "STR_GLAMOUR": 20,
+        "STR_SLAVE_MAGICAL": 1
+      },
+      "stock": 1,
+      "available": true
+    }
+  ],
+  "chosen": {
+    "id": "STR_SECTOID_LEADER",
+    "recipe": "STR_SECTOID_LEADER_SALVAGE",
+    "raw": "  - name: STR_SECTOID_LEADER_SALVAGE\n    category: STR_SALVAGE\n    requires:\n      - STR_SECTOID_LEADER\n      - STR_GLAMOUR\n    space: 0\n    time: 200\n    cost: 5000\n    requiredItems:\n      STR_SECTOID_LEADER: 1\n    producedItems:\n      STR_SECURITY_CORPSE: 1\n      STR_ACADEMY_CORPSE: 2\n      STR_ALIEN_ENTERTAINMENT: 1\n      STR_BANDAGE: 1\n      STR_GLAMOUR: 10\n      STR_SLAVE_MAGICAL: 1\n    refund: true",
+    "outputs": {
+      "STR_SECURITY_CORPSE": 1,
+      "STR_ACADEMY_CORPSE": 2,
+      "STR_ALIEN_ENTERTAINMENT": 1,
+      "STR_BANDAGE": 1,
+      "STR_GLAMOUR": 10,
+      "STR_SLAVE_MAGICAL": 1
+    },
+    "stock": 1,
+    "available": true
+  },
+  "sourceHistory": [
+    {
+      "index": 248,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ENEMY",
+        "sourceIndex": 247,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "randomItem": "STR_SECTOID_LEADER",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:3",
+        "assumeDelivery": true
+      },
+      "sourceStep": {
+        "type": "eventItem",
+        "event": "STR_TROUBLESEEKING_ENEMY",
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 264,
+      "step": {
+        "type": "research",
+        "id": "STR_SECTOID_LEADER"
+      },
+      "sourceStep": null
+    },
+    {
+      "index": 265,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SECTOID_LEADER",
+        "research": "STR_MIND_PROBE",
+        "assumeOutcome": true
+      },
+      "sourceStep": null
+    },
+    {
+      "index": 1307,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ENEMY",
+        "sourceIndex": 1306,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "randomItem": "STR_SECTOID_LEADER",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:13",
+        "assumeDelivery": true
+      },
+      "sourceStep": {
+        "type": "eventItem",
+        "event": "STR_TROUBLESEEKING_ENEMY",
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 1508,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ENEMY",
+        "sourceIndex": 1507,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "randomItem": "STR_SECTOID_LEADER",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:46",
+        "assumeDelivery": true
+      },
+      "sourceStep": {
+        "type": "eventItem",
+        "event": "STR_TROUBLESEEKING_ENEMY",
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 1509,
+      "step": {
+        "type": "manufacture",
+        "item": "STR_ALIEN_ENTERTAINMENT",
+        "recipe": "STR_SECTOID_LEADER_ROBBERY",
+        "count": 1
+      },
+      "sourceStep": null
+    },
+    {
+      "index": 1615,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ENEMY",
+        "sourceIndex": 1614,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "randomItem": "STR_SECTOID_LEADER",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:62",
+        "assumeDelivery": true
+      },
+      "sourceStep": {
+        "type": "eventItem",
+        "event": "STR_TROUBLESEEKING_ENEMY",
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 1616,
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SECTOID_LEADER",
+        "assumeAvailability": true
+      },
+      "sourceStep": null
+    },
+    {
+      "index": 1617,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SECTOID_LEADER",
+        "research": "STR_ALIEN_SURGERY",
+        "assumeOutcome": true
+      },
+      "sourceStep": null
+    },
+    {
+      "index": 1812,
+      "step": {
+        "type": "externalInputs",
+        "items": {},
+        "functions": [],
+        "funds": 100000000,
+        "assumption": true,
+        "reason": "표본 구매의 논리적 자금 조건: STR_SECTOID_COMMANDER"
+      },
+      "sourceStep": null
+    },
+    {
+      "index": 1813,
+      "step": {
+        "type": "purchaseSpecimen",
+        "item": "STR_SECTOID_COMMANDER",
+        "count": 1,
+        "assumeAvailability": true
+      },
+      "sourceStep": null
+    },
+    {
+      "index": 1814,
+      "step": {
+        "type": "research",
+        "id": "STR_SECTOID_COMMANDER"
+      },
+      "sourceStep": null
+    },
+    {
+      "index": 1815,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SECTOID_COMMANDER",
+        "research": "STR_ACADEMY_COM_KNOWHOW",
+        "assumeOutcome": true
+      },
+      "sourceStep": null
+    },
+    {
+      "index": 1822,
+      "step": {
+        "type": "externalInputs",
+        "items": {},
+        "functions": [],
+        "funds": 100000000,
+        "assumption": true,
+        "reason": "표본 구매의 논리적 자금 조건: STR_SECTOID_COMMANDER"
+      },
+      "sourceStep": null
+    },
+    {
+      "index": 1823,
+      "step": {
+        "type": "purchaseSpecimen",
+        "item": "STR_SECTOID_COMMANDER",
+        "count": 1,
+        "assumeAvailability": true
+      },
+      "sourceStep": null
+    },
+    {
+      "index": 1946,
+      "step": {
+        "type": "collectItemReward",
+        "sourceType": "event",
+        "source": "STR_TROUBLESEEKING_ENEMY",
+        "sourceIndex": 1945,
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "randomItem": "STR_SECTOID_LEADER",
+        "assumeOutcome": true,
+        "receiptKey": "event:STR_TROUBLESEEKING_ENEMY:run:81",
+        "assumeDelivery": true
+      },
+      "sourceStep": {
+        "type": "eventItem",
+        "event": "STR_TROUBLESEEKING_ENEMY",
+        "script": "STR_CAPTAIN_JACKDUMB_EVENTS_1",
+        "assumeOutcome": true
+      }
+    },
+    {
+      "index": 1947,
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_SECTOID_LEADER",
+        "assumeAvailability": true
+      },
+      "sourceStep": null
+    },
+    {
+      "index": 1948,
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_SECTOID_LEADER",
+        "research": "STR_ACADEMY_ARC_KNOWHOW",
+        "assumeOutcome": true
+      },
+      "sourceStep": null
+    },
+    {
+      "index": 2008,
+      "step": {
+        "type": "manufacture",
+        "item": "STR_PBA_CORPSE",
+        "recipe": "STR_SECTOID_COMMANDER_ROBBERY",
+        "count": 1
+      },
+      "sourceStep": null
+    },
+    {
+      "index": 2095,
+      "step": {
+        "type": "externalInputs",
+        "items": {},
+        "functions": [],
+        "funds": 100000000,
+        "assumption": true,
+        "reason": "표본 구매의 논리적 자금 조건: STR_SECTOID_COMMANDER"
+      },
+      "sourceStep": null
+    },
+    {
+      "index": 2096,
+      "step": {
+        "type": "purchaseSpecimen",
+        "item": "STR_SECTOID_COMMANDER",
+        "count": 1,
+        "assumeAvailability": true
+      },
+      "sourceStep": null
+    }
+  ],
+  "fundsAdded": 5000,
+  "sourceAudit": [
+    {
+      "id": "STR_SMUGGLER_CATGIRL",
+      "stock": 0,
+      "active": true,
+      "tickets": [
+        {
+          "id": "STR_SLAVE_MAGICAL",
+          "guard": null
+        }
+      ],
+      "events": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+          "verdict": {
+            "kind": "conditional",
+            "blocked": [],
+            "pending": [
+              "실행 확률 15%의 무작위 통과 필요",
+              "월간 이벤트 가중치 추첨에서 선택되어야 함"
+            ],
+            "unknown": [],
+            "month": 30,
+            "weight": 150,
+            "totalWeight": 995,
+            "eligibleIfConditionsMet": true
+          },
+          "occupied": true
+        },
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+          "verdict": {
+            "kind": "conditional",
+            "blocked": [],
+            "pending": [
+              "실행 확률 15%의 무작위 통과 필요",
+              "월간 이벤트 가중치 추첨에서 선택되어야 함"
+            ],
+            "unknown": [],
+            "month": 30,
+            "weight": 150,
+            "totalWeight": 995,
+            "eligibleIfConditionsMet": true
+          },
+          "occupied": false
+        },
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+          "verdict": {
+            "kind": "conditional",
+            "blocked": [],
+            "pending": [
+              "실행 확률 15%의 무작위 통과 필요",
+              "월간 이벤트 가중치 추첨에서 선택되어야 함"
+            ],
+            "unknown": [],
+            "month": 30,
+            "weight": 150,
+            "totalWeight": 995,
+            "eligibleIfConditionsMet": true
+          },
+          "occupied": false
+        },
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "script": "STR_CBT_CHAMP_CHAMP",
+          "verdict": {
+            "kind": "blocked",
+            "blocked": [
+              "필수 연구 미완료: STR_DUMBASS_CBT_CHAMPION"
+            ],
+            "pending": [
+              "월간 이벤트 가중치 추첨에서 선택되어야 함"
+            ],
+            "unknown": [],
+            "month": 30,
+            "weight": 100,
+            "totalWeight": 400,
+            "eligibleIfConditionsMet": false
+          },
+          "occupied": false
+        }
+      ]
+    },
+    {
+      "id": "STR_SMUGGLER_CAPTAIN",
+      "stock": 1,
+      "active": true,
+      "tickets": [
+        {
+          "id": "STR_SLAVE_MAGICAL",
+          "guard": null
+        }
+      ],
+      "events": [
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "script": "STR_CAPTAIN_GOLD_EVENTS_1",
+          "verdict": {
+            "kind": "conditional",
+            "blocked": [],
+            "pending": [
+              "실행 확률 15%의 무작위 통과 필요",
+              "월간 이벤트 가중치 추첨에서 선택되어야 함"
+            ],
+            "unknown": [],
+            "month": 30,
+            "weight": 150,
+            "totalWeight": 995,
+            "eligibleIfConditionsMet": true
+          },
+          "occupied": true
+        },
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "script": "STR_CAPTAIN_GOLD_EVENTS_2",
+          "verdict": {
+            "kind": "conditional",
+            "blocked": [],
+            "pending": [
+              "실행 확률 15%의 무작위 통과 필요",
+              "월간 이벤트 가중치 추첨에서 선택되어야 함"
+            ],
+            "unknown": [],
+            "month": 30,
+            "weight": 150,
+            "totalWeight": 995,
+            "eligibleIfConditionsMet": true
+          },
+          "occupied": false
+        },
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "script": "STR_CAPTAIN_GOLD_EVENTS_3",
+          "verdict": {
+            "kind": "conditional",
+            "blocked": [],
+            "pending": [
+              "실행 확률 15%의 무작위 통과 필요",
+              "월간 이벤트 가중치 추첨에서 선택되어야 함"
+            ],
+            "unknown": [],
+            "month": 30,
+            "weight": 150,
+            "totalWeight": 995,
+            "eligibleIfConditionsMet": true
+          },
+          "occupied": false
+        },
+        {
+          "event": "STR_GOLD_AT_SEANS_NEW_FACES",
+          "script": "STR_CBT_CHAMP_CHAMP",
+          "verdict": {
+            "kind": "blocked",
+            "blocked": [
+              "필수 연구 미완료: STR_DUMBASS_CBT_CHAMPION"
+            ],
+            "pending": [
+              "월간 이벤트 가중치 추첨에서 선택되어야 함"
+            ],
+            "unknown": [],
+            "month": 30,
+            "weight": 100,
+            "totalWeight": 400,
+            "eligibleIfConditionsMet": false
+          },
+          "occupied": false
+        },
+        {
+          "event": "STR_UNJUST_IMPRISONMENT",
+          "script": "STR_CAPTAIN_GOLD_EVENTS_PURE",
+          "verdict": {
+            "kind": "blocked",
+            "blocked": [
+              "금지 연구 완료 상태: STR_CAPTAIN_RED",
+              "금지 연구 완료 상태: STR_CAPTAIN_GRAY"
+            ],
+            "pending": [
+              "실행 확률 25%의 무작위 통과 필요",
+              "월간 이벤트 가중치 추첨에서 선택되어야 함"
+            ],
+            "unknown": [],
+            "month": 30,
+            "weight": 100,
+            "totalWeight": 300,
+            "eligibleIfConditionsMet": false
+          },
+          "occupied": false
+        }
+      ]
+    },
+    {
+      "id": "STR_ARCANE_BOOK",
+      "stock": 0,
+      "active": true,
+      "tickets": [
+        {
+          "id": "STR_SLAVE_MAGICAL",
+          "guard": null
+        }
+      ],
+      "events": [
+        {
+          "event": "STR_NO_SURVIVAL_PRIZE",
+          "script": "STR_NO_SURVIVAL_PRIZE",
+          "verdict": {
+            "kind": "blocked",
+            "blocked": [
+              "이벤트 종료: 9개월, 현재 30개월",
+              "필수 연구 미완료: STR_EMBRACE_THE_POWER",
+              "금지 연구 완료 상태: STR_SURVIVAL"
+            ],
+            "pending": [
+              "일회성 이벤트 추첨에서 선택되어야 함"
+            ],
+            "unknown": [],
+            "month": 30,
+            "weight": null,
+            "totalWeight": null,
+            "eligibleIfConditionsMet": false
+          },
+          "occupied": false
+        }
+      ]
+    },
+    {
+      "id": "STR_PILLOW_BOOK",
+      "stock": 0,
+      "active": false,
+      "tickets": [],
+      "events": []
+    }
+  ],
+  "stockBefore": {
+    "STR_SECTOID_LEADER": 1,
+    "STR_SECTOID_COMMANDER": 1,
+    "STR_SLAVE_MAGICAL": 0,
+    "STR_HOSTAGE_LOVER_OF_DR_X": 1,
+    "STR_SECURITY_CORPSE": 2,
+    "STR_ACADEMY_CORPSE": 14,
+    "STR_ALIEN_ENTERTAINMENT": 2,
+    "STR_BANDAGE": 2,
+    "STR_GLAMOUR": 179
+  },
+  "stockAfter": {
+    "STR_SECTOID_LEADER": 0,
+    "STR_SECTOID_COMMANDER": 1,
+    "STR_SLAVE_MAGICAL": 0,
+    "STR_HOSTAGE_LOVER_OF_DR_X": 1,
+    "STR_SECURITY_CORPSE": 3,
+    "STR_ACADEMY_CORPSE": 16,
+    "STR_ALIEN_ENTERTAINMENT": 3,
+    "STR_BANDAGE": 3,
+    "STR_GLAMOUR": 189
+  },
+  "suffix": [
+    {
+      "type": "externalInputs",
+      "items": {},
+      "functions": [],
+      "funds": 5000,
+      "assumption": true,
+      "reason": "User assumption sufficient funds, raw fixed recipe cost only"
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_SLAVE_MAGICAL",
+      "recipe": "STR_SECTOID_LEADER_SALVAGE",
+      "count": 1
+    },
+    {
+      "type": "research",
+      "id": "STR_SLAVE_MAGICAL"
+    }
+  ],
+  "remainingHostageMissing": [
+    "STR_HYPERWAVE_MYSTICISM"
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "finalAdmission": false,
+  "limitations": [
+    "Pinned earlier local runtime differs from A CI exact guard/engine/seed version; restored actual route and verified counts, gates and stock, not full state identity.",
+    "Prior recorded source occurrences retained; historical chronology/RNG not certified.",
+    "Manufacture 200 work units and research 12 work units not simulated, user funds sufficient.",
+    "Independent Reject branch supply only, no Embrace merger or changes to disabled rules."
+  ]
+}

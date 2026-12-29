@@ -1,0 +1,2397 @@
+{
+  "schema": "XPZ_B_KNIGHT_ARMOR_FRONTIER_V1",
+  "ledger": 54,
+  "priorSha": "44e919839de429cbe6638343a35935fb5e5a7dae838859e1451d44503c76e821",
+  "ruleSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+  "start": {
+    "actions": 2183,
+    "research": 1460
+  },
+  "end": {
+    "actions": 2184,
+    "research": 1461,
+    "month": 34,
+    "difficulty": 1
+  },
+  "added": [
+    "STR_ELECTRIC_NET"
+  ],
+  "lost": [],
+  "log": [
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_ELECTRIC_NET"
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_ELECTRIC_NET"
+      ]
+    }
+  ],
+  "awards": [],
+  "suffix": [
+    {
+      "type": "research",
+      "id": "STR_ELECTRIC_NET"
+    }
+  ],
+  "remaining": [
+    "STR_LASER_PISTOL_PIR",
+    "STR_LASER_FIST",
+    "STR_CATTLE_PROD",
+    "STR_ELECTRIC_WEAPONS",
+    "STR_EP_MUNITIONS",
+    "STR_GAUSS_CANNON",
+    "STR_ELECTRICS",
+    "STR_SHIELDS_ENERGY_CIRCUITS",
+    "STR_GLITTER_ARMOR",
+    "STR_ARMOR_DOCTOR_X_KNIGHT"
+  ],
+  "audit": [
+    {
+      "id": "STR_LASER_PISTOL_PIR",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "needItem": true,
+        "neededItem": "STR_LASER_PISTOL_PIR",
+        "requires": [],
+        "dependencies": [],
+        "requiresBaseFunc": []
+      },
+      "buy": {
+        "cost": 0,
+        "requires": [],
+        "missing": []
+      },
+      "manufacture": [],
+      "events": [],
+      "map": {
+        "sourceCount": 1
+      },
+      "awards": [
+        {
+          "src": "STR_SECTOID_ENGINEER",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_GUILD_ENGINEER",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_ACADEMY_SCIENTIST",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        }
+      ]
+    },
+    {
+      "id": "STR_LASER_FIST",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "needItem": false,
+        "neededItem": "STR_LASER_FIST",
+        "requires": [],
+        "dependencies": [
+          "STR_SHOTGUN_FIST",
+          "STR_LASER_WEAPONS",
+          "STR_LASER_PISTOL_MINI",
+          "STR_LASER_PISTOL_LT",
+          "STR_LASER_PISTOL_PIR"
+        ],
+        "requiresBaseFunc": []
+      },
+      "buy": {
+        "cost": 0,
+        "requires": [],
+        "missing": []
+      },
+      "manufacture": [
+        {
+          "id": "STR_LASER_FIST",
+          "q": 1,
+          "cost": 8000,
+          "missing": [
+            "STR_LASER_FIST"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_PARTS_WEAPON_ADV",
+              "n": 1,
+              "stock": 0
+            },
+            {
+              "id": "STR_PARTS_LASER_LENS",
+              "n": 1,
+              "stock": 0
+            },
+            {
+              "id": "STR_SC_WIRE",
+              "n": 3,
+              "stock": 12
+            },
+            {
+              "id": "STR_ALIEN_ALLOYS",
+              "n": 1,
+              "stock": 16
+            }
+          ]
+        }
+      ],
+      "events": [],
+      "map": {
+        "sourceCount": 0
+      },
+      "awards": []
+    },
+    {
+      "id": "STR_CATTLE_PROD",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "needItem": true,
+        "neededItem": "STR_CATTLE_PROD",
+        "requires": [],
+        "dependencies": [],
+        "requiresBaseFunc": []
+      },
+      "buy": {
+        "cost": 9000,
+        "requires": [
+          "STR_ELECTRIC_WEAPONS"
+        ],
+        "missing": [
+          "STR_ELECTRIC_WEAPONS"
+        ]
+      },
+      "manufacture": [],
+      "events": [],
+      "map": {
+        "sourceCount": 0
+      },
+      "awards": [
+        {
+          "src": "STR_SECTOID_ENGINEER",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_GUILD_EXTERMINATOR",
+          "active": true,
+          "stock": 1,
+          "needItem": true
+        },
+        {
+          "src": "STR_GUILD_ENGINEER",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_DATA_DISK_B",
+          "active": true,
+          "stock": 1,
+          "needItem": true
+        }
+      ]
+    },
+    {
+      "id": "STR_ELECTRIC_WEAPONS",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "needItem": false,
+        "neededItem": "STR_ELECTRIC_WEAPONS",
+        "requires": [],
+        "dependencies": [
+          "STR_CATTLE_PROD",
+          "STR_STUN_BATON",
+          "STR_CONTACT_GENERAL_SUPPLIES"
+        ],
+        "requiresBaseFunc": []
+      },
+      "awards": []
+    },
+    {
+      "id": "STR_EP_MUNITIONS",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "needItem": false,
+        "neededItem": "STR_EP_MUNITIONS",
+        "requires": [],
+        "dependencies": [
+          "STR_AMMO_MANUFACTURING_2",
+          "STR_SC_WIRE_USE",
+          "STR_ELECTRIC_WEAPONS"
+        ],
+        "requiresBaseFunc": []
+      },
+      "awards": []
+    },
+    {
+      "id": "STR_GAUSS_CANNON",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "needItem": true,
+        "neededItem": "STR_GAUSS_CANNON",
+        "requires": [],
+        "dependencies": [],
+        "requiresBaseFunc": []
+      },
+      "buy": {
+        "cost": 0,
+        "requires": [],
+        "missing": []
+      },
+      "manufacture": [
+        {
+          "id": "STR_GAUSS_CANNON",
+          "q": 1,
+          "cost": 70000,
+          "missing": [
+            "STR_GAUSS_CANNON",
+            "STR_RAILGUN"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_PARTS_WEAPON_ADV",
+              "n": 10,
+              "stock": 0
+            },
+            {
+              "id": "STR_PARTS_GAUSS_COIL",
+              "n": 4,
+              "stock": 0
+            },
+            {
+              "id": "STR_PARTS_GAUSS_CAPACITOR",
+              "n": 4,
+              "stock": 0
+            },
+            {
+              "id": "STR_PARTS_HEAVY_COUPLINGS",
+              "n": 2,
+              "stock": 0
+            },
+            {
+              "id": "STR_ACADEMY_CORPSE",
+              "n": 3,
+              "stock": 3
+            },
+            {
+              "id": "STR_ALIEN_ALLOYS",
+              "n": 10,
+              "stock": 16
+            }
+          ]
+        },
+        {
+          "id": "STR_GAUSS_CANNON_A",
+          "q": 1,
+          "cost": 30000,
+          "missing": [
+            "STR_GAUSS_CANNON_PARTS"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GAUSS_CANNON_PARTS",
+              "n": 3,
+              "stock": 0
+            }
+          ]
+        }
+      ],
+      "events": [],
+      "map": {
+        "sourceCount": 0
+      },
+      "awards": []
+    },
+    {
+      "id": "STR_ELECTRICS",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "needItem": false,
+        "neededItem": "STR_ELECTRICS",
+        "requires": [],
+        "dependencies": [
+          "STR_MINI_POWER_SOURCE",
+          "STR_POWER_TOOLS",
+          "STR_EP_MUNITIONS",
+          "STR_ELECTRIC_NET",
+          "STR_SNAKEMAN",
+          "STR_CHURCH_CORPSE",
+          "STR_GAUSS_CANNON"
+        ],
+        "requiresBaseFunc": []
+      },
+      "awards": []
+    },
+    {
+      "id": "STR_SHIELDS_ENERGY_CIRCUITS",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "needItem": false,
+        "neededItem": "STR_SHIELDS_ENERGY_CIRCUITS",
+        "requires": [],
+        "dependencies": [
+          "STR_SHIELDS_RED",
+          "STR_ELECTRICS",
+          "STR_GEMOLOGY",
+          "STR_MAGNETOHARMONICS"
+        ],
+        "requiresBaseFunc": []
+      },
+      "awards": []
+    },
+    {
+      "id": "STR_GLITTER_ARMOR",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "needItem": false,
+        "neededItem": "STR_GLITTER_ARMOR",
+        "requires": [],
+        "dependencies": [
+          "STR_METAL_ARMOR",
+          "STR_LASER_FIST",
+          "STR_SHIELDS_ENERGY_CIRCUITS",
+          "STR_OPTRONICS_BASICS",
+          "STR_HEATVISION",
+          "STR_NIGHT_OPS_ARMOR"
+        ],
+        "requiresBaseFunc": []
+      },
+      "buy": {
+        "cost": 0,
+        "requires": [],
+        "missing": []
+      },
+      "manufacture": [
+        {
+          "id": "STR_GLITTER_ARMOR_UP",
+          "q": 1,
+          "cost": 2500,
+          "missing": [
+            "STR_GLITTER_ARMOR"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_METAL_ARMOR",
+              "n": 1,
+              "stock": 0
+            },
+            {
+              "id": "STR_LASER_FIST",
+              "n": 1,
+              "stock": 0
+            },
+            {
+              "id": "STR_RED_GEM",
+              "n": 1,
+              "stock": 1
+            },
+            {
+              "id": "STR_ELECTRONIC_PIECES",
+              "n": 4,
+              "stock": 15
+            },
+            {
+              "id": "STR_ELERIUM_115",
+              "n": 2,
+              "stock": 10
+            }
+          ]
+        },
+        {
+          "id": "STR_GLITTER_ARMOR",
+          "q": 1,
+          "cost": 3000,
+          "missing": [
+            "STR_GLITTER_ARMOR"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_ALIEN_ALLOYS",
+              "n": 2,
+              "stock": 16
+            },
+            {
+              "id": "STR_GUILD_CORPSE",
+              "n": 4,
+              "stock": 15
+            },
+            {
+              "id": "STR_LASER_FIST",
+              "n": 1,
+              "stock": 0
+            },
+            {
+              "id": "STR_RED_GEM",
+              "n": 1,
+              "stock": 1
+            },
+            {
+              "id": "STR_ELECTRONIC_PIECES",
+              "n": 4,
+              "stock": 15
+            },
+            {
+              "id": "STR_ELERIUM_115",
+              "n": 2,
+              "stock": 10
+            }
+          ]
+        }
+      ],
+      "events": [],
+      "map": {
+        "sourceCount": 0
+      },
+      "awards": []
+    },
+    {
+      "id": "STR_ARMOR_DOCTOR_X_KNIGHT",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "needItem": false,
+        "neededItem": "STR_ARMOR_DOCTOR_X_KNIGHT",
+        "requires": [],
+        "dependencies": [
+          "STR_GDX_126",
+          "STR_POWER_SUIT",
+          "STR_PIR_STORM_ARMOR",
+          "STR_GLITTER_ARMOR",
+          "STR_CYBERNETIC_INTERFACE"
+        ],
+        "requiresBaseFunc": []
+      },
+      "buy": {
+        "missing": []
+      },
+      "manufacture": [
+        {
+          "id": "STR_DOCTOR_X_KNIGHT_60_STRIP",
+          "q": 1,
+          "cost": 0,
+          "missing": [
+            "STR_ARMOR_DOCTOR_X_KNIGHT"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_DOCTOR_X_KNIGHT_60",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_ARMOR_DOCTOR_X_KNIGHT",
+          "q": 1,
+          "cost": 50000,
+          "missing": [
+            "STR_ARMOR_DOCTOR_X_KNIGHT"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_RED_GEM",
+              "n": 1,
+              "stock": 1
+            },
+            {
+              "id": "STR_ELECTRONIC_PIECES",
+              "n": 10,
+              "stock": 15
+            },
+            {
+              "id": "STR_GRAV_CORPSE",
+              "n": 4,
+              "stock": 0
+            },
+            {
+              "id": "STR_ELERIUM_115",
+              "n": 10,
+              "stock": 10
+            },
+            {
+              "id": "STR_ALIEN_ALLOYS",
+              "n": 10,
+              "stock": 16
+            },
+            {
+              "id": "STR_SC_WIRE",
+              "n": 10,
+              "stock": 12
+            },
+            {
+              "id": "STR_POWER_SUIT_WRECKED",
+              "n": 3,
+              "stock": 0
+            }
+          ]
+        }
+      ],
+      "awards": [
+        {
+          "src": "STR_DOCTOR_X_KNIGHT_60",
+          "active": false,
+          "stock": 0,
+          "needItem": true
+        }
+      ]
+    },
+    {
+      "id": "STR_GRAV_CORPSE",
+      "active": true,
+      "stock": 0,
+      "rule": {
+        "needItem": true,
+        "neededItem": "STR_GRAV_CORPSE",
+        "requires": [],
+        "dependencies": [],
+        "requiresBaseFunc": [
+          "STUDY"
+        ]
+      },
+      "buy": {
+        "cost": 50000,
+        "requires": [
+          "STR_MARKET_OF_WISHING"
+        ],
+        "missing": [
+          "STR_MARKET_OF_WISHING"
+        ]
+      },
+      "manufacture": [
+        {
+          "id": "STR_HELLERIUM_REVITALIZER_DA",
+          "q": 1,
+          "cost": 0,
+          "missing": [
+            "STR_HELLERIUM_REVITALIZER"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_HELLERIUM_REVITALIZER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GRAV_CORPSE",
+          "q": 1,
+          "cost": 5000,
+          "missing": [
+            "STR_GRAVITY_PHYSICS"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_ALIEN_ALLOYS",
+              "n": 1,
+              "stock": 16
+            },
+            {
+              "id": "STR_SC_WIRE",
+              "n": 4,
+              "stock": 12
+            },
+            {
+              "id": "STR_ELECTRONIC_PIECES",
+              "n": 1,
+              "stock": 15
+            }
+          ]
+        },
+        {
+          "id": "STR_ADRONE_TERRORIST_DISASSEMBLY",
+          "q": 1,
+          "cost": 100,
+          "missing": [
+            "STR_ADRONE_TERRORIST",
+            "STR_ROBOT_DISASSEMBLY"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_ADRONE_TERRORIST",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_MARSEC_HUNTER_DRONE_TERRORIST_DISASSEMBLY",
+          "q": 2,
+          "cost": 200,
+          "missing": [
+            "STR_MARSEC_HUNTER_DRONE_TERRORIST",
+            "STR_ROBOT_DISASSEMBLY"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_MARSEC_HUNTER_DRONE_TERRORIST",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_CYBERDISC_CORPSE_DISASSEMBLY",
+          "q": 4,
+          "cost": 200,
+          "missing": [
+            "STR_CYBERDISC_CORPSE"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_CYBERDISC_CORPSE",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_ACADEMY_SCIENTIST_ROBBERY",
+          "q": 2,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_ACADEMY_SCIENTIST",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_ACADEMY_PIONEER_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_ACADEMY_PIONEER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_SECTOID_COMMANDER_ROBBERY",
+          "q": 2,
+          "cost": 0,
+          "missing": [
+            "STR_SECTOID_COMMANDER"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_SECTOID_COMMANDER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_EXTERMINATOR_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_EXTERMINATOR",
+              "n": 1,
+              "stock": 1
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_SPACEMAN_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_SPACEMAN",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_MARSEC_TROOPER_ROBBERY",
+          "q": 2,
+          "cost": 0,
+          "missing": [
+            "STR_MARSEC_TROOPER"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_MARSEC_TROOPER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_MARSEC_MARINE_ROBBERY",
+          "q": 2,
+          "cost": 0,
+          "missing": [
+            "STR_MARSEC_MARINE"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_MARSEC_MARINE",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_MARSEC_MI_ROBBERY",
+          "q": 4,
+          "cost": 0,
+          "missing": [
+            "STR_MARSEC_MI"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_MARSEC_MI",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_CHURCH_ELITE_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_CHURCH_ELITE",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_MUTON_NAVIGATOR_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [
+            "STR_MUTON_NAVIGATOR"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_MUTON_NAVIGATOR",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_MUTON_COMMANDER_ROBBERY",
+          "q": 2,
+          "cost": 0,
+          "missing": [
+            "STR_MUTON_COMMANDER"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_MUTON_COMMANDER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_NINJA_ASSAULT_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [
+            "STR_NINJA_ASSAULT"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_NINJA_ASSAULT",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_MEGAPOL_ENFORCER_ROBBERY",
+          "q": 2,
+          "cost": 0,
+          "missing": [
+            "STR_MEGAPOL_ENFORCER"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_MEGAPOL_ENFORCER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_MEGAPOL_APEMAN_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [
+            "STR_MEGAPOL_APEMAN"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_MEGAPOL_APEMAN",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GOVT_ROGUE_COLONEL_ROBBERY",
+          "q": 2,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GOVT_ROGUE_COLONEL",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_NAZI_BLACK_KNIGHT_ROBBERY",
+          "q": 2,
+          "cost": 0,
+          "missing": [
+            "STR_NAZI_BLACK_KNIGHT"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_NAZI_BLACK_KNIGHT",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_ACADEMY_SCIENTIST_SALVAGE",
+          "q": 2,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_ACADEMY_SCIENTIST",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_ACADEMY_PIONEER_SALVAGE",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_ACADEMY_PIONEER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_SECTOID_COMMANDER_SALVAGE",
+          "q": 2,
+          "cost": 5000,
+          "missing": [
+            "STR_SECTOID_COMMANDER"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_SECTOID_COMMANDER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_SPACEMAN_SALVAGE",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_SPACEMAN",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_EXTERMINATOR_SALVAGE",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_EXTERMINATOR",
+              "n": 1,
+              "stock": 1
+            },
+            {
+              "id": "STR_PORN",
+              "n": 1,
+              "stock": 11
+            }
+          ]
+        },
+        {
+          "id": "STR_CHURCH_ELITE_SALVAGE",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_CHURCH_ELITE",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_NINJA_ASSAULT_SALVAGE",
+          "q": 1,
+          "cost": 0,
+          "missing": [
+            "STR_NINJA_ASSAULT",
+            "STR_GODS_SUMMARY",
+            "STR_NINJA_HQ_DONE"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_NINJA_ASSAULT",
+              "n": 1,
+              "stock": 0
+            },
+            {
+              "id": "STR_LINGERIE",
+              "n": 1,
+              "stock": 5
+            },
+            {
+              "id": "STR_PORN",
+              "n": 3,
+              "stock": 11
+            }
+          ]
+        },
+        {
+          "id": "STR_MEGAPOL_ENFORCER_SALVAGE",
+          "q": 2,
+          "cost": 0,
+          "missing": [
+            "STR_MEGAPOL_ENFORCER"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_MEGAPOL_ENFORCER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_MEGAPOL_APEMAN_SALVAGE",
+          "q": 1,
+          "cost": 0,
+          "missing": [
+            "STR_MEGAPOL_APEMAN"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_MEGAPOL_APEMAN",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        }
+      ],
+      "events": [],
+      "map": {
+        "sourceCount": 13
+      },
+      "awards": [
+        {
+          "src": "STR_NINJA_ASSAULT",
+          "active": false,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_GUILD_SPACEMAN",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_GUILD_SPACE_TECH",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_RAIDER_BUZZARD",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        }
+      ]
+    },
+    {
+      "id": "STR_POWER_SUIT_WRECKED",
+      "active": true,
+      "stock": 0,
+      "rule": {
+        "needItem": false,
+        "neededItem": "STR_POWER_SUIT_WRECKED",
+        "requires": [],
+        "dependencies": [
+          "STR_PBA_TRAINING"
+        ],
+        "requiresBaseFunc": []
+      },
+      "buy": {
+        "cost": 0,
+        "requires": [],
+        "missing": []
+      },
+      "manufacture": [
+        {
+          "id": "STR_POWER_SUIT_WRECKED",
+          "q": 1,
+          "cost": 50,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_PBA_CORPSE",
+              "n": 1,
+              "stock": 0
+            },
+            {
+              "id": "STR_GUILD_CORPSE",
+              "n": 1,
+              "stock": 15
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "event": "STR_ROGUE_FIELDS_ARMOR_EVENT",
+          "grants": [
+            {
+              "mode": "every",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "event": "STR_SECRET_DOOR_CYBERKNIGHT",
+          "grants": [
+            {
+              "mode": "every",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "map": {
+        "sourceCount": 0
+      },
+      "awards": []
+    },
+    {
+      "id": "STR_PBA_CORPSE",
+      "active": true,
+      "stock": 0,
+      "rule": {
+        "needItem": true,
+        "neededItem": "STR_PBA_CORPSE",
+        "requires": [],
+        "dependencies": [],
+        "requiresBaseFunc": [
+          "STUDY"
+        ]
+      },
+      "buy": {
+        "cost": 300000,
+        "requires": [
+          "STR_MARKET_OF_WISHING"
+        ],
+        "missing": [
+          "STR_MARKET_OF_WISHING"
+        ]
+      },
+      "manufacture": [
+        {
+          "id": "STR_PBA_CORPSE",
+          "q": 1,
+          "cost": 20000,
+          "missing": [
+            "STR_POWER_SUIT_MANUFACTURING"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_ALIEN_ALLOYS",
+              "n": 5,
+              "stock": 16
+            }
+          ]
+        },
+        {
+          "id": "STR_WRECKED_XENFORCER_DISASSEMBLY",
+          "q": 3,
+          "cost": 5000,
+          "missing": [
+            "STR_XENFORCER_CHASSIS"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_WRECKED_XENFORCER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+          "q": 2,
+          "cost": 5000,
+          "missing": [
+            "GNOME_ARMOR_X2"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GNOME_MINING_SUIT",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_ACADEMY_SCIENTIST_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_ACADEMY_SCIENTIST",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_SECTOID_COMMANDER_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [
+            "STR_SECTOID_COMMANDER"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_SECTOID_COMMANDER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_MARSEC_BODYGUARD_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [
+            "STR_MARSEC_BODYGUARD"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_MARSEC_BODYGUARD",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_MARSEC_TROOPER_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [
+            "STR_MARSEC_TROOPER"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_MARSEC_TROOPER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_COMMANDER_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_COMMANDER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_MARSEC_MI_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [
+            "STR_MARSEC_MI"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_MARSEC_MI",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_RAIDER_FIREBAT_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_RAIDER_FIREBAT",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_SPARTAN_TRIUMVIR_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_SPARTAN_TRIUMVIR",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GOVT_GENERAL_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GOVT_GENERAL",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_ROYAL_GUARD_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_ROYAL_GUARD",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_NAZI_SUPERSOLDIER_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [
+            "STR_NAZI_SUPERSOLDIER"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_NAZI_SUPERSOLDIER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_NAZI_BLACK_KNIGHT_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [
+            "STR_NAZI_BLACK_KNIGHT"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_NAZI_BLACK_KNIGHT",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_ACADEMY_SCIENTIST_SALVAGE",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_ACADEMY_SCIENTIST",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_SECTOID_COMMANDER_SALVAGE",
+          "q": 1,
+          "cost": 5000,
+          "missing": [
+            "STR_SECTOID_COMMANDER"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_SECTOID_COMMANDER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_RAIDER_FIREBAT_SALVAGE",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_RAIDER_FIREBAT",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        }
+      ],
+      "events": [],
+      "map": {
+        "sourceCount": 2
+      },
+      "awards": [
+        {
+          "src": "STR_MARSEC_BODYGUARD",
+          "active": false,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_MARSEC_TROOPER",
+          "active": false,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_GUILD_ENGINEER",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_ACADEMY_SCIENTIST",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_SPARTAN_TRIUMVIR",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_ROYAL_GUARD",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_DATA_DISK_B",
+          "active": true,
+          "stock": 1,
+          "needItem": true
+        }
+      ]
+    },
+    {
+      "id": "STR_GUILD_CORPSE",
+      "active": true,
+      "stock": 15,
+      "rule": {
+        "needItem": true,
+        "neededItem": "STR_GUILD_CORPSE",
+        "requires": [],
+        "dependencies": [],
+        "requiresBaseFunc": []
+      },
+      "buy": {
+        "cost": 3000,
+        "requires": [
+          "STR_BOUNTY_HUNTING_PRIZE_DURATHREAD"
+        ],
+        "missing": [
+          "STR_BOUNTY_HUNTING_PRIZE_DURATHREAD"
+        ]
+      },
+      "manufacture": [
+        {
+          "id": "STR_OGRE_MASTERBLASTER_ARMOR_DA",
+          "q": 3,
+          "cost": 200,
+          "missing": [
+            "STR_OGRE_MASTERBLASTER_ARMOR"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_OGRE_MASTERBLASTER_ARMOR",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GNOME_MASTERBLASTER_ARMOR_DA",
+          "q": 3,
+          "cost": 200,
+          "missing": [
+            "STR_GNOME_MASTERBLASTER_ARMOR"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GNOME_MASTERBLASTER_ARMOR",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_CORPSE_XXX",
+          "q": 250,
+          "cost": 10000,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_ALIEN_ALLOYS",
+              "n": 10,
+              "stock": 16
+            },
+            {
+              "id": "STR_CHEMICALS",
+              "n": 30,
+              "stock": 1
+            }
+          ]
+        },
+        {
+          "id": "STR_ZOMBIE_TROOPER_CORPSE_EXTRACTION",
+          "q": 2,
+          "cost": 500,
+          "missing": [
+            "STR_ZOMBIE_TROOPER_CORPSE"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_ZOMBIE_TROOPER_CORPSE",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_ZOMBIE_TROOPER_2_EXTRACTION",
+          "q": 4,
+          "cost": 600,
+          "missing": [
+            "STR_ZOMBIE_TROOPER_2"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_ZOMBIE_TROOPER_2",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_ZOMBIE_SENTINEL_REMAINS_EXTRACTION",
+          "q": 2,
+          "cost": 1000,
+          "missing": [
+            "STR_ZOMBIE_SENTINEL_REMAINS"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_ZOMBIE_SENTINEL_REMAINS",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_CHURCH_ENGINEER_EXTRACTION",
+          "q": 2,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_CHURCH_ENGINEER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_SECTOID_EXPLORER_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_SECTOID_EXPLORER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_SOLDIER_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_SOLDIER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_TEAM_LEADER_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_TEAM_LEADER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_GUARD_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_GUARD",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_ATTENDANT_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_ATTENDANT",
+              "n": 1,
+              "stock": 1
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_PILOT_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_PILOT",
+              "n": 1,
+              "stock": 1
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_SPACEMAN_ROBBERY",
+          "q": 2,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_SPACEMAN",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_SPACE_TECH_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_SPACE_TECH",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_ENGINEER_ROBBERY",
+          "q": 2,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_ENGINEER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_SHIP_OFFICER_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [
+            "STR_GUILD_SHIP_OFFICER"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_SHIP_OFFICER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_NAVIGATOR_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [
+            "STR_GUILD_NAVIGATOR"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_NAVIGATOR",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_LEADER_ROBBERY",
+          "q": 2,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_LEADER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_COMMANDER_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_COMMANDER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_UBER_BELTER_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [
+            "STR_UBER_BELTER"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_UBER_BELTER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_NINJA_WARRIOR_ROBBERY",
+          "q": 2,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_NINJA_WARRIOR",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_NINJA_ASSAULT_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [
+            "STR_NINJA_ASSAULT"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_NINJA_ASSAULT",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_NINJA_ASSASSIN_ROBBERY",
+          "q": 2,
+          "cost": 0,
+          "missing": [
+            "STR_NINJA_ASSASSIN"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_NINJA_ASSASSIN",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_SKYFORGE_ENGINEER_ROBBERY",
+          "q": 2,
+          "cost": 0,
+          "missing": [
+            "STR_SKYFORGE_ENGINEER"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_SKYFORGE_ENGINEER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_SERF_MALE_ROBBERY",
+          "q": 2,
+          "cost": 0,
+          "missing": [
+            "STR_SERF_MALE"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_SERF_MALE",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_SERF_FEMALE_ROBBERY",
+          "q": 2,
+          "cost": 0,
+          "missing": [
+            "STR_SERF_FEMALE"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_SERF_FEMALE",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_BANDIT_TOMB_RUNNER_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_BANDIT_TOMB_RUNNER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_RET_SIREN_BANDIT_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_RET_SIREN_BANDIT",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_MEGAPOL_DETECTIVE_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_MEGAPOL_DETECTIVE",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_HUMAN_NOMAD_ROBBERY",
+          "q": 3,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_HUMAN_NOMAD",
+              "n": 1,
+              "stock": 1
+            }
+          ]
+        },
+        {
+          "id": "STR_HUMAN_CITY_GIRL_ROBBERY",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_HUMAN_CITY_GIRL",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_SECTOID_EXPLORER_SALVAGE",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_SECTOID_EXPLORER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_ATTENDANT_SALVAGE",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_ATTENDANT",
+              "n": 1,
+              "stock": 1
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_PILOT_SALVAGE",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_PILOT",
+              "n": 1,
+              "stock": 1
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_SPACEMAN_SALVAGE",
+          "q": 2,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_SPACEMAN",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_SPACE_TECH_SALVAGE",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_SPACE_TECH",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_SOLDIER_SALVAGE",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_SOLDIER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_GUARD_SALVAGE",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_GUARD",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_ENGINEER_SALVAGE",
+          "q": 2,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_ENGINEER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_GUILD_LEADER_SALVAGE",
+          "q": 2,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_GUILD_LEADER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_NINJA_WARRIOR_SALVAGE",
+          "q": 2,
+          "cost": 0,
+          "missing": [
+            "STR_GODS_SUMMARY",
+            "STR_NINJA_HQ_DONE"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_NINJA_WARRIOR",
+              "n": 1,
+              "stock": 0
+            },
+            {
+              "id": "STR_LINGERIE",
+              "n": 1,
+              "stock": 5
+            },
+            {
+              "id": "STR_PORN",
+              "n": 3,
+              "stock": 11
+            }
+          ]
+        },
+        {
+          "id": "STR_NINJA_ASSAULT_SALVAGE",
+          "q": 1,
+          "cost": 0,
+          "missing": [
+            "STR_NINJA_ASSAULT",
+            "STR_GODS_SUMMARY",
+            "STR_NINJA_HQ_DONE"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_NINJA_ASSAULT",
+              "n": 1,
+              "stock": 0
+            },
+            {
+              "id": "STR_LINGERIE",
+              "n": 1,
+              "stock": 5
+            },
+            {
+              "id": "STR_PORN",
+              "n": 3,
+              "stock": 11
+            }
+          ]
+        },
+        {
+          "id": "STR_NINJA_ASSASSIN_SALVAGE",
+          "q": 2,
+          "cost": 0,
+          "missing": [
+            "STR_NINJA_ASSASSIN",
+            "STR_GODS_SUMMARY",
+            "STR_NINJA_HQ_DONE"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_NINJA_ASSASSIN",
+              "n": 1,
+              "stock": 0
+            },
+            {
+              "id": "STR_LINGERIE",
+              "n": 1,
+              "stock": 5
+            },
+            {
+              "id": "STR_PORN",
+              "n": 3,
+              "stock": 11
+            }
+          ]
+        },
+        {
+          "id": "STR_SERF_MALE_SALVAGE",
+          "q": 2,
+          "cost": 1000,
+          "missing": [
+            "STR_SERF_MALE"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_SERF_MALE",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_SERF_FEMALE_SALVAGE",
+          "q": 2,
+          "cost": 1000,
+          "missing": [
+            "STR_SERF_FEMALE"
+          ],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_SERF_FEMALE",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_HUMAN_NOMAD_SALVAGE",
+          "q": 3,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_HUMAN_NOMAD",
+              "n": 1,
+              "stock": 1
+            },
+            {
+              "id": "STR_CRACK",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        },
+        {
+          "id": "STR_HUMAN_CITY_GIRL_SALVAGE",
+          "q": 1,
+          "cost": 0,
+          "missing": [],
+          "functions": [],
+          "items": [
+            {
+              "id": "STR_HUMAN_CITY_GIRL",
+              "n": 1,
+              "stock": 0
+            },
+            {
+              "id": "STR_WHIP_LEATHER",
+              "n": 1,
+              "stock": 0
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "event": "STR_CAPTAIN_SOREDUMB_PUSSY_AMONG_US",
+          "grants": [
+            {
+              "mode": "randomOneOf",
+              "choices": 3
+            }
+          ]
+        },
+        {
+          "event": "STR_CATGIRL_FROM_LAPUTA_EVENT",
+          "grants": [
+            {
+              "mode": "randomOneOf",
+              "choices": 7
+            }
+          ]
+        }
+      ],
+      "map": {
+        "sourceCount": 32
+      },
+      "awards": [
+        {
+          "src": "STR_HUMAN_LABOURER",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_HUMAN_LABOURER_FEM",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_HUMAN_NOBLEWOMAN",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_HUMAN_NOMAD",
+          "active": true,
+          "stock": 1,
+          "needItem": true
+        },
+        {
+          "src": "STR_BANDIT_GHOUL_SCI",
+          "active": false,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_WANDERER_VICTIM",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_GUILD_SPACEMAN",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_GUILD_SPACE_TECH",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_GUILD_SOLDIER",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_GUILD_TEAM_LEADER",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_GUILD_ENGINEER",
+          "active": true,
+          "stock": 0,
+          "needItem": true
+        },
+        {
+          "src": "STR_DATA_DISK_B",
+          "active": true,
+          "stock": 1,
+          "needItem": true
+        }
+      ]
+    }
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "next": "Resolve remaining item and research constraints using audited supplies; do not repeat accepted actions."
+}

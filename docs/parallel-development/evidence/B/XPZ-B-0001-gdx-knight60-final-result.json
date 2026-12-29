@@ -1,0 +1,352 @@
+{
+  "schema": "XPZ_B_KNIGHT60_MANUFACTURE_V1",
+  "ledger": 54,
+  "priorSha": "6e98a6d3eb74aeaf154dda5b02897a4aca2f7d9609fc3ff1c356cf44fc314094",
+  "ruleSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+  "start": {
+    "actions": 2204,
+    "research": 1478,
+    "funds": 620031150
+  },
+  "end": {
+    "actions": 2211,
+    "research": 1480,
+    "month": 34,
+    "difficulty": 1,
+    "funds": 574981000
+  },
+  "added": [
+    "STR_DOCTOR_X_KNIGHT_60",
+    "STR_SHADOW_DESCENT"
+  ],
+  "lost": [],
+  "logs": [
+    {
+      "a": {
+        "type": "purchaseSpecimen",
+        "item": "STR_ACADEMY_SCIENTIST",
+        "count": 3,
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "manufacture",
+        "item": "STR_GRAV_CORPSE",
+        "recipe": "STR_ACADEMY_SCIENTIST_ROBBERY",
+        "count": 3
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "manufacture",
+        "item": "STR_POWER_SUIT_WRECKED",
+        "recipe": "STR_POWER_SUIT_WRECKED",
+        "count": 3
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "manufacture",
+        "item": "STR_ARMOR_DOCTOR_X_KNIGHT",
+        "recipe": "STR_ARMOR_DOCTOR_X_KNIGHT",
+        "count": 1
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "manufacture",
+        "item": "STR_DOCTOR_X_KNIGHT_60",
+        "recipe": "STR_DOCTOR_X_KNIGHT_60",
+        "count": 1
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_DOCTOR_X_KNIGHT_60"
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "freeResearch",
+        "source": "STR_DOCTOR_X_KNIGHT_60",
+        "research": "STR_SHADOW_DESCENT",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_DOCTOR_X_KNIGHT_60",
+        "STR_SHADOW_DESCENT"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "a": {
+        "type": "manufacture",
+        "item": "STR_ARMOR_DOCTOR_X_KNIGHT",
+        "recipe": "STR_ARMOR_DOCTOR_X_KNIGHT",
+        "count": 1
+      },
+      "reason": "필수 제조 재료 부족: STR_GRAV_CORPSE"
+    },
+    {
+      "a": {
+        "type": "manufacture",
+        "item": "STR_DOCTOR_X_KNIGHT_60",
+        "recipe": "STR_DOCTOR_X_KNIGHT_60",
+        "count": 1
+      },
+      "reason": "필수 제조 재료 부족: STR_ARMOR_DOCTOR_X_KNIGHT"
+    },
+    {
+      "a": {
+        "type": "manufacture",
+        "item": "STR_DOCTOR_X_KNIGHT_50",
+        "recipe": "STR_DOCTOR_X_KNIGHT_60_STRIP",
+        "count": 1
+      },
+      "reason": "필수 제조 재료 부족: STR_DOCTOR_X_KNIGHT_60"
+    },
+    {
+      "a": {
+        "type": "manufacture",
+        "item": "STR_GRAV_CORPSE",
+        "recipe": "STR_ACADEMY_SCIENTIST_ROBBERY",
+        "count": 3
+      },
+      "reason": "필수 제조 재료 부족: STR_ACADEMY_SCIENTIST"
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_DOCTOR_X_KNIGHT_60"
+      },
+      "reason": "필수 실물 미확인: STR_DOCTOR_X_KNIGHT_60"
+    },
+    {
+      "a": {
+        "type": "purchaseSpecimen",
+        "item": "STR_ACADEMY_SCIENTIST",
+        "count": 3,
+        "assumeAvailability": false
+      },
+      "reason": "구매 규칙 또는 상점 공급·가격 가정 미확인"
+    },
+    {
+      "a": {
+        "type": "manufacture",
+        "item": "STR_GRAV_CORPSE",
+        "recipe": "STR_ACADEMY_SCIENTIST_ROBBERY",
+        "count": 1
+      },
+      "reason": "필수 제조 재료 부족: STR_ACADEMY_SCIENTIST"
+    },
+    {
+      "a": {
+        "type": "manufacture",
+        "item": "STR_POWER_SUIT_WRECKED",
+        "recipe": "STR_POWER_SUIT_WRECKED",
+        "count": 1
+      },
+      "reason": "필수 제조 재료 부족: STR_PBA_CORPSE"
+    },
+    {
+      "a": {
+        "type": "manufacture",
+        "item": "STR_DOCTOR_X_KNIGHT_60",
+        "recipe": "STR_DOCTOR_X_KNIGHT_60",
+        "count": 1
+      },
+      "reason": "필수 제조 재료 부족: STR_DOCTOR_X_KNIGHT_50"
+    },
+    {
+      "a": {
+        "type": "manufacture",
+        "item": "STR_DOCTOR_X_KNIGHT_50",
+        "recipe": "STR_DOCTOR_X_KNIGHT_60_STRIP",
+        "count": 1
+      },
+      "reason": "필수 제조 재료 부족: STR_DOCTOR_X_KNIGHT_60"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "STR_SHADOW_DESCENT",
+      "ticketCount": 1,
+      "totalTickets": 2,
+      "probability": 0.5,
+      "conditional": true,
+      "sequential": false,
+      "provenanceKnown": true,
+      "direct": false,
+      "guards": [
+        "STR_GDX_110"
+      ]
+    }
+  ],
+  "reverse": [
+    {
+      "step": {
+        "type": "manufacture",
+        "item": "STR_DOCTOR_X_KNIGHT_50",
+        "recipe": "STR_DOCTOR_X_KNIGHT_60_STRIP",
+        "count": 1
+      },
+      "ok": true,
+      "stocks": {
+        "STR_DOCTOR_X_KNIGHT_60": 0,
+        "STR_DOCTOR_X_KNIGHT_50": 1,
+        "STR_ARMOR_DOCTOR_X_KNIGHT": 1
+      }
+    },
+    {
+      "step": {
+        "type": "manufacture",
+        "item": "STR_DOCTOR_X_KNIGHT_60",
+        "recipe": "STR_DOCTOR_X_KNIGHT_60",
+        "count": 1
+      },
+      "ok": true,
+      "stocks": {
+        "STR_DOCTOR_X_KNIGHT_60": 1,
+        "STR_DOCTOR_X_KNIGHT_50": 0,
+        "STR_ARMOR_DOCTOR_X_KNIGHT": 0
+      }
+    }
+  ],
+  "reverseRollbackVerified": true,
+  "rawBuy": "  - type: STR_ACADEMY_SCIENTIST\n    categories: [STR_BAT_CAT_PEOPLE]\n    requiresBuy:\n      - STR_CONTACT_MERCENARIES\n    costBuy: 15000000\n    transferTime: 240\n    size: 0.0\n    recover: true\n    liveAlien: true\n    costSell: 150000",
+  "rawRecipes": {
+    "STR_ACADEMY_SCIENTIST_ROBBERY": "  - name: STR_ACADEMY_SCIENTIST_ROBBERY\n    category: STR_ROBBERY\n    requires:\n      - STR_ACADEMY_SCIENTIST\n    space: 0\n    time: 5\n    cost: 0\n    requiredItems:\n      STR_ACADEMY_SCIENTIST: 1\n    producedItems:\n      STR_PBA_CORPSE: 1\n      STR_ACADEMY_CORPSE: 4\n      STR_GRAV_CORPSE: 2\n      STR_ALIEN_ALLOYS: 3\n      STR_ELERIUM_115: 4\n      STR_GOVT_CORPSE: 3\n      STR_CREDIT_CHIP_M: 60\n    refund: true",
+    "STR_POWER_SUIT_WRECKED": "  - name: STR_POWER_SUIT_WRECKED\n    category: STR_PERSONAL_ARMOR_CAT\n    requires:\n      - STR_POWER_SUIT_WRECKED\n    space: 0\n    time: 200\n    cost: 50\n    requiresBaseFunc: [SHOP]\n    requiredItems:\n      STR_PBA_CORPSE: 1\n      STR_GUILD_CORPSE: 1\n    listOrder: 2220",
+    "STR_ARMOR_DOCTOR_X_KNIGHT": "  - name: STR_ARMOR_DOCTOR_X_KNIGHT\n    category: STR_PERSONAL_ARMOR_CAT\n    requires:\n      - STR_ARMOR_DOCTOR_X_KNIGHT\n    space: 10\n    time: 1000\n    cost: 50000\n    requiresBaseFunc: [WORKS]\n    requiredItems:\n      STR_RED_GEM: 1\n      STR_ELECTRONIC_PIECES: 10\n      STR_GRAV_CORPSE: 4\n      STR_ELERIUM_115: 10\n      STR_ALIEN_ALLOYS: 10\n      STR_SC_WIRE: 10\n      STR_POWER_SUIT_WRECKED: 3\n    listOrder: 1959",
+    "STR_DOCTOR_X_KNIGHT_60": "  - name: STR_DOCTOR_X_KNIGHT_60\n    category: STR_COMBAT_UNIT\n    requires:\n      - STR_ARMOR_DOCTOR_X_KNIGHT\n    space: 0\n    time: 1\n    cost: 0\n    requiredItems:\n      STR_DOCTOR_X_KNIGHT_50: 1\n      STR_ARMOR_DOCTOR_X_KNIGHT: 1\n    refund: true\n    listOrder: 1961",
+    "STR_DOCTOR_X_KNIGHT_60_STRIP": "  - name: STR_DOCTOR_X_KNIGHT_60_STRIP\n    category: STR_COMBAT_UNIT\n    requires:\n      - STR_ARMOR_DOCTOR_X_KNIGHT\n    space: 0\n    time: 1\n    cost: 0\n    requiredItems:\n      STR_DOCTOR_X_KNIGHT_60: 1\n    producedItems:\n      STR_DOCTOR_X_KNIGHT_50: 1\n      STR_ARMOR_DOCTOR_X_KNIGHT: 1\n    refund: true\n    listOrder: 1965"
+  },
+  "inputs": {
+    "STR_ACADEMY_SCIENTIST_ROBBERY": {
+      "STR_ACADEMY_SCIENTIST": 1
+    },
+    "STR_POWER_SUIT_WRECKED": {
+      "STR_PBA_CORPSE": 1,
+      "STR_GUILD_CORPSE": 1
+    },
+    "STR_ARMOR_DOCTOR_X_KNIGHT": {
+      "STR_RED_GEM": 1,
+      "STR_ELECTRONIC_PIECES": 10,
+      "STR_GRAV_CORPSE": 4,
+      "STR_ELERIUM_115": 10,
+      "STR_ALIEN_ALLOYS": 10,
+      "STR_SC_WIRE": 10,
+      "STR_POWER_SUIT_WRECKED": 3
+    },
+    "STR_DOCTOR_X_KNIGHT_60": {
+      "STR_DOCTOR_X_KNIGHT_50": 1,
+      "STR_ARMOR_DOCTOR_X_KNIGHT": 1
+    },
+    "STR_DOCTOR_X_KNIGHT_60_STRIP": {
+      "STR_DOCTOR_X_KNIGHT_60": 1
+    }
+  },
+  "outputs": {
+    "STR_ACADEMY_SCIENTIST_ROBBERY": {
+      "STR_ALIEN_ALLOYS": 3,
+      "STR_GOVT_CORPSE": 3,
+      "STR_ELERIUM_115": 4,
+      "STR_ACADEMY_CORPSE": 4,
+      "STR_GRAV_CORPSE": 2,
+      "STR_PBA_CORPSE": 1,
+      "STR_CREDIT_CHIP_M": 60
+    },
+    "STR_POWER_SUIT_WRECKED": {
+      "STR_POWER_SUIT_WRECKED": 1
+    },
+    "STR_ARMOR_DOCTOR_X_KNIGHT": {
+      "STR_ARMOR_DOCTOR_X_KNIGHT": 1
+    },
+    "STR_DOCTOR_X_KNIGHT_60": {
+      "STR_DOCTOR_X_KNIGHT_60": 1
+    },
+    "STR_DOCTOR_X_KNIGHT_60_STRIP": {
+      "STR_DOCTOR_X_KNIGHT_50": 1,
+      "STR_ARMOR_DOCTOR_X_KNIGHT": 1
+    }
+  },
+  "stocks": {
+    "STR_ACADEMY_SCIENTIST": 0,
+    "STR_GRAV_CORPSE": 2,
+    "STR_PBA_CORPSE": 0,
+    "STR_GUILD_CORPSE": 12,
+    "STR_POWER_SUIT_WRECKED": 0,
+    "STR_DOCTOR_X_KNIGHT_50": 0,
+    "STR_ARMOR_DOCTOR_X_KNIGHT": 0,
+    "STR_DOCTOR_X_KNIGHT_60": 1,
+    "STR_GUILD_EXTERMINATOR": 1
+  },
+  "suffix": [
+    {
+      "type": "purchaseSpecimen",
+      "item": "STR_ACADEMY_SCIENTIST",
+      "count": 3,
+      "assumeAvailability": true
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_GRAV_CORPSE",
+      "recipe": "STR_ACADEMY_SCIENTIST_ROBBERY",
+      "count": 3
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_POWER_SUIT_WRECKED",
+      "recipe": "STR_POWER_SUIT_WRECKED",
+      "count": 3
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_ARMOR_DOCTOR_X_KNIGHT",
+      "recipe": "STR_ARMOR_DOCTOR_X_KNIGHT",
+      "count": 1
+    },
+    {
+      "type": "manufacture",
+      "item": "STR_DOCTOR_X_KNIGHT_60",
+      "recipe": "STR_DOCTOR_X_KNIGHT_60",
+      "count": 1
+    },
+    {
+      "type": "research",
+      "id": "STR_DOCTOR_X_KNIGHT_60"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_DOCTOR_X_KNIGHT_60",
+      "research": "STR_SHADOW_DESCENT",
+      "assumeOutcome": true
+    }
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "next": "Knight60 manufacture, research and reverse roundtrip verified locally. Preserve candidate and register source-bound B evidence on worker branch; coordinate A engine integration and actual game validation."
+}

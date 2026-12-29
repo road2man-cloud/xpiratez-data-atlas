@@ -1,0 +1,4327 @@
+{
+  "schema": "XPZ_B_KNIGHT_MANUFACTURE_V1",
+  "ledger": 54,
+  "priorSha": "a2025c47d2b79f7dea8924692331f537fd9edaf1977a4ccaf369c9d1f9c67768",
+  "ruleSha": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+  "raw": {
+    "STR_KNIGHT_DR_X": [
+      "  - name: STR_KNIGHT_DR_X\n    category: STR_SPECIAL_PROJECT\n    requires:\n      - STR_GDX_066\n    space: 0\n    time: 10\n    cost: 0\n    requiredItems:\n      STR_DOCTOR_X_A40: 1\n      STR_FOWLER_SWORD: 1\n    producedItems:\n      STR_DOCTOR_X_KNIGHT_50: 1\n    refund: true"
+    ],
+    "STR_DOCTOR_X_KNIGHT_50": [
+      "  - name: STR_DOCTOR_X_KNIGHT_50\n    lookup: STR_GDX_126\n    points: 500\n    cost: 10\n    needItem: true\n    getOneFree:\n      - STR_GDX_130\n    getOneFreeProtected:\n      STR_GDX_070:\n        - STR_TENTACLEHIVE_TERRORIST\n      STR_GDX_110:\n        - STR_SHADOW_DESCENT\n      STR_GDX_111_PREQ:\n        - STR_GDX_111\n      STR_BLACK_SUN_ORDERS:\n        - STR_GDX_132\n      STR_GDX_112:\n        - STR_GDX_113\n      STR_BLACK_SUN_DATABASE_ZZZ:\n        - STR_GDX_133\n      STR_GDX_129_PREQ:\n        - STR_GDX_129\n      STR_CORPSE_DOCTOR_X_KNIGHT_GEO:\n        - STR_GDX_100\n      STR_GDX_134_PREQ:\n        - STR_GDX_134\n      STR_GDX_103:\n        - STR_ORDER_OF_HERMES\n      STR_ZAN_01:\n        - STR_GDX_136\n    unlocks:\n      - STR_GUDRUN_AUX"
+    ],
+    "STR_DOCTOR_X_KNIGHT_60": [
+      "  - name: STR_DOCTOR_X_KNIGHT_60\n    cost: 10\n    needItem: true\n    getOneFree:\n      - STR_ARMOR_DOCTOR_X_KNIGHT\n    getOneFreeProtected:\n      STR_GDX_070:\n        - STR_TENTACLEHIVE_TERRORIST\n      STR_GDX_110:\n        - STR_SHADOW_DESCENT\n      STR_BLACK_SUN_ORDERS:\n        - STR_GDX_132\n      STR_GDX_112:\n        - STR_GDX_113\n      STR_BLACK_SUN_DATABASE_ZZZ:\n        - STR_GDX_133\n      STR_GDX_129_PREQ:\n        - STR_GDX_129\n      STR_CORPSE_DOCTOR_X_KNIGHT_GEO:\n        - STR_GDX_100\n      STR_GDX_134_PREQ:\n        - STR_GDX_134\n      STR_GDX_103:\n        - STR_ORDER_OF_HERMES\n      STR_ZAN_01:\n        - STR_GDX_136",
+      "  - name: STR_DOCTOR_X_KNIGHT_60\n    category: STR_COMBAT_UNIT\n    requires:\n      - STR_ARMOR_DOCTOR_X_KNIGHT\n    space: 0\n    time: 1\n    cost: 0\n    requiredItems:\n      STR_DOCTOR_X_KNIGHT_50: 1\n      STR_ARMOR_DOCTOR_X_KNIGHT: 1\n    refund: true\n    listOrder: 1961"
+    ],
+    "STR_ARMOR_DOCTOR_X_KNIGHT": [
+      "  - name: STR_ARMOR_DOCTOR_X_KNIGHT\n    points: 50\n    cost: 25\n    dependencies:\n      - STR_GDX_126\n      - STR_POWER_SUIT\n      - STR_PIR_STORM_ARMOR\n      - STR_GLITTER_ARMOR\n      - STR_CYBERNETIC_INTERFACE",
+      "  - name: STR_ARMOR_DOCTOR_X_KNIGHT\n    category: STR_PERSONAL_ARMOR_CAT\n    requires:\n      - STR_ARMOR_DOCTOR_X_KNIGHT\n    space: 10\n    time: 1000\n    cost: 50000\n    requiresBaseFunc: [WORKS]\n    requiredItems:\n      STR_RED_GEM: 1\n      STR_ELECTRONIC_PIECES: 10\n      STR_GRAV_CORPSE: 4\n      STR_ELERIUM_115: 10\n      STR_ALIEN_ALLOYS: 10\n      STR_SC_WIRE: 10\n      STR_POWER_SUIT_WRECKED: 3\n    listOrder: 1959"
+    ],
+    "STR_GDX_130": [
+      "  - name: STR_GDX_130\n    needItem: true"
+    ],
+    "STR_GDX_126": [
+      "  - name: STR_GDX_126\n    needItem: true"
+    ],
+    "STR_DOCTOR_X_KNIGHT_60_STRIP": [
+      "  - name: STR_DOCTOR_X_KNIGHT_60_STRIP\n    category: STR_COMBAT_UNIT\n    requires:\n      - STR_ARMOR_DOCTOR_X_KNIGHT\n    space: 0\n    time: 1\n    cost: 0\n    requiredItems:\n      STR_DOCTOR_X_KNIGHT_60: 1\n    producedItems:\n      STR_DOCTOR_X_KNIGHT_50: 1\n      STR_ARMOR_DOCTOR_X_KNIGHT: 1\n    refund: true\n    listOrder: 1965"
+    ]
+  },
+  "recipes": [
+    {
+      "id": "STR_KNIGHT_DR_X",
+      "requires": [
+        "STR_GDX_066"
+      ],
+      "requiredItems": {
+        "STR_DOCTOR_X_A40": 1,
+        "STR_FOWLER_SWORD": 1
+      },
+      "requiresBaseFunc": [],
+      "cost": 0,
+      "quantity": 1
+    },
+    {
+      "id": "STR_ARMOR_DOCTOR_X_KNIGHT",
+      "requires": [
+        "STR_ARMOR_DOCTOR_X_KNIGHT"
+      ],
+      "requiredItems": {
+        "STR_RED_GEM": 1,
+        "STR_ELECTRONIC_PIECES": 10,
+        "STR_GRAV_CORPSE": 4,
+        "STR_ELERIUM_115": 10,
+        "STR_ALIEN_ALLOYS": 10,
+        "STR_SC_WIRE": 10,
+        "STR_POWER_SUIT_WRECKED": 3
+      },
+      "requiresBaseFunc": [
+        "WORKS"
+      ],
+      "cost": 50000,
+      "quantity": 1,
+      "implicit": true
+    },
+    {
+      "id": "STR_DOCTOR_X_KNIGHT_60",
+      "requires": [
+        "STR_ARMOR_DOCTOR_X_KNIGHT"
+      ],
+      "requiredItems": {
+        "STR_DOCTOR_X_KNIGHT_50": 1,
+        "STR_ARMOR_DOCTOR_X_KNIGHT": 1
+      },
+      "requiresBaseFunc": [],
+      "cost": 0,
+      "quantity": 1,
+      "implicit": true
+    }
+  ],
+  "start": {
+    "actions": 2180,
+    "research": 1456
+  },
+  "end": {
+    "actions": 2183,
+    "research": 1460,
+    "month": 34,
+    "difficulty": 1
+  },
+  "added": [
+    "STR_DOCTOR_X_KNIGHT_50",
+    "STR_GDX_126",
+    "STR_GDX_130",
+    "STR_GUDRUN_AUX"
+  ],
+  "lost": [],
+  "awards": [
+    {
+      "id": "STR_GDX_130",
+      "ticketCount": 1,
+      "totalTickets": 3,
+      "probability": 0.3333333333333333,
+      "conditional": true,
+      "sequential": false,
+      "provenanceKnown": true,
+      "direct": true,
+      "guards": []
+    }
+  ],
+  "log": [
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_DOCTOR_X_KNIGHT_50"
+      },
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_DOCTOR_X_KNIGHT_50",
+      "added": []
+    },
+    {
+      "a": {
+        "type": "manufacture",
+        "item": "STR_DOCTOR_X_KNIGHT_60",
+        "recipe": "STR_DOCTOR_X_KNIGHT_60",
+        "count": 1
+      },
+      "ok": false,
+      "reason": "필수 연구 미완료/폐쇄: STR_ARMOR_DOCTOR_X_KNIGHT",
+      "added": []
+    },
+    {
+      "a": {
+        "type": "manufacture",
+        "item": "STR_DOCTOR_X_KNIGHT_50",
+        "recipe": "STR_KNIGHT_DR_X",
+        "count": 1
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "manufacture",
+        "item": "STR_DOCTOR_X_KNIGHT_50",
+        "recipe": "STR_KNIGHT_DR_X",
+        "count": 1
+      },
+      "ok": false,
+      "reason": "필수 제조 재료 부족: STR_DOCTOR_X_A40",
+      "added": []
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_DOCTOR_X_KNIGHT_50"
+      },
+      "ok": true,
+      "reason": null,
+      "added": []
+    },
+    {
+      "a": {
+        "type": "freeResearch",
+        "source": "STR_DOCTOR_X_KNIGHT_50",
+        "research": "STR_GDX_130",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_DOCTOR_X_KNIGHT_50",
+        "STR_GDX_126",
+        "STR_GDX_130",
+        "STR_GUDRUN_AUX"
+      ]
+    },
+    {
+      "a": {
+        "type": "research",
+        "id": "STR_ARMOR_DOCTOR_X_KNIGHT"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_GLITTER_ARMOR",
+      "added": []
+    }
+  ],
+  "suffix": [
+    {
+      "type": "manufacture",
+      "item": "STR_DOCTOR_X_KNIGHT_50",
+      "recipe": "STR_KNIGHT_DR_X",
+      "count": 1
+    },
+    {
+      "type": "research",
+      "id": "STR_DOCTOR_X_KNIGHT_50"
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_DOCTOR_X_KNIGHT_50",
+      "research": "STR_GDX_130",
+      "assumeOutcome": true
+    }
+  ],
+  "armorResearchMissing": [
+    "STR_LASER_PISTOL_PIR",
+    "STR_LASER_FIST",
+    "STR_CATTLE_PROD",
+    "STR_ELECTRIC_WEAPONS",
+    "STR_EP_MUNITIONS",
+    "STR_ELECTRIC_NET",
+    "STR_GAUSS_CANNON",
+    "STR_ELECTRICS",
+    "STR_SHIELDS_ENERGY_CIRCUITS",
+    "STR_GLITTER_ARMOR",
+    "STR_ARMOR_DOCTOR_X_KNIGHT"
+  ],
+  "armorInputs": [
+    {
+      "id": "STR_RED_GEM",
+      "need": 1,
+      "stock": 1,
+      "supply": {
+        "buyCost": 0,
+        "buyRequires": [],
+        "manufacture": [
+          {
+            "id": "STR_LIZARDMAN_STATUE_EX",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_LIZARDMAN_STATUE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_LIZARDMAN_STATUE": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_RED_GEM_PROCURE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_BOUNTY_HUNTING_PRIZE_JACK_FAVOR"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_TROPHY_CREDIT_JACK": 635
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_TREASURE_CHEST_XXX",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_TREASURE_CHEST"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_TREASURE_CHEST": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_FORGE_RUBY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_KILL_IT_WITH_FIRE",
+              "STR_GEMOLOGY"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_BIG_ROCK": 25,
+              "STR_CODEX_RED": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_CUPID_GUN_DISASSEMBLY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_CUPID_GUN"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_CUPID_GUN": 1
+            },
+            "cost": 5000
+          }
+        ],
+        "eventGrants": [
+          {
+            "event": "STR_PICKING_UP_STUFF_ROCK",
+            "grants": [
+              {
+                "mode": "weighted",
+                "weight": 2
+              }
+            ]
+          },
+          {
+            "event": "STR_SOREASS_DIGGING_A_HOLE",
+            "grants": [
+              {
+                "mode": "randomOneOf",
+                "choices": 8
+              }
+            ]
+          },
+          {
+            "event": "STR_LAZYASS_BIRD_IN_HAND",
+            "grants": [
+              {
+                "mode": "randomOneOf",
+                "choices": 25
+              }
+            ]
+          },
+          {
+            "event": "STR_CLEO_LETS_PLAY_A_GAME",
+            "grants": [
+              {
+                "mode": "every",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "event": "STR_CLEO_LETS_PLAY_A_GAME_EASY",
+            "grants": [
+              {
+                "mode": "every",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "event": "STR_LAZYSORE_OLD_MINES_TREASURE",
+            "grants": [
+              {
+                "mode": "randomOneOf",
+                "choices": 12
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "STR_ELECTRONIC_PIECES",
+      "need": 10,
+      "stock": 15,
+      "supply": {
+        "buyCost": 50000,
+        "buyRequires": [
+          "STR_TECHNOCRACY",
+          "STR_ELECTRONIC_PIECES"
+        ],
+        "manufacture": [
+          {
+            "id": "STR_TAMED_BOOMOSAURUS",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_TAMED_BOOMOSAURUS"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_BOOMOSAURUS_TERRORIST": 1,
+              "STR_FOOD_BAG": 4,
+              "STR_GROG_BARREL": 20
+            },
+            "cost": 100
+          },
+          {
+            "id": "STR_NINJA_LEARNING_ARRAY_DA",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_NINJA_LEARNING_ARRAY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "CPU"
+            ],
+            "requiredItems": {
+              "STR_NINJA_LEARNING_ARRAY": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_EXAMINATION_ROOM_FROM_GENIUS_LOCI",
+            "quantity": 10,
+            "implicit": false,
+            "requires": [
+              "STR_EXAMINATION_ROOM",
+              "STR_GENIUS_LOCI"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "CPU"
+            ],
+            "requiredItems": {
+              "STR_GENIUS_LOCI": 1
+            },
+            "cost": 2000
+          },
+          {
+            "id": "STR_UFO_NAVIGATION_DA",
+            "quantity": 10,
+            "implicit": false,
+            "requires": [
+              "STR_UFO_NAVIGATION",
+              "STR_OPTRONICS_BASICS"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_UFO_NAVIGATION": 1
+            },
+            "cost": 500
+          },
+          {
+            "id": "STR_LOOTBOX_SMUGGLER_EX",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_LOOTBOX_SMUGGLER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "CPU"
+            ],
+            "requiredItems": {
+              "STR_LOOTBOX_SMUGGLER": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_LOOTBOX_HYPERWEAPONS_EX",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_LOOTBOX_HYPERWEAPONS"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_LOOTBOX_HYPERWEAPONS": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_ACADEMY_CORPSE_EXTRACTION",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ACADEMY_CORPSE",
+              "STR_ELECTRONIC_PIECES"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_ACADEMY_CORPSE": 1
+            },
+            "cost": 250
+          },
+          {
+            "id": "STR_CHURCH_CORPSE_EXTRACTION",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_CHURCH_CORPSE",
+              "STR_ELECTRONIC_PIECES",
+              "STR_LASER_DISASSEMBLY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_CHURCH_CORPSE": 1
+            },
+            "cost": 250
+          },
+          {
+            "id": "STR_PARTS_WEAPON_PSI_EXTRACTION",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_PARTS_WEAPON_PSI",
+              "STR_MAGITECH_SUMMARY",
+              "STR_MATTER_COMPRESSION"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "PWR",
+              "PSION"
+            ],
+            "requiredItems": {
+              "STR_PARTS_WEAPON_PSI": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_PADD_DA",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_PADD"
+            ],
+            "requiresBaseFunc": [
+              "LAB"
+            ],
+            "requiredItems": {
+              "STR_PADD": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_FND_DISASSEMBLY",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_FND"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_FND": 1
+            },
+            "cost": 2000
+          },
+          {
+            "id": "STR_DISASSEMBLY_HEAVY_LASER",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_HEAVY_LASER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_HEAVY_LASER": 1
+            },
+            "cost": 75
+          },
+          {
+            "id": "STR_DISASSEMBLY_PRECISION_PLASMA",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_PLASMA_DISASSEMBLY",
+              "STR_PRECISION_PLASMA"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_PRECISION_PLASMA": 1
+            },
+            "cost": 100
+          },
+          {
+            "id": "STR_DISASSEMBLY_LASCANNON_LITE",
+            "quantity": 10,
+            "implicit": false,
+            "requires": [
+              "STR_LASCANNON_LITE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_LASCANNON_LITE": 1
+            },
+            "cost": 100
+          },
+          {
+            "id": "STR_DISASSEMBLY_GAT_LASCANNON",
+            "quantity": 10,
+            "implicit": false,
+            "requires": [
+              "STR_GAT_LASCANNON",
+              "STR_LASER_DISASSEMBLY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_GAT_LASCANNON": 1
+            },
+            "cost": 100
+          },
+          {
+            "id": "STR_PIR_BLASTER_BOMB_EEX",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ELERIUM_EXPLOSIVES",
+              "STR_PIR_BLASTER_LAUNCHER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_PIR_BLASTER_BOMB": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MEGAPOL_MANHACK_TERRORIST_DISASSEMBLY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_MEGAPOL_MANHACK_TERRORIST",
+              "STR_ROBOT_DISASSEMBLY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_MEGAPOL_MANHACK_TERRORIST": 1
+            },
+            "cost": 100
+          },
+          {
+            "id": "STR_ADRONE_TERRORIST_DISASSEMBLY",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_ADRONE_TERRORIST",
+              "STR_ROBOT_DISASSEMBLY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_ADRONE_TERRORIST": 1
+            },
+            "cost": 100
+          },
+          {
+            "id": "STR_CYBERDISC_TERRORIST_DISASSEMBLY",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_CYBERDISC_TERRORIST",
+              "STR_ROBOT_DISASSEMBLY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_CYBERDISC_TERRORIST": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_CYBERDISC_CORPSE_DISASSEMBLY",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_CYBERDISC_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_CYBERDISC_CORPSE": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_XTANK_CANNON_TERRORIST_DISASSEMBLY",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_XTANK_CANNON_TERRORIST",
+              "STR_ROBOT_DISASSEMBLY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_XTANK_CANNON_TERRORIST": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_HOVERTANK_CORPSE_DISASSEMBLY",
+            "quantity": 25,
+            "implicit": false,
+            "requires": [
+              "STR_HOVERTANK_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_HOVERTANK_CORPSE": 1
+            },
+            "cost": 300
+          },
+          {
+            "id": "STR_SECTOPOD_CORPSE_DISASSEMBLY",
+            "quantity": 40,
+            "implicit": false,
+            "requires": [
+              "STR_SECTOPOD_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_SECTOPOD_CORPSE": 1
+            },
+            "cost": 2000
+          },
+          {
+            "id": "STR_TURRET_BLUE_CORPSE_DISASSEMBLY",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_TURRET_BLUE_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_TURRET_BLUE_CORPSE": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_TECHNOCRACY_TERMINATOR_TERRORIST_DISASSEMBLY",
+            "quantity": 6,
+            "implicit": false,
+            "requires": [
+              "STR_TECHNOCRACY_TERMINATOR_TERRORIST",
+              "STR_TECHNOCRACY_0_CORPSE_BATTLE",
+              "STR_ROBOT_DISASSEMBLY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_TECHNOCRACY_TERMINATOR_TERRORIST": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_TECHNOCRACY_0_CORPSE_BATTLE_DISASSEMBLY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_TECHNOCRACY_0_CORPSE_BATTLE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_TECHNOCRACY_0_CORPSE_BATTLE": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_TECHNOCRACY_4_CORPSE_BATTLE_DISASSEMBLY",
+            "quantity": 8,
+            "implicit": false,
+            "requires": [
+              "STR_TECHNOCRACY_4_CORPSE_BATTLE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_TECHNOCRACY_4_CORPSE_BATTLE": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_CYBERPOD_CORPSE_DISASSEMBLY",
+            "quantity": 12,
+            "implicit": false,
+            "requires": [
+              "STR_CYBERPOD_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_CYBERPOD_CORPSE": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_CYBERTURRET_CORPSE_DISASSEMBLY",
+            "quantity": 10,
+            "implicit": false,
+            "requires": [
+              "STR_CYBERTURRET_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_CYBERTURRET_CORPSE": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_ROBOMAID_CORPSE_BATTLE_DISASSEMBLY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ROBOMAID_CORPSE_BATTLE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_ROBOMAID_CORPSE_BATTLE": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_AURORA_2_CORPSE_BATTLE_DISASSEMBLY",
+            "quantity": 8,
+            "implicit": false,
+            "requires": [
+              "STR_AURORA_2_CORPSE_BATTLE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_AURORA_2_CORPSE_BATTLE": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_WRECKED_XENFORCER_DISASSEMBLY",
+            "quantity": 10,
+            "implicit": false,
+            "requires": [
+              "STR_XENFORCER_CHASSIS"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_WRECKED_XENFORCER": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+            "quantity": 10,
+            "implicit": false,
+            "requires": [
+              "GNOME_ARMOR_X2"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_GNOME_MINING_SUIT": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_MUTATED_CHUPACABRA_TERRORIST_EXTRACTION",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_MUTATED_CHUPACABRA_TERRORIST",
+              "STR_SKINNING"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MUTATED_CHUPACABRA_TERRORIST": 1
+            },
+            "cost": 50
+          },
+          {
+            "id": "STR_MUTATED_CHUPACABRA_CORPSE_EXTRACTION",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_CHUPACABRA_M_CORPSE",
+              "STR_SKINNING"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_CHUPACABRA_M_CORPSE": 1
+            },
+            "cost": 50
+          },
+          {
+            "id": "STR_REAPER_TERRORIST_EXTRACTION",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_REAPER_TERRORIST",
+              "STR_SKINNING"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_REAPER_TERRORIST": 1
+            },
+            "cost": 250
+          },
+          {
+            "id": "STR_BOOMOSAURUS_TERRORIST_EXTRACTION",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_BOOMOSAURUS_TERRORIST",
+              "STR_SKINNING"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_BOOMOSAURUS_TERRORIST": 1
+            },
+            "cost": 250
+          },
+          {
+            "id": "STR_ZOMBIE_SENTINEL_REMAINS_EXTRACTION",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_SENTINEL_REMAINS"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_SENTINEL_REMAINS": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_MECHTOID_CORPSE_EXTRACTION",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_MECHTOID_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_MECHTOID_CORPSE": 1
+            },
+            "cost": 100
+          },
+          {
+            "id": "STR_UBER_BELTER_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_UBER_BELTER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_UBER_BELTER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MUTON_ENGINEER_ROBBERY",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_MUTON_ENGINEER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MUTON_ENGINEER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_NARLOCK_SOLDIER_ROBBERY",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_NARLOCK_SOLDIER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_NARLOCK_SOLDIER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_NINJA_ASSASSIN_ROBBERY",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_NINJA_ASSASSIN"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_NINJA_ASSASSIN": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_SERF_MALE_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_SERF_MALE"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_SERF_MALE": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_SERF_FEMALE_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_SERF_FEMALE"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_SERF_FEMALE": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_RET_COMMANDO_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_RET_COMMANDO"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_RET_COMMANDO": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_RET_HYBRID_BANDIT_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_RET_HYBRID_BANDIT"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_RET_HYBRID_BANDIT": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_HUMAN_SOLDIER_COMMANDO_ROBBERY",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_HUMAN_SOLDIER_COMMANDO"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_HUMAN_SOLDIER_COMMANDO": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_NAZI_STORMTROOPER_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_NAZI_STORMTROOPER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_NAZI_STORMTROOPER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_NINJA_ASSASSIN_SALVAGE",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_NINJA_ASSASSIN",
+              "STR_SLAVE_MAID_SUPER",
+              "STR_PERSUASION",
+              "STR_GODS_SUMMARY",
+              "STR_NINJA_HQ_DONE"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_NINJA_ASSASSIN": 1,
+              "STR_LINGERIE": 1,
+              "STR_PORN": 3
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_SERF_MALE_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_SERF_MALE",
+              "STR_SALVAGE"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_SERF_MALE": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_SERF_FEMALE_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_SERF_FEMALE",
+              "STR_SALVAGE"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_SERF_FEMALE": 1
+            },
+            "cost": 1000
+          }
+        ],
+        "eventGrants": [
+          {
+            "event": "STR_START_COUNTRY_TECHNOCRACY_EVENT",
+            "grants": [
+              {
+                "mode": "everyMulti",
+                "count": 20
+              }
+            ]
+          },
+          {
+            "event": "STR_LAZYASS_BIRD_IN_HAND",
+            "grants": [
+              {
+                "mode": "randomOneOf",
+                "choices": 25
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "STR_GRAV_CORPSE",
+      "need": 4,
+      "stock": 0,
+      "supply": {
+        "buyCost": 50000,
+        "buyRequires": [
+          "STR_MARKET_OF_WISHING"
+        ],
+        "manufacture": [
+          {
+            "id": "STR_HELLERIUM_REVITALIZER_DA",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_HELLERIUM_REVITALIZER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "CPU"
+            ],
+            "requiredItems": {
+              "STR_HELLERIUM_REVITALIZER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GRAV_CORPSE",
+            "quantity": 1,
+            "implicit": true,
+            "requires": [
+              "STR_GRAVITY_PHYSICS"
+            ],
+            "requiresBaseFunc": [
+              "PRINT"
+            ],
+            "requiredItems": {
+              "STR_ALIEN_ALLOYS": 1,
+              "STR_SC_WIRE": 4,
+              "STR_ELECTRONIC_PIECES": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_ADRONE_TERRORIST_DISASSEMBLY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_ADRONE_TERRORIST",
+              "STR_ROBOT_DISASSEMBLY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_ADRONE_TERRORIST": 1
+            },
+            "cost": 100
+          },
+          {
+            "id": "STR_MARSEC_HUNTER_DRONE_TERRORIST_DISASSEMBLY",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_MARSEC_HUNTER_DRONE_TERRORIST",
+              "STR_ROBOT_DISASSEMBLY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_MARSEC_HUNTER_DRONE_TERRORIST": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_CYBERDISC_CORPSE_DISASSEMBLY",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_CYBERDISC_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_CYBERDISC_CORPSE": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_ACADEMY_SCIENTIST_ROBBERY",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_ACADEMY_SCIENTIST"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_ACADEMY_SCIENTIST": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_ACADEMY_PIONEER_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_ACADEMY_PIONEER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_ACADEMY_PIONEER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_SECTOID_COMMANDER_ROBBERY",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_SECTOID_COMMANDER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_SECTOID_COMMANDER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GUILD_EXTERMINATOR_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_EXTERMINATOR"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_EXTERMINATOR": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GUILD_SPACEMAN_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_SPACEMAN"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_SPACEMAN": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MARSEC_TROOPER_ROBBERY",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_MARSEC_TROOPER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MARSEC_TROOPER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MARSEC_MARINE_ROBBERY",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_MARSEC_MARINE"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MARSEC_MARINE": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MARSEC_MI_ROBBERY",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_MARSEC_MI"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MARSEC_MI": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_CHURCH_ELITE_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_CHURCH_ELITE"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_CHURCH_ELITE": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MUTON_NAVIGATOR_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_MUTON_NAVIGATOR"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MUTON_NAVIGATOR": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MUTON_COMMANDER_ROBBERY",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_MUTON_COMMANDER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MUTON_COMMANDER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_NINJA_ASSAULT_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_NINJA_ASSAULT"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_NINJA_ASSAULT": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MEGAPOL_ENFORCER_ROBBERY",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_MEGAPOL_ENFORCER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MEGAPOL_ENFORCER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MEGAPOL_APEMAN_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_MEGAPOL_APEMAN"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MEGAPOL_APEMAN": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GOVT_ROGUE_COLONEL_ROBBERY",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_GOVT_ROGUE_COLONEL"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GOVT_ROGUE_COLONEL": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_NAZI_BLACK_KNIGHT_ROBBERY",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_NAZI_BLACK_KNIGHT"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_NAZI_BLACK_KNIGHT": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_ACADEMY_SCIENTIST_SALVAGE",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_ACADEMY_SCIENTIST",
+              "STR_PERSUASION"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_ACADEMY_SCIENTIST": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_ACADEMY_PIONEER_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_ACADEMY_PIONEER",
+              "STR_GLAMOUR"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_ACADEMY_PIONEER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_SECTOID_COMMANDER_SALVAGE",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_SECTOID_COMMANDER",
+              "STR_GLAMOUR"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_SECTOID_COMMANDER": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_GUILD_SPACEMAN_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_SPACEMAN",
+              "STR_SALVAGE"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_SPACEMAN": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GUILD_EXTERMINATOR_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_EXTERMINATOR",
+              "STR_PERSUASION"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_EXTERMINATOR": 1,
+              "STR_PORN": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_CHURCH_ELITE_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_CHURCH_ELITE",
+              "STR_PERSUASION"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_CHURCH_ELITE": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_NINJA_ASSAULT_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_NINJA_ASSAULT",
+              "STR_SLAVE_MAID_SUPER",
+              "STR_PERSUASION",
+              "STR_GODS_SUMMARY",
+              "STR_NINJA_HQ_DONE"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_NINJA_ASSAULT": 1,
+              "STR_LINGERIE": 1,
+              "STR_PORN": 3
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MEGAPOL_ENFORCER_SALVAGE",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_MEGAPOL_ENFORCER",
+              "STR_BEASTMEN_TAMING"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_MEGAPOL_ENFORCER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MEGAPOL_APEMAN_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_MEGAPOL_APEMAN",
+              "STR_BEASTMEN_TAMING"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_MEGAPOL_APEMAN": 1
+            },
+            "cost": 0
+          }
+        ],
+        "eventGrants": []
+      }
+    },
+    {
+      "id": "STR_ELERIUM_115",
+      "need": 10,
+      "stock": 10,
+      "supply": {
+        "buyCost": 20000,
+        "buyRequires": [
+          "STR_CONTACT_SHIP_JUNKYARD"
+        ],
+        "manufacture": [
+          {
+            "id": "STR_ELERIUM_115_XXX",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_INSPECT_MACHINERY"
+            ],
+            "requiresBaseFunc": [
+              "WELL"
+            ],
+            "requiredItems": {},
+            "cost": 100
+          },
+          {
+            "id": "STR_IMPROVED_HELLERIUM_DISTILLING",
+            "quantity": 20,
+            "implicit": false,
+            "requires": [
+              "STR_IMPROVED_HELLERIUM_DISTILLING"
+            ],
+            "requiresBaseFunc": [
+              "REFI",
+              "PWR"
+            ],
+            "requiredItems": {},
+            "cost": 50000
+          },
+          {
+            "id": "STR_HELLERIUM_REVITALIZER_DA",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_HELLERIUM_REVITALIZER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "CPU"
+            ],
+            "requiredItems": {
+              "STR_HELLERIUM_REVITALIZER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_NINJA_CLONING_POD_DA",
+            "quantity": 6,
+            "implicit": false,
+            "requires": [
+              "STR_NINJA_CLONING_POD"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "CPU",
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_NINJA_CLONING_POD": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_UFO_POWER_SOURCE_SMALL_DA",
+            "quantity": 10,
+            "implicit": false,
+            "requires": [
+              "STR_UFO_POWER_SOURCE_SMALL"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_UFO_POWER_SOURCE_SMALL": 1
+            },
+            "cost": 250
+          },
+          {
+            "id": "STR_SHROOM_BROWN_EX",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_SHROOM_BROWN"
+            ],
+            "requiresBaseFunc": [
+              "ALKO"
+            ],
+            "requiredItems": {
+              "STR_SHROOM_BROWN": 10
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GAUSS_PISTOL_CLIP_EEX",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_NUCLEAR_GAUSS_AMMO"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_GAUSS_PISTOL_CLIP": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GAUSS_RIFLE_CLIP_EEX",
+            "quantity": 6,
+            "implicit": false,
+            "requires": [
+              "STR_NUCLEAR_GAUSS_AMMO"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_GAUSS_RIFLE_CLIP": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GAUSS_SNIPER_CLIP_EEX",
+            "quantity": 8,
+            "implicit": false,
+            "requires": [
+              "STR_NUCLEAR_GAUSS_AMMO"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_GAUSS_SNIPER_CLIP": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_HEAVY_GAUSS_CLIP_EEX",
+            "quantity": 15,
+            "implicit": false,
+            "requires": [
+              "STR_NUCLEAR_GAUSS_AMMO"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_HEAVY_GAUSS_CLIP": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_PIR_PLASMA_PISTOL_CLIP_EEX",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_MAGNETIC_CONTAINMENT",
+              "STR_PIR_PLASMA_PISTOL"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_PIR_PLASMA_PISTOL_CLIP": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_PLASMA_CASTER_CLIP_EEX",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_MAGNETIC_CONTAINMENT",
+              "STR_PLASMA_CASTER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_PLASMA_CASTER_CLIP": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_ELITE_PLASMA_PISTOL_CLIP_EEX",
+            "quantity": 7,
+            "implicit": false,
+            "requires": [
+              "STR_MAGNETIC_CONTAINMENT",
+              "STR_ELITE_PLASMA_PISTOL"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_ELITE_PLASMA_PISTOL_CLIP": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_PIR_PLASMA_SUB_CLIP_EEX",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_MAGNETIC_CONTAINMENT",
+              "STR_PIR_PLASMA_SUB"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_PIR_PLASMA_SUB_CLIP": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_PIR_PLASMA_RIFLE_CLIP_EEX",
+            "quantity": 10,
+            "implicit": false,
+            "requires": [
+              "STR_MAGNETIC_CONTAINMENT",
+              "STR_PIR_PLASMA_RIFLE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_PIR_PLASMA_RIFLE_CLIP": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_PIR_HEAVY_PLASMA_CLIP_EEX",
+            "quantity": 15,
+            "implicit": false,
+            "requires": [
+              "STR_MAGNETIC_CONTAINMENT",
+              "STR_PIR_HEAVY_PLASMA"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_PIR_HEAVY_PLASMA_CLIP": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_ELITE_HEAVY_PLASMA_CLIP_EEX",
+            "quantity": 22,
+            "implicit": false,
+            "requires": [
+              "STR_MAGNETIC_CONTAINMENT",
+              "STR_ELITE_HEAVY_PLASMA"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_ELITE_HEAVY_PLASMA_CLIP": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_PLASMA_SCORCHER_CLIP_EEX",
+            "quantity": 20,
+            "implicit": false,
+            "requires": [
+              "STR_MAGNETIC_CONTAINMENT",
+              "STR_PLASMA_SCORCHER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_PLASMA_SCORCHER_CLIP": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_PRECISION_PLASMA_CLIP_EEX",
+            "quantity": 20,
+            "implicit": false,
+            "requires": [
+              "STR_MAGNETIC_CONTAINMENT",
+              "STR_PRECISION_PLASMA"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_PRECISION_PLASMA_CLIP": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_IRRADIATOR_CELL_EEX",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_MAGNETIC_CONTAINMENT",
+              "STR_IRRADIATOR"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_IRRADIATOR_CELL": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_COOKER_CLIP_EEX",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_MAGNETIC_CONTAINMENT",
+              "STR_COOKER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_COOKER_CLIP": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_LIGHTNING_THROWER_CELL_EEX",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_MAGNETIC_CONTAINMENT",
+              "STR_LIGHTNING_THROWER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_LIGHTNING_THROWER_CELL": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_PIR_BLASTER_BOMB_EEX",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ELERIUM_EXPLOSIVES",
+              "STR_PIR_BLASTER_LAUNCHER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_PIR_BLASTER_BOMB": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_PIR_ALIEN_GRENADE_EEX",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_PIR_ALIEN_GRENADE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_PIR_ALIEN_GRENADE": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MEGAPOL_MANHACK_TERRORIST_DISASSEMBLY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_MEGAPOL_MANHACK_TERRORIST",
+              "STR_ROBOT_DISASSEMBLY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_MEGAPOL_MANHACK_TERRORIST": 1
+            },
+            "cost": 100
+          },
+          {
+            "id": "STR_CYBERDISC_CORPSE_DISASSEMBLY",
+            "quantity": 7,
+            "implicit": false,
+            "requires": [
+              "STR_CYBERDISC_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_CYBERDISC_CORPSE": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_HOVERTANK_CORPSE_DISASSEMBLY",
+            "quantity": 15,
+            "implicit": false,
+            "requires": [
+              "STR_HOVERTANK_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_HOVERTANK_CORPSE": 1
+            },
+            "cost": 300
+          },
+          {
+            "id": "STR_SECTOPOD_CORPSE_DISASSEMBLY",
+            "quantity": 20,
+            "implicit": false,
+            "requires": [
+              "STR_SECTOPOD_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_SECTOPOD_CORPSE": 1
+            },
+            "cost": 2000
+          },
+          {
+            "id": "STR_ROBOMAID_CORPSE_BATTLE_DISASSEMBLY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ROBOMAID_CORPSE_BATTLE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_ROBOMAID_CORPSE_BATTLE": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_AURORA_2_CORPSE_BATTLE_DISASSEMBLY",
+            "quantity": 6,
+            "implicit": false,
+            "requires": [
+              "STR_AURORA_2_CORPSE_BATTLE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_AURORA_2_CORPSE_BATTLE": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "GNOME_ARMOR_X2"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_GNOME_MINING_SUIT": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_CHRYSSALID_TERRORIST_EXTRACTION",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_CHRYSSALID_TERRORIST",
+              "STR_SKINNING"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_CHRYSSALID_TERRORIST": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_CHRYSSALID_CORPSE_EXTRACTION",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_CHRYSSALID_CORPSE",
+              "STR_SKINNING"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_CHRYSSALID_CORPSE": 1
+            },
+            "cost": 100
+          },
+          {
+            "id": "STR_ETHEREAL_SOLDIER_EXTRACTION",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_ETHEREAL_SOLDIER",
+              "STR_SKINNING",
+              "STR_GODS_E2"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_ETHEREAL_SOLDIER": 1
+            },
+            "cost": 100
+          },
+          {
+            "id": "STR_ETHEREAL_NOVICE_EXTRACTION",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_ETHEREAL_NOVICE",
+              "STR_SKINNING",
+              "STR_GLAMOUR"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_ETHEREAL_NOVICE": 1
+            },
+            "cost": 250
+          },
+          {
+            "id": "STR_ETHEREAL_LEADER_EXTRACTION",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_ETHEREAL_LEADER",
+              "STR_SKINNING",
+              "STR_GLAMOUR"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_ETHEREAL_LEADER": 1
+            },
+            "cost": 250
+          },
+          {
+            "id": "STR_ETHEREAL_COMMANDER_EXTRACTION",
+            "quantity": 6,
+            "implicit": false,
+            "requires": [
+              "STR_ETHEREAL_COMMANDER",
+              "STR_SKINNING",
+              "STR_GLAMOUR"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_ETHEREAL_COMMANDER": 1
+            },
+            "cost": 250
+          },
+          {
+            "id": "STR_WASPITE_SOLDIER_EXTRACTION",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_WASPITE",
+              "STR_POWER_TOOLS"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_WASPITE_SOLDIER": 1
+            },
+            "cost": 500
+          },
+          {
+            "id": "STR_WASPITE_CORPSE_EXTRACTION",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_WASPITE_CORPSE",
+              "STR_POWER_TOOLS"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_WASPITE_CORPSE": 1
+            },
+            "cost": 150
+          },
+          {
+            "id": "STR_SILACOID_TERRORIST_EXTRACTION",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_SILACOID_TERRORIST",
+              "STR_SKINNING",
+              "STR_POWER_TOOLS"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_SILACOID_TERRORIST": 1
+            },
+            "cost": 250
+          },
+          {
+            "id": "STR_SILACOID_CORPSE_EXTRACTION",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_SILACOID_CORPSE",
+              "STR_SKINNING",
+              "STR_POWER_TOOLS"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_SILACOID_CORPSE": 1
+            },
+            "cost": 250
+          },
+          {
+            "id": "STR_ZOMBIE_STERILE_CORPSE_EXTRACTION",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_STERILE_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_STERILE_CORPSE": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_ZOMBIE_STERILE_TERRORIST_EXTRACTION",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_STERILE_TERRORIST"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_STERILE_TERRORIST": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_ZOMBIE_GRUBAS_CORPSE_EXTRACTION",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_GRUBAS_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_GRUBAS_CORPSE": 1
+            },
+            "cost": 250
+          },
+          {
+            "id": "STR_ZOMBIE_GRUBAS_TERRORIST_EXTRACTION",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_GRUBAS_TERRORIST"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_GRUBAS_TERRORIST": 1
+            },
+            "cost": 250
+          },
+          {
+            "id": "STR_ZOMBIE_SADAKO_CORPSE_EXTRACTION",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_SADAKO_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_SADAKO_CORPSE": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_ZOMBIE_SADAKO_TERRORIST_EXTRACTION",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_SADAKO_TERRORIST"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_SADAKO_TERRORIST": 1
+            },
+            "cost": 2000
+          },
+          {
+            "id": "STR_ZOMBIE_CARRIE_CORPSE_EXTRACTION",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_CARRIE_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_CARRIE_CORPSE": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_ZOMBIE_CARRIE_TERRORIST_EXTRACTION",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_CARRIE_TERRORIST"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_CARRIE_TERRORIST": 1
+            },
+            "cost": 2000
+          },
+          {
+            "id": "STR_ZOMBIE_PIMP_CORPSE_EXTRACTION",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_PIMP_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_PIMP_CORPSE": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_ZOMBIE_PIMP_TERRORIST_EXTRACTION",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_PIMP_TERRORIST"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_PIMP_TERRORIST": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_ZOMBIE_BUSTER_CORPSE_EXTRACTION",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_BUSTER_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_BUSTER_CORPSE": 1
+            },
+            "cost": 300
+          },
+          {
+            "id": "STR_ZOMBIE_BUSTER_TERRORIST_EXTRACTION",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_BUSTER_TERRORIST"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_BUSTER_TERRORIST": 1
+            },
+            "cost": 300
+          },
+          {
+            "id": "STR_ZOMBIE_TROOPER_CORPSE_EXTRACTION",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_TROOPER_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_TROOPER_CORPSE": 1
+            },
+            "cost": 500
+          },
+          {
+            "id": "STR_ZOMBIE_TROOPER_2_EXTRACTION",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_TROOPER_2"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_TROOPER_2": 1
+            },
+            "cost": 600
+          },
+          {
+            "id": "STR_ZOMBIE_SENTINEL_REMAINS_EXTRACTION",
+            "quantity": 8,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_SENTINEL_REMAINS"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_SENTINEL_REMAINS": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_MEGAZOMBIE_CORPSE_EXTRACTION",
+            "quantity": 7,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_MEGAZOMBIE_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_MEGAZOMBIE_CORPSE": 1
+            },
+            "cost": 400
+          },
+          {
+            "id": "STR_MEGAZOMBIE_TERRORIST_EXTRACTION",
+            "quantity": 10,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_MEGAZOMBIE_TERRORIST"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_MEGAZOMBIE_TERRORIST": 1
+            },
+            "cost": 400
+          },
+          {
+            "id": "STR_TOMB_GUARDIAN_CORPSE_EXTRACTION",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_TOMB_GUARDIAN_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_TOMB_GUARDIAN_CORPSE": 1
+            },
+            "cost": 250
+          },
+          {
+            "id": "STR_TOMB_GUARDIAN_EXTRACTION",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_TOMB_GUARDIAN"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_TOMB_GUARDIAN": 1
+            },
+            "cost": 2000
+          },
+          {
+            "id": "STR_ACADEMY_SCIENTIST_ROBBERY",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_ACADEMY_SCIENTIST"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_ACADEMY_SCIENTIST": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_ACADEMY_PIONEER_ROBBERY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ACADEMY_PIONEER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_ACADEMY_PIONEER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_SECTOID_COMMANDER_ROBBERY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_SECTOID_COMMANDER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_SECTOID_COMMANDER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MARSEC_BODYGUARD_ROBBERY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_MARSEC_BODYGUARD"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MARSEC_BODYGUARD": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MARSEC_TROOPER_ROBBERY",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_MARSEC_TROOPER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MARSEC_TROOPER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GUILD_COMMANDER_ROBBERY",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_COMMANDER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_COMMANDER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MARSEC_MARINE_ROBBERY",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_MARSEC_MARINE"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MARSEC_MARINE": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MARSEC_MI_ROBBERY",
+            "quantity": 10,
+            "implicit": false,
+            "requires": [
+              "STR_MARSEC_MI"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MARSEC_MI": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MUTON_COMMANDER_ROBBERY",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_MUTON_COMMANDER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MUTON_COMMANDER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_RAIDER_FIREBAT_ROBBERY",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_RAIDER_FIREBAT"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_RAIDER_FIREBAT": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GOVT_GENERAL_ROBBERY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_GOVT_GENERAL"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GOVT_GENERAL": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_ROYAL_GUARD_ROBBERY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ROYAL_GUARD"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_ROYAL_GUARD": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_NAZI_SUPERSOLDIER_ROBBERY",
+            "quantity": 8,
+            "implicit": false,
+            "requires": [
+              "STR_NAZI_SUPERSOLDIER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_NAZI_SUPERSOLDIER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_NAZI_BLACK_KNIGHT_ROBBERY",
+            "quantity": 12,
+            "implicit": false,
+            "requires": [
+              "STR_NAZI_BLACK_KNIGHT"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_NAZI_BLACK_KNIGHT": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_ACADEMY_SCIENTIST_SALVAGE",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_ACADEMY_SCIENTIST",
+              "STR_PERSUASION"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_ACADEMY_SCIENTIST": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_ACADEMY_PIONEER_SALVAGE",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ACADEMY_PIONEER",
+              "STR_GLAMOUR"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_ACADEMY_PIONEER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_SECTOID_COMMANDER_SALVAGE",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_SECTOID_COMMANDER",
+              "STR_GLAMOUR"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_SECTOID_COMMANDER": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_RAIDER_FIREBAT_SALVAGE",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_RAIDER_FIREBAT",
+              "STR_PERSUASION"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_RAIDER_FIREBAT": 1
+            },
+            "cost": 0
+          }
+        ],
+        "eventGrants": []
+      }
+    },
+    {
+      "id": "STR_ALIEN_ALLOYS",
+      "need": 10,
+      "stock": 16,
+      "supply": {
+        "buyCost": 7500,
+        "buyRequires": [
+          "STR_CONTACT_SHIP_JUNKYARD"
+        ],
+        "manufacture": [
+          {
+            "id": "STR_ALIEN_ALLOYS_XXX",
+            "quantity": 50,
+            "implicit": false,
+            "requires": [
+              "STR_PLASTASTEEL_MANUFACTURING"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "REFI",
+              "PWR"
+            ],
+            "requiredItems": {
+              "STR_SCRAP_METAL": 25,
+              "STR_CHEMICALS": 25
+            },
+            "cost": 50000
+          },
+          {
+            "id": "STR_NINJA_CLONING_POD_DA",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_NINJA_CLONING_POD"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "CPU",
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_NINJA_CLONING_POD": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_UFO_POWER_SOURCE_SMALL_DA",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_UFO_POWER_SOURCE_SMALL"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_UFO_POWER_SOURCE_SMALL": 1
+            },
+            "cost": 250
+          },
+          {
+            "id": "STR_LOOTBOX_SMUGGLER_EX",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_LOOTBOX_SMUGGLER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "CPU"
+            ],
+            "requiredItems": {
+              "STR_LOOTBOX_SMUGGLER": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_LOOTBOX_HYPERWEAPONS_EX",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_LOOTBOX_HYPERWEAPONS"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_LOOTBOX_HYPERWEAPONS": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_LOOTBOX_ARCANE_EX",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_LOOTBOX_ARCANE"
+            ],
+            "requiresBaseFunc": [
+              "LIB",
+              "PSION"
+            ],
+            "requiredItems": {
+              "STR_LOOTBOX_ARCANE": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_OGRE_MASTERBLASTER_ARMOR_DA",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_OGRE_MASTERBLASTER_ARMOR"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_OGRE_MASTERBLASTER_ARMOR": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_GNOME_MASTERBLASTER_ARMOR_DA",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_GNOME_MASTERBLASTER_ARMOR"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GNOME_MASTERBLASTER_ARMOR": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_MEGA_AX_DISASSEMBLY",
+            "quantity": 6,
+            "implicit": false,
+            "requires": [
+              "STR_MEGA_AX"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MEGA_AX": 1
+            },
+            "cost": 10000
+          },
+          {
+            "id": "STR_HELLFIST_DISASSEMBLY",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_HELLFIST"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_HELLFIST": 1
+            },
+            "cost": 2000
+          },
+          {
+            "id": "STR_DISASSEMBLY_LASER_PISTOL",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_LASER_PISTOL"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_LASER_PISTOL": 1
+            },
+            "cost": 50
+          },
+          {
+            "id": "STR_DISASSEMBLY_ASSAULT_LASER",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ASSAULT_LASER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_ASSAULT_LASER": 1
+            },
+            "cost": 50
+          },
+          {
+            "id": "STR_DISASSEMBLY_SCATTER_LASER",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_SCATTER_LASER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_SCATTER_LASER": 1
+            },
+            "cost": 50
+          },
+          {
+            "id": "STR_DISASSEMBLY_LASER_CARBINE",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_LASER_CARBINE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_LASER_CARBINE": 1
+            },
+            "cost": 50
+          },
+          {
+            "id": "STR_DISASSEMBLY_LASER_RIFLE",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_LASER_RIFLE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_LASER_RIFLE": 1
+            },
+            "cost": 50
+          },
+          {
+            "id": "STR_DISASSEMBLY_SNIPER_LASER",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_SNIPER_LASER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_SNIPER_LASER": 1
+            },
+            "cost": 50
+          },
+          {
+            "id": "STR_DISASSEMBLY_GATLING_LASER",
+            "quantity": 10,
+            "implicit": false,
+            "requires": [
+              "STR_GATLING_LASER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_GATLING_LASER": 1
+            },
+            "cost": 50
+          },
+          {
+            "id": "STR_DISASSEMBLY_BATTLE_LASER",
+            "quantity": 10,
+            "implicit": false,
+            "requires": [
+              "STR_BATTLE_LASER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_BATTLE_LASER": 1
+            },
+            "cost": 50
+          },
+          {
+            "id": "STR_DISASSEMBLY_MINI_LASER_TURRET",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_MINI_LASER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_MINI_LASER_TURRET": 1
+            },
+            "cost": 100
+          },
+          {
+            "id": "STR_DISASSEMBLY_GAUSS_CANNON",
+            "quantity": 10,
+            "implicit": false,
+            "requires": [
+              "STR_GAUSS_CANNON",
+              "STR_GAUSS_DISASSEMBLY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_GAUSS_CANNON": 1
+            },
+            "cost": 100
+          },
+          {
+            "id": "STR_GAUSS_PISTOL_CLIP_EEX",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_NUCLEAR_GAUSS_AMMO"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_GAUSS_PISTOL_CLIP": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GAUSS_RIFLE_CLIP_EEX",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_NUCLEAR_GAUSS_AMMO"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_GAUSS_RIFLE_CLIP": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GAUSS_SNIPER_CLIP_EEX",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_NUCLEAR_GAUSS_AMMO"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_GAUSS_SNIPER_CLIP": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_HEAVY_GAUSS_CLIP_EEX",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_NUCLEAR_GAUSS_AMMO"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_HEAVY_GAUSS_CLIP": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_IRRADIATOR_CELL_EEX",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_MAGNETIC_CONTAINMENT",
+              "STR_IRRADIATOR"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_IRRADIATOR_CELL": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_LIGHTNING_THROWER_CELL_EEX",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_MAGNETIC_CONTAINMENT",
+              "STR_LIGHTNING_THROWER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_LIGHTNING_THROWER_CELL": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_PIR_ALIEN_GRENADE_EEX",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_PIR_ALIEN_GRENADE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_PIR_ALIEN_GRENADE": 5
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MARSEC_HUNTER_DRONE_TERRORIST_DISASSEMBLY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_MARSEC_HUNTER_DRONE_TERRORIST",
+              "STR_ROBOT_DISASSEMBLY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_MARSEC_HUNTER_DRONE_TERRORIST": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_MARSEC_SENTRY_DRONE_TERRORIST_DISASSEMBLY",
+            "quantity": 6,
+            "implicit": false,
+            "requires": [
+              "STR_MARSEC_SENTRY_DRONE_TERRORIST",
+              "STR_ROBOT_DISASSEMBLY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_MARSEC_SENTRY_DRONE_TERRORIST": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_CYBERDISC_TERRORIST_DISASSEMBLY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_CYBERDISC_TERRORIST",
+              "STR_ROBOT_DISASSEMBLY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_CYBERDISC_TERRORIST": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_CYBERDISC_CORPSE_DISASSEMBLY",
+            "quantity": 8,
+            "implicit": false,
+            "requires": [
+              "STR_CYBERDISC_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_CYBERDISC_CORPSE": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_XTANK_CANNON_TERRORIST_DISASSEMBLY",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_XTANK_CANNON_TERRORIST",
+              "STR_ROBOT_DISASSEMBLY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_XTANK_CANNON_TERRORIST": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_HOVERTANK_CORPSE_DISASSEMBLY",
+            "quantity": 20,
+            "implicit": false,
+            "requires": [
+              "STR_HOVERTANK_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_HOVERTANK_CORPSE": 1
+            },
+            "cost": 300
+          },
+          {
+            "id": "STR_SECTOPOD_CORPSE_DISASSEMBLY",
+            "quantity": 20,
+            "implicit": false,
+            "requires": [
+              "STR_SECTOPOD_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_SECTOPOD_CORPSE": 1
+            },
+            "cost": 2000
+          },
+          {
+            "id": "STR_TURRET_BLUE_CORPSE_DISASSEMBLY",
+            "quantity": 10,
+            "implicit": false,
+            "requires": [
+              "STR_TURRET_BLUE_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_TURRET_BLUE_CORPSE": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_TECHNOCRACY_TERMINATOR_TERRORIST_DISASSEMBLY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_TECHNOCRACY_TERMINATOR_TERRORIST",
+              "STR_TECHNOCRACY_0_CORPSE_BATTLE",
+              "STR_ROBOT_DISASSEMBLY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_TECHNOCRACY_TERMINATOR_TERRORIST": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_CYBERPOD_CORPSE_DISASSEMBLY",
+            "quantity": 6,
+            "implicit": false,
+            "requires": [
+              "STR_CYBERPOD_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_CYBERPOD_CORPSE": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_CYBERTURRET_CORPSE_DISASSEMBLY",
+            "quantity": 8,
+            "implicit": false,
+            "requires": [
+              "STR_CYBERTURRET_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_CYBERTURRET_CORPSE": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_WRECKED_XENFORCER_DISASSEMBLY",
+            "quantity": 10,
+            "implicit": false,
+            "requires": [
+              "STR_XENFORCER_CHASSIS"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_WRECKED_XENFORCER": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_GNOME_MINING_SUIT_DISASSEMBLY",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "GNOME_ARMOR_X2"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_GNOME_MINING_SUIT": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_WASPITE_SOLDIER_EXTRACTION",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_WASPITE",
+              "STR_POWER_TOOLS"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_WASPITE_SOLDIER": 1
+            },
+            "cost": 500
+          },
+          {
+            "id": "STR_WASPITE_CORPSE_EXTRACTION",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_WASPITE_CORPSE",
+              "STR_POWER_TOOLS"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_WASPITE_CORPSE": 1
+            },
+            "cost": 150
+          },
+          {
+            "id": "STR_ZOMBIE_TROOPER_CORPSE_EXTRACTION",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_TROOPER_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_TROOPER_CORPSE": 1
+            },
+            "cost": 500
+          },
+          {
+            "id": "STR_ZOMBIE_TROOPER_2_EXTRACTION",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_TROOPER_2"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_TROOPER_2": 1
+            },
+            "cost": 600
+          },
+          {
+            "id": "STR_ZOMBIE_SENTINEL_REMAINS_EXTRACTION",
+            "quantity": 6,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_ZOMBIE_SENTINEL_REMAINS"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_ZOMBIE_SENTINEL_REMAINS": 1
+            },
+            "cost": 1000
+          },
+          {
+            "id": "STR_VAMPIRE_KNIGHT_CORPSE_EXTRACTION",
+            "quantity": 6,
+            "implicit": false,
+            "requires": [
+              "STR_VAMPIRE_KNIGHT_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_VAMPIRE_KNIGHT_CORPSE": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_VAMPIRE_KNIGHT_EXTRACTION",
+            "quantity": 8,
+            "implicit": false,
+            "requires": [
+              "STR_VAMPIRE_KNIGHT"
+            ],
+            "requiresBaseFunc": [
+              "WORKS",
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_VAMPIRE_KNIGHT": 1
+            },
+            "cost": 300
+          },
+          {
+            "id": "STR_MECHTOID_CORPSE_EXTRACTION",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_MECHTOID_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_MECHTOID_CORPSE": 1
+            },
+            "cost": 100
+          },
+          {
+            "id": "STR_ACADEMY_SCIENTIST_ROBBERY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ACADEMY_SCIENTIST"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_ACADEMY_SCIENTIST": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_SECTOID_COMMANDER_ROBBERY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_SECTOID_COMMANDER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_SECTOID_COMMANDER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MARSEC_BODYGUARD_ROBBERY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_MARSEC_BODYGUARD"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MARSEC_BODYGUARD": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MARSEC_TROOPER_ROBBERY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_MARSEC_TROOPER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MARSEC_TROOPER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GUILD_COMMANDER_ROBBERY",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_COMMANDER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_COMMANDER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MUTON_HEAVY_ROBBERY",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_MUTON_HEAVY"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MUTON_HEAVY": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MUTON_LEADER_ROBBERY",
+            "quantity": 6,
+            "implicit": false,
+            "requires": [
+              "STR_MUTON_LEADER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MUTON_LEADER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MUTON_COMMANDER_ROBBERY",
+            "quantity": 6,
+            "implicit": false,
+            "requires": [
+              "STR_MUTON_COMMANDER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MUTON_COMMANDER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_SKYFORGE_ENGINEER_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_SKYFORGE_ENGINEER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_SKYFORGE_ENGINEER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_RAIDER_FIREBAT_ROBBERY",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_RAIDER_FIREBAT"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_RAIDER_FIREBAT": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MEGAPOL_WOLFMAN_ROBBERY",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_MEGAPOL_WOLFMAN"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MEGAPOL_WOLFMAN": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MEGAPOL_ENFORCER_ROBBERY",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_MEGAPOL_ENFORCER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MEGAPOL_ENFORCER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GOVT_GENERAL_ROBBERY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_GOVT_GENERAL"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GOVT_GENERAL": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_ROYAL_GUARD_ROBBERY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ROYAL_GUARD"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_ROYAL_GUARD": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_ACADEMY_SCIENTIST_SALVAGE",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ACADEMY_SCIENTIST",
+              "STR_PERSUASION"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_ACADEMY_SCIENTIST": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_SECTOID_COMMANDER_SALVAGE",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_SECTOID_COMMANDER",
+              "STR_GLAMOUR"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_SECTOID_COMMANDER": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_RAIDER_FIREBAT_SALVAGE",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_RAIDER_FIREBAT",
+              "STR_PERSUASION"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_RAIDER_FIREBAT": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MEGAPOL_WOLFMAN_SALVAGE",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_MEGAPOL_WOLFMAN",
+              "STR_BEASTMEN_TAMING"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_MEGAPOL_WOLFMAN": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MEGAPOL_ENFORCER_SALVAGE",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_MEGAPOL_ENFORCER",
+              "STR_BEASTMEN_TAMING"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_MEGAPOL_ENFORCER": 1
+            },
+            "cost": 0
+          }
+        ],
+        "eventGrants": [
+          {
+            "event": "STR_SECRET_DOOR_EMPTY",
+            "grants": [
+              {
+                "mode": "every",
+                "count": 4
+              }
+            ],
+            "scripts": [
+              {
+                "script": "STR_SECRET_DOOR_VERY_EARLY",
+                "kind": "blocked"
+              },
+              {
+                "script": "STR_SECRET_DOOR_EARLY",
+                "kind": "blocked"
+              },
+              {
+                "script": "STR_SECRET_DOOR_LATE",
+                "kind": "conditional"
+              },
+              {
+                "script": "STR_SECRET_DOOR_JACKLAZY",
+                "kind": "conditional"
+              },
+              {
+                "script": "STR_SECRET_DOOR_EXCAVATION",
+                "kind": "blocked"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "STR_SC_WIRE",
+      "need": 10,
+      "stock": 12,
+      "supply": {
+        "buyCost": 2500,
+        "buyRequires": [
+          "STR_CONTACT_GENERAL_SUPPLIES"
+        ],
+        "manufacture": [
+          {
+            "id": "STR_BARREL_NUKE_DA",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_BARREL_NUKE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_BARREL_NUKE": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_UFO_POWER_SOURCE_SMALL_DA",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_UFO_POWER_SOURCE_SMALL"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_UFO_POWER_SOURCE_SMALL": 1
+            },
+            "cost": 250
+          },
+          {
+            "id": "STR_RET_FUSION_REACTOR_DA",
+            "quantity": 10,
+            "implicit": false,
+            "requires": [
+              "STR_RET_FUSION_REACTOR"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_RET_FUSION_REACTOR": 1
+            },
+            "cost": 500
+          },
+          {
+            "id": "STR_CHURCH_CORPSE_EXTRACTION",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_CHURCH_CORPSE",
+              "STR_ELECTRONIC_PIECES",
+              "STR_LASER_DISASSEMBLY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_CHURCH_CORPSE": 1
+            },
+            "cost": 250
+          },
+          {
+            "id": "STR_JUNK_PILE_EX",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_SCHOOLING_1"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_JUNK_PILE": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_OGRE_MASTERBLASTER_ARMOR_DA",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_OGRE_MASTERBLASTER_ARMOR"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_OGRE_MASTERBLASTER_ARMOR": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_GNOME_MASTERBLASTER_ARMOR_DA",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_GNOME_MASTERBLASTER_ARMOR"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GNOME_MASTERBLASTER_ARMOR": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_FND_DISASSEMBLY",
+            "quantity": 20,
+            "implicit": false,
+            "requires": [
+              "STR_FND"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_FND": 1
+            },
+            "cost": 2000
+          },
+          {
+            "id": "STR_COOKER_CLIP_EEX",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_MAGNETIC_CONTAINMENT",
+              "STR_COOKER"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_COOKER_CLIP": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MEGAPOL_MANHACK_TERRORIST_DISASSEMBLY",
+            "quantity": 4,
+            "implicit": false,
+            "requires": [
+              "STR_MEGAPOL_MANHACK_TERRORIST",
+              "STR_ROBOT_DISASSEMBLY"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_MEGAPOL_MANHACK_TERRORIST": 1
+            },
+            "cost": 100
+          },
+          {
+            "id": "STR_CYBERDISC_CORPSE_DISASSEMBLY",
+            "quantity": 6,
+            "implicit": false,
+            "requires": [
+              "STR_CYBERDISC_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_CYBERDISC_CORPSE": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_WRECKED_XENFORCER_DISASSEMBLY",
+            "quantity": 15,
+            "implicit": false,
+            "requires": [
+              "STR_XENFORCER_CHASSIS"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_WRECKED_XENFORCER": 1
+            },
+            "cost": 5000
+          },
+          {
+            "id": "STR_AQUAMAN_TERRORIST_EXTRACTION",
+            "quantity": 6,
+            "implicit": false,
+            "requires": [
+              "STR_AQUAMAN_TERRORIST",
+              "STR_SKINNING"
+            ],
+            "requiresBaseFunc": [
+              "SUR"
+            ],
+            "requiredItems": {
+              "STR_AQUAMAN_TERRORIST": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_AQUAMAN_CORPSE_EXTRACTION",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_AQUAMAN_CORPSE",
+              "STR_SKINNING"
+            ],
+            "requiresBaseFunc": [
+              "SUR"
+            ],
+            "requiredItems": {
+              "STR_AQUAMAN_CORPSE": 1
+            },
+            "cost": 200
+          },
+          {
+            "id": "STR_WASPITE_CORPSE_EXTRACTION",
+            "quantity": 1,
+            "implicit": false,
+            "requires": [
+              "STR_WASPITE_CORPSE",
+              "STR_POWER_TOOLS"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_WASPITE_CORPSE": 1
+            },
+            "cost": 150
+          },
+          {
+            "id": "STR_MEGAZOMBIE_CORPSE_EXTRACTION",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_MEGAZOMBIE_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_MEGAZOMBIE_CORPSE": 1
+            },
+            "cost": 400
+          },
+          {
+            "id": "STR_MEGAZOMBIE_TERRORIST_EXTRACTION",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ZOMBIE",
+              "STR_MEGAZOMBIE_TERRORIST"
+            ],
+            "requiresBaseFunc": [
+              "MED"
+            ],
+            "requiredItems": {
+              "STR_MEGAZOMBIE_TERRORIST": 1
+            },
+            "cost": 400
+          },
+          {
+            "id": "STR_MECHTOID_CORPSE_EXTRACTION",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_MECHTOID_CORPSE"
+            ],
+            "requiresBaseFunc": [
+              "WORKS"
+            ],
+            "requiredItems": {
+              "STR_MECHTOID_CORPSE": 1
+            },
+            "cost": 100
+          },
+          {
+            "id": "STR_MARSEC_BODYGUARD_ROBBERY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_MARSEC_BODYGUARD"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MARSEC_BODYGUARD": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MARSEC_TROOPER_ROBBERY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_MARSEC_TROOPER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MARSEC_TROOPER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GUILD_ENGINEER_ROBBERY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_ENGINEER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_ENGINEER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GUILD_COMMANDER_ROBBERY",
+            "quantity": 5,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_COMMANDER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_COMMANDER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_MUTON_ENGINEER_ROBBERY",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_MUTON_ENGINEER"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_MUTON_ENGINEER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_RAIDER_FIREBAT_ROBBERY",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_RAIDER_FIREBAT"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_RAIDER_FIREBAT": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GOVT_GENERAL_ROBBERY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_GOVT_GENERAL"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GOVT_GENERAL": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_ROYAL_GUARD_ROBBERY",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_ROYAL_GUARD"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_ROYAL_GUARD": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_GUILD_ENGINEER_SALVAGE",
+            "quantity": 3,
+            "implicit": false,
+            "requires": [
+              "STR_GUILD_ENGINEER",
+              "STR_PERSUASION"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_GUILD_ENGINEER": 1
+            },
+            "cost": 0
+          },
+          {
+            "id": "STR_RAIDER_FIREBAT_SALVAGE",
+            "quantity": 2,
+            "implicit": false,
+            "requires": [
+              "STR_RAIDER_FIREBAT",
+              "STR_PERSUASION"
+            ],
+            "requiresBaseFunc": [],
+            "requiredItems": {
+              "STR_RAIDER_FIREBAT": 1
+            },
+            "cost": 0
+          }
+        ],
+        "eventGrants": []
+      }
+    },
+    {
+      "id": "STR_POWER_SUIT_WRECKED",
+      "need": 3,
+      "stock": 0,
+      "supply": {
+        "buyCost": 0,
+        "buyRequires": [],
+        "manufacture": [
+          {
+            "id": "STR_POWER_SUIT_WRECKED",
+            "quantity": 1,
+            "implicit": true,
+            "requires": [
+              "STR_POWER_SUIT_WRECKED"
+            ],
+            "requiresBaseFunc": [
+              "SHOP"
+            ],
+            "requiredItems": {
+              "STR_PBA_CORPSE": 1,
+              "STR_GUILD_CORPSE": 1
+            },
+            "cost": 50
+          }
+        ],
+        "eventGrants": [
+          {
+            "event": "STR_ROGUE_FIELDS_ARMOR_EVENT",
+            "grants": [
+              {
+                "mode": "every",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "event": "STR_SECRET_DOOR_CYBERKNIGHT",
+            "grants": [
+              {
+                "mode": "every",
+                "count": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "remainingArmor": [
+    "STR_LASER_PISTOL_PIR",
+    "STR_LASER_FIST",
+    "STR_CATTLE_PROD",
+    "STR_ELECTRIC_WEAPONS",
+    "STR_EP_MUNITIONS",
+    "STR_ELECTRIC_NET",
+    "STR_GAUSS_CANNON",
+    "STR_ELECTRICS",
+    "STR_SHIELDS_ENERGY_CIRCUITS",
+    "STR_GLITTER_ARMOR",
+    "STR_ARMOR_DOCTOR_X_KNIGHT"
+  ],
+  "stocks": {
+    "STR_DOCTOR_X_A40": 0,
+    "STR_FOWLER_SWORD": 0,
+    "STR_DOCTOR_X_KNIGHT_50": 1,
+    "STR_ARMOR_DOCTOR_X_KNIGHT": 0,
+    "STR_DOCTOR_X_KNIGHT_60": 0,
+    "STR_GDX_LAB_BLUEPRINT": 1,
+    "STR_GNOME": 1
+  },
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "next": "Resolve armor research and materials with source-backed acquisitions, then manufacture knight60; coordinate A."
+}

@@ -1,0 +1,5 @@
+# XPZ-B-0001 followup-83
+
+2026-12-10. Recovered interrupted registration. Three blobs already existed, three missing blobs uploaded and matched. B parent 659e145d8c9f128d2a7bd4d6207b321e9236ae07; new HEAD 90680130256419128d149a9fedfa5524a39f6dd7; tree 7450b73c9ab45e4a425699f2b6cddec5d8e9ac57. Expected-parent non-force update successful; HEAD, six changed paths and each remote blob independently verified. Total registered evidence 94. No previous replay repeated, no production changes.
+
+Next: restore exact 50-action record XPZ-B-0001-hyperwave-gates-result.json SHA256 3e12211f8c0244c5b2e399cc23528f864f1e000c5b29e3ea70868c74dfecbe1e, compact record SHA256 1ef7ce5efa81c5381131f0f4b77827fac961fb7c5a19db9f8242461f69153a38. Prioritize DARK_STAR and priestess chain, verify alternative unlock for SHADOW_CHASING_DEP; then facility SHOP provenance and radar/peasant gates. No arbitrary inputs. Native score/time/RNG, full new candidate, shared integration and service deployment remain pending. Preserve 2211-action witness.

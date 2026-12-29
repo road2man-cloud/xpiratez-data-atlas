@@ -1,0 +1,1224 @@
+{
+  "schema": "XPZ_B_GDX_KNIGHT_KNOWLEDGE_V1",
+  "source": {
+    "main": "74be2feef55da3bdafcc2f3f93237ee59eb54bdf",
+    "b": "fca703efbeaf1687016e91bf4a8b76e3aea454be",
+    "ledger": 48,
+    "aArtifact": 16046913545,
+    "aSha256": "92514bf8c004cd09e186cbdd98148356d9e9a67cce75d1011992fb6d3f6b3a2d",
+    "priorLabResultSha256": "2d7acef97c2796831ab60ef23476eaaf052a9fbb2581175cc6a04ef0f8a97ecb",
+    "pins": {
+      "public/data/soldier-career-normalized-v1-direct.js": "a2b534fcefcae84626c7fd4eda1c73944af75ff1",
+      "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+      "public/db-runtime.js": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "public/soldiers/modern/specimen-supply.js": "09d50354f298399314a1948975908f3ba3ba3820",
+      "public/research-v2/forward/forward-core.js": "3d32a3dbab22f0d3fa310447eacb8254f699baf4",
+      "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b",
+      "public/soldiers/modern/logical-research-route.js": "1cd4b19942f12500b2e052fcea279f6c9a8e9134"
+    },
+    "aGuard": "229444f907104e9767b6c16a2f77a59d1f44e639",
+    "ruleSha256": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "rawPins": {
+      "Piratez_Factions.rul": "c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95",
+      "Piratez_Planet.rul": "8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a",
+      "Piratez_Mapscripts.rul": "3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b"
+    }
+  },
+  "start": {
+    "actions": 2109,
+    "research": 1400,
+    "month": 34,
+    "difficulty": 1,
+    "pending": null
+  },
+  "end": {
+    "actions": 2123,
+    "research": 1407,
+    "month": 34,
+    "difficulty": 1,
+    "pending": null
+  },
+  "added": [
+    "STR_GDX_102",
+    "STR_GDX_103",
+    "STR_GDX_104",
+    "STR_GDX_107",
+    "STR_GDX_108",
+    "STR_GDX_109",
+    "STR_GDX_110"
+  ],
+  "lost": [],
+  "negative": [
+    "no princess specimen or free draw",
+    "knight missing princess and emancipation",
+    "no pending draw",
+    "protected princess without guard",
+    "protected cult without house",
+    "duplicate free award",
+    "unindexed second-stage mission source rejected",
+    "sorcery book not recovered",
+    "sword bounty not received"
+  ],
+  "log": [
+    {
+      "tag": "no princess specimen or free draw",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_064"
+      },
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_GDX_064",
+      "added": [],
+      "beforeActions": 2109,
+      "afterActions": 2109,
+      "month": 34
+    },
+    {
+      "tag": "knight missing princess and emancipation",
+      "step": {
+        "type": "research",
+        "id": "STR_GDX_066"
+      },
+      "ok": false,
+      "reason": "필수 dependencies 미완료: STR_GDX_064; 필수 dependencies 미완료: STR_EMANCIPATION",
+      "added": [],
+      "beforeActions": 2109,
+      "afterActions": 2109,
+      "month": 34
+    },
+    {
+      "tag": "no pending draw",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DOCTOR_X_A40",
+        "research": "STR_GDX_102",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_DOCTOR_X_A40",
+      "added": [],
+      "beforeActions": 2109,
+      "afterActions": 2109,
+      "month": 34
+    },
+    {
+      "tag": "retained A40 repeat STR_GDX_102",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_DOCTOR_X_A40",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2109,
+      "afterActions": 2110,
+      "month": 34
+    },
+    {
+      "tag": "protected princess without guard",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DOCTOR_X_A40",
+        "research": "STR_GDX_064",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "원천 연구 완료 시점의 무료 연구 보상 목록에 없음: STR_GDX_064",
+      "added": [],
+      "beforeActions": 2110,
+      "afterActions": 2110,
+      "month": 34
+    },
+    {
+      "tag": "protected cult without house",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DOCTOR_X_A40",
+        "research": "STR_BLACK_SUN_CULT",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "원천 연구 완료 시점의 무료 연구 보상 목록에 없음: STR_BLACK_SUN_CULT",
+      "added": [],
+      "beforeActions": 2110,
+      "afterActions": 2110,
+      "month": 34
+    },
+    {
+      "tag": "direct free STR_GDX_102",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DOCTOR_X_A40",
+        "research": "STR_GDX_102",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDX_102"
+      ],
+      "beforeActions": 2110,
+      "afterActions": 2111,
+      "month": 34
+    },
+    {
+      "tag": "duplicate free award",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DOCTOR_X_A40",
+        "research": "STR_GDX_102",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_DOCTOR_X_A40",
+      "added": [],
+      "beforeActions": 2111,
+      "afterActions": 2111,
+      "month": 34
+    },
+    {
+      "tag": "retained A40 repeat STR_GDX_103",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_DOCTOR_X_A40",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2111,
+      "afterActions": 2112,
+      "month": 34
+    },
+    {
+      "tag": "direct free STR_GDX_103",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DOCTOR_X_A40",
+        "research": "STR_GDX_103",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDX_103"
+      ],
+      "beforeActions": 2112,
+      "afterActions": 2113,
+      "month": 34
+    },
+    {
+      "tag": "retained A40 repeat STR_GDX_107",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_DOCTOR_X_A40",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2113,
+      "afterActions": 2114,
+      "month": 34
+    },
+    {
+      "tag": "direct free STR_GDX_107",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DOCTOR_X_A40",
+        "research": "STR_GDX_107",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDX_107"
+      ],
+      "beforeActions": 2114,
+      "afterActions": 2115,
+      "month": 34
+    },
+    {
+      "tag": "retained A40 repeat STR_GDX_108",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_DOCTOR_X_A40",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2115,
+      "afterActions": 2116,
+      "month": 34
+    },
+    {
+      "tag": "direct free STR_GDX_108",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DOCTOR_X_A40",
+        "research": "STR_GDX_108",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDX_108"
+      ],
+      "beforeActions": 2116,
+      "afterActions": 2117,
+      "month": 34
+    },
+    {
+      "tag": "retained A40 repeat STR_GDX_109",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_DOCTOR_X_A40",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2117,
+      "afterActions": 2118,
+      "month": 34
+    },
+    {
+      "tag": "direct free STR_GDX_109",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DOCTOR_X_A40",
+        "research": "STR_GDX_109",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDX_109"
+      ],
+      "beforeActions": 2118,
+      "afterActions": 2119,
+      "month": 34
+    },
+    {
+      "tag": "retained A40 repeat STR_GDX_110",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_DOCTOR_X_A40",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2119,
+      "afterActions": 2120,
+      "month": 34
+    },
+    {
+      "tag": "direct free STR_GDX_110",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DOCTOR_X_A40",
+        "research": "STR_GDX_110",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDX_110"
+      ],
+      "beforeActions": 2120,
+      "afterActions": 2121,
+      "month": 34
+    },
+    {
+      "tag": "retained A40 repeat residence location",
+      "step": {
+        "type": "repeatResearch",
+        "id": "STR_DOCTOR_X_A40",
+        "assumeAvailability": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [],
+      "beforeActions": 2121,
+      "afterActions": 2122,
+      "month": 34
+    },
+    {
+      "tag": "residence mission trigger knowledge",
+      "step": {
+        "type": "freeResearch",
+        "source": "STR_DOCTOR_X_A40",
+        "research": "STR_GDX_104",
+        "assumeOutcome": true
+      },
+      "ok": true,
+      "reason": null,
+      "added": [
+        "STR_GDX_104"
+      ],
+      "beforeActions": 2122,
+      "afterActions": 2123,
+      "month": 34
+    },
+    {
+      "tag": "unindexed second-stage mission source rejected",
+      "step": {
+        "type": "missionResearch",
+        "deployment": "STR_LOC_GDX_HOUSE",
+        "script": "gdxResidenceMission",
+        "research": "STR_LOC_GDX_HOUSE_DONE",
+        "assumeOutcome": true
+      },
+      "ok": false,
+      "reason": "동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[],\"unknown\":[{\"at\":2123,\"source\":\"STR_LOC_GDX_HOUSE\",\"script\":\"gdxResidenceMission\",\"reason\":\"Original event or mission script unavailable\"}]}",
+      "added": [],
+      "beforeActions": 2123,
+      "afterActions": 2123,
+      "month": 34
+    },
+    {
+      "tag": "sorcery book not recovered",
+      "step": {
+        "type": "research",
+        "id": "STR_BOOK_OF_SORCERY"
+      },
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_BOOK_OF_SORCERY",
+      "added": [],
+      "beforeActions": 2123,
+      "afterActions": 2123,
+      "month": 34
+    },
+    {
+      "tag": "sword bounty not received",
+      "step": {
+        "type": "research",
+        "id": "STR_FOWLER_SWORD"
+      },
+      "ok": false,
+      "reason": "필수 실물 미확인: STR_FOWLER_SWORD",
+      "added": [],
+      "beforeActions": 2123,
+      "afterActions": 2123,
+      "month": 34
+    }
+  ],
+  "awards": [
+    {
+      "id": "STR_GDX_102",
+      "ticket": {
+        "id": "STR_GDX_102",
+        "ticketCount": 1,
+        "totalTickets": 8,
+        "probability": 0.125,
+        "conditional": true,
+        "sequential": false,
+        "provenanceKnown": true,
+        "direct": true,
+        "guards": []
+      },
+      "eligible": [
+        {
+          "id": "STR_CHRYSSALID_LEGACY",
+          "guards": [],
+          "totalTickets": 8
+        },
+        {
+          "id": "STR_GDX_102",
+          "guards": [],
+          "totalTickets": 8
+        },
+        {
+          "id": "STR_GDX_103",
+          "guards": [],
+          "totalTickets": 8
+        },
+        {
+          "id": "STR_GDX_104",
+          "guards": [],
+          "totalTickets": 8
+        },
+        {
+          "id": "STR_GDX_107",
+          "guards": [],
+          "totalTickets": 8
+        },
+        {
+          "id": "STR_GDX_108",
+          "guards": [],
+          "totalTickets": 8
+        },
+        {
+          "id": "STR_GDX_109",
+          "guards": [],
+          "totalTickets": 8
+        },
+        {
+          "id": "STR_GDX_110",
+          "guards": [],
+          "totalTickets": 8
+        }
+      ]
+    },
+    {
+      "id": "STR_GDX_103",
+      "ticket": {
+        "id": "STR_GDX_103",
+        "ticketCount": 1,
+        "totalTickets": 7,
+        "probability": 0.14285714285714285,
+        "conditional": true,
+        "sequential": false,
+        "provenanceKnown": true,
+        "direct": true,
+        "guards": []
+      },
+      "eligible": [
+        {
+          "id": "STR_CHRYSSALID_LEGACY",
+          "guards": [],
+          "totalTickets": 7
+        },
+        {
+          "id": "STR_GDX_103",
+          "guards": [],
+          "totalTickets": 7
+        },
+        {
+          "id": "STR_GDX_104",
+          "guards": [],
+          "totalTickets": 7
+        },
+        {
+          "id": "STR_GDX_107",
+          "guards": [],
+          "totalTickets": 7
+        },
+        {
+          "id": "STR_GDX_108",
+          "guards": [],
+          "totalTickets": 7
+        },
+        {
+          "id": "STR_GDX_109",
+          "guards": [],
+          "totalTickets": 7
+        },
+        {
+          "id": "STR_GDX_110",
+          "guards": [],
+          "totalTickets": 7
+        }
+      ]
+    },
+    {
+      "id": "STR_GDX_107",
+      "ticket": {
+        "id": "STR_GDX_107",
+        "ticketCount": 1,
+        "totalTickets": 7,
+        "probability": 0.14285714285714285,
+        "conditional": true,
+        "sequential": false,
+        "provenanceKnown": true,
+        "direct": true,
+        "guards": []
+      },
+      "eligible": [
+        {
+          "id": "STR_CHRYSSALID_LEGACY",
+          "guards": [],
+          "totalTickets": 7
+        },
+        {
+          "id": "STR_GDX_104",
+          "guards": [],
+          "totalTickets": 7
+        },
+        {
+          "id": "STR_GDX_107",
+          "guards": [],
+          "totalTickets": 7
+        },
+        {
+          "id": "STR_GDX_108",
+          "guards": [],
+          "totalTickets": 7
+        },
+        {
+          "id": "STR_GDX_109",
+          "guards": [],
+          "totalTickets": 7
+        },
+        {
+          "id": "STR_GDX_110",
+          "guards": [],
+          "totalTickets": 7
+        },
+        {
+          "id": "STR_ORDER_OF_HERMES",
+          "guards": [
+            "STR_GDX_103"
+          ],
+          "totalTickets": 7
+        }
+      ]
+    },
+    {
+      "id": "STR_GDX_108",
+      "ticket": {
+        "id": "STR_GDX_108",
+        "ticketCount": 1,
+        "totalTickets": 6,
+        "probability": 0.16666666666666666,
+        "conditional": true,
+        "sequential": false,
+        "provenanceKnown": true,
+        "direct": true,
+        "guards": []
+      },
+      "eligible": [
+        {
+          "id": "STR_CHRYSSALID_LEGACY",
+          "guards": [],
+          "totalTickets": 6
+        },
+        {
+          "id": "STR_GDX_104",
+          "guards": [],
+          "totalTickets": 6
+        },
+        {
+          "id": "STR_GDX_108",
+          "guards": [],
+          "totalTickets": 6
+        },
+        {
+          "id": "STR_GDX_109",
+          "guards": [],
+          "totalTickets": 6
+        },
+        {
+          "id": "STR_GDX_110",
+          "guards": [],
+          "totalTickets": 6
+        },
+        {
+          "id": "STR_ORDER_OF_HERMES",
+          "guards": [
+            "STR_GDX_103"
+          ],
+          "totalTickets": 6
+        }
+      ]
+    },
+    {
+      "id": "STR_GDX_109",
+      "ticket": {
+        "id": "STR_GDX_109",
+        "ticketCount": 1,
+        "totalTickets": 5,
+        "probability": 0.2,
+        "conditional": true,
+        "sequential": false,
+        "provenanceKnown": true,
+        "direct": true,
+        "guards": []
+      },
+      "eligible": [
+        {
+          "id": "STR_CHRYSSALID_LEGACY",
+          "guards": [],
+          "totalTickets": 5
+        },
+        {
+          "id": "STR_GDX_104",
+          "guards": [],
+          "totalTickets": 5
+        },
+        {
+          "id": "STR_GDX_109",
+          "guards": [],
+          "totalTickets": 5
+        },
+        {
+          "id": "STR_GDX_110",
+          "guards": [],
+          "totalTickets": 5
+        },
+        {
+          "id": "STR_ORDER_OF_HERMES",
+          "guards": [
+            "STR_GDX_103"
+          ],
+          "totalTickets": 5
+        }
+      ]
+    },
+    {
+      "id": "STR_GDX_110",
+      "ticket": {
+        "id": "STR_GDX_110",
+        "ticketCount": 1,
+        "totalTickets": 4,
+        "probability": 0.25,
+        "conditional": true,
+        "sequential": false,
+        "provenanceKnown": true,
+        "direct": true,
+        "guards": []
+      },
+      "eligible": [
+        {
+          "id": "STR_CHRYSSALID_LEGACY",
+          "guards": [],
+          "totalTickets": 4
+        },
+        {
+          "id": "STR_GDX_104",
+          "guards": [],
+          "totalTickets": 4
+        },
+        {
+          "id": "STR_GDX_110",
+          "guards": [],
+          "totalTickets": 4
+        },
+        {
+          "id": "STR_ORDER_OF_HERMES",
+          "guards": [
+            "STR_GDX_103"
+          ],
+          "totalTickets": 4
+        }
+      ]
+    },
+    {
+      "id": "STR_GDX_104",
+      "ticket": {
+        "id": "STR_GDX_104",
+        "ticketCount": 1,
+        "totalTickets": 4,
+        "probability": 0.25,
+        "conditional": true,
+        "sequential": false,
+        "provenanceKnown": true,
+        "direct": true,
+        "guards": []
+      }
+    }
+  ],
+  "frontierBefore": [
+    "STR_LOC_GDX_HOUSE_DONE",
+    "STR_BOOK_OF_SORCERY",
+    "STR_FOWLER_SWORD",
+    "STR_BLACK_SUN_CULT",
+    "STR_GDX_102",
+    "STR_GDX_103",
+    "STR_GDX_107",
+    "STR_GDX_108",
+    "STR_GDX_109",
+    "STR_GDX_110"
+  ],
+  "frontierAfter": [
+    "STR_LOC_GDX_HOUSE_DONE",
+    "STR_BOOK_OF_SORCERY",
+    "STR_FOWLER_SWORD",
+    "STR_BLACK_SUN_CULT"
+  ],
+  "audits": [
+    {
+      "id": "STR_LOC_GDX_HOUSE_DONE",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_LOC_GDX_HOUSE_DONE",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "missing": [],
+      "functionsMissing": [],
+      "mission": [
+        {
+          "deployment": "STR_LOC_GDX_HOUSE",
+          "reward": "mission-success",
+          "startingCondition": null,
+          "scripts": []
+        }
+      ]
+    },
+    {
+      "id": "STR_BOOK_OF_SORCERY",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [
+          "STR_ESOTERICA_PLUS"
+        ],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": true,
+        "returnsItem": false,
+        "neededItem": "STR_BOOK_OF_SORCERY",
+        "requiresBaseFunc": [
+          "LIB"
+        ],
+        "cost": 40
+      },
+      "missing": [],
+      "functionsMissing": []
+    },
+    {
+      "id": "STR_FOWLER_SWORD",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_FOWLER_SWORD",
+        "requiresBaseFunc": [
+          "LIB"
+        ],
+        "cost": 15
+      },
+      "missing": [],
+      "functionsMissing": []
+    },
+    {
+      "id": "STR_BLACK_SUN_CULT",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_LOC_GDX_HOUSE_DONE",
+          "STR_GDX_103"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_BLACK_SUN_CULT",
+        "requiresBaseFunc": [
+          "BIO"
+        ],
+        "cost": 15
+      },
+      "missing": [
+        "STR_LOC_GDX_HOUSE_DONE"
+      ],
+      "functionsMissing": [
+        "BIO"
+      ]
+    },
+    {
+      "id": "STR_EMANCIPATION",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_CIVILIZATION",
+          "STR_SLAVE_SKILLED_TRAINING",
+          "STR_CROWNING_UC"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_EMANCIPATION",
+        "requiresBaseFunc": [
+          "CULT"
+        ],
+        "cost": 20
+      },
+      "missing": [
+        "STR_CIVILIZATION",
+        "STR_SLAVE_SKILLED_TRAINING"
+      ],
+      "functionsMissing": []
+    },
+    {
+      "id": "STR_CIVILIZATION",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_SCHOOLING_2_B",
+          "STR_ANALYTICS",
+          "STR_LUXURY_SPA",
+          "STR_LINGERIE_SET",
+          "STR_INDUSTRIAL_PRINTER",
+          "STR_GOVT_HACKING",
+          "STR_MINING_SHIP_ADVANCE",
+          "STR_GLAMOUR_USE",
+          "STR_PIRATEY_LINGERIE",
+          "STR_GLADIATOR_TRAINING",
+          "STR_ACADEMY_LEGACY",
+          "STR_ARISTOCRACY",
+          "STR_PIRATE_HAT",
+          "STR_CIGAR",
+          "STR_CONTACT_GNOME_MUSEUM",
+          "STR_JUDICAL_EDUCATION",
+          "STR_SIMPLETON_TRAINING",
+          "STR_CAPTAINS_RANK_08"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_CIVILIZATION",
+        "requiresBaseFunc": [
+          "LIB",
+          "CULT",
+          "ANAL"
+        ],
+        "cost": 100
+      },
+      "missing": [
+        "STR_SCHOOLING_2_B",
+        "STR_GOVT_HACKING",
+        "STR_MINING_SHIP_ADVANCE",
+        "STR_PIRATEY_LINGERIE",
+        "STR_ACADEMY_LEGACY",
+        "STR_PIRATE_HAT",
+        "STR_CIGAR",
+        "STR_CONTACT_GNOME_MUSEUM",
+        "STR_JUDICAL_EDUCATION",
+        "STR_SIMPLETON_TRAINING"
+      ],
+      "functionsMissing": []
+    },
+    {
+      "id": "STR_SLAVE_SKILLED_TRAINING",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [
+          "STR_SOLDIER_TYPE_SS",
+          "STR_SLAVE_SKILLED",
+          "STR_INDUSTRIAL_TOOLS"
+        ],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": false,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_SLAVE_SKILLED_TRAINING",
+        "requiresBaseFunc": [
+          "CULT",
+          "LIB",
+          "WORKS"
+        ],
+        "cost": 35
+      },
+      "missing": [
+        "STR_SLAVE_SKILLED"
+      ],
+      "functionsMissing": []
+    },
+    {
+      "id": "STR_GDX_031",
+      "active": true,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GDX_031",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "missing": [],
+      "functionsMissing": []
+    },
+    {
+      "id": "STR_SHADOW_DESCENT",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_SHADOW_DESCENT",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "missing": [],
+      "functionsMissing": []
+    },
+    {
+      "id": "STR_ORDER_OF_HERMES",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_ORDER_OF_HERMES",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "missing": [],
+      "functionsMissing": []
+    },
+    {
+      "id": "STR_GDX_104",
+      "active": false,
+      "stock": 0,
+      "rule": {
+        "requires": [],
+        "dependencies": [],
+        "disables": [],
+        "reenables": [],
+        "unlocks": [],
+        "lookup": null,
+        "getOneFree": [],
+        "getOneFreeProtected": {},
+        "sequentialGetOneFree": false,
+        "repeatable": false,
+        "needItem": true,
+        "destroyItem": false,
+        "returnsItem": false,
+        "neededItem": "STR_GDX_104",
+        "requiresBaseFunc": [],
+        "cost": 0
+      },
+      "missing": [],
+      "functionsMissing": []
+    }
+  ],
+  "availableAfter": [
+    {
+      "id": "STR_CHRYSSALID_LEGACY",
+      "guard": null
+    },
+    {
+      "id": "STR_SHADOW_DESCENT",
+      "guard": "STR_GDX_110"
+    },
+    {
+      "id": "STR_ORDER_OF_HERMES",
+      "guard": "STR_GDX_103"
+    }
+  ],
+  "raw": {
+    "rawSource": "  - name: STR_DOCTOR_X_A40\n    lookup: STR_GDX_031\n    points: 25\n    cost: 10\n    needItem: true\n    dependencies:\n      - STR_GDX_013\n    getOneFree:\n      - STR_OCCULAR\n      - STR_GDXCAR_ITEM\n      - STR_HUMANIST_ORIGINS\n      - STR_CHRYSSALID_LEGACY\n      - STR_GDX_102\n      - STR_GDX_103\n      - STR_GDX_104\n      - STR_GDX_105\n      - STR_GDX_106\n      - STR_GDX_107\n      - STR_GDX_108\n      - STR_GDX_109\n      - STR_GDX_110\n    getOneFreeProtected:\n      STR_GDX_070:\n        - STR_TENTACLEHIVE_TERRORIST\n      STR_GDX_110:\n        - STR_SHADOW_DESCENT\n      STR_LOC_GDX_HOUSE_DONE:\n        - STR_BLACK_SUN_CULT\n      STR_GDX_064_PREQ:\n        - STR_GDX_064\n      STR_GDX_103:\n        - STR_ORDER_OF_HERMES",
+    "rawPreq": "  - name: STR_GDX_064_PREQ\n    dependencies:\n      - STR_CROWNING_UC\n      - STR_LOC_GDX_HOUSE_DONE\n      - STR_BOOK_OF_SORCERY\n      - STR_FOWLER_SWORD\n      - STR_HUMANIST_ORIGINS\n      - STR_BLACK_SUN_CULT\n      - STR_OCCULAR\n      - STR_GDX_102\n      - STR_GDX_103\n      - STR_GDX_105\n      - STR_GDX_107\n      - STR_GDX_108\n      - STR_GDX_109\n      - STR_GDX_110",
+    "rawKnight": "  - name: STR_GDX_066\n    cost: 3\n    points: 25\n    dependencies:\n      - STR_GDX_064\n      - STR_DOCTOR_X_A40\n      - STR_EMANCIPATION\n      - STR_HONOR\n    disables:\n      - STR_GDX_065\n      - STR_GDX_067\n      - STR_TEC_081",
+    "rawResidence": "  - type: gdxResidenceMission\n    missionWeights:\n      0:\n        STR_LOC_GDX_CANYON_OF_DEATH: 100\n    regionWeights:\n      0:\n        REGION_LOC_CANYON_OF_DEATH: 100\n    researchTriggers:\n      STR_GDX_104: true\n      STR_LOC_GDX_HOUSE_DONE: false\n    useTable: false\n    executionOdds: 100\n    startDelay: 20000\n    randomDelay: 20000\n",
+    "rawCanyon": "  - type: STR_LOC_GDX_CANYON_OF_DEATH\n    startingCondition: STR_STARCON_NOLANDTANKS\n    enviroEffects: STR_ENVIRO_HEAT\n    alert: STR_ALERT_GDX_CANYON_OF_DEATH\n    alertBackground: NAZIS_BACKGROUND.SCR\n    alertDescription: STR_LOC_GDX_CANYON_OF_DEATH_BRIEFING\n    briefing:\n      palette: 4\n      music: GMENBASE\n      background: NAZIS_BACKGROUND.SCR\n      title: STR_LOC_GDX_CANYON_OF_DEATH_TITLE\n      desc: STR_LOC_GDX_CANYON_OF_DEATH_BRIEFING\n    markerName: STR_MARKER_LOC_GDX_CANYON_OF_DEATH\n    duration: [100, 150]\n    nextStage: STR_LOC_GDX_HOUSE\n    width: 80\n    length: 50\n    height: 12\n    terrains:\n      - CANYON_OF_DEATH\n    data:\n      - alienRank: 7\n        lowQty: 1\n        highQty: 2\n        dQty: 0\n        percentageOutsideUfo: 100\n        itemSets: *itemSetsEmpty\n      - alienRank: 5\n        lowQty: 6\n        highQty: 10\n        dQty: 3\n        percentageOutsideUfo: 50\n        itemSets:\n          -\n            - STR_INFANTRY_LASER\n            - STR_HUNTING_LASER_CLIP\n            - STR_HUNTING_LASER_CLIP\n            - STR_HUNTING_LASER_CLIP\n            - STR_GRENADE_FRAG\n          -\n            - STR_INFANTRY_LASER\n            - STR_HUNTING_LASER_CLIP\n            - STR_HUNTING_LASER_CLIP\n            - STR_HUNTING_LASER_CLIP\n            - STR_GRENADE_FRAG\n          -\n            - STR_FLAMETHROWER_LR\n            - STR_FLAMETHROWER_CLIP\n            - STR_FLAMETHROWER_CLIP\n            - STR_GRENADE_FRAG\n          -\n            - STR_HYDRA_LASER\n            - STR_HYDRA_LASER_CLIP\n            - STR_HYDRA_LASER_CLIP\n            - STR_GRENADE_FRAG\n          -\n            - STR_INFANTRY_LASER\n            - STR_HUNTING_LASER_CLIP\n            - STR_HUNTING_LASER_CLIP\n            - STR_HUNTING_LASER_CLIP\n            - STR_GRENADE_FRAG\n      - alienRank: 3\n        lowQty: 6\n        highQty: 10\n        dQty: 3\n        percentageOutsideUfo: 20\n        itemSets:\n          -\n            - STR_MPG\n            - STR_MPG_CLIP\n            - STR_MPG_CLIP\n            - STR_GRENADE_FRAG\n            - STR_GRENADE_FRAG\n          -\n            - STR_HYDRA_LASER\n            - STR_HYDRA_LASER_CLIP\n            - STR_HYDRA_LASER_CLIP\n            - STR_GRENADE_FRAG\n          -\n            - STR_INFANTRY_LASER\n            - STR_HUNTING_LASER_CLIP\n            - STR_HUNTING_LASER_CLIP\n            - STR_HUNTING_LASER_CLIP\n            - STR_GRENADE_FRAG\n            - STR_GRENADE_FRAG\n          -\n            - STR_MPG\n            - STR_MPG_CLIP\n            - STR_MPG_CLIP\n            - STR_PIR_ALIEN_GRENADE\n          -\n            - STR_WYVERN_PLASMA_GUN\n            - STR_PIR_PLASMA_RIFLE_CLIP\n            - STR_GRENADE_FRAG\n            - STR_GRENADE_FRAG\n      - alienRank: 9\n        lowQty: 2\n        highQty: 4\n        dQty: 0\n        percentageOutsideUfo: 100\n        itemSets: *itemSetsEmpty\n      - alienRank: 2\n        lowQty: 6\n        highQty: 10\n        dQty: 3\n        percentageOutsideUfo: 50\n        itemSets:\n          -\n            - STR_LASER_RIFLE_PIR\n            - STR_LASER_RIFLE_CLIP_HI\n            - STR_PIR_ALIEN_GRENADE\n          -\n            - STR_MPG\n            - STR_MPG_CLIP\n            - STR_MPG_CLIP\n            - STR_PIR_ALIEN_GRENADE\n          -\n            - STR_HEAVY_LASER_PIR\n            - STR_HEAVY_LASER_CLIP_HI\n            - STR_PIR_ALIEN_GRENADE\n          -\n            - STR_RPG\n            - STR_SMALL_ROCKET\n            - STR_SMALL_ROCKET\n            - STR_SMALL_ROCKET\n            - STR_SMALL_ROCKET\n            - STR_PIR_ALIEN_GRENADE\n          -\n            - STR_SNIPER_LASER\n            - STR_SNIPER_LASER_CLIP_HI\n            - STR_SNIPER_LASER_CLIP_HI\n            - STR_PIR_ALIEN_GRENADE\n      - alienRank: 1\n        lowQty: 1\n        highQty: 1\n        dQty: 1\n        percentageOutsideUfo: 50\n        itemSets:\n          -\n            - STR_SWORD_MDV\n            - STR_KRUGER\n            - STR_KRUGER_CLIP\n            - STR_KRUGER_CLIP\n            - STR_WP_GRENADE\n            - STR_CREDIT_CHIP_M\n            - STR_CREDIT_CHIP_M\n            - STR_CREDIT_CHIP_D\n            - STR_CREDIT_CHIP_01\n          -\n            - STR_LASER_PISTOL_PIR\n            - STR_LASER_PISTOL_CLIP_HI\n            - STR_LASER_PISTOL_CLIP_HI\n            - STR_LONG_KNIFE\n            - STR_GRENADE_FRAG\n            - STR_CREDIT_CHIP_01\n            - STR_CREDIT_CHIP_02\n            - STR_CIGS\n          -\n            - STR_MPG\n            - STR_MPG_CLIP\n            - STR_MPG_CLIP\n            - STR_GAS_GRENADE\n            - STR_CREDIT_CHIP_01\n            - STR_CREDIT_CHIP_01\n            - STR_CREDIT_CHIP_D\n          -\n            - STR_INFANTRY_LASER\n            - STR_HUNTING_LASER_CLIP\n            - STR_HUNTING_LASER_CLIP\n            - STR_HUNTING_LASER_CLIP\n            - STR_GRENADE_FRAG\n            - STR_CREDIT_CHIP_M\n            - STR_CREDIT_CHIP_01\n            - STR_CIGS\n          -\n            - STR_KRUGER\n            - STR_KRUGER_CLIP\n            - STR_KRUGER_CLIP\n            - STR_LONG_KNIFE\n            - STR_GRENADE_FRAG\n            - STR_CREDIT_CHIP_M\n            - STR_CREDIT_CHIP_02",
+    "rawMission": "  - type: STR_LOC_GDX_CANYON_OF_DEATH\n    objective: 3\n    spawnZone: 0\n    raceWeights:\n      0:\n          STR_NAZIS: 100\n    waves: *dummyWave",
+    "rawHouse": "  - type: STR_LOC_GDX_HOUSE\n    briefing:\n      palette: 2\n      music: GMENBASE\n      background: NAZIS_BACKGROUND.SCR\n      title: STR_LOC_GDX_HOUSE_TITLE\n      desc: STR_LOC_GDX_HOUSE_BRIEFING\n      showTarget: false\n      showCraft: false\n    unlockedResearch: STR_LOC_GDX_HOUSE_DONE\n    missionBountyItem: STR_FOWLER_SWORD\n    winCutscene: GDXHouseWinCutscene\n    width: 30\n    length: 30\n    height: 13\n    terrains:\n      - GDX_HOUSE\n    data:\n      - alienRank: 5\n        lowQty: 6\n        highQty: 10\n        dQty: 3\n        percentageOutsideUfo: 50\n        itemSets:\n          -\n            - STR_FLAMETHROWER\n            - STR_FLAMETHROWER_CLIP\n            - STR_FLAMETHROWER_CLIP\n            - STR_FLAMETHROWER_CLIP\n          -\n            - STR_WARP_RIFLE\n            - STR_GRENADE_FRAG\n          -\n            - STR_INFANTRY_LASER\n            - STR_HUNTING_LASER_CLIP\n            - STR_HUNTING_LASER_CLIP\n            - STR_HUNTING_LASER_CLIP\n            - STR_GRENADE_FRAG\n          -\n            - STR_HYDRA_LASER\n            - STR_HYDRA_LASER_CLIP\n            - STR_HYDRA_LASER_CLIP\n            - STR_GRENADE_FRAG\n          -\n            - STR_INFANTRY_LASER\n            - STR_HUNTING_LASER_CLIP\n            - STR_HUNTING_LASER_CLIP\n            - STR_HUNTING_LASER_CLIP\n            - STR_GRENADE_FRAG\n      - alienRank: 3\n        lowQty: 10\n        highQty: 20\n        dQty: 5\n        percentageOutsideUfo: 20\n        itemSets:\n          -\n            - STR_WARP_RIFLE\n            - STR_GRENADE_FRAG\n            - STR_GRENADE_FRAG\n            - STR_GLAMOUR\n          -\n            - STR_MPG\n            - STR_MPG_CLIP\n            - STR_MPG_CLIP\n            - STR_GRENADE_FRAG\n            - STR_GRENADE_FRAG\n            - STR_GLAMOUR\n          -\n            - STR_MPG\n            - STR_MPG_CLIP\n            - STR_MPG_CLIP\n            - STR_PIR_ALIEN_GRENADE\n            - STR_GLAMOUR\n          -\n            - STR_WARP_RIFLE\n            - STR_GRENADE_FRAG\n            - STR_GRENADE_FRAG\n            - STR_GLAMOUR\n          -\n            - STR_WARP_CANNON\n            - STR_GRENADE_FRAG\n            - STR_GRENADE_FRAG\n            - STR_GLAMOUR\n      - alienRank: 2\n        lowQty: 8\n        highQty: 12\n        dQty: 4\n        percentageOutsideUfo: 50\n        itemSets:\n          -\n            - STR_MPG\n            - STR_MPG_CLIP\n            - STR_MPG_CLIP\n            - STR_MPG_CLIP\n            - STR_PIR_ALIEN_GRENADE\n          -\n            - STR_WARP_RIFLE\n            - STR_PIR_ALIEN_GRENADE\n          -\n            - STR_WARP_RIFLE\n            - STR_PIR_ALIEN_GRENADE\n          -\n            - STR_WARP_CANNON\n            - STR_PIR_ALIEN_GRENADE\n          -\n            - STR_WARP_CANNON\n            - STR_PIR_ALIEN_GRENADE\n      - alienRank: 1\n        lowQty: 2\n        highQty: 2\n        dQty: 3\n        percentageOutsideUfo: 50\n        itemSets:\n          -\n            - STR_SWORD_MDV\n            - STR_KRUGER\n            - STR_KRUGER_CLIP\n            - STR_KRUGER_CLIP\n            - STR_WP_GRENADE\n            - STR_CREDIT_CHIP_M\n            - STR_CREDIT_CHIP_M\n            - STR_CREDIT_CHIP_D\n            - STR_CREDIT_CHIP_01\n            - STR_GLAMOUR\n            - STR_RING\n          -\n            - STR_MPG\n            - STR_MPG_CLIP\n            - STR_MPG_CLIP\n            - STR_GAS_GRENADE\n            - STR_CREDIT_CHIP_01\n            - STR_CREDIT_CHIP_01\n            - STR_CREDIT_CHIP_D\n            - STR_GLAMOUR\n            - STR_RING\n          -\n            - STR_KRUGER\n            - STR_KRUGER_CLIP\n            - STR_KRUGER_CLIP\n            - STR_LONG_KNIFE\n            - STR_GRENADE_FRAG\n            - STR_CREDIT_CHIP_01\n            - STR_CREDIT_CHIP_02\n            - STR_CIGS\n            - STR_GLAMOUR\n            - STR_RING\n          -\n            - STR_KRUGER\n            - STR_KRUGER_CLIP\n            - STR_KRUGER_CLIP\n            - STR_LONG_KNIFE\n            - STR_GRENADE_FRAG\n            - STR_CREDIT_CHIP_M\n            - STR_CREDIT_CHIP_01\n            - STR_CIGS\n            - STR_GLAMOUR\n            - STR_RING\n          -\n            - STR_KRUGER\n            - STR_KRUGER_CLIP\n            - STR_KRUGER_CLIP\n            - STR_LONG_KNIFE\n            - STR_GRENADE_FRAG\n            - STR_CREDIT_CHIP_M\n            - STR_CREDIT_CHIP_02\n            - STR_GLAMOUR\n            - STR_RING\n      - alienRank: 0\n        lowQty: 3\n        highQty: 3\n        dQty: 0\n        percentageOutsideUfo: 50\n        itemSets:\n          -\n            - STR_BATTLE_AX\n            - STR_KRUGER\n            - STR_KRUGER_CLIP\n            - STR_KRUGER_CLIP\n            - STR_KRUGER_CLIP\n          -\n            - STR_GLADIUS\n            - STR_KRUGER\n            - STR_KRUGER_CLIP\n            - STR_KRUGER_CLIP\n            - STR_KRUGER_CLIP\n          -\n            - STR_BARDICHE\n          -\n            - STR_GOTHIC_HAMMER\n          -\n            - STR_GOTHIC_HAMMER\n      - alienRank: 14\n        lowQty: 1\n        highQty: 1\n        dQty: 0\n        percentageOutsideUfo: 50\n        itemSets:\n          -\n            - STR_LONG_KNIFE\n            - STR_LUGER\n            - STR_LUGER_CLIP\n            - STR_LUGER_CLIP\n            - STR_LUGER_CLIP\n          -\n            - STR_LONG_KNIFE\n            - STR_LASER_PISTOL_DUELIST\n            - STR_LASER_PISTOL_DUELIST_CLIP\n            - STR_LASER_PISTOL_DUELIST_CLIP\n            - STR_LASER_PISTOL_DUELIST_CLIP\n            - STR_LASER_PISTOL_DUELIST_CLIP\n          -\n            - STR_LONG_KNIFE\n            - STR_LUGER\n            - STR_LUGER_CLIP\n            - STR_LUGER_CLIP\n            - STR_LUGER_CLIP\n          -\n            - STR_LONG_KNIFE\n            - STR_LUGER\n            - STR_LUGER_CLIP\n            - STR_LUGER_CLIP\n            - STR_LUGER_CLIP\n          -\n            - STR_LONG_KNIFE\n            - STR_LUGER\n            - STR_LUGER_CLIP\n            - STR_LUGER_CLIP\n            - STR_LUGER_CLIP",
+    "rawTerrain": "  - name: GDX_HOUSE\n    mapDataSets:\n      - BLANKS\n      - GDXOPSWALLS\n      - GDXOPSFLOORS\n      - GDXOPSPORTA\n      - wall_deco\n      - TOILET\n      - beds\n      - HANGAR2_SCI\n      - COMFRN\n      - XCOMENTRY\n      - FLORASET\n    script: MONOBLOCK_3\n    mapBlocks:\n      - name: GDX_HOUSE\n        width: 30\n        length: 30\n        groups: 1\n        items:\n          STR_BOOK_OF_SORCERY:\n            - [10, 9, 8]",
+    "rawMapScript": "  - type: MONOBLOCK_3\n    commands:\n    - type: addBlock\n      groups: 1\n      size: 3\n      executions: 1",
+    "nativeBounty": "\t_missionStatistics->success = success;\n\n\tif (success && ruleDeploy && base)\n\t{\n\t\t// Unlock research defined in alien deployment, if the mission was a success\n\t\tconst RuleResearch *research = _game->getMod()->getResearch(ruleDeploy->getUnlockedResearchOnSuccess());\n\t\tsave->handleResearchUnlockedByMissions(research, _game->getMod(), ruleDeploy);\n\n\t\t// Give bounty item defined in alien deployment, if the mission was a success\n\t\tconst RuleItem *bountyItem = _game->getMod()->getItem(ruleDeploy->getMissionBountyItem());\n\t\tif (bountyItem)\n\t\t{\n\t\t\tint bountyQty = std::max(1, ruleDeploy->getMissionBountyItemCount());\n\t\t\taddItemsToBaseStores(bountyItem, base, bountyQty, true);\n\t\t\tint specialType = bountyItem->getSpecialType();\n\t\t\tif (specialType > 1)\n\t\t\t{\n\t\t\t\tif (_recoveryStats.find(specialType) != _recoveryStats.end())\n\t\t\t\t{\n\t\t\t\t\taddStat(_recoveryStats[specialType]->name, bountyQty, bountyQty * _recoveryStats[specialType]->value);\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\t// Increase counters\n\t\tsave->increaseCustomCounter(ruleDeploy->getCounterSuccess());\n\t\tsave->increaseCustomCounter(ruleDeploy->getCounterAll());\n\t\t// Decrease counters",
+    "nativeBountySha256": "1232e938abaa18746b09529f5e3581b9b8ef17ea2acfd3bb87f133db0f55326a"
+  },
+  "mission": {
+    "trigger": "STR_GDX_104",
+    "triggerActive": true,
+    "script": "gdxResidenceMission",
+    "initialDeployment": "STR_LOC_GDX_CANYON_OF_DEATH",
+    "secondStage": "STR_LOC_GDX_HOUSE",
+    "successResearch": "STR_LOC_GDX_HOUSE_DONE",
+    "bounty": "STR_FOWLER_SWORD",
+    "bountyQty": 1,
+    "mapItem": "STR_BOOK_OF_SORCERY",
+    "mapQty": 1,
+    "sourceIndexed": false,
+    "executed": false
+  },
+  "stock": {
+    "a40": 1,
+    "blueprint": 1,
+    "book": 0,
+    "sword": 0
+  },
+  "mapClaims": {
+    "total": 23,
+    "distinct": 23
+  },
+  "suffix": [
+    {
+      "type": "repeatResearch",
+      "id": "STR_DOCTOR_X_A40",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_DOCTOR_X_A40",
+      "research": "STR_GDX_102",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_DOCTOR_X_A40",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_DOCTOR_X_A40",
+      "research": "STR_GDX_103",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_DOCTOR_X_A40",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_DOCTOR_X_A40",
+      "research": "STR_GDX_107",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_DOCTOR_X_A40",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_DOCTOR_X_A40",
+      "research": "STR_GDX_108",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_DOCTOR_X_A40",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_DOCTOR_X_A40",
+      "research": "STR_GDX_109",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_DOCTOR_X_A40",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_DOCTOR_X_A40",
+      "research": "STR_GDX_110",
+      "assumeOutcome": true
+    },
+    {
+      "type": "repeatResearch",
+      "id": "STR_DOCTOR_X_A40",
+      "assumeAvailability": true
+    },
+    {
+      "type": "freeResearch",
+      "source": "STR_DOCTOR_X_A40",
+      "research": "STR_GDX_104",
+      "assumeOutcome": true
+    }
+  ],
+  "actualGameCertified": false,
+  "finalAdmission": false,
+  "productionChanged": false,
+  "limitations": [
+    "Conditional free-research draws; no actual RNG or time simulation.",
+    "Previous B candidate rather than current A reconciliation; no duplicate A integration.",
+    "Two-stage residence mission, sword bounty and book retrieval audited but not executed; no artificial receipt.",
+    "Black Sun Cult BIO function absent but house-protected free award exists; not yet eligible."
+  ]
+}

@@ -1,0 +1,853 @@
+{
+  "schema": "XPZ_B_JACKLAZY_RUNTIME_REGRESSION_V1",
+  "A": "20e2eef844bfe93fde567cc867d083821c22bccd",
+  "pins": {
+    "package.json": "29bdb1524150467cfc85a81a07793199a32c3af1",
+    "public/data/soldier-source-catalog.json": "4e761bbc46bfe65d1743d468dc3a44c696f809b7",
+    "public/data/soldiers-modern-index.json": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed",
+    "public/db-runtime.js": "261d3b4cc2c368590d428d691b14da043372bfcf",
+    "public/research-v2/forward/forward-app.js": "6d4352696769c3249680baf60da2f3f8449979db",
+    "public/research-v2/forward/forward-core.js": "3d32a3dbab22f0d3fa310447eacb8254f699baf4",
+    "public/research-v2/forward/forward.css": "c2d7b19cec187475ae8cd6c71a2d6b206c540370",
+    "public/research-v2/forward/generated/root-routes-awards-001.json": "27db47e4d3673763412ebda21b21368b51a04476",
+    "public/research-v2/forward/generated/root-routes-batch-001.json": "6ad6a2ae4d755a25305fb99168d7a54962abc8ed",
+    "public/research-v2/forward/generated/root-routes-batch-002.json": "c3f6533fa978c0fed46c97c042cd9e638fb4f87e",
+    "public/research-v2/forward/generated/root-routes-batch-003.json": "9ff945970f2ca2ccc35e3038917e65ed4c9e4f43",
+    "public/research-v2/forward/generated/root-routes-batch-004.json": "cb6849d17a77d6c4d9e7e4f59413f1857e3c82d9",
+    "public/research-v2/forward/generated/root-routes-captain-classless-manual-001.json": "f91145cb50d1c07c0620151c0c1fb4d366454d22",
+    "public/research-v2/forward/generated/root-routes-event-independent-001.json": "467f52c9a7ced13989448e88cd1de5dea472a2a8",
+    "public/research-v2/forward/generated/root-routes-fixed-specimen-001.json": "a201a6553299e14a3a36899fee78ce2128ab2719",
+    "public/research-v2/forward/generated/root-routes-manufacture-002.json": "d995d98c967962ccbd66bb8e7e667319a80c755d",
+    "public/research-v2/forward/generated/root-routes-mission-001.json": "ddbe93ad0c35946fddbf3e133222131fcf564596",
+    "public/research-v2/forward/generated/root-routes-reward-001.json": "96decaccb01d02c8adb65e095456ae28ac061932",
+    "public/research-v2/forward/generated/root-routes-reward-chain-australia-001.json": "e847660fddb22c8eaebaf5766031baad67233e06",
+    "public/research-v2/forward/generated/root-routes-reward-chain-disk-001.json": "5bd614f554e680620a6070ddd5e65a5bb1c9e91c",
+    "public/research-v2/forward/generated/root-routes-shop-001.json": "68d4236876c0973e95d7f1d787d1e993fe7df64d",
+    "public/research-v2/forward/generated/root-routes-specimen-001.json": "c367ac3cf351856975f19961d20ca51aa0311295",
+    "public/research-v2/forward/generated/root-routes-specimen-shop-001.json": "fd844bc8fc8fbc52d580ded86aec7ee3e20cd259",
+    "public/research-v2/forward/generated/specimen-manufacture-production-002.json": "044faa3b709bb7c28817e2ea842a30b3c6e16fe0",
+    "public/research-v2/forward/index.html": "84f9ae3aa3250cd4914235d4f60bd6179a01ff90",
+    "public/research-v2/forward/item-reward-replay.mjs": "89361edd2fcedf1627da473719b6e9f06b3902dd",
+    "public/research-v2/forward/registered-routes.js": "54714da258fac994f315255c72139c3ade6b9e80",
+    "public/research-v2/forward/registered-routes.json": "1ab5cece900a6a609072aae6b2387caa1133fb0b",
+    "public/research-v2/forward/reward-chain-producer.mjs": "7b9f5ad821442070880930106edcf3aaa5736fe4",
+    "public/research-v2/forward/reward-route-producer.mjs": "9edc159358164e1bbd45233e03f963bc6adb12e3",
+    "public/research-v2/forward/root-route-batch.mjs": "54fa53dcae660d9de1f3eca32825a4bf1d6f00b9",
+    "public/research-v2/forward/root-route-browser.mjs": "bc684c421d3dd3c334efe2f3f5c2a426a7cf3c7f",
+    "public/research-v2/forward/root-route-producer.mjs": "6f3792c75dc42d928879b51f69b65dc9178e0bbf",
+    "public/research-v2/forward/specimen-manufacture-plan.mjs": "bb24638489441e28a654a23a0abb5dba826cf134",
+    "public/research-v2/forward/specimen-route-producer.mjs": "97d01c46808a48a84dd7552a97247a667e9b0a24",
+    "public/research-v2/forward/unified-index-a.json": "63a87b9385f19c06a222494ccdc60e673112d2ab",
+    "public/research-v2/forward/unified-index-b.json": "e10cc4c2b136c1e00cf5e69eb55fe87d0b32d340",
+    "public/research-v2/forward/unified-index-c.json": "a7d525039f418d7131960920f6da199a4338708b",
+    "public/research-v2/forward/unified-index-d.json": "77b3cf756296d26b4a41a6cab4560fd578a4d2c7",
+    "public/research-v2/forward/unified-route-search.mjs": "ef75ea3351483dfba9f2406598d417e03c7a1fe8",
+    "public/soldiers/modern/acquisition-condition-tree.js": "f968c6166c276b4e5036d0bbd8bdc4eac1709b5c",
+    "public/soldiers/modern/acquisition-maxima.js": "e896b0452409f2aafed0e666ed2c78e7998f621c",
+    "public/soldiers/modern/acquisition-paths.js": "1a98de14a5a4ced545455c871af3ef9d4086cfb8",
+    "public/soldiers/modern/acquisition-tech-view.css": "84dcdb2fdb617018be66e9b9e53c8e530caf7291",
+    "public/soldiers/modern/acquisition-tech-view.js": "8042e7653800f3bad8e212a272ac6c2f2ec81d6c",
+    "public/soldiers/modern/app.js": "68e4d765e84c402ae43f7cf498235b7f8b41ee4c",
+    "public/soldiers/modern/auto-zero-cascade.js": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc",
+    "public/soldiers/modern/auto-zero-research.js": "0ace92197b0ca9ba4f70e7586bae885dc8ef4471",
+    "public/soldiers/modern/birth-rng-math.js": "a1b95cc1e94188dc14bf3e16f73a2b374aeacf84",
+    "public/soldiers/modern/birth-selection.js": "658d3e405633c0106c40ff48a2c2b7a85b2059e1",
+    "public/soldiers/modern/campaign-proof.js": "fe6849c5eb7802b8632f236510f6779b066fedb8",
+    "public/soldiers/modern/canonical-rules-v170.js": "7766b5893160d5d1a8965f73fac41ec2846732c3",
+    "public/soldiers/modern/career-context-step.js": "c97aa665bd4c5d69220310f364f497d9a88fe3a7",
+    "public/soldiers/modern/career-replay-status-v8.js": "4d33beea0ddd6f38a682463d7fac0ada16f2e621",
+    "public/soldiers/modern/chort-readiness.html": "99aa34e13ffb2ca7e5b55fa4810b9361d9b3301d",
+    "public/soldiers/modern/chort-readiness.js": "9bff7fc4a4bf253a53ec29a4cb26fd3cca3ec265",
+    "public/soldiers/modern/compare-ui.js": "58352eb209692c2b8d9d15c6d97ff4bec7039049",
+    "public/soldiers/modern/comparison-main.js": "347d6874c7e37cc5612fe1f9efafba740d7a50e7",
+    "public/soldiers/modern/comparison.js": "3229674825163e8b6d86902e7e40b5e383642925",
+    "public/soldiers/modern/conditional-growth-math.js": "dd988d2638170d34a654e0343bc4e4de69ed9e63",
+    "public/soldiers/modern/education-endgame.css": "245985ea7a724c5489e9e0305d3896d70212a9d1",
+    "public/soldiers/modern/education-endgame.js": "d47dd5c0558363d72e8d11aa0e19d874f9839c29",
+    "public/soldiers/modern/eligibility.js": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc",
+    "public/soldiers/modern/event-chronology.js": "5991b424aaa673e016cfae554d07ff4fd61207b4",
+    "public/soldiers/modern/facility-capability.js": "dad53074154406139ce4c50f10885ff06eee7f4d",
+    "public/soldiers/modern/financed-career-view.js": "c0b9602687ef595909545f64ff26b8b7e946b7cc",
+    "public/soldiers/modern/foundation-research-planner-context-v2.js": "3821a96f06fced19147b261daf3127f90fbc6301",
+    "public/soldiers/modern/foundation-research-planner-context-v3-branch.js": "c84382ed0f4b3e5e9a872f004b5a8d3f59c40a15",
+    "public/soldiers/modern/foundation-research-planner.js": "a791c585f5cb9731a1103aec114f802c3a7462cd",
+    "public/soldiers/modern/growth-compare-ui.js": "b8598cbbdeecd42d3f1819ed469b233cba0fe24a",
+    "public/soldiers/modern/growth-envelope.js": "2584e91c90e569d7429ae8007c90a4ff02c6b5fa",
+    "public/soldiers/modern/hero-career-v171.js": "774d9f046a9b9b287ab590e6db877daa446ce238",
+    "public/soldiers/modern/index.html": "ab2469db422e2d061c8cad656467e6a99675c783",
+    "public/soldiers/modern/indirect-donor-replay-v181.js": "9863eb408695dc3386cbff1b51174428eed5e8d3",
+    "public/soldiers/modern/indirect-routes-v178.js": "da537f687b70385b2229d560587a520092023b3d",
+    "public/soldiers/modern/indirect-routes-v179.js": "ad0a6e7b3547d022ff3b8d1af97d5484a211a6e5",
+    "public/soldiers/modern/indirect-routes-v180.js": "bb38571998970ea24890a07660eca8495b9264bc",
+    "public/soldiers/modern/item-only-event.js": "fb087565c3620f78e597c61c772e563820966ea7",
+    "public/soldiers/modern/live-career-guide.js": "cf399c0283af3b7daeba39939911b32a6d02eed2",
+    "public/soldiers/modern/logical-research-route.js": "1cd4b19942f12500b2e052fcea279f6c9a8e9134",
+    "public/soldiers/modern/map-loot-ui.js": "635165f4092f037f8c7f8ab19ceed3b34240dc53",
+    "public/soldiers/modern/maxima-compare.css": "b29f99aeac21a7e6ae19ec3c2df8c6376e6e2682",
+    "public/soldiers/modern/maxima-compare.js": "c82992a56a96c5da27e4666ee61f345ac0e22f4c",
+    "public/soldiers/modern/normalized-career-archive.js": "90d201c9509744c8e7e387ac404425c5ab37bbdc",
+    "public/soldiers/modern/normalized-career-browser-transport.js": "0e902bbaa1e449777c42b34c7e0f1c4e6db85933",
+    "public/soldiers/modern/normalized-career-replay-v11.js": "1872d6de17368c874954961a99b5ce4eb4868062",
+    "public/soldiers/modern/origin-branch-evidence.js": "1084787a7587496dfe5267b126efc652b9063847",
+    "public/soldiers/modern/origin-campaign-context.js": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+    "public/soldiers/modern/origin-catalog.css": "80d37eefa4965774d4e73803ae8eab267ef443b9",
+    "public/soldiers/modern/origin-evidence-gates.js": "a92703a133dc21653c7b9ee54a873a58dfea1898",
+    "public/soldiers/modern/origin-gzip-compat.js": "9f0a98aa5d0310f3b83eb2529f127a1e4a50d597",
+    "public/soldiers/modern/origin-progress-ui.css": "8b199aa8e0c306476112524cfa9753c123ee45ac",
+    "public/soldiers/modern/origin-progress-ui.js": "f64b67410117883e8e1fd2b7a895f8f22d84acf7",
+    "public/soldiers/modern/origin-research-chronology.js": "ff0fc031531ca5264144ab577682141b67e665e0",
+    "public/soldiers/modern/origin-route-tiebreak.js": "deb42f4cc57b8fa6f7cd640ed7b97ac4a02e4e19",
+    "public/soldiers/modern/origin-same-body-bridge.js": "1cc5308129e71f1975e534de393181f2e1400fc7",
+    "public/soldiers/modern/origin-start-choice-evidence.js": "a73277f2f232a3c3609e9cac53c9f3c2e72f43ca",
+    "public/soldiers/modern/origin-stat-cap-chronology.js": "4f4bc224efa503132565f3dadbce02ad7ee13b20",
+    "public/soldiers/modern/origin-witness.js": "ec0c405197f3ecdf476c0b046d04297541a4ef43",
+    "public/soldiers/modern/precomputed-research-seeds-v10.js": "6247b26fd7a3f15b8c58d28df415bed588f65b1b",
+    "public/soldiers/modern/precomputed-research-seeds-v9.js": "d0a4666da8797849d5c39dd2ecd40e530abec0c8",
+    "public/soldiers/modern/recruit-training-cap.js": "4d50c278c01757dc89fbf8e448c72eac1a477c2f",
+    "public/soldiers/modern/research-completion-order.js": "59cac90bb274384fbe1de8e3ed808e46634714de",
+    "public/soldiers/modern/research-completion-view-v6.js": "7402588aff8513a9c6c3d309b7464323f9e01ddb",
+    "public/soldiers/modern/research-exclusion-audit.js": "2a0bba8722a4807b3323e5d8a1ea2fd24d3954e9",
+    "public/soldiers/modern/research-method-choice-v174.js": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1",
+    "public/soldiers/modern/research-prefix-repair.js": "1a667e8a52ad16c395bff77a71ad41c87f417f07",
+    "public/soldiers/modern/research-progress-core.mjs": "696893f6ceb9c265a56d26c9459166df56517d1a",
+    "public/soldiers/modern/research-root-tree.mjs": "36f414505e6c750eae0f514a4774bb829ffc14f6",
+    "public/soldiers/modern/research-seed-priority-prefixes.js": "010a98af9a0e5726641b87a3aceeb01bb0c624ed",
+    "public/soldiers/modern/research-supply-gap.js": "e33c9de12d85e9cf785792ce892a996171248603",
+    "public/soldiers/modern/research-training-locks.js": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
+    "public/soldiers/modern/route-birth-screen-frontier.js": "069a67e3e675b6650d5e901e99c7b8255aaeed7d",
+    "public/soldiers/modern/route-birth-screen-view.js": "80e5067dd439e21776b134e58bef9f43b6233c43",
+    "public/soldiers/modern/route-candidate-expectation.js": "debfe33a72d4e94b75884072930dc24087fe04b5",
+    "public/soldiers/modern/route-conditions-v177.js": "4a9728a477cde695de48078b95cecd1a76653231",
+    "public/soldiers/modern/route-finder.js": "3bc848b79bcada7ca8c561c44566afe2707cadcb",
+    "public/soldiers/modern/route-growth-placement.js": "5296ddf1ad0bc2229dc86bfbe4444bf6df4a1e0c",
+    "public/soldiers/modern/route-roll-math.js": "c8a31eadda7431b9989fa9271f6dbffcf0683f81",
+    "public/soldiers/modern/route-table-compare.js": "ee312d7047b7cb32f2dc52bc1fe81007383cfac3",
+    "public/soldiers/modern/save-adapter.js": "a55b19a75b618018983fc841da716339f636832c",
+    "public/soldiers/modern/save-personnel.js": "53d952bb92cdf2f033f5107d6db31f636df8417d",
+    "public/soldiers/modern/score-12.js": "f515510e7771d671287bb6ca48d0f81cf82a3b0e",
+    "public/soldiers/modern/score-growth-12.js": "88023bb4d07bd2df509013fb154056ea4f5f03e9",
+    "public/soldiers/modern/seed-supply-upgrade.js": "a5f513d8510d83c44df9808bc32221a048dedda3",
+    "public/soldiers/modern/shared-terminal-catalog.css": "a61e838183578f79280476ffc25de03fd7e83e0a",
+    "public/soldiers/modern/shared-terminal-targets.js": "5cb0ef0d96e33955939668331d77e8b081683fa3",
+    "public/soldiers/modern/soldier-focus.css": "6481248b6b6f495af456c2901b8590a28cf3cb82",
+    "public/soldiers/modern/specimen-event-route.js": "dd3e578e8370bce92c6f7e5190be1e5b93a5b4f5",
+    "public/soldiers/modern/specimen-supply.js": "6f2ae904beb24ee695dd019720046d6cd178c873",
+    "public/soldiers/modern/start-geography.mjs": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+    "public/soldiers/modern/stat-envelope-ui.js": "2d38e7d450e3bbf45dffca768bcc6b9309ef9d50",
+    "public/soldiers/modern/stat-envelope.js": "088919434006fae4bcf4b98a9cc0b63d04335a9c",
+    "public/soldiers/modern/structural-routes-v175.js": "b00357a5a4ff7e7e15546ad0011bc02fbb1ff254",
+    "public/soldiers/modern/structural-routes-view-v175.js": "9f8a855088535e26423a726a307cfd447e703b91",
+    "public/soldiers/modern/styles.css": "80c35ec93c2ccfa5dae08d76a7e35fcc483c95ae",
+    "public/soldiers/modern/terminal-career-details.js": "d4a139f640bfc40a77ff1bde8ea30870b5ff0398",
+    "public/soldiers/modern/training-order-evidence.js": "4deeb31d36da214b5b60bc4366eda639c295d418",
+    "public/research-methods-v173.js": "60ef9f8577cbc082792aff9077ce2bf8b72b023a",
+    "public/data/manufacture-v2-index.json": "9e7aa0d7bb6c6b5a456ddbaaec972c4be3939984",
+    "public/data/items-v2-index.json": "b1fe6010393b2a90e576bfbf8c6233921952d934",
+    "public/data/research-v2-index.json": "3469de6013a0e8ae963889fbbe83be84de4b6a5e"
+  },
+  "patchChanges": {
+    "path": "public/db-runtime.js",
+    "beforeBlob": "261d3b4cc2c368590d428d691b14da043372bfcf",
+    "afterBlob": "38636a8cf56aea521f624fe644bc0729d7ca7e44",
+    "afterSha256": "ca83c8ef33bd16a9e921511a701f0dc0f342e3a51964f9350c9602b666c4bf06"
+  },
+  "rawHash": "00ab639389dbb3dbed360575882e958f57e08e0e1393fa69ba9626010ccb53a6",
+  "priorSha256": "40bb77dd28aafa9a78b5e07ea472e0d9b953073fe3a51da3da0f8afccd8d4478",
+  "rawEvent": "  - name: STR_JACKLAZY_RESEARCH\n    description: STR_JACKLAZY_RESEARCH_DESCRIPTION\n    background: LAB_RESEARCH_BACKGROUND.SCR\n    everyItemList: [STR_DATA_DISK_B]\n    points: 30\n    timer: 60\n    timerRandom: 43400",
+  "rawScripts": [
+    "  - type: STR_CAPTAIN_JACKLAZY_EVENTS_1\n    eventWeights: &JacklazyEvents\n      0:\n        STR_ASSASSINATION_ATTEMPT_BOMB: 60\n        STR_JACKLAZY_SWEET_DREAMS: 150\n        STR_JACKLAZY_LEWD_MOOD_CREATIVE: 100\n        STR_JACKLAZY_LEWD_MOOD_COUNSELING: 70\n        STR_JACKLAZY_LEWD_MOOD_THERAPY: 70\n        STR_JACKLAZY_BATTLE_OF_WITS: 100\n        STR_JACKLAZY_KNOW_WHEN_TO_HOLD_EM_GRACEFUL_STEAMROLL: 100\n        STR_JACKLAZY_STARGAZING: 100\n        STR_JACKLAZY_BEST_BARGAIN: 100\n        STR_JACKLAZY_PIRATEZ: 100\n        STR_JACKLAZY_MAN_OF_THE_CLOTH: 100\n        STR_JACKLAZY_ALL_IS_ONE: 70\n        STR_JACKLAZY_DANK: 100\n        STR_JACKLAZY_MYSTERIOUS_SHOP: 50\n        STR_JACKLAZY_RESEARCH: 70\n        STR_JACKLAZY_I_HAD_A_DREAM: 100\n        STR_CAPTAIN_JACKLAZY_AMONG_US: 50\n    researchTriggers:\n       STR_CAPTAIN_JACKLAZY: true\n    executionOdds: 20",
+    "  - type: STR_CAPTAIN_JACKLAZY_EVENTS_2\n    eventWeights: *JacklazyEvents\n    researchTriggers:\n       STR_CAPTAIN_JACKLAZY: true\n    executionOdds: 20",
+    "  - type: STR_CAPTAIN_JACKLAZY_EVENTS_3\n    eventWeights: *JacklazyEvents\n    researchTriggers:\n       STR_CAPTAIN_JACKLAZY: true\n    executionOdds: 20"
+  ],
+  "weights": {
+    "STR_ASSASSINATION_ATTEMPT_BOMB": 60,
+    "STR_JACKLAZY_SWEET_DREAMS": 150,
+    "STR_JACKLAZY_LEWD_MOOD_CREATIVE": 100,
+    "STR_JACKLAZY_LEWD_MOOD_COUNSELING": 70,
+    "STR_JACKLAZY_LEWD_MOOD_THERAPY": 70,
+    "STR_JACKLAZY_BATTLE_OF_WITS": 100,
+    "STR_JACKLAZY_KNOW_WHEN_TO_HOLD_EM_GRACEFUL_STEAMROLL": 100,
+    "STR_JACKLAZY_STARGAZING": 100,
+    "STR_JACKLAZY_BEST_BARGAIN": 100,
+    "STR_JACKLAZY_PIRATEZ": 100,
+    "STR_JACKLAZY_MAN_OF_THE_CLOTH": 100,
+    "STR_JACKLAZY_ALL_IS_ONE": 70,
+    "STR_JACKLAZY_DANK": 100,
+    "STR_JACKLAZY_MYSTERIOUS_SHOP": 50,
+    "STR_JACKLAZY_RESEARCH": 70,
+    "STR_JACKLAZY_I_HAD_A_DREAM": 100,
+    "STR_CAPTAIN_JACKLAZY_AMONG_US": 50
+  },
+  "restored": {
+    "event": "STR_JACKLAZY_RESEARCH",
+    "grants": [
+      {
+        "mode": "every",
+        "count": 1
+      }
+    ],
+    "scriptIds": [
+      "STR_CAPTAIN_JACKLAZY_EVENTS_1",
+      "STR_CAPTAIN_JACKLAZY_EVENTS_2",
+      "STR_CAPTAIN_JACKLAZY_EVENTS_3"
+    ],
+    "directResearchAwards": [],
+    "scriptRoutes": [
+      {
+        "script": "STR_CAPTAIN_JACKLAZY_EVENTS_1",
+        "mode": "weighted",
+        "monthWeights": [
+          {
+            "month": 0,
+            "weight": 70,
+            "totalWeight": 1490
+          }
+        ],
+        "oneTimeEarlier": [],
+        "oneTimeWeight": null,
+        "oneTimeTotal": null,
+        "firstMonth": 0,
+        "lastMonth": null,
+        "executionOdds": 20,
+        "researchPositive": [
+          "STR_CAPTAIN_JACKLAZY"
+        ],
+        "researchNegative": [],
+        "itemPositive": [],
+        "itemNegative": [],
+        "facilityPositive": [],
+        "facilityNegative": [],
+        "soldierTypePositive": [],
+        "soldierTypeNegative": [],
+        "regionPositive": [],
+        "regionNegative": [],
+        "countryPositive": [],
+        "countryNegative": [],
+        "pactPositive": [],
+        "pactNegative": [],
+        "otherConditions": {}
+      },
+      {
+        "script": "STR_CAPTAIN_JACKLAZY_EVENTS_2",
+        "mode": "weighted",
+        "monthWeights": [
+          {
+            "month": 0,
+            "weight": 70,
+            "totalWeight": 1490
+          }
+        ],
+        "oneTimeEarlier": [],
+        "oneTimeWeight": null,
+        "oneTimeTotal": null,
+        "firstMonth": 0,
+        "lastMonth": null,
+        "executionOdds": 20,
+        "researchPositive": [
+          "STR_CAPTAIN_JACKLAZY"
+        ],
+        "researchNegative": [],
+        "itemPositive": [],
+        "itemNegative": [],
+        "facilityPositive": [],
+        "facilityNegative": [],
+        "soldierTypePositive": [],
+        "soldierTypeNegative": [],
+        "regionPositive": [],
+        "regionNegative": [],
+        "countryPositive": [],
+        "countryNegative": [],
+        "pactPositive": [],
+        "pactNegative": [],
+        "otherConditions": {}
+      },
+      {
+        "script": "STR_CAPTAIN_JACKLAZY_EVENTS_3",
+        "mode": "weighted",
+        "monthWeights": [
+          {
+            "month": 0,
+            "weight": 70,
+            "totalWeight": 1490
+          }
+        ],
+        "oneTimeEarlier": [],
+        "oneTimeWeight": null,
+        "oneTimeTotal": null,
+        "firstMonth": 0,
+        "lastMonth": null,
+        "executionOdds": 20,
+        "researchPositive": [
+          "STR_CAPTAIN_JACKLAZY"
+        ],
+        "researchNegative": [],
+        "itemPositive": [],
+        "itemNegative": [],
+        "facilityPositive": [],
+        "facilityNegative": [],
+        "soldierTypePositive": [],
+        "soldierTypeNegative": [],
+        "regionPositive": [],
+        "regionNegative": [],
+        "countryPositive": [],
+        "countryNegative": [],
+        "pactPositive": [],
+        "pactNegative": [],
+        "otherConditions": {}
+      }
+    ]
+  },
+  "dataFetch": [
+    "public/data/soldiers-modern-index.json",
+    "public/data/manufacture-v2-index.json",
+    "public/data/items-v2-index.json",
+    "public/data/research-v2-index.json",
+    "public/data/items-v2-index.json"
+  ],
+  "missing": [],
+  "scope": "actual patched db-runtime and pinned A forward session; directly seeded research gate; weighted event occurrence/receipt conditional only, not RNG or full campaign certification",
+  "tests": [
+    {
+      "id": "runtime_route_1",
+      "expected": "raw gate and 20%, 70/1490",
+      "actual": {
+        "script": "STR_CAPTAIN_JACKLAZY_EVENTS_1",
+        "mode": "weighted",
+        "monthWeights": [
+          {
+            "month": 0,
+            "weight": 70,
+            "totalWeight": 1490
+          }
+        ],
+        "oneTimeEarlier": [],
+        "oneTimeWeight": null,
+        "oneTimeTotal": null,
+        "firstMonth": 0,
+        "lastMonth": null,
+        "executionOdds": 20,
+        "researchPositive": [
+          "STR_CAPTAIN_JACKLAZY"
+        ],
+        "researchNegative": [],
+        "itemPositive": [],
+        "itemNegative": [],
+        "facilityPositive": [],
+        "facilityNegative": [],
+        "soldierTypePositive": [],
+        "soldierTypeNegative": [],
+        "regionPositive": [],
+        "regionNegative": [],
+        "countryPositive": [],
+        "countryNegative": [],
+        "pactPositive": [],
+        "pactNegative": [],
+        "otherConditions": {}
+      },
+      "pass": true
+    },
+    {
+      "id": "occurrence_1",
+      "expected": "occurrence +1 no stock",
+      "actual": {
+        "ok": true,
+        "stock": 0,
+        "occ": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "receipt_1",
+      "expected": "exactly 1 disk",
+      "actual": {
+        "ok": true,
+        "stock": 1,
+        "items": {
+          "STR_DATA_DISK_B": 1
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "duplicate_receipt_1",
+      "expected": "reject unchanged",
+      "actual": {
+        "ok": false,
+        "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "undo_receipt_1",
+      "expected": "exact occurrence state",
+      "actual": "{\"actions\":1,\"world\":{\"researched\":[\"STR_CAPTAIN_JACKLAZY\"],\"disabled\":[],\"items\":{},\"baseFunctions\":[],\"facilities\":[],\"globalFacilities\":null,\"otherItems\":{},\"activeResearch\":[],\"generatedEvents\":{\"STR_JACKLAZY_RESEARCH\":1},\"completedMissions\":null,\"funds\":1000,\"month\":34,\"autoZeroScenario\":true,\"inventoryKnown\":true,\"baseFunctionsKnown\":true,\"soldiers\":[],\"difficulty\":1}}",
+      "pass": true
+    },
+    {
+      "id": "undo_occurrence_1",
+      "expected": "exact initial state",
+      "actual": "{\"actions\":0,\"world\":{\"researched\":[\"STR_CAPTAIN_JACKLAZY\"],\"disabled\":[],\"items\":{},\"baseFunctions\":[],\"facilities\":[],\"globalFacilities\":null,\"otherItems\":{},\"activeResearch\":[],\"generatedEvents\":{},\"completedMissions\":null,\"funds\":1000,\"month\":34,\"autoZeroScenario\":true,\"inventoryKnown\":true,\"baseFunctionsKnown\":true,\"soldiers\":[],\"difficulty\":1}}",
+      "pass": true
+    },
+    {
+      "id": "missing_gate_1",
+      "expected": "reject unchanged",
+      "actual": {
+        "ok": false,
+        "reason": "필수 연구 미완료: STR_CAPTAIN_JACKLAZY",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "runtime_route_2",
+      "expected": "raw gate and 20%, 70/1490",
+      "actual": {
+        "script": "STR_CAPTAIN_JACKLAZY_EVENTS_2",
+        "mode": "weighted",
+        "monthWeights": [
+          {
+            "month": 0,
+            "weight": 70,
+            "totalWeight": 1490
+          }
+        ],
+        "oneTimeEarlier": [],
+        "oneTimeWeight": null,
+        "oneTimeTotal": null,
+        "firstMonth": 0,
+        "lastMonth": null,
+        "executionOdds": 20,
+        "researchPositive": [
+          "STR_CAPTAIN_JACKLAZY"
+        ],
+        "researchNegative": [],
+        "itemPositive": [],
+        "itemNegative": [],
+        "facilityPositive": [],
+        "facilityNegative": [],
+        "soldierTypePositive": [],
+        "soldierTypeNegative": [],
+        "regionPositive": [],
+        "regionNegative": [],
+        "countryPositive": [],
+        "countryNegative": [],
+        "pactPositive": [],
+        "pactNegative": [],
+        "otherConditions": {}
+      },
+      "pass": true
+    },
+    {
+      "id": "occurrence_2",
+      "expected": "occurrence +1 no stock",
+      "actual": {
+        "ok": true,
+        "stock": 0,
+        "occ": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "receipt_2",
+      "expected": "exactly 1 disk",
+      "actual": {
+        "ok": true,
+        "stock": 1,
+        "items": {
+          "STR_DATA_DISK_B": 1
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "duplicate_receipt_2",
+      "expected": "reject unchanged",
+      "actual": {
+        "ok": false,
+        "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "undo_receipt_2",
+      "expected": "exact occurrence state",
+      "actual": "{\"actions\":1,\"world\":{\"researched\":[\"STR_CAPTAIN_JACKLAZY\"],\"disabled\":[],\"items\":{},\"baseFunctions\":[],\"facilities\":[],\"globalFacilities\":null,\"otherItems\":{},\"activeResearch\":[],\"generatedEvents\":{\"STR_JACKLAZY_RESEARCH\":1},\"completedMissions\":null,\"funds\":1000,\"month\":34,\"autoZeroScenario\":true,\"inventoryKnown\":true,\"baseFunctionsKnown\":true,\"soldiers\":[],\"difficulty\":1}}",
+      "pass": true
+    },
+    {
+      "id": "undo_occurrence_2",
+      "expected": "exact initial state",
+      "actual": "{\"actions\":0,\"world\":{\"researched\":[\"STR_CAPTAIN_JACKLAZY\"],\"disabled\":[],\"items\":{},\"baseFunctions\":[],\"facilities\":[],\"globalFacilities\":null,\"otherItems\":{},\"activeResearch\":[],\"generatedEvents\":{},\"completedMissions\":null,\"funds\":1000,\"month\":34,\"autoZeroScenario\":true,\"inventoryKnown\":true,\"baseFunctionsKnown\":true,\"soldiers\":[],\"difficulty\":1}}",
+      "pass": true
+    },
+    {
+      "id": "missing_gate_2",
+      "expected": "reject unchanged",
+      "actual": {
+        "ok": false,
+        "reason": "필수 연구 미완료: STR_CAPTAIN_JACKLAZY",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "runtime_route_3",
+      "expected": "raw gate and 20%, 70/1490",
+      "actual": {
+        "script": "STR_CAPTAIN_JACKLAZY_EVENTS_3",
+        "mode": "weighted",
+        "monthWeights": [
+          {
+            "month": 0,
+            "weight": 70,
+            "totalWeight": 1490
+          }
+        ],
+        "oneTimeEarlier": [],
+        "oneTimeWeight": null,
+        "oneTimeTotal": null,
+        "firstMonth": 0,
+        "lastMonth": null,
+        "executionOdds": 20,
+        "researchPositive": [
+          "STR_CAPTAIN_JACKLAZY"
+        ],
+        "researchNegative": [],
+        "itemPositive": [],
+        "itemNegative": [],
+        "facilityPositive": [],
+        "facilityNegative": [],
+        "soldierTypePositive": [],
+        "soldierTypeNegative": [],
+        "regionPositive": [],
+        "regionNegative": [],
+        "countryPositive": [],
+        "countryNegative": [],
+        "pactPositive": [],
+        "pactNegative": [],
+        "otherConditions": {}
+      },
+      "pass": true
+    },
+    {
+      "id": "occurrence_3",
+      "expected": "occurrence +1 no stock",
+      "actual": {
+        "ok": true,
+        "stock": 0,
+        "occ": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "receipt_3",
+      "expected": "exactly 1 disk",
+      "actual": {
+        "ok": true,
+        "stock": 1,
+        "items": {
+          "STR_DATA_DISK_B": 1
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "duplicate_receipt_3",
+      "expected": "reject unchanged",
+      "actual": {
+        "ok": false,
+        "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "undo_receipt_3",
+      "expected": "exact occurrence state",
+      "actual": "{\"actions\":1,\"world\":{\"researched\":[\"STR_CAPTAIN_JACKLAZY\"],\"disabled\":[],\"items\":{},\"baseFunctions\":[],\"facilities\":[],\"globalFacilities\":null,\"otherItems\":{},\"activeResearch\":[],\"generatedEvents\":{\"STR_JACKLAZY_RESEARCH\":1},\"completedMissions\":null,\"funds\":1000,\"month\":34,\"autoZeroScenario\":true,\"inventoryKnown\":true,\"baseFunctionsKnown\":true,\"soldiers\":[],\"difficulty\":1}}",
+      "pass": true
+    },
+    {
+      "id": "undo_occurrence_3",
+      "expected": "exact initial state",
+      "actual": "{\"actions\":0,\"world\":{\"researched\":[\"STR_CAPTAIN_JACKLAZY\"],\"disabled\":[],\"items\":{},\"baseFunctions\":[],\"facilities\":[],\"globalFacilities\":null,\"otherItems\":{},\"activeResearch\":[],\"generatedEvents\":{},\"completedMissions\":null,\"funds\":1000,\"month\":34,\"autoZeroScenario\":true,\"inventoryKnown\":true,\"baseFunctionsKnown\":true,\"soldiers\":[],\"difficulty\":1}}",
+      "pass": true
+    },
+    {
+      "id": "missing_gate_3",
+      "expected": "reject unchanged",
+      "actual": {
+        "ok": false,
+        "reason": "필수 연구 미완료: STR_CAPTAIN_JACKLAZY",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "unassumed",
+      "expected": "reject unchanged",
+      "actual": {
+        "ok": false,
+        "reason": "연구 지급 없는 색인 아이템 이벤트의 원본 근거 또는 발생 가정 없음",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong_script",
+      "expected": "reject unchanged",
+      "actual": {
+        "ok": false,
+        "reason": "동일 캠페인 난이도/출처 조건 충돌 또는 미확인: {\"conflicts\":[],\"unknown\":[{\"at\":0,\"source\":\"STR_JACKLAZY_RESEARCH\",\"script\":\"STR_CAPTAIN_JACKLAZY_EVENTS_4\",\"reason\":\"Original event or mission script unavailable\"}]}",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "disabled_gate",
+      "expected": "reject unchanged",
+      "actual": {
+        "ok": false,
+        "reason": "필수 연구 미완료: STR_CAPTAIN_JACKLAZY",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "receipt_without_event",
+      "expected": "reject unchanged",
+      "actual": {
+        "ok": false,
+        "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "event_payload_no_credit",
+      "expected": "ignored or rejected without arbitrary credit",
+      "actual": {
+        "ok": true,
+        "stock": 0,
+        "funds": 1000,
+        "functions": []
+      },
+      "pass": true
+    },
+    {
+      "id": "distinct_weighted_occurrences",
+      "expected": "separate receipts",
+      "actual": {
+        "first": {
+          "type": "collectItemReward",
+          "sourceType": "event",
+          "source": "STR_JACKLAZY_RESEARCH",
+          "sourceIndex": 0,
+          "script": "STR_CAPTAIN_JACKLAZY_EVENTS_1",
+          "receiptKey": "event:STR_JACKLAZY_RESEARCH",
+          "assumeDelivery": true
+        },
+        "second": {
+          "type": "collectItemReward",
+          "sourceType": "event",
+          "source": "STR_JACKLAZY_RESEARCH",
+          "sourceIndex": 3,
+          "script": "STR_CAPTAIN_JACKLAZY_EVENTS_3",
+          "receiptKey": "event:STR_JACKLAZY_RESEARCH:run:2",
+          "assumeDelivery": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "two_real_replayed_occurrences",
+      "expected": "two disks",
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "id": "duplicate_second_receipt",
+      "expected": "reject unchanged",
+      "actual": {
+        "ok": false,
+        "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "receipt_wrong_script",
+      "expected": "reject unchanged",
+      "actual": {
+        "ok": false,
+        "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "receipt_wrong_index",
+      "expected": "reject unchanged",
+      "actual": {
+        "ok": false,
+        "reason": "원천 연구·이벤트 지급 근거 없음 또는 이미 수령",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "receipt_unassumed_delivery",
+      "expected": "reject unchanged",
+      "actual": {
+        "ok": false,
+        "reason": "보상 수령/운송 완료 가정과 출처 단계 필요",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "receipt_payload_fixed",
+      "expected": "at most indexed disk and no unrelated credit",
+      "actual": {
+        "ok": true,
+        "stock": 1,
+        "funds": 1000,
+        "functions": []
+      },
+      "pass": true
+    },
+    {
+      "id": "month_zero_and_late",
+      "expected": "weighted route at both months",
+      "actual": {
+        "early": true,
+        "late": true
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong_version",
+      "expected": "no mutation",
+      "actual": {
+        "result": false,
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong_metadata",
+      "expected": "no mutation",
+      "actual": {
+        "result": false,
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong_raw_hash",
+      "expected": "no mutation",
+      "actual": {
+        "result": false,
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "missing_research_rule",
+      "expected": "no mutation",
+      "actual": {
+        "result": false,
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong_item_count",
+      "expected": "no mutation",
+      "actual": {
+        "result": false,
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong_item_mode",
+      "expected": "no mutation",
+      "actual": {
+        "result": false,
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong_script_ids",
+      "expected": "no mutation",
+      "actual": {
+        "result": false,
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "extra_event_item",
+      "expected": "no mutation",
+      "actual": {
+        "result": false,
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "research_award",
+      "expected": "no mutation",
+      "actual": {
+        "result": false,
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "research_source",
+      "expected": "no mutation",
+      "actual": {
+        "result": false,
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "conflicting_existing_route",
+      "expected": "no mutation",
+      "actual": {
+        "result": false,
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "preserve_consistent_existing_route",
+      "expected": "retain existing reference and restore two missing",
+      "actual": {
+        "restore": true,
+        "count": 3
+      },
+      "pass": true
+    },
+    {
+      "id": "restore_idempotence",
+      "expected": "first true, second false, no mutation",
+      "actual": {
+        "firstRestore": true,
+        "secondRestore": false
+      },
+      "pass": true
+    }
+  ],
+  "pass": 47,
+  "fail": 0,
+  "productionChanged": false,
+  "actualGameCertified": false
+}

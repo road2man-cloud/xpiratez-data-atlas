@@ -1,0 +1,465 @@
+{
+  "schema": "XPZ_B_NEWSPAPER_ZERO_COST_REGRESSION_V1",
+  "A": "20e2eef844bfe93fde567cc867d083821c22bccd",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "seedBlob": "2d818c0f7d36705b81a7cfa59361513e5868d8fd",
+  "newspaperPatch": {
+    "rawHash": "ac42ed92d3f86f8414e5a1451dc207b0f3eee9e15bac0b949e93371e172b32f6",
+    "nativePins": {
+      "Mod/RuleResearch.cpp": "79fbc1c182c1234ecbba5c11184e1e95c5ab8edf227c92526a61301a144cb759",
+      "Basescape/ResearchInfoState.cpp": "ec1f1bc533c989b7356fcd35e699c4c934ed2efce12043ed055dd06b26802e28",
+      "Savegame/ResearchProject.cpp": "44eb8e25ffe4b474c428d32048358dd3f0713fdb0b2c51e13e5d844fe305fa84",
+      "Savegame/Base.cpp": "74dfc9256c0b8bae9e10bc2412b7aee233d97f6897704e77f9319c2229223c99",
+      "Savegame/SavedGame.cpp": "ea740bca12f3fc678f4122bedcb1c14c8c4f0f1ad3cb3494805723125d747bd5"
+    },
+    "uiSha256": "51981b30d4f64298d1a538434eb310fadf0d864ef4e57bc899fed80b76ce7b97",
+    "headerSha256": "709b9a625e0eef5cca5de11dbd5bfc4d57e27a2e5703515b7ea96f5ca518b119",
+    "changes": {
+      "public/soldiers/modern/event-chronology.js": {
+        "before": "5991b424aaa673e016cfae554d07ff4fd61207b4",
+        "after": "f609da22ceb95ab5ab664d4326a3ccec0c5cee6c",
+        "afterSha256": "a3125afc439b67baceced590f0c72d2be126e1477a7aeb156ab3567792d68f10"
+      },
+      "public/soldiers/modern/campaign-proof.js": {
+        "before": "544719258e8c808b583da1ce2cef6a39915b98ed",
+        "after": "24d552834ecbb8ce0169cc4b689bc6f6966fa690",
+        "afterSha256": "03f16506722a02b9a775d9990d956b933fc080163fab9690f6f6f0a196c87368"
+      }
+    }
+  },
+  "summary": {
+    "pass": 28,
+    "fail": 0
+  },
+  "tests": [
+    {
+      "id": "first_time_admitted",
+      "actual": {
+        "ok": true,
+        "reason": null,
+        "stock": 0,
+        "pending": {
+          "source": "STR_NEWSPAPER",
+          "choices": [
+            "STR_NEWSPAPER_001",
+            "STR_NEWSPAPER_002",
+            "STR_NEWSPAPER_003",
+            "STR_NEWSPAPER_004",
+            "STR_NEWSPAPER_005",
+            "STR_NEWSPAPER_006",
+            "STR_NEWSPAPER_007",
+            "STR_NEWSPAPER_008",
+            "STR_NEWSPAPER_009",
+            "STR_NEWSPAPER_010",
+            "STR_NEWSPAPER_011",
+            "STR_NEWSPAPER_012",
+            "STR_NEWSPAPER_013",
+            "STR_NEWSPAPER_014",
+            "STR_NEWSPAPER_015",
+            "STR_NEWSPAPER_016",
+            "STR_NEWSPAPER_017",
+            "STR_NEWSPAPER_018",
+            "STR_NEWSPAPER_019",
+            "STR_NEWSPAPER_020",
+            "STR_NEWSPAPER_021",
+            "STR_NEWSPAPER_022",
+            "STR_NEWSPAPER_023",
+            "STR_NEWSPAPER_024",
+            "STR_NEWSPAPER_025",
+            "STR_NEWSPAPER_026",
+            "STR_NEWSPAPER_027",
+            "STR_NEWSPAPER_028",
+            "STR_NEWSPAPER_029",
+            "STR_NEWSPAPER_030",
+            "STR_NEWSPAPER_032",
+            "STR_VIP_005"
+          ],
+          "tickets": [
+            {
+              "id": "STR_NEWSPAPER_001",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_002",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_003",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_004",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_005",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_006",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_007",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_008",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_009",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_010",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_011",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_012",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_013",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_014",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_015",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_016",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_017",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_018",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_019",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_020",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_021",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_022",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_023",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_024",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_025",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_026",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_027",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_028",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_029",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_030",
+              "guard": null
+            },
+            {
+              "id": "STR_NEWSPAPER_032",
+              "guard": null
+            },
+            {
+              "id": "STR_VIP_005",
+              "guard": null
+            }
+          ],
+          "sequential": false,
+          "phase": "before-source",
+          "eligibility": {
+            "kind": "lab",
+            "dependencies": [],
+            "dependenciesMet": true,
+            "unlockSources": [],
+            "requires": []
+          }
+        },
+        "sourceComplete": false
+      },
+      "pass": true
+    },
+    {
+      "id": "unrelated_action_while_pending",
+      "actual": {
+        "ok": false,
+        "reason": "무료 지급 추첨을 처리하기 전 다른 단계 삽입 금지",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "reward_not_in_list",
+      "actual": {
+        "ok": false,
+        "reason": "원천 연구 완료 시점의 무료 연구 보상 목록에 없음: STR_DOCTOR_X",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong_reward_source",
+      "actual": {
+        "ok": false,
+        "reason": "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_CAPTAIN_PUSSY",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "random_reward_without_assumption",
+      "actual": {
+        "ok": false,
+        "reason": "무료 연구 32종 후보 중 RNG 추첨 결과 미증명",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "protected_reward_without_guard",
+      "actual": {
+        "ok": false,
+        "reason": "원천 연구 완료 시점의 무료 연구 보상 목록에 없음: STR_NEWSPAPER_031",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "valid_reward_finishes_source",
+      "actual": {
+        "ok": true,
+        "reason": null,
+        "sourceComplete": true,
+        "rewardComplete": true,
+        "stock": 0,
+        "pending": null
+      },
+      "pass": true
+    },
+    {
+      "id": "duplicate_reward",
+      "actual": {
+        "ok": false,
+        "reason": "원천 연구 완료 당시의 일회성 무료 보상 추첨 증거 없음: STR_NEWSPAPER",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "repeat_newspaper_without_stock",
+      "actual": {
+        "ok": false,
+        "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_NEWSPAPER",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "undo_reward_restores_pending",
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "undo_restores_held_sample",
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "missing_sample",
+      "actual": {
+        "ok": false,
+        "reason": "필수 실물 미확인: STR_NEWSPAPER",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "disabled_topic",
+      "actual": {
+        "ok": false,
+        "reason": "비활성 연구에 대한 직접 지급·연구는 엔진에서 거부: STR_NEWSPAPER",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "already_active",
+      "actual": {
+        "ok": false,
+        "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_NEWSPAPER",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "repeat_outside_first_time_scope",
+      "actual": {
+        "ok": false,
+        "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_NEWSPAPER",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "protected_ticket_enabled",
+      "actual": {
+        "ok": true,
+        "reason": null,
+        "count": 33
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong_sample_id",
+      "actual": {
+        "ok": false,
+        "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_NEWSPAPER",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "no_destroy",
+      "actual": {
+        "ok": false,
+        "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_NEWSPAPER",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "returns_item",
+      "actual": {
+        "ok": false,
+        "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_NEWSPAPER",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong_rewards",
+      "actual": {
+        "ok": false,
+        "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_NEWSPAPER",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong_protected_rewards",
+      "actual": {
+        "ok": false,
+        "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_NEWSPAPER",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "requires_added",
+      "actual": {
+        "ok": false,
+        "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_NEWSPAPER",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "repeatable_changed",
+      "actual": {
+        "ok": false,
+        "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_NEWSPAPER",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong_raw_hash",
+      "actual": {
+        "ok": false,
+        "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_NEWSPAPER",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong_metadata_hash",
+      "actual": {
+        "ok": false,
+        "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_NEWSPAPER",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "no_physical_item_definition",
+      "actual": {
+        "ok": false,
+        "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_NEWSPAPER",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "unrelated_zero_cost_still_denied",
+      "actual": {
+        "ok": false,
+        "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_SECTOID",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "forged_observation_does_not_bypass",
+      "actual": {
+        "ok": false,
+        "reason": "비용 0인 자동·이벤트 연구의 연구실 직접 선택 가능성 미확인: STR_SECTOID",
+        "unchanged": true
+      },
+      "pass": true
+    }
+  ],
+  "scope": "Synthetic inventory/state fixtures for regression only; no new campaign acquisition or native execution certification. First-time newspaper only; repeat lab actions deliberately out of scope.",
+  "pinCount": 142,
+  "missing": [],
+  "actualGameCertified": false,
+  "productionChanged": false
+}
