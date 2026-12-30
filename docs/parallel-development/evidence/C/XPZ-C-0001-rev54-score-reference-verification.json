@@ -1,0 +1,178 @@
+{
+  "schema": "XPZ_C_REV54_ORIGIN_SCORE_EVIDENCE_V1",
+  "parent": "730c255b772ea475f7198d810f8c8ad5cee875fa",
+  "candidate": "e86e88b0c78e28ff599d3cfd7aa656f24562788c",
+  "tree": "ef0b0f5ddbc95a17e8e155db9de4d84ce016b049",
+  "changes": {
+    "public/soldiers/modern/index.html": "b1106ebe668296fb778d08a274da401621916869",
+    "public/soldiers/modern/comparison-main.js": "2ef1190525ccec6e5dacf101e698c30f3a028241",
+    "tools/check-soldier-modern-browser.mjs": "b7710cba29d5c7d5bbad828b519a1d49ea84ec3c",
+    "public/soldiers/modern/origin-score-reference.js": "a6ddb34da154c0c0d0b85aaeb6f843980a9b4e1a",
+    "public/soldiers/modern/origin-score-reference.css": "eced892b339912672d6cb426adf88bfa01a8b88d",
+    "tools/check-soldier-origin-score-reference-contract.mjs": "aca770fa3d38af25b2886650623afd9aab12b8e4",
+    "tools/check-soldier-origin-score-source-contract.mjs": "3b155dd50bb35f93cc5c2441cd0b36765c81294d"
+  },
+  "sourceResult": "fa78f424a3f14979a3234011d49a3d23905295db",
+  "browserResult": "1a0688865f171cfdd1137ca2e93f198d051724fa",
+  "sourceAssets": [
+    [
+      "package.json",
+      "29bdb1524150467cfc85a81a07793199a32c3af1"
+    ],
+    [
+      "tools/check-soldier-origin-score-source-contract.mjs",
+      "3b155dd50bb35f93cc5c2441cd0b36765c81294d"
+    ],
+    [
+      "tools/origin-report-codec.mjs",
+      "c93dc84ef0200e452470e7f3c1c465e9b4c6b049"
+    ],
+    [
+      "public/soldiers/modern/score-12.js",
+      "8541541d7f74e81c1c3799b33ca08e67b30f748f"
+    ],
+    [
+      "public/soldiers/modern/eligibility.js",
+      "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc"
+    ],
+    [
+      "public/soldiers/modern/research-training-locks.js",
+      "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2"
+    ],
+    [
+      "public/research-methods-v173.js",
+      "60ef9f8577cbc082792aff9077ce2bf8b72b023a"
+    ],
+    [
+      "public/soldiers/modern/research-method-choice-v174.js",
+      "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1"
+    ],
+    [
+      "public/soldiers/modern/origin-witness.js",
+      "3db8ddf5ca508448048780c7b7bb28b022cd81e6"
+    ],
+    [
+      "public/soldiers/modern/facility-capability.js",
+      "dad53074154406139ce4c50f10885ff06eee7f4d"
+    ],
+    [
+      "public/soldiers/modern/specimen-supply.js",
+      "818530649330018a2731985ab25ea6b33bff9077"
+    ],
+    [
+      "public/soldiers/modern/campaign-proof.js",
+      "f556af4e6cc39ac8dd117e0c73a264809795b4ef"
+    ],
+    [
+      "public/soldiers/modern/event-chronology.js",
+      "5991b424aaa673e016cfae554d07ff4fd61207b4"
+    ],
+    [
+      "public/soldiers/modern/auto-zero-cascade.js",
+      "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc"
+    ],
+    [
+      "public/soldiers/modern/origin-campaign-context.js",
+      "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8"
+    ],
+    [
+      "public/soldiers/modern/item-only-event.js",
+      "fb087565c3620f78e597c61c772e563820966ea7"
+    ],
+    [
+      "public/soldiers/modern/score-growth-12.js",
+      "3ec1845d4b153a502bf9f0d970fbd2c5b89e0359"
+    ],
+    [
+      "public/soldiers/modern/stat-envelope.js",
+      "088919434006fae4bcf4b98a9cc0b63d04335a9c"
+    ],
+    [
+      "public/soldiers/modern/growth-envelope.js",
+      "2584e91c90e569d7429ae8007c90a4ff02c6b5fa"
+    ],
+    [
+      "public/soldiers/modern/education-endgame.js",
+      "f149f8de5617244304f0b6646133508f1d9e1c2b"
+    ],
+    [
+      "public/soldiers/modern/origin-route-tiebreak.js",
+      "b78c53a4a34cdbc136f085deef43dfad57e6e051"
+    ],
+    [
+      "public/data/soldiers-modern-index.json",
+      "270fd95ec03e1c8b64d6d538173afec6f86fb1ed"
+    ],
+    [
+      "public/data/soldier-source-catalog.json",
+      "4e761bbc46bfe65d1743d468dc3a44c696f809b7"
+    ],
+    [
+      "public/data/soldier-origin-candidates.json",
+      "05b5e10bb30f7b4366e5834d7fa044507d98dedb"
+    ]
+  ],
+  "browser": {
+    "ok": true,
+    "origins": 72,
+    "archived": 4386,
+    "ordinary": 4325,
+    "growthCount": 4325,
+    "cells": 15552,
+    "paths": 144,
+    "distinctBest": 54,
+    "farmer": {
+      "grown": 1231,
+      "provisional": 646,
+      "birth": 415,
+      "birthMax": 548
+    },
+    "catgirl": {
+      "birthMin": 660,
+      "birthMax": 880,
+      "growth": 1147,
+      "provisional": 850,
+      "certified": null
+    },
+    "poltergeist": {
+      "birthMin": 395,
+      "birthMax": 1291,
+      "growth": 1408,
+      "provisional": 646,
+      "certified": null
+    },
+    "mobile": {
+      "viewport": 390,
+      "page": 390,
+      "shell": 366,
+      "table": 830,
+      "sticky": "sticky"
+    },
+    "negative": {
+      "ok": false,
+      "status": "rejected",
+      "tables": 0,
+      "message": "출생 점수 표시 중단: 출생·등록 원장 지문 불일치"
+    },
+    "errors": []
+  },
+  "requests": 110,
+  "verifiedAssets": 104,
+  "syntaxPassed": true,
+  "sourcePassed": true,
+  "browserPassed": true,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/c-0001": "437b5f4dc018a149e194875cecb6f0dcd22b5a5f",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "730c255b772ea475f7198d810f8c8ad5cee875fa"
+  },
+  "remaining": [
+    "Earliest retained obsolete selector: farmer data-open-origin then originDetails chronological ledger. Migrate it to the current exact routeResearchDialog and validate archived branch proof directional closure/reopening evidence and tampering; preserve unresolved vs replayed states.",
+    "Migrate research relationship and acquisition-condition dialogs, source prices/materials, event scripts and actual chronology evidence; keep existing legacy assertions until equivalents are tested.",
+    "Migrate remaining per-origin route interactions including same-vector alternatives, distinct Chort, training redirects, and final source-integrity/branch tamper gates. Later legacy score12 call sites are retained pending their interaction migration.",
+    "A adoption, complete mandatory gate and operating Pages verification."
+  ]
+}

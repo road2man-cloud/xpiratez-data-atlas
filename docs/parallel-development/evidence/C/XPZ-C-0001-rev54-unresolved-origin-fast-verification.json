@@ -1,0 +1,25 @@
+{
+  "schema": "XPZ_C_REV54_UNRESOLVED_ORIGIN_FAST_V1",
+  "candidate": "514454b3c40e9d0a00a3bc9a0aa5ba22ccd7c6c1",
+  "tree": "2d9d727995229cefbf55ecb9f12ea2064cf543e0",
+  "changed": {
+    "public/soldiers/modern/comparison-main.js": "320c908852f2c02fc8a80a9a1b5253fe625577b8",
+    "public/soldiers/modern/index.html": "516af8f1e21291c6abcaa8f9f7c837f620fe8116",
+    "public/soldiers/modern/origin-score-reference.js": "32d14006662dfac0f1723c5d6f42f4d444df0772",
+    "tools/check-soldier-modern-browser.mjs": "091294b70e0e89c8b0cf25207b54efa8f92419eb"
+  },
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "4b4e668da24c60fdc54f6c3c8888642372994d4c",
+    "refs/heads/worker/c-0001": "59a2291c970a02b970b0cf0e56088da81c8da0fb",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "e7180f4cb80ccf35681d01c6161d35d58d4df69c"
+  },
+  "priorEvidence": "d65367fbbdd14e6952f78fbd487e70ed694f896e",
+  "activeAtPublication": [],
+  "syntaxPassed": true,
+  "browserExecuted": false,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "reason": "User requested fast implementation. Prior archive had no empty records. No synthetic or live browser test executed.",
+  "recordedAt": "2026-12-11T01:27:40.913Z"
+}

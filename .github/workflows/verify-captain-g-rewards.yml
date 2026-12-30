@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Install catalog and browser dependencies
+        run: npm install --no-save --package-lock=false js-yaml@4.1.0 playwright-core@1.64.0
       - name: Rebuild captain causal index
         run: node tools/build-captain-benefits.mjs
       - name: Verify committed generated data matches source
@@ -34,7 +36,6 @@ jobs:
         run: npm run check
       - name: Run mobile and desktop captain-page browser checks
         run: |
-          npm install --no-save --package-lock=false playwright-core@1.64.0
           if ! command -v google-chrome >/dev/null 2>&1 && ! command -v chromium >/dev/null 2>&1; then
             npx playwright-core install chromium
           fi

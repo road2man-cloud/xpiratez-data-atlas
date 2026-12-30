@@ -1,0 +1,398 @@
+{
+  "schema": "XPZ_C_REV49_LEGACY_UI_V1",
+  "observedMain": "94bc606d83c0628e7adfbaeedac50f0d6a894e5a",
+  "pinnedGraphMain": "74be2feef55da3bdafcc2f3f93237ee59eb54bdf",
+  "base": "3969fe3e73635f7ec152d485ff8a6bb2a1f12035",
+  "token": "xpz-c-common-map-guard-1",
+  "overlayCount": 42,
+  "overlayHashesMatch": true,
+  "legacyVersion": "v.o1.1.1",
+  "legacyHash": "b2f262211bc83e1d78e0cd4431b50736935881cb399eb0d083f147ee22521c14",
+  "legacyResearchCount": 4612,
+  "legacyFacilityCount": 115,
+  "modernMetadataHash": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+  "checks": [
+    "prior actual successful legacy research baseline digest reused; old module URLs warmed without replaying it",
+    "old legacy STR_CORRIDOR detail and construction gate rendered",
+    "old legacy STR_LIVING_QUARTERS_DAMAGED detail and construction gate rendered",
+    "proposed legacy STR_RECRUITMENT detail exactly preserved; no v.o2 rules fetched; new URLs verified",
+    "proposed legacy STR_CORRIDOR detail exactly preserved; no v.o2 rules fetched; new URLs verified",
+    "proposed legacy STR_LIVING_QUARTERS_DAMAGED detail exactly preserved; no v.o2 rules fetched; new URLs verified",
+    "actual proposed legacy facility gate refuses v.o2 metadata, wrong source hash and wrong construction gate",
+    "actual legacy HTML dynamic module chains fetched exact proposed bytes through warmed cache"
+  ],
+  "cases": [
+    {
+      "id": "STR_RECRUITMENT",
+      "kind": "research",
+      "expectedGate": [
+        "STR_JACKSTOWN_SCOUTING",
+        "STR_LOOT_DISTRIBUTION"
+      ],
+      "baseline": {
+        "digest": "7d8a6e6abd0b481adea3c9070f01807c6571dc5c2a28e0e165f9cd1b3eae90b6",
+        "status": "conditional-replayed",
+        "actions": 6,
+        "source": "prior actual legacy baseline execution"
+      },
+      "proposal": {
+        "id": "STR_RECRUITMENT",
+        "kind": "research",
+        "expectedGate": [
+          "STR_JACKSTOWN_SCOUTING",
+          "STR_LOOT_DISTRIBUTION"
+        ],
+        "title": "고용 · 획득 경로",
+        "context": "구버전 원본 v.o1.1.1 · 같은 논리 재생기 사용, 미수록 필드는 미해결 · 날짜·연구 인력·실제 자금 시뮬레이션 제외",
+        "panelSummary": "시간순 연구 완료·행동 원장",
+        "status": "conditional-replayed",
+        "external": "no-external-item-injection",
+        "acquisition": "no-external-item-injection",
+        "actions": 6,
+        "milestones": [],
+        "first": "행동 #1 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1",
+        "last": "행동 #6 · 무료 연구 지급 · 원 연구 완료 전 처리 · 갈라지는 길 · STR_DIVERGING_PATHS기록 완료 #11 · 무료 지급 연구 완료 · 갈라지는 길 · STR_DIVERGING_PATHS ← 고용지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #12 · 무료 지급 후 원천 연구 완료 · 고용 · STR_RECRUITMENT ← 갈라지는 길충족된 선행 연구: 근처 마을 방문 + 전리품 분배행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 갈라지는 길 · 고용",
+        "text": "원본 규칙 순방향 재생 · 외부 실물 주입 없음 (시설·자금·이벤트 등의 가정 및 실제 게임 미인증)구버전 동일 출처 이벤트 연결: 연구 지급 1627건 · 고정 물품 지급 656건 (조건부 재생)연구 완료 순서기록된 완료 12회 · 현재 재생에서 기록된 순서 · 실제 게임 인증 아님이 경로 검색  완료 순서 확인 완료된 연구의 앞뒤 순서를 확인합니다. 중간 연구가 있어도 일치하며, 정확한 비교는 내부 ID를 사용하세요.14/14개 완료·상태 항목 · 6/6개 행동 · 기록된 완료 12회완료 아님 · 무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 (STR_JACKSTOWN_SCOUTING)행동 ",
+        "digest": "7d8a6e6abd0b481adea3c9070f01807c6571dc5c2a28e0e165f9cd1b3eae90b6",
+        "affected": [
+          {
+            "p": "public/items/app.js",
+            "query": "?v=xpz-c-common-map-guard-1"
+          },
+          {
+            "p": "public/soldiers/modern/acquisition-tech-view.js",
+            "query": "?v=xpz-c-common-map-guard-1"
+          },
+          {
+            "p": "public/soldiers/modern/logical-research-route.js",
+            "query": "?v=xpz-c-common-map-guard-1"
+          },
+          {
+            "p": "public/research-v2/forward/forward-core.js",
+            "query": "?v=xpz-c-common-map-guard-1"
+          },
+          {
+            "p": "public/soldiers/modern/origin-witness.js",
+            "query": "?v=xpz-c-common-map-guard-1"
+          },
+          {
+            "p": "public/soldiers/modern/career-context-step.js",
+            "query": "?v=xpz-c-common-map-guard-1"
+          }
+        ],
+        "unexpectedModern": []
+      },
+      "comparison": "prior-execution-sha256-equality",
+      "match": true
+    },
+    {
+      "id": "STR_CORRIDOR",
+      "kind": "facility",
+      "expectedGate": [
+        "STR_BASIC_ELECTRONICS"
+      ],
+      "baseline": {
+        "id": "STR_CORRIDOR",
+        "kind": "facility",
+        "expectedGate": [
+          "STR_BASIC_ELECTRONICS"
+        ],
+        "title": "보안 통로",
+        "context": "v.o1.1.1 · 동일 연구 상태에서 순차 처리 · 표본·시설·이벤트 획득은 조건부이며 실제 날짜는 별도 · 건설 직접 요구 연구의 동시 활성 상태만 검사합니다. 실제 완공·기지 기능·자금·재료와 시작 기지 배치는 별도입니다.",
+        "panelSummary": "시설 건설 해금까지 시간순 연구경로",
+        "status": "unresolved",
+        "external": "assumed",
+        "acquisition": "unresolved",
+        "actions": 47,
+        "milestones": [
+          {
+            "status": "unresolved",
+            "acquisition": "unresolved",
+            "text": "시설 건설 동시 활성 연구 요구 · 전기전자공학 · 미해결: 전기전자공학 · 행동 #1–47"
+          }
+        ],
+        "first": "행동 #1 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1",
+        "last": "행동 #47 · 필요 실물·기지 기능 외부 확보 가정 · 네크로비행기 부품 ×1 · 조건부처리 근거 및 조건 (1)외부 획득 미검증: 원본 필요 표본의 외부 확보 가정: STR_NECROPLANE_PARTS",
+        "text": "미해결 경로 · 승인된 접두부까지만 표시실물 표본·재료 확보 미해결: #12 개인용 컴퓨터 (STR_PADD) ×1 / #24 거친 남자 (STR_HUMAN_MALE_3) ×1 / #47 네크로비행기 부품 (STR_NECROPLANE_PARTS) ×1. 아래 순서는 해당 물품을 이미 확보했다는 가정에서만 성립합니다.구버전 동일 출처 이벤트 연결: 연구 지급 1627건 · 고정 물품 지급 656건 (조건부 재생)미해결: 시설 제공 경로 미해결: SHOP시설 건설 동시 활성 연구 요구 · 전기전자공학 · 미해결: 전기전자공학 · 행동 #1–47연구 완료 순서기록된 완료 71회 · 미해결 경로의 승인된 접두부 · 실제 게임 ",
+        "digest": "217baa4220b2725f0f67b08af0feaf905acc6ef35b0a4792766cfd67dec342fb",
+        "affected": [
+          {
+            "p": "public/facilities/app.js",
+            "query": "?v=20261202-primary-completion-2"
+          },
+          {
+            "p": "public/tech-research-chronology.js",
+            "query": "?v=20261202-primary-completion-2"
+          },
+          {
+            "p": "public/soldiers/modern/logical-research-route.js",
+            "query": "?v=20261202-primary-completion-2"
+          },
+          {
+            "p": "public/research-v2/forward/forward-core.js",
+            "query": "?v=20261201-coproduct-1"
+          },
+          {
+            "p": "public/soldiers/modern/origin-witness.js",
+            "query": "?v=20261201-coproduct-1"
+          },
+          {
+            "p": "public/soldiers/modern/career-context-step.js",
+            "query": "?v=20261130-context-transform-1"
+          },
+          {
+            "p": "public/soldiers/modern/origin-witness.js",
+            "query": "?v=20261130-event-timeline-5"
+          }
+        ],
+        "unexpectedModern": []
+      },
+      "proposal": {
+        "id": "STR_CORRIDOR",
+        "kind": "facility",
+        "expectedGate": [
+          "STR_BASIC_ELECTRONICS"
+        ],
+        "title": "보안 통로",
+        "context": "v.o1.1.1 · 동일 연구 상태에서 순차 처리 · 표본·시설·이벤트 획득은 조건부이며 실제 날짜는 별도 · 건설 직접 요구 연구의 동시 활성 상태만 검사합니다. 실제 완공·기지 기능·자금·재료와 시작 기지 배치는 별도입니다.",
+        "panelSummary": "시설 건설 해금까지 시간순 연구경로",
+        "status": "unresolved",
+        "external": "assumed",
+        "acquisition": "unresolved",
+        "actions": 47,
+        "milestones": [
+          {
+            "status": "unresolved",
+            "acquisition": "unresolved",
+            "text": "시설 건설 동시 활성 연구 요구 · 전기전자공학 · 미해결: 전기전자공학 · 행동 #1–47"
+          }
+        ],
+        "first": "행동 #1 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1",
+        "last": "행동 #47 · 필요 실물·기지 기능 외부 확보 가정 · 네크로비행기 부품 ×1 · 조건부처리 근거 및 조건 (1)외부 획득 미검증: 원본 필요 표본의 외부 확보 가정: STR_NECROPLANE_PARTS",
+        "text": "미해결 경로 · 승인된 접두부까지만 표시실물 표본·재료 확보 미해결: #12 개인용 컴퓨터 (STR_PADD) ×1 / #24 거친 남자 (STR_HUMAN_MALE_3) ×1 / #47 네크로비행기 부품 (STR_NECROPLANE_PARTS) ×1. 아래 순서는 해당 물품을 이미 확보했다는 가정에서만 성립합니다.구버전 동일 출처 이벤트 연결: 연구 지급 1627건 · 고정 물품 지급 656건 (조건부 재생)미해결: 시설 제공 경로 미해결: SHOP시설 건설 동시 활성 연구 요구 · 전기전자공학 · 미해결: 전기전자공학 · 행동 #1–47연구 완료 순서기록된 완료 71회 · 미해결 경로의 승인된 접두부 · 실제 게임 ",
+        "digest": "217baa4220b2725f0f67b08af0feaf905acc6ef35b0a4792766cfd67dec342fb",
+        "affected": [
+          {
+            "p": "public/facilities/app.js",
+            "query": "?v=xpz-c-common-map-guard-1"
+          },
+          {
+            "p": "public/tech-research-chronology.js",
+            "query": "?v=xpz-c-common-map-guard-1"
+          },
+          {
+            "p": "public/soldiers/modern/logical-research-route.js",
+            "query": "?v=xpz-c-common-map-guard-1"
+          },
+          {
+            "p": "public/research-v2/forward/forward-core.js",
+            "query": "?v=xpz-c-common-map-guard-1"
+          },
+          {
+            "p": "public/soldiers/modern/origin-witness.js",
+            "query": "?v=xpz-c-common-map-guard-1"
+          },
+          {
+            "p": "public/soldiers/modern/career-context-step.js",
+            "query": "?v=xpz-c-common-map-guard-1"
+          }
+        ],
+        "unexpectedModern": []
+      },
+      "comparison": "full-object-deep-equality",
+      "match": true
+    },
+    {
+      "id": "STR_LIVING_QUARTERS_DAMAGED",
+      "kind": "facility",
+      "expectedGate": [
+        "STR_UNAVAILABLE"
+      ],
+      "baseline": {
+        "id": "STR_LIVING_QUARTERS_DAMAGED",
+        "kind": "facility",
+        "expectedGate": [
+          "STR_UNAVAILABLE"
+        ],
+        "title": "승무원 숙소(부서짐)",
+        "context": "v.o1.1.1 · 동일 연구 상태에서 순차 처리 · 표본·시설·이벤트 획득은 조건부이며 실제 날짜는 별도 · 건설 직접 요구 연구의 동시 활성 상태만 검사합니다. 실제 완공·기지 기능·자금·재료와 시작 기지 배치는 별도입니다.",
+        "panelSummary": "시설 건설 해금까지 시간순 연구경로",
+        "status": "facility-construction-unavailable",
+        "external": null,
+        "acquisition": null,
+        "actions": 0,
+        "milestones": [],
+        "first": null,
+        "last": null,
+        "text": "일반 건설 경로가 원본에서 확인되지 않음 · 연구 완료만으로 건설할 수 있다고 판정하지 않습니다.",
+        "digest": "d664ae00c991a6552aefe8d0a2cc3ad71e250f0142b6a65dab3b40e8ef3380b8",
+        "affected": [
+          {
+            "p": "public/facilities/app.js",
+            "query": "?v=20261202-primary-completion-2"
+          },
+          {
+            "p": "public/tech-research-chronology.js",
+            "query": "?v=20261202-primary-completion-2"
+          },
+          {
+            "p": "public/soldiers/modern/logical-research-route.js",
+            "query": "?v=20261202-primary-completion-2"
+          },
+          {
+            "p": "public/research-v2/forward/forward-core.js",
+            "query": "?v=20261201-coproduct-1"
+          },
+          {
+            "p": "public/soldiers/modern/origin-witness.js",
+            "query": "?v=20261201-coproduct-1"
+          },
+          {
+            "p": "public/soldiers/modern/career-context-step.js",
+            "query": "?v=20261130-context-transform-1"
+          },
+          {
+            "p": "public/soldiers/modern/origin-witness.js",
+            "query": "?v=20261130-event-timeline-5"
+          }
+        ],
+        "unexpectedModern": []
+      },
+      "proposal": {
+        "id": "STR_LIVING_QUARTERS_DAMAGED",
+        "kind": "facility",
+        "expectedGate": [
+          "STR_UNAVAILABLE"
+        ],
+        "title": "승무원 숙소(부서짐)",
+        "context": "v.o1.1.1 · 동일 연구 상태에서 순차 처리 · 표본·시설·이벤트 획득은 조건부이며 실제 날짜는 별도 · 건설 직접 요구 연구의 동시 활성 상태만 검사합니다. 실제 완공·기지 기능·자금·재료와 시작 기지 배치는 별도입니다.",
+        "panelSummary": "시설 건설 해금까지 시간순 연구경로",
+        "status": "facility-construction-unavailable",
+        "external": null,
+        "acquisition": null,
+        "actions": 0,
+        "milestones": [],
+        "first": null,
+        "last": null,
+        "text": "일반 건설 경로가 원본에서 확인되지 않음 · 연구 완료만으로 건설할 수 있다고 판정하지 않습니다.",
+        "digest": "d664ae00c991a6552aefe8d0a2cc3ad71e250f0142b6a65dab3b40e8ef3380b8",
+        "affected": [
+          {
+            "p": "public/facilities/app.js",
+            "query": "?v=xpz-c-common-map-guard-1"
+          },
+          {
+            "p": "public/tech-research-chronology.js",
+            "query": "?v=xpz-c-common-map-guard-1"
+          },
+          {
+            "p": "public/soldiers/modern/logical-research-route.js",
+            "query": "?v=xpz-c-common-map-guard-1"
+          },
+          {
+            "p": "public/research-v2/forward/forward-core.js",
+            "query": "?v=xpz-c-common-map-guard-1"
+          },
+          {
+            "p": "public/soldiers/modern/origin-witness.js",
+            "query": "?v=xpz-c-common-map-guard-1"
+          },
+          {
+            "p": "public/soldiers/modern/career-context-step.js",
+            "query": "?v=xpz-c-common-map-guard-1"
+          }
+        ],
+        "unexpectedModern": []
+      },
+      "comparison": "full-object-deep-equality",
+      "match": true
+    }
+  ],
+  "actualGameCertified": false,
+  "productionChanged": false,
+  "fullUiSuite": false,
+  "browser": "158.0.4370.33",
+  "negative": {
+    "pass": {
+      "available": true,
+      "startingCount": 2
+    },
+    "blocked": {
+      "available": false,
+      "startingCount": 0
+    },
+    "modernMeta": {
+      "rejected": true,
+      "reason": "시설·연구 원본 버전 또는 해시 불일치"
+    },
+    "wrongHash": {
+      "rejected": true,
+      "reason": "시설·연구 원본 버전 또는 해시 불일치"
+    },
+    "wrongGate": {
+      "rejected": true,
+      "reason": "시설 건설 직접 요구 연구와 원본 불일치: STR_CORRIDOR"
+    }
+  },
+  "ok": true,
+  "notFound": [
+    {
+      "phase": "old",
+      "p": "public/items/data/manifest.json.gz"
+    },
+    {
+      "phase": "old",
+      "p": "public/items/data/manifest.json.gz"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/items/data/manifest.json.gz"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/items/data/manifest.json.gz"
+    }
+  ],
+  "pageErrors": [],
+  "serverErrors": [],
+  "requests": 109,
+  "verifiedExtraAssets": 80,
+  "proposalDynamicRequests": [
+    {
+      "phase": "proposal",
+      "p": "public/items/app.js",
+      "query": "?v=xpz-c-common-map-guard-1",
+      "blob": "cd252ec0f94827f368017aa86c8d68976efb020a"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/acquisition-tech-view.js",
+      "query": "?v=xpz-c-common-map-guard-1",
+      "blob": "f1487eeac2a68cb055e967eeeed553261d494843"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/logical-research-route.js",
+      "query": "?v=xpz-c-common-map-guard-1",
+      "blob": "eb73b5905bf11cb4b3f9839e853a68078682316c"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/soldiers/modern/origin-witness.js",
+      "query": "?v=xpz-c-common-map-guard-1",
+      "blob": "3236dac8e093d8e27f8e482c24dc6f77b5bb888c"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/facilities/app.js",
+      "query": "?v=xpz-c-common-map-guard-1",
+      "blob": "166a11af5bcab7a16535bb4c417d4803cd73f5a5"
+    },
+    {
+      "phase": "proposal",
+      "p": "public/tech-research-chronology.js",
+      "query": "?v=xpz-c-common-map-guard-1",
+      "blob": "caf2080966dd788c15df33bd550cc9d42ee69abc"
+    }
+  ]
+}

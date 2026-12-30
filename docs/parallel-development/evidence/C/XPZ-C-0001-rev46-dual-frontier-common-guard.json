@@ -1,0 +1,150 @@
+{
+  "schema": "XPZ_C_REV46_DUAL_FRONTIER_COMMON_GUARD_EVIDENCE_V1",
+  "status": "pass_three_saved_routes",
+  "observedMain": "d2d553bd9f404ce86d88df241d93066e39d99e25",
+  "observedRevision": 46,
+  "latestMainBeforeSave": "f949bd8630d093772e258d2cee75543e72ea300a",
+  "latestRevisionBeforeSave": 47,
+  "latestLedgerBlob": "e996e3ea4597236f32235b85284cad8c995718cb",
+  "parent": "20d54ac70a04bea4b756e2fa5cbe599b17355f92",
+  "pinnedInputMain": "5ed6e15c88f3d890e908ffb16aca079cfe431e8f",
+  "runtimeBase": "e1c3e6a34b4bbd9861f04f5c756fe265b5f8388b",
+  "proposalBlob": "3236dac8e093d8e27f8e482c24dc6f77b5bb888c",
+  "metadata": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+  "oldVersion": "6f4b65b88a498d27f451f66db480733adc68a23cb776253e876759689390d4a3",
+  "proposedVersion": "bdfd6067656e123447d838dddb8729b9df5808afb22cee5e2b040940f110931a",
+  "artifacts": [
+    {
+      "id": 16046913545,
+      "run": 47793220936,
+      "zipSha256": "92514bf8c004cd09e186cbdd98148356d9e9a67cce75d1011992fb6d3f6b3a2d",
+      "zipBytes": 51719,
+      "name": "dual-refresh.json",
+      "jsonSha256": "c34fe26879dab9d567eadde1fdb2634d9f0787a0ce5e293a1d8dc52234f00cbb",
+      "entries": [
+        {
+          "name": "dual-refresh.json",
+          "bytes": 833838
+        }
+      ]
+    },
+    {
+      "id": 16050233134,
+      "run": 47800911561,
+      "zipSha256": "3e9cca2134d9ebdb7f76d5010753eec21cff9a0a74a052719b8795716314fdcd",
+      "zipBytes": 52571,
+      "name": "red-recovery.json",
+      "jsonSha256": "72af738fba56de8fbd7aadddef9b0308cb9b888f0a197ee0a4233e15c8e2ce28",
+      "entries": [
+        {
+          "name": "red-recovery.json",
+          "bytes": 840714
+        }
+      ]
+    }
+  ],
+  "executions": [
+    {
+      "mode": "initial-all",
+      "sourceSha256": "5a2afba7ffaffbc7d81d8c9029fdae2a3481e7b6d1a164c10de3f4b243a57828",
+      "exitCode": 1,
+      "verifiedCandidate": "Reject month30",
+      "failure": {
+        "candidate": "Embrace month30",
+        "actual": 1,
+        "expected": 0,
+        "incorrectTestItem": "STR_ETHEREAL_COMMANDER",
+        "correctSourceItem": "STR_SECTOID_COMMANDER",
+        "sourceCommit": "c0f433e889c6a43b20fdec8778f693be778dee47",
+        "sourceBlob": "18e74a0640430295add180614875b29a6b528dc5"
+      },
+      "note": "Initial Embrace replay reached 2054 actions, but erroneous checker failed before state-key verification. Not counted as a pass."
+    },
+    {
+      "mode": "embrace-only",
+      "exitCode": 0,
+      "distinctVerifiedBlobs": 80,
+      "missingFetchPaths": [],
+      "verifiedCandidates": [
+        "Embrace month30",
+        "Embrace month33"
+      ],
+      "rejectRerun": false
+    }
+  ],
+  "results": [
+    {
+      "label": "Reject month30",
+      "execution": "initial-all",
+      "actions": 2140,
+      "executedActions": 2140,
+      "research": 1430,
+      "month": 30,
+      "difficulty": 1,
+      "mapClaims": 20,
+      "distinctClaims": 20,
+      "oldStateKey": "f5b877e39ffcfeece389d5630d3f45e494f6061d643a69f38f3900c24278963e",
+      "newStateKey": "42fc77b8c3b7b1bc14c180fa7e88af9b8cdef0e4398e364c800702ec75b8cac3",
+      "sourceKeyMatches": true,
+      "routeUnchanged": true,
+      "orderedClaimMetadataEveryStep": true,
+      "undoReappendIdentity": true,
+      "activeBranch": "STR_REJECT_THE_POWER",
+      "gnomeStock": 4,
+      "gdx010": false,
+      "redKeycard": true,
+      "pendingFree": false
+    },
+    {
+      "label": "Embrace month30",
+      "execution": "embrace-only",
+      "actions": 2054,
+      "executedActions": 2054,
+      "research": 1377,
+      "month": 30,
+      "difficulty": 1,
+      "mapClaims": 17,
+      "distinctClaims": 17,
+      "oldStateKey": "3a8e7aeeb52d485bcee140db5f7e864bd30a7656371f9cdada22df5940f6595f",
+      "newStateKey": "4855d8ff7e2b159ace02c89f83a6ab31a2679f916d26b719c49282984254d144",
+      "sourceKeyMatches": true,
+      "routeUnchanged": true,
+      "orderedClaimMetadataEveryStep": true,
+      "undoReappendIdentity": true,
+      "activeBranch": "STR_EMBRACE_THE_POWER",
+      "gnomeStock": 1,
+      "gdx010": true,
+      "redKeycard": false,
+      "pendingFree": false
+    },
+    {
+      "label": "Embrace month33",
+      "execution": "embrace-only",
+      "actions": 2057,
+      "executedActions": 3,
+      "research": 1377,
+      "month": 33,
+      "difficulty": 1,
+      "mapClaims": 17,
+      "distinctClaims": 17,
+      "oldStateKey": "cdb13218b4e4047d377dc65602a069d62bac119d084b97990788b8cb4dd11778",
+      "newStateKey": "a67e36779c8c73e154570eb8e7586fa106a733dcbd18abb5ee14a9379a21244b",
+      "sourceKeyMatches": true,
+      "routeUnchanged": true,
+      "orderedClaimMetadataEveryStep": true,
+      "undoReappendIdentity": true,
+      "activeBranch": "STR_EMBRACE_THE_POWER",
+      "gnomeStock": 1,
+      "gdx010": true,
+      "redKeycard": false,
+      "pendingFree": false
+    }
+  ],
+  "successfulPathAppends": 4197,
+  "canonicalRerun": false,
+  "branchSearchRerun": false,
+  "productionChanged": false,
+  "actualGameCertified": false,
+  "finalAdmission": false,
+  "next": "Inspect production world/checkpoint serializers, replay/import and alternate origin-witness callers for mapClaimKeys preservation or exact reconstruction. Verify real saved checkpoint recovery and old cache behavior before A integrates; coordinate A's active CI 47802220400 / 146570920305 and do not duplicate it. Do not rerun same successful paths without changed inputs. Preserve exact pinned artifacts; assess later source projection candidates only when available and not being independently verified. No main/ledger edits; C review_pending."
+}

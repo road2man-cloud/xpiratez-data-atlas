@@ -1,0 +1,69 @@
+{
+  "schema": "XPZ_C_REV54_OGRE_RECOVERY_VERIFICATION_V1",
+  "candidate": "83a061cf0fd14bb89bdd145f498a43c5ecc94043",
+  "tree": "8d3b5f018d796381ff2f8c29ce9720827ba3d74c",
+  "changed": {
+    "public/research-v2/index.html": "27715d592811043c971f5769b3defea0ec5d3db5",
+    "public/manufacture-v2/index.html": "f842b6b6cd8625f4dde7cce65a510bb5b9959833",
+    "public/tech-v2.js": "cff3ec4f1dd5174e8fdc13166e7b10d955aa62d1",
+    "tools/check-soldier-modern-browser.mjs": "4c2febf327a9214cc7aaaf369e4694ebf7b6df01",
+    "public/research-v2-recruitment.js": "344671b5f73d0e6065e99cd0691243545b7da561",
+    "tools/check-ogre-recruitment-contract.mjs": "7e7df670b01b663b9e7488db0d357b4257b12b56"
+  },
+  "exactRequests": 161,
+  "generatedRequests": 1,
+  "distinctRequestBlobs": 111,
+  "priorVerifiedAssets": 112,
+  "priorTestFinishedAt": "2026-12-10T09:56:43.945Z",
+  "priorTest": {
+    "ok": true,
+    "profile": "direct:STR_SOLDIER_OGRE",
+    "research": "STR_OGRE_RECRUITMENT",
+    "cost": 75000,
+    "researchCost": 20,
+    "dependencies": [
+      "STR_CAPTAINS_RANK_03",
+      "STR_NUNITY",
+      "STR_OGRE_RECRUITMENT_PREQ"
+    ],
+    "metadata": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+    "entryPoints": 3,
+    "actions": 4,
+    "actionHash": "f1f3695926bd50d56f88c9d29e62b5f80fb6aae4a85fec89437c697694014c88",
+    "completionHash": "d4a2119ad66b61799947e193f8ec2ebb5bff500172b5391076a0d2912bff0d84",
+    "status": "conditional-replayed",
+    "external": "assumed",
+    "acquisition": "specimen-unresolved",
+    "milestone": "오우거 · 동시 연구 요구 · 고용: 오우거 · 조건부 충족 · 앞선 실물 확보 가정 포함 · 행동 #1–4",
+    "negative": {
+      "ok": false,
+      "status": "rejected",
+      "links": 0
+    },
+    "errors": []
+  },
+  "initialFailure": {
+    "candidate": "97f80fa2c3955f01d6b65cd6bd3250dd414dd34b",
+    "error": "locator.evaluate: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#originTable tbody tr[data-career-status=\"birth\"]').getByRole('button', { name: '모집 조건 시간순 경로', exact: true })\u001b[22m\n"
+  },
+  "mainChanges": [
+    "public/data/soldier-career-normalized-v1-direct.js",
+    "public/soldiers/modern/precomputed-research-seeds-v10.js"
+  ],
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "4b4e668da24c60fdc54f6c3c8888642372994d4c",
+    "refs/heads/worker/c-0001": "c3059fb3bc52c3f2b3c2d318246c8ecce93c2d6c",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "67e825d0f34a8c0e2cfd6ecb56f93f175d8f41de"
+  },
+  "priorPerformanceCI": {
+    "conclusion": "failure",
+    "headSha": "c3059fb3bc52c3f2b3c2d318246c8ecce93c2d6c",
+    "name": "Large DB browser performance",
+    "status": "completed"
+  },
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "browserRerun": false,
+  "verifiedAt": "2026-12-10T16:46:12.424Z"
+}

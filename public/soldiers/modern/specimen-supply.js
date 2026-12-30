@@ -76,8 +76,78 @@ const deploymentKeys=['item','deployment','mission','script','race','wave','depl
 // Keep legacy recurring placement/month keys unchanged. A bounded quest
 // supplies at most one indexed equipment recovery or capture per item per campaign.
 const deploymentPlacement=p=>p==='deploymentItemSet'||p==='deploymentLiveCapture';
+// Original v.o2 prison quest: Planet.rul 18640-18648, Mapscripts.rul
+// 2990-3015, Factions.rul 32964-32977 and 60386-60408.
+// This exact fixed-map receipt is deliberately bounded to one per campaign.
+// The complete original mission weights are 0:100 with no lastMonth, and
+// mission completion closes the script. Other legacy projections may omit
+// zero-weight buckets; never extrapolate them.
+const prisonDatabaseReceipt=e=>e?.item==='STR_GDX_005'&&
+ (e.placement??'fixedOnBlock')==='fixedOnBlock'&&e.terrain==='GDX_PRISON'&&e.block==='ABASE_03'&&
+ e.deployment==='STR_LOC_GDX_PRISON'&&e.mission==='STR_LOC_GDX_PRISON'&&e.script==='gdxPrisonMission';
+function verifiedPrisonDatabasePath(data,source,path,evidence){
+ const exact=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const selector=source.selectors?.[0];
+ return prisonDatabaseReceipt(evidence)&&data.meta?.mod?.version==='v.o2'&&
+  data.meta?.source?.metadataSha256==='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e'&&
+  source.placement==='fixedOnBlock'&&source.count===1&&source.mapScript==='GDX_PRISON'&&
+  source.blockWidth===20&&source.blockLength===20&&source.blockSelection==='soleCandidateForAddBlock'&&
+  source.selectors?.length===1&&selector?.step===4&&selector.type==='addBlock'&&selector.groups===7&&
+  selector.size===2&&selector.executions===1&&selector.candidateCount===1&&selector.soleCandidate===true&&
+  source.missionPathsTruncated===false&&source.missionPaths?.length===1&&
+  path.executionOdds===100&&path.firstMonth===0&&path.lastMonth===null&&
+  exact(path.monthWeights,[{month:0,weight:100}])&&
+  exact(path.researchPositive,['STR_GDX_004'])&&exact(path.researchNegative,['STR_LOC_GDX_PRISON_DONE'])&&
+  exact(path.itemPositive,[])&&exact(path.itemNegative,[]);
+}
+const residenceBookReceipt=e=>e?.item==='STR_BOOK_OF_SORCERY'&&
+ (e.placement??'fixedOnBlock')==='fixedOnBlock'&&e.terrain==='GDX_HOUSE'&&e.block==='GDX_HOUSE'&&
+ e.deployment==='STR_LOC_GDX_HOUSE'&&e.mission==='STR_LOC_GDX_CANYON_OF_DEATH'&&e.script==='gdxResidenceMission';
+
+// Narrow immutable, raw-backed B35 projection bundle; no extrapolation to
+// other missions, arbitrary months, or source versions. Object key ordering
+// is immaterial; all array contents and relevant data fields must match.
+const residenceExpected={"bounty":{"initialDeployment":"STR_LOC_GDX_CANYON_OF_DEATH","secondStage":"STR_LOC_GDX_HOUSE","script":"gdxResidenceMission","trigger":"STR_GDX_104","successResearch":"STR_LOC_GDX_HOUSE_DONE","bounty":"STR_FOWLER_SWORD","count":1,"book":"STR_BOOK_OF_SORCERY"},"mission":[{"deployment":"STR_LOC_GDX_HOUSE","reward":"mission-success","startingCondition":"STR_STARCON_NOLANDTANKS","scripts":[{"script":"gdxResidenceMission","firstMonth":0,"lastMonth":null,"executionOdds":100,"researchPositive":["STR_GDX_104"],"researchNegative":["STR_LOC_GDX_HOUSE_DONE"],"itemPositive":[],"itemNegative":[],"facilityPositive":[],"facilityNegative":[],"otherConditions":{},"initialDeployment":"STR_LOC_GDX_CANYON_OF_DEATH","nextStages":["STR_LOC_GDX_HOUSE"]}]}],"map":{"sourceCount":1,"sources":[{"placement":"fixedOnBlock","terrain":"GDX_HOUSE","block":"GDX_HOUSE","mapScript":"MONOBLOCK_3","blockWidth":30,"blockLength":30,"count":1,"blockSelection":"soleCandidateForAddBlock","missionPathsTruncated":false,"missionPaths":[{"script":"gdxResidenceMission","firstMonth":0,"lastMonth":null,"executionOdds":100,"researchPositive":["STR_GDX_104"],"researchNegative":["STR_LOC_GDX_HOUSE_DONE"],"itemPositive":[],"itemNegative":[],"facilityPositive":[],"facilityNegative":[],"otherConditions":{},"initialDeployment":"STR_LOC_GDX_CANYON_OF_DEATH","nextStages":["STR_LOC_GDX_HOUSE"],"deployment":"STR_LOC_GDX_HOUSE","mission":"STR_LOC_GDX_CANYON_OF_DEATH","monthWeights":[{"month":0,"weight":100},{"month":34,"weight":100},{"month":35,"weight":100}]}]}],"possiblyTruncated":false}};
+const residenceStable=x=>Array.isArray(x)?x.map(residenceStable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,residenceStable(x[k])])):x;
+const residenceEqual=(a,b)=>JSON.stringify(residenceStable(a))===JSON.stringify(residenceStable(b));
+export function residenceProjectionVerified(data){
+ return data?.meta?.mod?.version==='v.o2'&&
+ data?.meta?.source?.metadataSha256==='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e'&&
+ data.sourceItemIds instanceof Set&&data.sourceItemIds.has('STR_BOOK_OF_SORCERY')&&data.sourceItemIds.has('STR_FOWLER_SWORD')&&
+ data.itemSupply?.STR_BOOK_OF_SORCERY?.exists===true&&
+ residenceEqual(data.b35Residence,residenceExpected.bounty)&&
+ residenceEqual(data.missionResearchSources?.STR_LOC_GDX_HOUSE_DONE,residenceExpected.mission)&&
+ residenceEqual(data.itemSupply.STR_BOOK_OF_SORCERY.mapLoot,residenceExpected.map);
+}
+// Connect only the reviewed B35 effective projection after source/catalog admission.
+// Keep original missionResearchSources and itemSupply untouched (origin report
+// hashes bind the raw index). Never repair a partial or conflicting overlay.
+export function prepareResidenceProjection(data){
+ const source=data?.meta?.source;
+ if(data?.meta?.mod?.version!=='v.o2'||source?.metadataSha256!=='a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e')return data;
+ const pins={'Piratez_Factions.rul':'c9f8952071a43777b6530cf5fd204d8cb9d4dd5138ee03d31cb85479307a7f95','Piratez_Planet.rul':'8cd028edf619dae7513673266de69550007a72b0c3738c992159df2fd9411f0a','Piratez_Mapscripts.rul':'3671b65f24753432cdde6955a68a013b3028bb37cc3c2b0f9f0253607ef48a9b'};
+ if(!Array.isArray(source.rules)||!Object.entries(pins).every(([file,sha256])=>source.rules.filter(x=>x.file===file).length===1&&source.rules.some(x=>x.file===file&&x.sha256===sha256)))return data;
+ if(residenceProjectionVerified(data))return data;
+ const house='STR_LOC_GDX_HOUSE_DONE',book='STR_BOOK_OF_SORCERY',sword='STR_FOWLER_SWORD';
+ const raw=[{deployment:'STR_LOC_GDX_HOUSE',reward:'mission-success',startingCondition:null,scripts:[]}];
+ if(Object.hasOwn(data,'b35Residence')||!data.itemSupply||!data.researchRules?.STR_GDX_104||!data.researchRules?.[house]||
+    !(data.sourceItemIds instanceof Set)||!data.sourceItemIds.has(book)||!data.sourceItemIds.has(sword)||
+    !residenceEqual(data.missionResearchSources?.[house],raw))return data;
+ const existing=data.itemSupply[book];
+ if(existing!=null&&(existing.exists!==true||existing.mapLoot!=null))return data;
+ const effective={...data,b35Residence:structuredClone(residenceExpected.bounty),
+    missionResearchSources:{...data.missionResearchSources,[house]:structuredClone(residenceExpected.mission)},
+    itemSupply:{...data.itemSupply,[book]:{...existing,exists:true,mapLoot:structuredClone(residenceExpected.map)}}};
+ return residenceProjectionVerified(effective)?effective:data;
+}
 export function mapSpecimenClaimKey(e){
- return JSON.stringify([e?.item,e?.terrain,e?.block,e?.deployment,e?.mission,e?.script,e?.oncePerCampaign===true?null:e?.month]);
+ // Bounded deployment paths are alternative triggers for the same receipt.
+ // Do not turn a different script or month into another campaign entitlement.
+ // Legacy fixed/random placements never declare this flag.
+ const deployed=deploymentPlacement(e?.placement),bounded=deployed&&e?.oncePerCampaign===true;
+ // Terrain/block are not part of deployment-source validation. Ignore them
+ // here too, so noncanonical decoration cannot create a second receipt.
+ return JSON.stringify([e?.item,deployed?null:e?.terrain,deployed?null:e?.block,e?.deployment,e?.mission,bounded?null:e?.script,(bounded||prisonDatabaseReceipt(e)||residenceBookReceipt(e))?null:e?.month]);
 }
 // OXCE 8.7.1 RuleAlienMission::generateRace and RuleMissionScript
 // choose the last weight bucket at or before the campaign month. Unlike
@@ -149,7 +219,8 @@ export function mapSpecimenRoutes(data,item,count,currentMonth=0,{excludeEvidenc
    if(!Number.isFinite(path.executionOdds)||path.executionOdds<=0||path.executionOdds>100)continue;
    const first=path.firstMonth??0,last=path.lastMonth??-1;
    if(!Number.isSafeInteger(first)||!Number.isSafeInteger(last))continue;
-   const month=list(path.monthWeights).filter(x=>Number.isSafeInteger(x.month)&&x.month>=Math.max(0,first,currentMonth)&&(last<0||x.month<=last)&&Number.isFinite(x.weight)&&x.weight>0).map(x=>x.month).sort((a,b)=>a-b).find(month=>!excludeEvidence({...evidence,month}));
+   const provenPrison=verifiedPrisonDatabasePath(data,source,path,evidence);
+   const month=provenPrison?(excludeEvidence({...evidence,month:currentMonth})?undefined:currentMonth):list(path.monthWeights).filter(x=>Number.isSafeInteger(x.month)&&x.month>=Math.max(0,first,currentMonth)&&(last<0||x.month<=last)&&Number.isFinite(x.weight)&&x.weight>0).map(x=>x.month).sort((a,b)=>a-b).find(month=>!excludeEvidence({...evidence,month}));
    // A claimed eligible month must not hide a later explicitly indexed month.
    // The default (replay validation) still checks the earliest positive month.
    if(month===undefined)continue;
@@ -165,12 +236,18 @@ export function sameMapSpecimenSource(a,b){
  if(deploymentPlacement(a?.placement)||deploymentPlacement(b?.placement))
   return !!a&&!!b&&a.placement===b.placement&&(a.oncePerCampaign===true)===(b.oncePerCampaign===true)&&deploymentKeys.every(k=>a[k]===b[k])&&
    (a.placement!=='deploymentLiveCapture'||(a.captureUnit===b.captureUnit&&a.captureRank===b.captureRank));
- return !!a&&!!b&&mapKeys.every(k=>a[k]===b[k])&&(a.placement??'fixedOnBlock')===(b.placement??'fixedOnBlock');
+ return !!a&&!!b&&a.oncePerCampaign!==true&&b.oncePerCampaign!==true&&mapKeys.every(k=>a[k]===b[k])&&(a.placement??'fixedOnBlock')===(b.placement??'fixedOnBlock');
 }
 export function checkMapSpecimenAssumption(world,step,data){
  const e=step.mapLootEvidence,entries=Object.entries(step.items||{});
+ if(e?.item==='STR_BOOK_OF_SORCERY'&&(data.meta?.mod?.version==='v.o2'||data.b35Residence!=null||e.deployment==='STR_LOC_GDX_HOUSE'||e.mission==='STR_LOC_GDX_CANYON_OF_DEATH'||e.script==='gdxResidenceMission')&&(!residenceBookReceipt(e)||!residenceProjectionVerified(data)))
+  return {ok:false,reason:'residence projection package mismatch'};
  if(!e||step.assumption!==true||entries.length!==1||entries[0][0]!==e.item||e.month!==world.month||world.pendingFree)
   return {ok:false,reason:'지도 표본 확보 가정의 물품·월·무료 지급 조건 불일치'};
+ // A map receipt proves only the indexed item, never unrelated cash or base functions.
+ if((step.functions!=null&&(!Array.isArray(step.functions)||step.functions.length!==0))||
+    (step.funds!=null&&step.funds!==0))
+  return {ok:false,reason:'지도 표본 확보에 별도 자금·기지 기능 가정을 혼합할 수 없음'};
  const count=entries[0][1];
  const active=id=>world.researched.has(id)&&!world.disabled.has(id);
  const has=id=>own(world.items,id)>0||own(world.otherItems,id)>0;

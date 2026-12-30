@@ -1,0 +1,49 @@
+{
+  "schema": "XPZ_C_REV54_CHORT_PRUNING_LINK_VERIFICATION_V1",
+  "candidate": "6e2a88a9d0def540ddea753379d59741deb52de8",
+  "tree": "54d1c222e0e91222a16a8882a67f01a9df05daa8",
+  "changed": {
+    "public/branch-soldier-atlas-career.js": "2ada4f197cb51d9ffddf1f7d0ee4e8c5d343c382",
+    "public/soldiers/modern/chort-readiness.html": "4936b2a18cda8366676ba61165d46764bbb91bfe",
+    "public/soldiers/modern/chort-readiness.js": "6ef090182ceab954ba7940866677499840a11950",
+    "public/soldiers/modern/comparison-main.js": "b2c1125cf565c45b6a8a49a5424c445fd17b441d",
+    "public/soldiers/modern/index.html": "c63eee4751a686e6a75c438932904c9562b8baa6",
+    "tools/check-chort-pruning-link-contract.mjs": "d4c5ab99882ba74a41defaa9209038dacc0afa99",
+    "tools/check-soldier-chort-reference-contract.mjs": "a21c8eddd87e5b04067768ce7c5107177f8ad2bb",
+    "tools/check-soldier-modern-browser.mjs": "6ede205cbfa0e304e7cc71ac9239baa7e7b2b5f2"
+  },
+  "exactRequests": 229,
+  "generatedRequests": 0,
+  "distinctRequestBlobs": 110,
+  "verifiedAssets": 111,
+  "testFinishedAt": "2026-12-10T19:09:16.337Z",
+  "test": {
+    "ok": true,
+    "originsLinked": 3,
+    "chort": "event:STR_MRSHAN_FIGHTER_EVENT",
+    "sourceKey": "origin-archive:event:STR_MRSHAN_FIGHTER_EVENT:0c25f76c5c59952bb5d5",
+    "single": 16,
+    "double": 4,
+    "ordinaryNoProof": true,
+    "lazyFetchPerPage": 3,
+    "mobile": {
+      "viewport": 390,
+      "page": 390
+    },
+    "errors": []
+  },
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "4b4e668da24c60fdc54f6c3c8888642372994d4c",
+    "refs/heads/worker/c-0001": "59a2291c970a02b970b0cf0e56088da81c8da0fb",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "25e471fabdc226f2b8d4ec1f2bb64f7bd748f273"
+  },
+  "priorEvidence": "282b5fcc9b8613c14a3a665665519ee5acda8739",
+  "activeAtPublication": [],
+  "activePolicy": "do not change PR 170 or redispatch known failing workflow; preserve unrelated runs",
+  "pendingEvidenceRef": "refs/heads/worker/c-0001-evidence-pending-clone-route",
+  "priorCiBlockerEvidence": "282b5fcc9b8613c14a3a665665519ee5acda8739",
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "verifiedAt": "2026-12-10T19:10:25.351Z"
+}

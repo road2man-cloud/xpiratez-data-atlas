@@ -1,0 +1,1534 @@
+{
+  "schema": "XPZ_C_REV54_MAIN_DATA_CACHE_REFRESH_V1",
+  "status": "PASS_STATIC_DELTA",
+  "main": "01b9136bc4235d8a04a375acca15a5b1ef0d057c",
+  "previousMain": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+  "base": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "fastContent": "acb59a92c1832d812582809bc26e3828f00e67a0",
+  "fastHead": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+  "c": "6965a20661c0152204db7b0c46d6ec2b9702410d",
+  "priorPlanBlob": "ba45859b50b0fb3424b7618e471faf17eb8b5071",
+  "oldToken": "xpz-c-whole-candidate-54-2",
+  "token": "xpz-c-whole-candidate-54-3",
+  "refsBefore": {
+    "refs/heads/main": "01b9136bc4235d8a04a375acca15a5b1ef0d057c",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "6965a20661c0152204db7b0c46d6ec2b9702410d"
+  },
+  "refsAfter": {
+    "refs/heads/main": "01b9136bc4235d8a04a375acca15a5b1ef0d057c",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "6965a20661c0152204db7b0c46d6ec2b9702410d"
+  },
+  "prior63HashesVerified": 63,
+  "delta": [
+    {
+      "path": "public/data/soldier-career-normalized-v1-direct.js",
+      "old": "ce3deb99da76ceeab673e206bc0bae964a55982a",
+      "latest": "7a1fd9747f6eec763f0f847de3b1708ce411b1bf",
+      "bytes": 22301251,
+      "details": {
+        "metadata": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+        "oldRows": 1,
+        "newRows": 1,
+        "added": 0,
+        "removed": 0,
+        "changed": 1,
+        "addedKeys": [],
+        "removedKeys": [],
+        "changedKeys": [
+          "alternating:ALT4:b63e0cffb56548483eda69220692c522d8ca197a9368091a76aa5a85530adf46:0"
+        ]
+      }
+    },
+    {
+      "path": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+      "old": "595a4259a34bb02660f344a68ba9612ab08d75f3",
+      "latest": "4890878a5826615ef0301fa0d3e03b882a5fd7d4",
+      "bytes": 4186260,
+      "details": {
+        "schema": "ATLAS_CANONICAL_RESEARCH_SEEDS_V10",
+        "metadata": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+        "oldSourceCommit": "a9005bec5f16a228066e489a0afa841a96c24e16",
+        "newSourceCommit": "a9005bec5f16a228066e489a0afa841a96c24e16",
+        "changedFields": [
+          "seedExpansion",
+          "careerResearchScan"
+        ],
+        "engineBlobs": {
+          "public/research-methods-v173.js": "60ef9f8577cbc082792aff9077ce2bf8b72b023a",
+          "public/soldiers/modern/research-prefix-repair.js": "1a667e8a52ad16c395bff77a71ad41c87f417f07",
+          "public/soldiers/modern/research-training-locks.js": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
+          "public/soldiers/modern/research-method-choice-v174.js": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1",
+          "public/soldiers/modern/start-geography.mjs": "c326d2b45da06f3f0ddea83ccc957a99d5adb722",
+          "public/soldiers/modern/origin-campaign-context.js": "fa1fb2fd0bbb8b03c4212322c7b291951d218b6e",
+          "public/research-v2/forward/item-reward-replay.mjs": "1913c057274d4e14d35e08ca75105dad8b6d299a",
+          "public/soldiers/modern/logical-research-route.js": "518b213c9ee77adec2bbd76aa3f526a4e67d41b0",
+          "public/soldiers/modern/specimen-supply.js": "a238130694810835b4a5ae62308f765314d4b913",
+          "public/soldiers/modern/precomputed-research-seeds-v9.js": "d0a4666da8797849d5c39dd2ecd40e530abec0c8",
+          "public/soldiers/modern/research-completion-view-v6.js": "5a98b0cc4eb7316fe97d12f749c94a1c12228715",
+          "public/research-v2/forward/forward-core.js": "6a6080c975c25cf64b1358bbfe8ea89403487e99",
+          "public/soldiers/modern/origin-witness.js": "803b225e9d6c5207ccd0341dcd898e2428ead435",
+          "public/soldiers/modern/event-chronology.js": "78da0ec71f558bd4d5290ffd1ee61323a2e6f31a",
+          "public/soldiers/modern/career-context-step.js": "c97aa665bd4c5d69220310f364f497d9a88fe3a7",
+          "public/soldiers/modern/campaign-proof.js": "94e12c37d076f9484ff616efd42a378724cd93cb",
+          "public/soldiers/modern/eligibility.js": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc",
+          "public/soldiers/modern/auto-zero-cascade.js": "3016d5d9c2d9764c228cb2b1bdc9ddf5fa543649"
+        },
+        "dataBlobs": {
+          "modernGzip": "256b053b36e95e8eb0c73038662e722bb8b6449a",
+          "catalog": "4e761bbc46bfe65d1743d468dc3a44c696f809b7"
+        },
+        "counts": {
+          "dataBlobs": 2,
+          "engineBlobs": 18,
+          "targets": 4653,
+          "rows": 463,
+          "attempts": 36,
+          "importedForwardCandidates": 4,
+          "prefixIndex": 9,
+          "seedExpansion": 6,
+          "priorityTargets": 144,
+          "importedForwardScan": 3,
+          "careerResearchScan": 3,
+          "storageCompaction": 7
+        }
+      }
+    }
+  ],
+  "enginePinComparison": [
+    {
+      "path": "public/research-methods-v173.js",
+      "declared": "60ef9f8577cbc082792aff9077ce2bf8b72b023a",
+      "effective": "60ef9f8577cbc082792aff9077ce2bf8b72b023a",
+      "matches": true
+    },
+    {
+      "path": "public/soldiers/modern/research-prefix-repair.js",
+      "declared": "1a667e8a52ad16c395bff77a71ad41c87f417f07",
+      "effective": "1a667e8a52ad16c395bff77a71ad41c87f417f07",
+      "matches": true
+    },
+    {
+      "path": "public/soldiers/modern/research-training-locks.js",
+      "declared": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
+      "effective": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2",
+      "matches": true
+    },
+    {
+      "path": "public/soldiers/modern/research-method-choice-v174.js",
+      "declared": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1",
+      "effective": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1",
+      "matches": true
+    },
+    {
+      "path": "public/soldiers/modern/start-geography.mjs",
+      "declared": "c326d2b45da06f3f0ddea83ccc957a99d5adb722",
+      "effective": "890748bb27001bad2063c11eeb5831525d9bd2a7",
+      "matches": false
+    },
+    {
+      "path": "public/soldiers/modern/origin-campaign-context.js",
+      "declared": "fa1fb2fd0bbb8b03c4212322c7b291951d218b6e",
+      "effective": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8",
+      "matches": false
+    },
+    {
+      "path": "public/research-v2/forward/item-reward-replay.mjs",
+      "declared": "1913c057274d4e14d35e08ca75105dad8b6d299a",
+      "effective": "89361edd2fcedf1627da473719b6e9f06b3902dd",
+      "matches": false
+    },
+    {
+      "path": "public/soldiers/modern/logical-research-route.js",
+      "declared": "518b213c9ee77adec2bbd76aa3f526a4e67d41b0",
+      "effective": "7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7",
+      "matches": false
+    },
+    {
+      "path": "public/soldiers/modern/specimen-supply.js",
+      "declared": "a238130694810835b4a5ae62308f765314d4b913",
+      "effective": "818530649330018a2731985ab25ea6b33bff9077",
+      "matches": false
+    },
+    {
+      "path": "public/soldiers/modern/precomputed-research-seeds-v9.js",
+      "declared": "d0a4666da8797849d5c39dd2ecd40e530abec0c8",
+      "effective": "d0a4666da8797849d5c39dd2ecd40e530abec0c8",
+      "matches": true
+    },
+    {
+      "path": "public/soldiers/modern/research-completion-view-v6.js",
+      "declared": "5a98b0cc4eb7316fe97d12f749c94a1c12228715",
+      "effective": "7402588aff8513a9c6c3d309b7464323f9e01ddb",
+      "matches": false
+    },
+    {
+      "path": "public/research-v2/forward/forward-core.js",
+      "declared": "6a6080c975c25cf64b1358bbfe8ea89403487e99",
+      "effective": "e2b2f7011c63ccbd30d8132f504823972ed6375f",
+      "matches": false
+    },
+    {
+      "path": "public/soldiers/modern/origin-witness.js",
+      "declared": "803b225e9d6c5207ccd0341dcd898e2428ead435",
+      "effective": "3236dac8e093d8e27f8e482c24dc6f77b5bb888c",
+      "matches": false
+    },
+    {
+      "path": "public/soldiers/modern/event-chronology.js",
+      "declared": "78da0ec71f558bd4d5290ffd1ee61323a2e6f31a",
+      "effective": "5991b424aaa673e016cfae554d07ff4fd61207b4",
+      "matches": false
+    },
+    {
+      "path": "public/soldiers/modern/career-context-step.js",
+      "declared": "c97aa665bd4c5d69220310f364f497d9a88fe3a7",
+      "effective": "c97aa665bd4c5d69220310f364f497d9a88fe3a7",
+      "matches": true
+    },
+    {
+      "path": "public/soldiers/modern/campaign-proof.js",
+      "declared": "94e12c37d076f9484ff616efd42a378724cd93cb",
+      "effective": "dd18606f2102e564cfbafb52052210cdafbded6c",
+      "matches": false
+    },
+    {
+      "path": "public/soldiers/modern/eligibility.js",
+      "declared": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc",
+      "effective": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc",
+      "matches": true
+    },
+    {
+      "path": "public/soldiers/modern/auto-zero-cascade.js",
+      "declared": "3016d5d9c2d9764c228cb2b1bdc9ddf5fa543649",
+      "effective": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc",
+      "matches": false
+    }
+  ],
+  "candidate": {
+    "files": 63,
+    "rewrites": 108,
+    "html": 14,
+    "edgesDerived": 450,
+    "treeChanged": 61,
+    "changedRollout": 54
+  },
+  "objectsVerified": 72,
+  "blobs": [
+    {
+      "path": "public/branch-soldier-atlas-branch-compare-core.js",
+      "effective": "4416faa5f9d6a375f990c827a7279f625f0b2022",
+      "rollout": "e8efcb3b1e739144d4cda99387721e5cf9ec9d07",
+      "previousRollout": "2a75e63caa0280aa11f100e62db94d6d63982dfe",
+      "latestMain": "4416faa5f9d6a375f990c827a7279f625f0b2022"
+    },
+    {
+      "path": "public/branch-soldier-atlas-branch-compare.js",
+      "effective": "7e95ad175d102d78b154d76e4843d3896fb60f16",
+      "rollout": "9a4f230f3979f8802dbba2b14719a45d2884b81f",
+      "previousRollout": "3b0dd03df46e2591b20c06eecc6f4b5ff2c208c7",
+      "latestMain": "7e95ad175d102d78b154d76e4843d3896fb60f16"
+    },
+    {
+      "path": "public/branch-soldier-atlas-career-core.js",
+      "effective": "94af6c2cf7e17215b3ea3b5091d253ffd10f598e",
+      "rollout": "94af6c2cf7e17215b3ea3b5091d253ffd10f598e",
+      "previousRollout": "94af6c2cf7e17215b3ea3b5091d253ffd10f598e",
+      "latestMain": "7e1115af92c7bb6180ecacbb371116db5200be64"
+    },
+    {
+      "path": "public/branch-soldier-atlas-career.js",
+      "effective": "2d13c0b0ce946b95eece768906acfaa9b75f997a",
+      "rollout": "06b14e8efa8aea5fc0e6a74df20d50c71e2399d1",
+      "previousRollout": "7342c8f0be6e76bfc0c6430420ca0f695183a50d",
+      "latestMain": "2d13c0b0ce946b95eece768906acfaa9b75f997a"
+    },
+    {
+      "path": "public/branch-soldier-atlas-role-core.js",
+      "effective": "d0f483bc6ed60ac79cae34f487ee64235f522857",
+      "rollout": "f6911287d9463cb46d046ec19cb016f8eade2c91",
+      "previousRollout": "f62203d7b48158c24b099ffebdfd996f7e4b6000",
+      "latestMain": "d0f483bc6ed60ac79cae34f487ee64235f522857"
+    },
+    {
+      "path": "public/branch-soldier-atlas-role.js",
+      "effective": "0d387050a4f3b7502fb25def1b60a39eb7190221",
+      "rollout": "3b4c6a33bfb10ac96cb51927eb8e5b1339a0a812",
+      "previousRollout": "d5e1c21cc7bbcd1697142ed258f6751c8947edfc",
+      "latestMain": "0d387050a4f3b7502fb25def1b60a39eb7190221"
+    },
+    {
+      "path": "public/branch-soldier-atlas-route-filter.js",
+      "effective": "4eb028a6b281519ae4118735e81f64a31dd94d9b",
+      "rollout": "16d2974022f1b3caae01c589bc7084dcfd20917f",
+      "previousRollout": "bd9305b76a84ab433e9037f97a656600bcdcf53d",
+      "latestMain": "4eb028a6b281519ae4118735e81f64a31dd94d9b"
+    },
+    {
+      "path": "public/branch-soldier-atlas-table-core.js",
+      "effective": "f77060120dc9db5555e576b38f4db38d86942908",
+      "rollout": "8e9bc54ea94445c65883b2fedfa48ef8560be4c5",
+      "previousRollout": "49cf0d1952b755edeb5b70ef1c677b7920244509",
+      "latestMain": "f77060120dc9db5555e576b38f4db38d86942908"
+    },
+    {
+      "path": "public/branch-soldier-atlas-table.css",
+      "effective": "42b94f1876b2d431dc6a4a9e874e845697f8989e",
+      "rollout": "42b94f1876b2d431dc6a4a9e874e845697f8989e",
+      "previousRollout": "42b94f1876b2d431dc6a4a9e874e845697f8989e",
+      "latestMain": "3c86c59d7bbb9863bdc18729df0d727dd07767bb"
+    },
+    {
+      "path": "public/branch-soldier-results.js",
+      "effective": "d8a62896be66940f93c96ac71a8a6b3f9443cc7a",
+      "rollout": "c0fb14ccc75fcf3a5b4b93047ffa8a7d4830c65a",
+      "previousRollout": "577141204f351ef5eb4f3319245a47e6acd442e8",
+      "latestMain": "d8a62896be66940f93c96ac71a8a6b3f9443cc7a"
+    },
+    {
+      "path": "public/captains/index.html",
+      "effective": "b378df8625aaef7802217980cda98c0bfbd99daf",
+      "rollout": "59bf097e356d341c93217516c1a9a137e2482a62",
+      "previousRollout": "8b63802f560e67f8f4ac7e9368555d9d44e90045",
+      "latestMain": "b378df8625aaef7802217980cda98c0bfbd99daf"
+    },
+    {
+      "path": "public/crafts/app.js",
+      "effective": "84b981fe37c123a24f0bdad631bb5085ae6c6454",
+      "rollout": "56927afb336d98be1e3db0b87bc18c1a86338707",
+      "previousRollout": "976db31d3f6afa26d2f8aca77c8f794bd17d3de3",
+      "latestMain": "84b981fe37c123a24f0bdad631bb5085ae6c6454"
+    },
+    {
+      "path": "public/crafts/index.html",
+      "effective": "93eaca5e8e693f92de9d1d24fbb061ff8e615e90",
+      "rollout": "44add2a5c4778622c8f6949b42a780278067d6bb",
+      "previousRollout": "d7e7c21de0b5fb905054c9c13e5b34deb582f12a",
+      "latestMain": "93eaca5e8e693f92de9d1d24fbb061ff8e615e90"
+    },
+    {
+      "path": "public/data/soldier-career-normalized-v1-direct.js",
+      "effective": "7a1fd9747f6eec763f0f847de3b1708ce411b1bf",
+      "rollout": "7a1fd9747f6eec763f0f847de3b1708ce411b1bf",
+      "previousRollout": "ce3deb99da76ceeab673e206bc0bae964a55982a",
+      "latestMain": "7a1fd9747f6eec763f0f847de3b1708ce411b1bf"
+    },
+    {
+      "path": "public/db-runtime.js",
+      "effective": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "rollout": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "previousRollout": "ddb120b0c7def5a639116e9c085799013ae7a819",
+      "latestMain": "261d3b4cc2c368590d428d691b14da043372bfcf"
+    },
+    {
+      "path": "public/facilities/app.js",
+      "effective": "a68dc112dc37adb3ca25a8ef43bc5d8f0e36b9a6",
+      "rollout": "e76dd54060f37f1b14290ef97f7ff7bc2d6f7a26",
+      "previousRollout": "0a0424ee3ab4a6ea6066e3d0d6b25607d46752a4",
+      "latestMain": "a68dc112dc37adb3ca25a8ef43bc5d8f0e36b9a6"
+    },
+    {
+      "path": "public/facilities/index.html",
+      "effective": "b5604d6200d7c65454a428a7258d5ad84d080ca8",
+      "rollout": "80dc1a6101c3566b34e63b12b2a440a2b26da402",
+      "previousRollout": "ebfb8cf526d226f9528d5b4d69d409f21b46d71f",
+      "latestMain": "b5604d6200d7c65454a428a7258d5ad84d080ca8"
+    },
+    {
+      "path": "public/items-v2/app.js",
+      "effective": "6bca440a82a793d14e777ef9688f9470c2282137",
+      "rollout": "9034737da10a3d4c3287512c565b5f3f36778bb2",
+      "previousRollout": "ce3873ecf70556dfaf14732bad25937be23f9f41",
+      "latestMain": "6bca440a82a793d14e777ef9688f9470c2282137"
+    },
+    {
+      "path": "public/items-v2/index.html",
+      "effective": "2ee11c4b01ff6494cd4044f4e315fa0961902878",
+      "rollout": "71df4c5d4551e5754d45c97b5ce6635dd5a6a302",
+      "previousRollout": "e58e093de3be3ce6dd058521f873883eee1825cb",
+      "latestMain": "2ee11c4b01ff6494cd4044f4e315fa0961902878"
+    },
+    {
+      "path": "public/items/app.js",
+      "effective": "030cb1d83178da52147c1a2c7866e696aca2df42",
+      "rollout": "d448f57f7fcf1a5c33b9cdc5a300065b6b870b95",
+      "previousRollout": "97546c978535bf37c32a66d86871fdd54c4b3b44",
+      "latestMain": "030cb1d83178da52147c1a2c7866e696aca2df42"
+    },
+    {
+      "path": "public/items/index.html",
+      "effective": "08bbba88674a4cdd8a349527eb762473f6fea795",
+      "rollout": "25b15506ff87aaaaa6d441d366ba542de4ddef55",
+      "previousRollout": "63ddbda46e92f76a8c6a023831fbd51edba56550",
+      "latestMain": "08bbba88674a4cdd8a349527eb762473f6fea795"
+    },
+    {
+      "path": "public/manufacture-v2/index.html",
+      "effective": "a9d4dce1364aaa136825f69d1cf1cbe74cf69ec9",
+      "rollout": "1f6963c7a5c806d5c12a3618e5c7bf732fcf7983",
+      "previousRollout": "fa7a71b2b3f9aea5788e105e72c0942cbad66ec5",
+      "latestMain": "a9d4dce1364aaa136825f69d1cf1cbe74cf69ec9"
+    },
+    {
+      "path": "public/manufacture-v2/planner/index.html",
+      "effective": "978dbe15c784ed4e08f97fba32bc7f0a96fb8541",
+      "rollout": "636536d33f86ebfb259185ad6d7b99442c33a31f",
+      "previousRollout": "246bcfce2b32d1beec52c2ee56607a70ba40e941",
+      "latestMain": "978dbe15c784ed4e08f97fba32bc7f0a96fb8541"
+    },
+    {
+      "path": "public/manufacture-v2/planner/planner-ui.mjs",
+      "effective": "e96ebfe5bf54d8260cb72fce7befe81753b8528d",
+      "rollout": "6584fa006068f640df46825578a0e18617029b82",
+      "previousRollout": "312f0633dc367c5b5ed59d5282c5908e3466fc72",
+      "latestMain": "e96ebfe5bf54d8260cb72fce7befe81753b8528d"
+    },
+    {
+      "path": "public/manufacture/app.js",
+      "effective": "91542378d6dd6e301fe732c84f3b8e95e8063363",
+      "rollout": "0c8ff0fc2bf3324c4bdadd28be7ea2a14c234840",
+      "previousRollout": "2a60d1720378921a06a11a21f13138e65f206da0",
+      "latestMain": "91542378d6dd6e301fe732c84f3b8e95e8063363"
+    },
+    {
+      "path": "public/manufacture/index.html",
+      "effective": "9cb231014b271d2ed66ec5e2740d66039721478e",
+      "rollout": "fd46c10d89eb8982ac6f03aae1e5f324d9010f78",
+      "previousRollout": "7b49b523a7f38f7f120f4e4def74307498261ce7",
+      "latestMain": "9cb231014b271d2ed66ec5e2740d66039721478e"
+    },
+    {
+      "path": "public/research-v2/forward/forward-app.js",
+      "effective": "6d4352696769c3249680baf60da2f3f8449979db",
+      "rollout": "b3b8052b18cd1fba8e2d81d1789dd5985d3e8b81",
+      "previousRollout": "0424b5dce757a943eebe3c88bc92917cb23b3899",
+      "latestMain": "6d4352696769c3249680baf60da2f3f8449979db"
+    },
+    {
+      "path": "public/research-v2/forward/forward-core.js",
+      "effective": "e2b2f7011c63ccbd30d8132f504823972ed6375f",
+      "rollout": "df21450f57051c64803d44288cee508356d1f27f",
+      "previousRollout": "12c5037078432770f90e28d863ec1ef5a26a4f9f",
+      "latestMain": "3d32a3dbab22f0d3fa310447eacb8254f699baf4"
+    },
+    {
+      "path": "public/research-v2/forward/index.html",
+      "effective": "84f9ae3aa3250cd4914235d4f60bd6179a01ff90",
+      "rollout": "d2a92086b43ec485af14f8da6efa0d9b9b0c94ae",
+      "previousRollout": "5cc2cd1682b893ce8e9c7f8128ab534ea574a5cd",
+      "latestMain": "84f9ae3aa3250cd4914235d4f60bd6179a01ff90"
+    },
+    {
+      "path": "public/research-v2/forward/registered-routes.js",
+      "effective": "54714da258fac994f315255c72139c3ade6b9e80",
+      "rollout": "598ecbc32bf2eeb5dbd83556c85fddb4cabc064e",
+      "previousRollout": "c85b6320acd0d1d16d1ce6c7985cee7b97ec90c3",
+      "latestMain": "54714da258fac994f315255c72139c3ade6b9e80"
+    },
+    {
+      "path": "public/research-v2/forward/reward-chain-producer.mjs",
+      "effective": "7b9f5ad821442070880930106edcf3aaa5736fe4",
+      "rollout": "ab9daa5c4ed7d677fa53d89cf09b6f0fbe4eb6ad",
+      "previousRollout": "2f8de848d723db4ca77899399e36000f389cd78c",
+      "latestMain": "7b9f5ad821442070880930106edcf3aaa5736fe4"
+    },
+    {
+      "path": "public/research-v2/forward/reward-route-producer.mjs",
+      "effective": "9edc159358164e1bbd45233e03f963bc6adb12e3",
+      "rollout": "b43391120914c67624ea8b4011c338f47107b948",
+      "previousRollout": "d37fc0509c54084b13425ebe9661e044fd940e6e",
+      "latestMain": "9edc159358164e1bbd45233e03f963bc6adb12e3"
+    },
+    {
+      "path": "public/research-v2/forward/root-route-browser.mjs",
+      "effective": "bc684c421d3dd3c334efe2f3f5c2a426a7cf3c7f",
+      "rollout": "b1faa116bd459f951faecdcbd40ae52b3cb36108",
+      "previousRollout": "061de2d6d9cb023962df08a6f8517d13235090a9",
+      "latestMain": "bc684c421d3dd3c334efe2f3f5c2a426a7cf3c7f"
+    },
+    {
+      "path": "public/research-v2/forward/specimen-route-producer.mjs",
+      "effective": "97d01c46808a48a84dd7552a97247a667e9b0a24",
+      "rollout": "4abab45a84016ddfa2c98e5003331c94b24cb821",
+      "previousRollout": "81741b51f7dc0c5511b89a8f314fedf0a04d7d40",
+      "latestMain": "97d01c46808a48a84dd7552a97247a667e9b0a24"
+    },
+    {
+      "path": "public/research-v2/index.html",
+      "effective": "1f01b035dd547206901a4adeb56c36d41f98ecc9",
+      "rollout": "f4abb6d375fe2e6cfc0feac613ebe87016d3b50e",
+      "previousRollout": "b1c941cf7e80f922c63854794bf7a39197ba1d73",
+      "latestMain": "1f01b035dd547206901a4adeb56c36d41f98ecc9"
+    },
+    {
+      "path": "public/research/index.html",
+      "effective": "1b19e9e0e2202bc39babe652d51310c91154e82f",
+      "rollout": "c9b57f789dafcc6f5ec3cd116c1797c2265bcaa0",
+      "previousRollout": "12ef3578b46ae42d856e97ce863e63be6ada8b2d",
+      "latestMain": "1b19e9e0e2202bc39babe652d51310c91154e82f"
+    },
+    {
+      "path": "public/soldiers/index.html",
+      "effective": "03dddc8962e7b8702d3e57bc9ba0d1ec13f99d8e",
+      "rollout": "03dddc8962e7b8702d3e57bc9ba0d1ec13f99d8e",
+      "previousRollout": "03dddc8962e7b8702d3e57bc9ba0d1ec13f99d8e",
+      "latestMain": "ce8131b0a9db5453a8479257e8e68004ad414a4f"
+    },
+    {
+      "path": "public/soldiers/modern/acquisition-tech-view.js",
+      "effective": "8042e7653800f3bad8e212a272ac6c2f2ec81d6c",
+      "rollout": "da2a4aa851edd4fcc58cc523104948255728245d",
+      "previousRollout": "7315d0daecc854396f5d8388e6edfdd7d2a4a229",
+      "latestMain": "e9e95fb1bf68f8ddb70329ca8400efb04f73e13c"
+    },
+    {
+      "path": "public/soldiers/modern/app.js",
+      "effective": "68e4d765e84c402ae43f7cf498235b7f8b41ee4c",
+      "rollout": "487cf26fe5570ccc7513b1fe7d3f3b2b4e2f6385",
+      "previousRollout": "b7c0b35fce67d6b02680b9d68a3b3dd90f58ffce",
+      "latestMain": "aca48b523d21fefb11c5988c82d7b893724e7900"
+    },
+    {
+      "path": "public/soldiers/modern/campaign-proof.js",
+      "effective": "dd18606f2102e564cfbafb52052210cdafbded6c",
+      "rollout": "a42dd9c248911c4e14fb8a907741e1c57f917ba6",
+      "previousRollout": "eee38eb3126e87fe5a82d8086cfc63c55ce84669",
+      "latestMain": "fe6849c5eb7802b8632f236510f6779b066fedb8"
+    },
+    {
+      "path": "public/soldiers/modern/canonical-rules-v170.js",
+      "effective": "7766b5893160d5d1a8965f73fac41ec2846732c3",
+      "rollout": "8d5834969baddae8851f50ef6a847271c0f09d21",
+      "previousRollout": "2d8c9fc3760fdf72bc673658482473fe2c7ecec5",
+      "latestMain": "7766b5893160d5d1a8965f73fac41ec2846732c3"
+    },
+    {
+      "path": "public/soldiers/modern/career-context-step.js",
+      "effective": "c97aa665bd4c5d69220310f364f497d9a88fe3a7",
+      "rollout": "5e6fbf73d4037a3f3cc268d16893c785722231ab",
+      "previousRollout": "954be74ed3e35989afbb134d074c3513565f7588",
+      "latestMain": "c97aa665bd4c5d69220310f364f497d9a88fe3a7"
+    },
+    {
+      "path": "public/soldiers/modern/comparison-main.js",
+      "effective": "347d6874c7e37cc5612fe1f9efafba740d7a50e7",
+      "rollout": "8f0a53222d0d42abc46a32edbc2016a8344071ef",
+      "previousRollout": "200039f2f8d679b073b56816bdf08fc4050a4231",
+      "latestMain": "59215f36637e9f467b323ceaa01ba1f6bcde9a3e"
+    },
+    {
+      "path": "public/soldiers/modern/education-endgame.js",
+      "effective": "d47dd5c0558363d72e8d11aa0e19d874f9839c29",
+      "rollout": "b283592bd2facf1c5282bc9e73331930181bef11",
+      "previousRollout": "f037a21f4a44cf732fedea302ae5d8c470c219ea",
+      "latestMain": "d47dd5c0558363d72e8d11aa0e19d874f9839c29"
+    },
+    {
+      "path": "public/soldiers/modern/foundation-research-planner-context-v2.js",
+      "effective": "3821a96f06fced19147b261daf3127f90fbc6301",
+      "rollout": "05bc42bd703d38a749d5fa9cdac91803e8423d6f",
+      "previousRollout": "29fd30472de6cd7ef373a224292108609634808c",
+      "latestMain": "3821a96f06fced19147b261daf3127f90fbc6301"
+    },
+    {
+      "path": "public/soldiers/modern/foundation-research-planner-context-v3-branch.js",
+      "effective": "c84382ed0f4b3e5e9a872f004b5a8d3f59c40a15",
+      "rollout": "ea0e7a5e8531b7474201d99ed63016627862c9d1",
+      "previousRollout": "c520b5c45f4aac351acd50dad5ae2fc2e1aa6b17",
+      "latestMain": "c84382ed0f4b3e5e9a872f004b5a8d3f59c40a15"
+    },
+    {
+      "path": "public/soldiers/modern/foundation-research-planner.js",
+      "effective": "a791c585f5cb9731a1103aec114f802c3a7462cd",
+      "rollout": "665974bdce7d64ab3733ec09d26de7dd2565a041",
+      "previousRollout": "e5ac5d6c9d9345d00e6997b063793436a7e868a4",
+      "latestMain": "a791c585f5cb9731a1103aec114f802c3a7462cd"
+    },
+    {
+      "path": "public/soldiers/modern/index.html",
+      "effective": "ab2469db422e2d061c8cad656467e6a99675c783",
+      "rollout": "82b563ee555ea66adfdf1dc30c1e0fab9dd8fbfa",
+      "previousRollout": "e0bb287bdd8a44fe93843af58de47e620999166c",
+      "latestMain": "c285490d4c06003f7394446cb279a61870c50f1f"
+    },
+    {
+      "path": "public/soldiers/modern/logical-research-route.js",
+      "effective": "7eb6d075a6a009b800f5ab38906b4ea42dd2c9a7",
+      "rollout": "65f8a35ba66a6f3315874743946d0bcf61dc6c1e",
+      "previousRollout": "53e3aae9ba7cd91da2918ae677c7f9d3e91b8f33",
+      "latestMain": "1cd4b19942f12500b2e052fcea279f6c9a8e9134"
+    },
+    {
+      "path": "public/soldiers/modern/normalized-career-browser-transport.js",
+      "effective": "0e902bbaa1e449777c42b34c7e0f1c4e6db85933",
+      "rollout": "0e902bbaa1e449777c42b34c7e0f1c4e6db85933",
+      "previousRollout": "0e902bbaa1e449777c42b34c7e0f1c4e6db85933",
+      "latestMain": null
+    },
+    {
+      "path": "public/soldiers/modern/origin-route-tiebreak.js",
+      "effective": "deb42f4cc57b8fa6f7cd640ed7b97ac4a02e4e19",
+      "rollout": "b76191c940aa6aef017171ce978562c3bbf0e7d0",
+      "previousRollout": "bc073ebdaf04bc3b563a1dd0b5c1937ee7221871",
+      "latestMain": "deb42f4cc57b8fa6f7cd640ed7b97ac4a02e4e19"
+    },
+    {
+      "path": "public/soldiers/modern/origin-witness.js",
+      "effective": "3236dac8e093d8e27f8e482c24dc6f77b5bb888c",
+      "rollout": "d9bd9a34d63ee525ab78a6e6e1c5dd38f4522461",
+      "previousRollout": "25eb35c7dbd0d0f204386d4b1a8db4d19ef1d10f",
+      "latestMain": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+    },
+    {
+      "path": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+      "effective": "4890878a5826615ef0301fa0d3e03b882a5fd7d4",
+      "rollout": "4890878a5826615ef0301fa0d3e03b882a5fd7d4",
+      "previousRollout": "595a4259a34bb02660f344a68ba9612ab08d75f3",
+      "latestMain": "4890878a5826615ef0301fa0d3e03b882a5fd7d4"
+    },
+    {
+      "path": "public/soldiers/modern/route-finder.js",
+      "effective": "3bc848b79bcada7ca8c561c44566afe2707cadcb",
+      "rollout": "0d4c24cb4ba6d1cb71ecf27f433628e79be1b670",
+      "previousRollout": "171ac9b4947907b2c5369054fe8106b1831aa2c2",
+      "latestMain": "3bc848b79bcada7ca8c561c44566afe2707cadcb"
+    },
+    {
+      "path": "public/soldiers/modern/score-12.js",
+      "effective": "f515510e7771d671287bb6ca48d0f81cf82a3b0e",
+      "rollout": "399b59d67c8a940240a84a6aea6380af9c25a808",
+      "previousRollout": "662ff88868dbca6837fcd5c69be7b3f4d8d8af75",
+      "latestMain": "f515510e7771d671287bb6ca48d0f81cf82a3b0e"
+    },
+    {
+      "path": "public/soldiers/modern/score-growth-12.js",
+      "effective": "88023bb4d07bd2df509013fb154056ea4f5f03e9",
+      "rollout": "33b42bbaaad4082bc1a5761576315375379081e4",
+      "previousRollout": "16e844fd23a11c042af6029b807bafcb5aa7ecae",
+      "latestMain": "88023bb4d07bd2df509013fb154056ea4f5f03e9"
+    },
+    {
+      "path": "public/soldiers/modern/specimen-supply.js",
+      "effective": "818530649330018a2731985ab25ea6b33bff9077",
+      "rollout": "818530649330018a2731985ab25ea6b33bff9077",
+      "previousRollout": "818530649330018a2731985ab25ea6b33bff9077",
+      "latestMain": "6f2ae904beb24ee695dd019720046d6cd178c873"
+    },
+    {
+      "path": "public/soldiers/modern/structural-routes-view-v175.js",
+      "effective": "9f8a855088535e26423a726a307cfd447e703b91",
+      "rollout": "273c2839aef8e00ae84ea1fe4908c512ea8e7f6d",
+      "previousRollout": "e8eb1883c63d0048e88fa4fb22d5c31aab89edfc",
+      "latestMain": "9f8a855088535e26423a726a307cfd447e703b91"
+    },
+    {
+      "path": "public/soldiers/modern/terminal-career-details.js",
+      "effective": "d4a139f640bfc40a77ff1bde8ea30870b5ff0398",
+      "rollout": "d4a139f640bfc40a77ff1bde8ea30870b5ff0398",
+      "previousRollout": "d4a139f640bfc40a77ff1bde8ea30870b5ff0398",
+      "latestMain": null
+    },
+    {
+      "path": "public/tech-research-chronology.js",
+      "effective": "013ac0e3d0c2fa31cd998f1c7ec689e5a26d1f5e",
+      "rollout": "6c8a3cb95134da75d8d1fca2062b3acd2b579b40",
+      "previousRollout": "cb1e1bc499454fbf3264544f9d05b8f1a2b9927f",
+      "latestMain": "013ac0e3d0c2fa31cd998f1c7ec689e5a26d1f5e"
+    },
+    {
+      "path": "public/tech-v2.js",
+      "effective": "66d1484906471c3dfc615aa313d655295a97d2c6",
+      "rollout": "310aa470af484639ea40184b6c8e225984ffa833",
+      "previousRollout": "c7ed919511e15cc595f3d78948302ff88aac16b8",
+      "latestMain": "66d1484906471c3dfc615aa313d655295a97d2c6"
+    },
+    {
+      "path": "public/trainings/index.html",
+      "effective": "82d10b41b9e51422b01c2a421bc15902a0c1f06c",
+      "rollout": "82d10b41b9e51422b01c2a421bc15902a0c1f06c",
+      "previousRollout": "82d10b41b9e51422b01c2a421bc15902a0c1f06c",
+      "latestMain": "a3488cb8c5febba2be57bd82a23fb86c83ca6424"
+    },
+    {
+      "path": "public/research-v2/forward/incremental-lab-frontier.mjs",
+      "effective": "35830376189b02e0aa208da8e9d68ddef79483ef",
+      "rollout": "35830376189b02e0aa208da8e9d68ddef79483ef",
+      "previousRollout": "35830376189b02e0aa208da8e9d68ddef79483ef",
+      "latestMain": null
+    }
+  ],
+  "rewrites": [
+    {
+      "from": "public/branch-soldier-atlas-branch-compare-core.js",
+      "to": "public/branch-soldier-atlas-career-core.js",
+      "kind": "static-import",
+      "old": "./branch-soldier-atlas-career-core.js?v=29",
+      "new": "./branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 1
+    },
+    {
+      "from": "public/branch-soldier-atlas-branch-compare.js",
+      "to": "public/branch-soldier-atlas-branch-compare-core.js",
+      "kind": "static-import",
+      "old": "./branch-soldier-atlas-branch-compare-core.js?v=30",
+      "new": "./branch-soldier-atlas-branch-compare-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 1
+    },
+    {
+      "from": "public/branch-soldier-atlas-branch-compare.js",
+      "to": "public/branch-soldier-atlas-career-core.js",
+      "kind": "static-import",
+      "old": "./branch-soldier-atlas-career-core.js?v=29",
+      "new": "./branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 2
+    },
+    {
+      "from": "public/branch-soldier-atlas-career.js",
+      "to": "public/db-runtime.js",
+      "kind": "static-import",
+      "old": "./db-runtime.js",
+      "new": "./db-runtime.js?v=xpz-c-whole-candidate-54-3",
+      "line": 1
+    },
+    {
+      "from": "public/branch-soldier-atlas-career.js",
+      "to": "public/data/soldier-career-normalized-v1-direct.js",
+      "kind": "static-import",
+      "old": "./data/soldier-career-normalized-v1-direct.js?v=20261202-alt4-forward-10",
+      "new": "./data/soldier-career-normalized-v1-direct.js?v=xpz-c-whole-candidate-54-3",
+      "line": 2
+    },
+    {
+      "from": "public/branch-soldier-atlas-career.js",
+      "to": "public/soldiers/modern/logical-research-route.js",
+      "kind": "static-import",
+      "old": "./soldiers/modern/logical-research-route.js?v=20261202-primary-completion-2",
+      "new": "./soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-3",
+      "line": 7
+    },
+    {
+      "from": "public/branch-soldier-atlas-career.js",
+      "to": "public/branch-soldier-atlas-career-core.js",
+      "kind": "static-import",
+      "old": "./branch-soldier-atlas-career-core.js?v=20261130-wide-career-production-1",
+      "new": "./branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 8
+    },
+    {
+      "from": "public/branch-soldier-atlas-career.js",
+      "to": "public/branch-soldier-atlas-route-filter.js",
+      "kind": "static-import",
+      "old": "./branch-soldier-atlas-route-filter.js?v=20261130-current-replay-filter-1",
+      "new": "./branch-soldier-atlas-route-filter.js?v=xpz-c-whole-candidate-54-3",
+      "line": 9
+    },
+    {
+      "from": "public/branch-soldier-atlas-career.js",
+      "to": "public/branch-soldier-atlas-branch-compare-core.js",
+      "kind": "static-import",
+      "old": "./branch-soldier-atlas-branch-compare-core.js?v=30",
+      "new": "./branch-soldier-atlas-branch-compare-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 10
+    },
+    {
+      "from": "public/branch-soldier-atlas-career.js",
+      "to": "public/branch-soldier-atlas-table-core.js",
+      "kind": "static-import",
+      "old": "./branch-soldier-atlas-table-core.js?v=20261201-active-branch-1",
+      "new": "./branch-soldier-atlas-table-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 11
+    },
+    {
+      "from": "public/branch-soldier-atlas-career.js",
+      "to": "public/soldiers/modern/acquisition-tech-view.js",
+      "kind": "static-import",
+      "old": "./soldiers/modern/acquisition-tech-view.js?v=20261202-primary-completion-2",
+      "new": "./soldiers/modern/acquisition-tech-view.js?v=xpz-c-whole-candidate-54-3",
+      "line": 19
+    },
+    {
+      "from": "public/branch-soldier-atlas-career.js",
+      "to": "public/soldiers/modern/canonical-rules-v170.js",
+      "kind": "static-import",
+      "old": "./soldiers/modern/canonical-rules-v170.js",
+      "new": "./soldiers/modern/canonical-rules-v170.js?v=xpz-c-whole-candidate-54-3",
+      "line": 20
+    },
+    {
+      "from": "public/branch-soldier-atlas-role-core.js",
+      "to": "public/branch-soldier-atlas-career-core.js",
+      "kind": "static-import",
+      "old": "./branch-soldier-atlas-career-core.js?v=29",
+      "new": "./branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 1
+    },
+    {
+      "from": "public/branch-soldier-atlas-role.js",
+      "to": "public/branch-soldier-atlas-role-core.js",
+      "kind": "static-import",
+      "old": "./branch-soldier-atlas-role-core.js?v=31",
+      "new": "./branch-soldier-atlas-role-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 1
+    },
+    {
+      "from": "public/branch-soldier-atlas-route-filter.js",
+      "to": "public/branch-soldier-atlas-career-core.js",
+      "kind": "static-import",
+      "old": "./branch-soldier-atlas-career-core.js?v=46-completion",
+      "new": "./branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 1
+    },
+    {
+      "from": "public/branch-soldier-atlas-route-filter.js",
+      "to": "public/branch-soldier-atlas-table-core.js",
+      "kind": "static-import",
+      "old": "./branch-soldier-atlas-table-core.js?v=46-completion",
+      "new": "./branch-soldier-atlas-table-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 2
+    },
+    {
+      "from": "public/branch-soldier-atlas-table-core.js",
+      "to": "public/branch-soldier-atlas-career-core.js",
+      "kind": "static-import",
+      "old": "./branch-soldier-atlas-career-core.js?v=46-completion",
+      "new": "./branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 1
+    },
+    {
+      "from": "public/branch-soldier-results.js",
+      "to": "public/db-runtime.js",
+      "kind": "static-import",
+      "old": "./db-runtime.js",
+      "new": "./db-runtime.js?v=xpz-c-whole-candidate-54-3",
+      "line": 6
+    },
+    {
+      "from": "public/branch-soldier-results.js",
+      "to": "public/branch-soldier-atlas-career-core.js",
+      "kind": "static-import",
+      "old": "./branch-soldier-atlas-career-core.js?v=105-no-medal-bonus",
+      "new": "./branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 7
+    },
+    {
+      "from": "public/branch-soldier-results.js",
+      "to": "public/branch-soldier-atlas-route-filter.js",
+      "kind": "static-import",
+      "old": "./branch-soldier-atlas-route-filter.js?v=49-economy",
+      "new": "./branch-soldier-atlas-route-filter.js?v=xpz-c-whole-candidate-54-3",
+      "line": 8
+    },
+    {
+      "from": "public/branch-soldier-results.js",
+      "to": "public/branch-soldier-atlas-table-core.js",
+      "kind": "static-import",
+      "old": "./branch-soldier-atlas-table-core.js?v=49-economy",
+      "new": "./branch-soldier-atlas-table-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 9
+    },
+    {
+      "from": "public/branch-soldier-results.js",
+      "to": "public/soldiers/modern/logical-research-route.js",
+      "kind": "dynamic-literal",
+      "old": "./soldiers/modern/logical-research-route.js?v=20261201-four-root-5",
+      "new": "./soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-3",
+      "line": 84
+    },
+    {
+      "from": "public/captains/index.html",
+      "to": "public/branch-soldier-results.js",
+      "kind": "html-script",
+      "old": "../branch-soldier-results.js?v=20261201-four-root-5",
+      "new": "../branch-soldier-results.js?v=xpz-c-whole-candidate-54-3",
+      "line": 248
+    },
+    {
+      "from": "public/crafts/app.js",
+      "to": "public/db-runtime.js",
+      "kind": "static-import",
+      "old": "../db-runtime.js",
+      "new": "../db-runtime.js?v=xpz-c-whole-candidate-54-3",
+      "line": 1
+    },
+    {
+      "from": "public/crafts/index.html",
+      "to": "public/crafts/app.js",
+      "kind": "html-script",
+      "old": "app.js?v=large-db-perf-20261011",
+      "new": "app.js?v=xpz-c-whole-candidate-54-3",
+      "line": 37
+    },
+    {
+      "from": "public/facilities/app.js",
+      "to": "public/tech-research-chronology.js",
+      "kind": "dynamic-literal",
+      "old": "../tech-research-chronology.js?v=20261202-primary-completion-2",
+      "new": "../tech-research-chronology.js?v=xpz-c-whole-candidate-54-3",
+      "line": 156
+    },
+    {
+      "from": "public/facilities/index.html",
+      "to": "public/facilities/app.js",
+      "kind": "html-script",
+      "old": "app.js?v=20261202-primary-completion-2",
+      "new": "app.js?v=xpz-c-whole-candidate-54-3",
+      "line": 51
+    },
+    {
+      "from": "public/items-v2/app.js",
+      "to": "public/tech-research-chronology.js",
+      "kind": "dynamic-literal",
+      "old": "../tech-research-chronology.js?v=20261202-primary-completion-2",
+      "new": "../tech-research-chronology.js?v=xpz-c-whole-candidate-54-3",
+      "line": 107
+    },
+    {
+      "from": "public/items-v2/index.html",
+      "to": "public/items-v2/app.js",
+      "kind": "html-script",
+      "old": "./app.js?v=20261202-primary-completion-2",
+      "new": "./app.js?v=xpz-c-whole-candidate-54-3",
+      "line": 9
+    },
+    {
+      "from": "public/items/app.js",
+      "to": "public/soldiers/modern/acquisition-tech-view.js",
+      "kind": "dynamic-literal",
+      "old": "../soldiers/modern/acquisition-tech-view.js?v=20261201-shared-manufacture-stock-1",
+      "new": "../soldiers/modern/acquisition-tech-view.js?v=xpz-c-whole-candidate-54-3",
+      "line": 339
+    },
+    {
+      "from": "public/items/app.js",
+      "to": "public/soldiers/modern/acquisition-tech-view.js",
+      "kind": "dynamic-literal",
+      "old": "../soldiers/modern/acquisition-tech-view.js?v=20261201-shared-manufacture-stock-1",
+      "new": "../soldiers/modern/acquisition-tech-view.js?v=xpz-c-whole-candidate-54-3",
+      "line": 381
+    },
+    {
+      "from": "public/items/index.html",
+      "to": "public/items/app.js",
+      "kind": "html-script",
+      "old": "./app.js?v=20261201-shared-manufacture-stock-1",
+      "new": "./app.js?v=xpz-c-whole-candidate-54-3",
+      "line": 78
+    },
+    {
+      "from": "public/manufacture-v2/index.html",
+      "to": "public/tech-v2.js",
+      "kind": "html-script",
+      "old": "../tech-v2.js?v=20261202-first-paint-1",
+      "new": "../tech-v2.js?v=xpz-c-whole-candidate-54-3",
+      "line": 7
+    },
+    {
+      "from": "public/manufacture-v2/planner/index.html",
+      "to": "public/manufacture-v2/planner/planner-ui.mjs",
+      "kind": "html-script",
+      "old": "./planner-ui.mjs?v=20261202-primary-completion-2",
+      "new": "./planner-ui.mjs?v=xpz-c-whole-candidate-54-3",
+      "line": 10
+    },
+    {
+      "from": "public/manufacture-v2/planner/planner-ui.mjs",
+      "to": "public/tech-research-chronology.js",
+      "kind": "dynamic-literal",
+      "old": "../../tech-research-chronology.js?v=20261202-primary-completion-2",
+      "new": "../../tech-research-chronology.js?v=xpz-c-whole-candidate-54-3",
+      "line": 186
+    },
+    {
+      "from": "public/manufacture/app.js",
+      "to": "public/db-runtime.js",
+      "kind": "static-import",
+      "old": "../db-runtime.js",
+      "new": "../db-runtime.js?v=xpz-c-whole-candidate-54-3",
+      "line": 1
+    },
+    {
+      "from": "public/manufacture/app.js",
+      "to": "public/tech-research-chronology.js",
+      "kind": "dynamic-literal",
+      "old": "../tech-research-chronology.js?v=20261201-shared-manufacture-stock-1",
+      "new": "../tech-research-chronology.js?v=xpz-c-whole-candidate-54-3",
+      "line": 190
+    },
+    {
+      "from": "public/manufacture/index.html",
+      "to": "public/manufacture/app.js",
+      "kind": "html-script",
+      "old": "app.js?v=20261201-shared-manufacture-stock-1",
+      "new": "app.js?v=xpz-c-whole-candidate-54-3",
+      "line": 59
+    },
+    {
+      "from": "public/research-v2/forward/forward-app.js",
+      "to": "public/soldiers/modern/logical-research-route.js",
+      "kind": "static-import",
+      "old": "../../soldiers/modern/logical-research-route.js?v=20261202-primary-completion-2",
+      "new": "../../soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-3",
+      "line": 1
+    },
+    {
+      "from": "public/research-v2/forward/forward-app.js",
+      "to": "public/db-runtime.js",
+      "kind": "static-import",
+      "old": "../../db-runtime.js",
+      "new": "../../db-runtime.js?v=xpz-c-whole-candidate-54-3",
+      "line": 4
+    },
+    {
+      "from": "public/research-v2/forward/forward-app.js",
+      "to": "public/research-v2/forward/forward-core.js",
+      "kind": "static-import",
+      "old": "./forward-core.js?v=20261201-map-condition-1",
+      "new": "./forward-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 5
+    },
+    {
+      "from": "public/research-v2/forward/forward-app.js",
+      "to": "public/research-v2/forward/registered-routes.js",
+      "kind": "static-import",
+      "old": "./registered-routes.js?v=20261130-event-timeline-5",
+      "new": "./registered-routes.js?v=xpz-c-whole-candidate-54-3",
+      "line": 6
+    },
+    {
+      "from": "public/research-v2/forward/forward-app.js",
+      "to": "public/research-v2/forward/root-route-browser.mjs",
+      "kind": "static-import",
+      "old": "./root-route-browser.mjs?v=20261202-candidate-browser-1",
+      "new": "./root-route-browser.mjs?v=xpz-c-whole-candidate-54-3",
+      "line": 7
+    },
+    {
+      "from": "public/research-v2/forward/index.html",
+      "to": "public/research-v2/forward/forward-app.js",
+      "kind": "html-script",
+      "old": "./forward-app.js?v=20261202-candidate-browser-1",
+      "new": "./forward-app.js?v=xpz-c-whole-candidate-54-3",
+      "line": 26
+    },
+    {
+      "from": "public/research-v2/forward/registered-routes.js",
+      "to": "public/research-v2/forward/forward-core.js",
+      "kind": "static-import",
+      "old": "./forward-core.js?v=20261130-event-timeline-5",
+      "new": "./forward-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 3
+    },
+    {
+      "from": "public/research-v2/forward/reward-chain-producer.mjs",
+      "to": "public/research-v2/forward/root-route-browser.mjs",
+      "kind": "static-import",
+      "old": "./root-route-browser.mjs",
+      "new": "./root-route-browser.mjs?v=xpz-c-whole-candidate-54-3",
+      "line": 4
+    },
+    {
+      "from": "public/research-v2/forward/reward-route-producer.mjs",
+      "to": "public/research-v2/forward/root-route-browser.mjs",
+      "kind": "static-import",
+      "old": "./root-route-browser.mjs",
+      "new": "./root-route-browser.mjs?v=xpz-c-whole-candidate-54-3",
+      "line": 2
+    },
+    {
+      "from": "public/research-v2/forward/root-route-browser.mjs",
+      "to": "public/soldiers/modern/logical-research-route.js",
+      "kind": "static-import",
+      "old": "../../soldiers/modern/logical-research-route.js?v=20261202-primary-completion-2",
+      "new": "../../soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-3",
+      "line": 1
+    },
+    {
+      "from": "public/research-v2/forward/specimen-route-producer.mjs",
+      "to": "public/research-v2/forward/root-route-browser.mjs",
+      "kind": "static-import",
+      "old": "./root-route-browser.mjs",
+      "new": "./root-route-browser.mjs?v=xpz-c-whole-candidate-54-3",
+      "line": 2
+    },
+    {
+      "from": "public/research-v2/index.html",
+      "to": "public/tech-v2.js",
+      "kind": "html-script",
+      "old": "../tech-v2.js?v=20261202-first-paint-1",
+      "new": "../tech-v2.js?v=xpz-c-whole-candidate-54-3",
+      "line": 7
+    },
+    {
+      "from": "public/research/index.html",
+      "to": "public/items/app.js",
+      "kind": "html-script",
+      "old": "../items/app.js?v=20261201-shared-manufacture-stock-1",
+      "new": "../items/app.js?v=xpz-c-whole-candidate-54-3",
+      "line": 111
+    },
+    {
+      "from": "public/soldiers/modern/acquisition-tech-view.js",
+      "to": "public/soldiers/modern/logical-research-route.js",
+      "kind": "dynamic-literal",
+      "old": "./logical-research-route.js?v=20261202-primary-completion-2",
+      "new": "./logical-research-route.js?v=xpz-c-whole-candidate-54-3",
+      "line": 69
+    },
+    {
+      "from": "public/soldiers/modern/acquisition-tech-view.js",
+      "to": "public/soldiers/modern/logical-research-route.js",
+      "kind": "dynamic-literal",
+      "old": "./logical-research-route.js?v=20261202-primary-completion-2",
+      "new": "./logical-research-route.js?v=xpz-c-whole-candidate-54-3",
+      "line": 131
+    },
+    {
+      "from": "public/soldiers/modern/acquisition-tech-view.js",
+      "to": "public/soldiers/modern/logical-research-route.js",
+      "kind": "dynamic-literal",
+      "old": "./logical-research-route.js?v=20261202-primary-completion-2",
+      "new": "./logical-research-route.js?v=xpz-c-whole-candidate-54-3",
+      "line": 140
+    },
+    {
+      "from": "public/soldiers/modern/acquisition-tech-view.js",
+      "to": "public/soldiers/modern/logical-research-route.js",
+      "kind": "dynamic-literal",
+      "old": "./logical-research-route.js?v=20261202-primary-completion-2",
+      "new": "./logical-research-route.js?v=xpz-c-whole-candidate-54-3",
+      "line": 167
+    },
+    {
+      "from": "public/soldiers/modern/app.js",
+      "to": "public/db-runtime.js",
+      "kind": "static-import",
+      "old": "../../db-runtime.js",
+      "new": "../../db-runtime.js?v=xpz-c-whole-candidate-54-3",
+      "line": 2
+    },
+    {
+      "from": "public/soldiers/modern/app.js",
+      "to": "public/soldiers/modern/canonical-rules-v170.js",
+      "kind": "static-import",
+      "old": "./canonical-rules-v170.js?v=20261130-gate-repair-6",
+      "new": "./canonical-rules-v170.js?v=xpz-c-whole-candidate-54-3",
+      "line": 3
+    },
+    {
+      "from": "public/soldiers/modern/app.js",
+      "to": "public/branch-soldier-atlas-career.js",
+      "kind": "static-import",
+      "old": "../../branch-soldier-atlas-career.js?v=20261201-four-root-5",
+      "new": "../../branch-soldier-atlas-career.js?v=xpz-c-whole-candidate-54-3",
+      "line": 5
+    },
+    {
+      "from": "public/soldiers/modern/app.js",
+      "to": "public/branch-soldier-atlas-career-core.js",
+      "kind": "static-import",
+      "old": "../../branch-soldier-atlas-career-core.js?v=111-overcap-successors",
+      "new": "../../branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 6
+    },
+    {
+      "from": "public/soldiers/modern/app.js",
+      "to": "public/branch-soldier-atlas-table-core.js",
+      "kind": "static-import",
+      "old": "../../branch-soldier-atlas-table-core.js?v=49-economy",
+      "new": "../../branch-soldier-atlas-table-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 7
+    },
+    {
+      "from": "public/soldiers/modern/app.js",
+      "to": "public/soldiers/modern/terminal-career-details.js",
+      "kind": "static-import",
+      "old": "./terminal-career-details.js?v=1",
+      "new": "./terminal-career-details.js?v=xpz-c-whole-candidate-54-3",
+      "line": 13
+    },
+    {
+      "from": "public/soldiers/modern/app.js",
+      "to": "public/soldiers/modern/origin-witness.js",
+      "kind": "static-import",
+      "old": "./origin-witness.js?v=20261105-campaign-context-1",
+      "new": "./origin-witness.js?v=xpz-c-whole-candidate-54-3",
+      "line": 15
+    },
+    {
+      "from": "public/soldiers/modern/app.js",
+      "to": "public/soldiers/modern/score-12.js",
+      "kind": "static-import",
+      "old": "./score-12.js",
+      "new": "./score-12.js?v=xpz-c-whole-candidate-54-3",
+      "line": 18
+    },
+    {
+      "from": "public/soldiers/modern/app.js",
+      "to": "public/soldiers/modern/score-growth-12.js",
+      "kind": "static-import",
+      "old": "./score-growth-12.js",
+      "new": "./score-growth-12.js?v=xpz-c-whole-candidate-54-3",
+      "line": 19
+    },
+    {
+      "from": "public/soldiers/modern/app.js",
+      "to": "public/soldiers/modern/education-endgame.js",
+      "kind": "static-import",
+      "old": "./education-endgame.js?v=20261107-endgame-choice-1",
+      "new": "./education-endgame.js?v=xpz-c-whole-candidate-54-3",
+      "line": 20
+    },
+    {
+      "from": "public/soldiers/modern/app.js",
+      "to": "public/soldiers/modern/origin-route-tiebreak.js",
+      "kind": "static-import",
+      "old": "./origin-route-tiebreak.js?v=20261106-vector-audit-4",
+      "new": "./origin-route-tiebreak.js?v=xpz-c-whole-candidate-54-3",
+      "line": 21
+    },
+    {
+      "from": "public/soldiers/modern/app.js",
+      "to": "public/soldiers/modern/acquisition-tech-view.js",
+      "kind": "static-import",
+      "old": "./acquisition-tech-view.js?v=20261201-four-root-5",
+      "new": "./acquisition-tech-view.js?v=xpz-c-whole-candidate-54-3",
+      "line": 25
+    },
+    {
+      "from": "public/soldiers/modern/app.js",
+      "to": "public/soldiers/modern/logical-research-route.js",
+      "kind": "dynamic-literal",
+      "old": "./logical-research-route.js?v=20261201-four-root-5",
+      "new": "./logical-research-route.js?v=xpz-c-whole-candidate-54-3",
+      "line": 1307
+    },
+    {
+      "from": "public/soldiers/modern/app.js",
+      "to": "public/soldiers/modern/logical-research-route.js",
+      "kind": "dynamic-literal",
+      "old": "./logical-research-route.js?v=20261201-four-root-5",
+      "new": "./logical-research-route.js?v=xpz-c-whole-candidate-54-3",
+      "line": 1320
+    },
+    {
+      "from": "public/soldiers/modern/app.js",
+      "to": "public/soldiers/modern/logical-research-route.js",
+      "kind": "dynamic-literal",
+      "old": "./logical-research-route.js?v=20261201-four-root-5",
+      "new": "./logical-research-route.js?v=xpz-c-whole-candidate-54-3",
+      "line": 1326
+    },
+    {
+      "from": "public/soldiers/modern/campaign-proof.js",
+      "to": "public/soldiers/modern/specimen-supply.js",
+      "kind": "static-import",
+      "old": "./specimen-supply.js?v=20261201-map-condition-1",
+      "new": "./specimen-supply.js?v=xpz-c-whole-candidate-54-3",
+      "line": 8
+    },
+    {
+      "from": "public/soldiers/modern/canonical-rules-v170.js",
+      "to": "public/soldiers/modern/structural-routes-view-v175.js",
+      "kind": "static-import",
+      "old": "./structural-routes-view-v175.js?v=20261202-completion-order-1",
+      "new": "./structural-routes-view-v175.js?v=xpz-c-whole-candidate-54-3",
+      "line": 1
+    },
+    {
+      "from": "public/soldiers/modern/career-context-step.js",
+      "to": "public/soldiers/modern/origin-witness.js",
+      "kind": "static-import",
+      "old": "./origin-witness.js?v=20261130-event-timeline-5",
+      "new": "./origin-witness.js?v=xpz-c-whole-candidate-54-3",
+      "line": 5
+    },
+    {
+      "from": "public/soldiers/modern/comparison-main.js",
+      "to": "public/db-runtime.js",
+      "kind": "static-import",
+      "old": "../../db-runtime.js",
+      "new": "../../db-runtime.js?v=xpz-c-whole-candidate-54-3",
+      "line": 1
+    },
+    {
+      "from": "public/soldiers/modern/comparison-main.js",
+      "to": "public/branch-soldier-atlas-career.js",
+      "kind": "static-import",
+      "old": "../../branch-soldier-atlas-career.js?v=20261202-alt4-forward-10",
+      "new": "../../branch-soldier-atlas-career.js?v=xpz-c-whole-candidate-54-3",
+      "line": 3
+    },
+    {
+      "from": "public/soldiers/modern/comparison-main.js",
+      "to": "public/soldiers/modern/normalized-career-browser-transport.js",
+      "kind": "static-import",
+      "old": "./normalized-career-browser-transport.js",
+      "new": "./normalized-career-browser-transport.js?v=xpz-c-whole-candidate-54-3",
+      "line": 6
+    },
+    {
+      "from": "public/soldiers/modern/comparison-main.js",
+      "to": "public/soldiers/modern/terminal-career-details.js",
+      "kind": "static-import",
+      "old": "./terminal-career-details.js?v=1",
+      "new": "./terminal-career-details.js?v=xpz-c-whole-candidate-54-3",
+      "line": 7
+    },
+    {
+      "from": "public/soldiers/modern/comparison-main.js",
+      "to": "public/soldiers/modern/score-12.js",
+      "kind": "static-import",
+      "old": "./score-12.js",
+      "new": "./score-12.js?v=xpz-c-whole-candidate-54-3",
+      "line": 8
+    },
+    {
+      "from": "public/soldiers/modern/comparison-main.js",
+      "to": "public/soldiers/modern/score-growth-12.js",
+      "kind": "static-import",
+      "old": "./score-growth-12.js",
+      "new": "./score-growth-12.js?v=xpz-c-whole-candidate-54-3",
+      "line": 10
+    },
+    {
+      "from": "public/soldiers/modern/comparison-main.js",
+      "to": "public/branch-soldier-atlas-career-core.js",
+      "kind": "static-import",
+      "old": "../../branch-soldier-atlas-career-core.js?v=20261130-wide-career-production-1",
+      "new": "../../branch-soldier-atlas-career-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 11
+    },
+    {
+      "from": "public/soldiers/modern/education-endgame.js",
+      "to": "public/soldiers/modern/score-12.js",
+      "kind": "static-import",
+      "old": "./score-12.js",
+      "new": "./score-12.js?v=xpz-c-whole-candidate-54-3",
+      "line": 4
+    },
+    {
+      "from": "public/soldiers/modern/foundation-research-planner-context-v2.js",
+      "to": "public/soldiers/modern/origin-witness.js",
+      "kind": "static-import",
+      "old": "./origin-witness.js",
+      "new": "./origin-witness.js?v=xpz-c-whole-candidate-54-3",
+      "line": 3
+    },
+    {
+      "from": "public/soldiers/modern/foundation-research-planner-context-v3-branch.js",
+      "to": "public/soldiers/modern/origin-witness.js",
+      "kind": "static-import",
+      "old": "./origin-witness.js",
+      "new": "./origin-witness.js?v=xpz-c-whole-candidate-54-3",
+      "line": 4
+    },
+    {
+      "from": "public/soldiers/modern/foundation-research-planner.js",
+      "to": "public/soldiers/modern/origin-witness.js",
+      "kind": "static-import",
+      "old": "./origin-witness.js",
+      "new": "./origin-witness.js?v=xpz-c-whole-candidate-54-3",
+      "line": 3
+    },
+    {
+      "from": "public/soldiers/modern/index.html",
+      "to": "public/branch-soldier-atlas-table.css",
+      "kind": "html-stylesheet",
+      "old": "../../branch-soldier-atlas-table.css?v=40-mobile-origin",
+      "new": "../../branch-soldier-atlas-table.css?v=xpz-c-whole-candidate-54-3",
+      "line": 14
+    },
+    {
+      "from": "public/soldiers/modern/index.html",
+      "to": "public/soldiers/modern/comparison-main.js",
+      "kind": "html-script",
+      "old": "comparison-main.js?v=20261206-origin-integrity-2",
+      "new": "comparison-main.js?v=xpz-c-whole-candidate-54-3",
+      "line": 65
+    },
+    {
+      "from": "public/soldiers/modern/logical-research-route.js",
+      "to": "public/soldiers/modern/specimen-supply.js",
+      "kind": "static-import",
+      "old": "./specimen-supply.js?v=20261204-logical-funding",
+      "new": "./specimen-supply.js?v=xpz-c-whole-candidate-54-3",
+      "line": 6
+    },
+    {
+      "from": "public/soldiers/modern/logical-research-route.js",
+      "to": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+      "kind": "static-import",
+      "old": "./precomputed-research-seeds-v10.js?v=20",
+      "new": "./precomputed-research-seeds-v10.js?v=xpz-c-whole-candidate-54-3",
+      "line": 7
+    },
+    {
+      "from": "public/soldiers/modern/logical-research-route.js",
+      "to": "public/research-v2/forward/forward-core.js",
+      "kind": "static-import",
+      "old": "../../research-v2/forward/forward-core.js?v=20261201-coproduct-1",
+      "new": "../../research-v2/forward/forward-core.js?v=xpz-c-whole-candidate-54-3",
+      "line": 44
+    },
+    {
+      "from": "public/soldiers/modern/logical-research-route.js",
+      "to": "public/soldiers/modern/origin-witness.js",
+      "kind": "static-import",
+      "old": "./origin-witness.js?v=20261201-coproduct-1",
+      "new": "./origin-witness.js?v=xpz-c-whole-candidate-54-3",
+      "line": 46
+    },
+    {
+      "from": "public/soldiers/modern/logical-research-route.js",
+      "to": "public/soldiers/modern/campaign-proof.js",
+      "kind": "static-import",
+      "old": "./campaign-proof.js?v=20261201-coproduct-1",
+      "new": "./campaign-proof.js?v=xpz-c-whole-candidate-54-3",
+      "line": 51
+    },
+    {
+      "from": "public/soldiers/modern/logical-research-route.js",
+      "to": "public/soldiers/modern/career-context-step.js",
+      "kind": "static-import",
+      "old": "./career-context-step.js?v=20261130-context-transform-1",
+      "new": "./career-context-step.js?v=xpz-c-whole-candidate-54-3",
+      "line": 3278
+    },
+    {
+      "from": "public/soldiers/modern/origin-route-tiebreak.js",
+      "to": "public/soldiers/modern/score-12.js",
+      "kind": "static-import",
+      "old": "./score-12.js",
+      "new": "./score-12.js?v=xpz-c-whole-candidate-54-3",
+      "line": 4
+    },
+    {
+      "from": "public/soldiers/modern/origin-witness.js",
+      "to": "public/soldiers/modern/specimen-supply.js",
+      "kind": "static-import",
+      "old": "./specimen-supply.js?v=20261201-map-condition-1",
+      "new": "./specimen-supply.js?v=xpz-c-whole-candidate-54-3",
+      "line": 2
+    },
+    {
+      "from": "public/soldiers/modern/origin-witness.js",
+      "to": "public/soldiers/modern/campaign-proof.js",
+      "kind": "static-import",
+      "old": "./campaign-proof.js?v=20261201-coproduct-1",
+      "new": "./campaign-proof.js?v=xpz-c-whole-candidate-54-3",
+      "line": 5
+    },
+    {
+      "from": "public/soldiers/modern/route-finder.js",
+      "to": "public/soldiers/modern/campaign-proof.js",
+      "kind": "static-import",
+      "old": "./campaign-proof.js",
+      "new": "./campaign-proof.js?v=xpz-c-whole-candidate-54-3",
+      "line": 7
+    },
+    {
+      "from": "public/soldiers/modern/score-12.js",
+      "to": "public/soldiers/modern/origin-witness.js",
+      "kind": "static-import",
+      "old": "./origin-witness.js",
+      "new": "./origin-witness.js?v=xpz-c-whole-candidate-54-3",
+      "line": 5
+    },
+    {
+      "from": "public/soldiers/modern/score-growth-12.js",
+      "to": "public/soldiers/modern/score-12.js",
+      "kind": "static-import",
+      "old": "./score-12.js",
+      "new": "./score-12.js?v=xpz-c-whole-candidate-54-3",
+      "line": 7
+    },
+    {
+      "from": "public/soldiers/modern/structural-routes-view-v175.js",
+      "to": "public/soldiers/modern/logical-research-route.js",
+      "kind": "static-import",
+      "old": "./logical-research-route.js?v=20261202-primary-completion-2",
+      "new": "./logical-research-route.js?v=xpz-c-whole-candidate-54-3",
+      "line": 2
+    },
+    {
+      "from": "public/soldiers/modern/structural-routes-view-v175.js",
+      "to": "public/soldiers/modern/acquisition-tech-view.js",
+      "kind": "static-import",
+      "old": "./acquisition-tech-view.js?v=20261202-primary-completion-2",
+      "new": "./acquisition-tech-view.js?v=xpz-c-whole-candidate-54-3",
+      "line": 3
+    },
+    {
+      "from": "public/tech-research-chronology.js",
+      "to": "public/db-runtime.js",
+      "kind": "static-import",
+      "old": "./db-runtime.js",
+      "new": "./db-runtime.js?v=xpz-c-whole-candidate-54-3",
+      "line": 3
+    },
+    {
+      "from": "public/tech-research-chronology.js",
+      "to": "public/soldiers/modern/logical-research-route.js",
+      "kind": "dynamic-literal",
+      "old": "./soldiers/modern/logical-research-route.js?v=20261202-primary-completion-2",
+      "new": "./soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-3",
+      "line": 79
+    },
+    {
+      "from": "public/tech-v2.js",
+      "to": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+      "kind": "dynamic-script-root-url",
+      "old": "soldiers/modern/precomputed-research-seeds-v10.js?v=20",
+      "new": "soldiers/modern/precomputed-research-seeds-v10.js?v=xpz-c-whole-candidate-54-3",
+      "line": 35
+    },
+    {
+      "from": "public/tech-v2.js",
+      "to": "public/tech-research-chronology.js",
+      "kind": "dynamic-script-root-url",
+      "old": "tech-research-chronology.js?v=20261202-primary-completion-2",
+      "new": "tech-research-chronology.js?v=xpz-c-whole-candidate-54-3",
+      "line": 151
+    },
+    {
+      "from": "public/research-v2/forward/forward-core.js",
+      "to": "public/soldiers/modern/origin-witness.js",
+      "kind": "static-import",
+      "old": "../../soldiers/modern/origin-witness.js?v=20261201-coproduct-1",
+      "new": "../../soldiers/modern/origin-witness.js?v=xpz-c-whole-candidate-54-3",
+      "line": 4
+    },
+    {
+      "from": "public/research-v2/forward/forward-core.js",
+      "to": "public/soldiers/modern/specimen-supply.js",
+      "kind": "static-import",
+      "old": "../../soldiers/modern/specimen-supply.js?v=20261201-map-condition-1",
+      "new": "../../soldiers/modern/specimen-supply.js?v=xpz-c-whole-candidate-54-3",
+      "line": 5
+    },
+    {
+      "from": "public/research-v2/forward/forward-core.js",
+      "to": "public/soldiers/modern/career-context-step.js",
+      "kind": "static-import",
+      "old": "../../soldiers/modern/career-context-step.js?v=20261130-context-transform-1",
+      "new": "../../soldiers/modern/career-context-step.js?v=xpz-c-whole-candidate-54-3",
+      "line": 13
+    },
+    {
+      "from": "public/research-v2/forward/forward-core.js",
+      "to": "public/research-v2/forward/incremental-lab-frontier.mjs",
+      "kind": "static-import",
+      "old": "./incremental-lab-frontier.mjs",
+      "new": "./incremental-lab-frontier.mjs?v=xpz-c-whole-candidate-54-3",
+      "line": 1
+    }
+  ],
+  "productionChanged": false,
+  "browserTested": false,
+  "adoptedByA": false,
+  "finalAdmission": false,
+  "next": "Review seed engine identity mismatches with A; independently test exact selected adoption, not stale prior overlay. Data metadata equality is not effective identity."
+}

@@ -70,6 +70,7 @@ const result={
     chronologyWitnesses:sources.reduce((n,s)=>n+s.replayedChortCandidates,0),
     certifiedGlobalMaxima:0
   },
+  permittedBodies:audit.types.map(b=>({...b,sourceOrigins:audit.origins.filter(o=>o.soldierType===b.id).length})),
   sources
 };
 assert.equal(result.summary.sourceOrigins,42);

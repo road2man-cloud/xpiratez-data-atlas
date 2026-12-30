@@ -1,0 +1,78 @@
+{
+  "schema": "XPZ_C_REV54_ORIGIN_REFERENCE_EVIDENCE_V1",
+  "parent": "b67a8b17ab809ec0a48fde2509f356430c9fd3fc",
+  "candidate": "f79a3a39fc0170f73bba9d8b0eb57970fc7a049c",
+  "tree": "f0d5ce2cd8e0674ed82911300c8aca6f5bc37c65",
+  "changes": {
+    "public/soldiers/modern/index.html": "ff22437eb8dabf73649e01b94aa0f647839302d6",
+    "public/soldiers/modern/comparison-main.js": "4fcab8c0849e833924f29ac18ff52c3609469547",
+    "tools/check-soldier-modern-browser.mjs": "31079c1a50137634aa9894bb48a6033b0371ca44",
+    "public/soldiers/modern/origin-depth-reference.js": "560c171c86cc377952da1665e2b39d59f8e2b906",
+    "public/soldiers/modern/origin-depth-reference.css": "96e51992723933b890c890ccfa3fd04967d4fc95",
+    "tools/check-soldier-origin-reference-contract.mjs": "a41170febf0479665d97983136cceacf971abec8"
+  },
+  "testBlob": "a41170febf0479665d97983136cceacf971abec8",
+  "moduleBlob": "560c171c86cc377952da1665e2b39d59f8e2b906",
+  "styleBlob": "96e51992723933b890c890ccfa3fd04967d4fc95",
+  "browserResult": "c674cd8973d9186f3d727b888531c84d43e741e1",
+  "stageResult": "5dfce229c8851772076ec28a177c164ae1114cc9",
+  "fixture": "f690c5e930920a15bd6b192be895a75b60f91a52",
+  "stageScript": "1fdd57fe737351aac5af10f5b9b3acb72fe77548",
+  "browser": {
+    "ok": true,
+    "origins": 72,
+    "withDepth": 72,
+    "maxDepth": 16,
+    "damsel": 16,
+    "damselWitness": "CAREER12:17bf9e355069f91810da5a08",
+    "legacyCoverage": {
+      "branches": 2280,
+      "witnesses": 75609,
+      "conditionalPaths": 10153,
+      "unifiedDepth": 12,
+      "careerPaths": 2945,
+      "careerDepth": 21,
+      "structuralDepth": 8,
+      "updatedOrigins": 2,
+      "originCount": 72,
+      "budgetCandidates": 253,
+      "originRepresentatives": 4463,
+      "extraBranchRepresentatives": 2600
+    },
+    "registered": 16237,
+    "fixed": 7,
+    "testedFixed": 7,
+    "metadata": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+    "mobile": {
+      "viewport": 390,
+      "page": 390,
+      "shell": 366,
+      "table": 665,
+      "sticky": "sticky"
+    },
+    "negative": {
+      "ok": false,
+      "status": "rejected",
+      "text": "과거 등록 근거 표시 중단: 공통 원장 지문 불일치",
+      "tables": 0
+    },
+    "errors": []
+  },
+  "requests": 107,
+  "verifiedAssets": 101,
+  "syntaxPassed": true,
+  "browserPassed": true,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/c-0001": "53207e2d4d558c32dc3993ee64d477b579ea59c4",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "b67a8b17ab809ec0a48fde2509f356430c9fd3fc"
+  },
+  "remaining": [
+    "Legacy positive pruning tail and obsolete catalogSummary, Chort terminal/education and recruitment-condition selectors: map exact current views or restore scoped source-backed features; preserve all old facts and thresholds",
+    "Archived branch tamper rejection and remaining legacy modal assertions",
+    "A adoption, complete mandatory publication gate, operating Pages verification"
+  ]
+}

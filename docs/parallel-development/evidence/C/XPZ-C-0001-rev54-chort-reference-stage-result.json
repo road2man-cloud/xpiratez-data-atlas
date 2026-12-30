@@ -1,0 +1,27 @@
+{
+  "schema": "XPZ_C_REV54_CHORT_REFERENCE_STAGE_V1",
+  "old": "f79a3a39fc0170f73bba9d8b0eb57970fc7a049c",
+  "candidate": "09dfb1ffbe938e6f7144b296f00637aa46cdec39",
+  "tree": "d7ae752d3ea1b12700ffcb327601a90147f90c11",
+  "changes": {
+    "public/soldiers/modern/chort-readiness.html": "437bd21a19b961d42d7b3abcf394a835825c82b9",
+    "public/soldiers/modern/chort-readiness.js": "b52ca1f9ead7842f44c4de3fd992d3221d13acb1",
+    "tools/check-soldier-chort-readiness-browser.mjs": "f70fdd5f728ee482cae0dbe723248240cb74a05a",
+    "tools/check-soldier-modern-browser.mjs": "e17d5bf4036d1acb48c68cdb0aff44e1836f4764",
+    "tools/check-soldier-chort-reference-contract.mjs": "76283794540522f85836bff203baa94eb1031de6",
+    "tools/check-soldier-chort-source-contract.mjs": "3c99bffa2edf5fa8029f02ad12e7f110d42bdd34",
+    "tools/build-soldier-chort-readiness.mjs": "b1e371ea314a1be25bc0957883d30be29adf6c8e",
+    "public/data/soldier-chort-readiness.json": "4a9a8cb348abf5e65aee011ec5488abf95b8a52d"
+  },
+  "token": "xpz-c-whole-candidate-54-10-chort1",
+  "syntaxPassed": true,
+  "browserPassed": false,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "refs": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/c-0001": "5f6ad6d8f32e23de9b86de627586cb352b42132c",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "f79a3a39fc0170f73bba9d8b0eb57970fc7a049c"
+  }
+}

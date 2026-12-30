@@ -1,0 +1,25 @@
+{
+  "schema": "XPZ_C_REV54_BODY_REFERENCE_STAGE_V1",
+  "old": "a10ba0ed45e119816e0b8928d185b5022d580c43",
+  "candidate": "b67a8b17ab809ec0a48fde2509f356430c9fd3fc",
+  "tree": "8e49887f47da8417d80acd70bf458dd7f4a43f7f",
+  "changes": {
+    "public/soldiers/modern/index.html": "56117bff754498ab670483ee9a7fc1ba5eea4bc4",
+    "public/soldiers/modern/comparison-main.js": "67bed66780f8de2f7c3841d22e2c48f5f23fd139",
+    "tools/check-soldier-modern-browser.mjs": "ed1c7282b74866a6a8d46e338a701a9740f9582a",
+    "public/soldiers/modern/body-maxima-reference.js": "655da7d26c3a90b88ce3203eb5d8981514b2437a",
+    "public/soldiers/modern/body-maxima-reference.css": "643d109402f3eb58d961b5b9b40c7e7801afa410",
+    "tools/check-soldier-body-reference-contract.mjs": "478683ad9f22208ea724040990a57406283cf30e"
+  },
+  "token": "xpz-c-whole-candidate-54-10-body1",
+  "syntaxPassed": true,
+  "browserPassed": false,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "refs": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/c-0001": "d1ec1a5eff9326447780bf3fe66bb5791ea4f13e",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "a10ba0ed45e119816e0b8928d185b5022d580c43"
+  }
+}

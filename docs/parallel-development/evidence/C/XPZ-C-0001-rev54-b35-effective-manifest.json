@@ -1,0 +1,285 @@
+{
+  "schema": "XPZ_C_REV54_B35_EFFECTIVE_INTEGRATION_V1",
+  "old": "e3ef151e6ec1e1ba99726702701a50a504fa9394",
+  "main": "4b4e668da24c60fdc54f6c3c8888642372994d4c",
+  "a": "20e2eef844bfe93fde567cc867d083821c22bccd",
+  "b": "2582a7d2a28faba49be8bc817e8c0882d54950de",
+  "sourceMetadata": "a16408dc92af6f7377511843533c12749fbb43c79508b8c194f9680ca49c751e",
+  "packageDigest": "d5841d464b4525352566112c15bc5b67c0a7ad1e46c3ea0b28a5a250d9eea3d6",
+  "scope": {
+    "book": "STR_BOOK_OF_SORCERY",
+    "quantity": 1,
+    "months": [
+      0,
+      34,
+      35
+    ],
+    "trigger": "STR_GDX_104",
+    "successResearch": "STR_LOC_GDX_HOUSE_DONE",
+    "bounty": "STR_FOWLER_SWORD",
+    "bountyCount": 1
+  },
+  "changedCode": [
+    {
+      "path": "public/soldiers/modern/specimen-supply.js",
+      "previous": "818530649330018a2731985ab25ea6b33bff9077",
+      "after": "c7167793a9b885271ffb97a5efbd4c0e929918b7"
+    },
+    {
+      "path": "public/research-v2/forward/forward-core.js",
+      "previous": "27544d34146e362f6e23da5f42954e21b92356bc",
+      "after": "a4f3bee5e1844d3de303f6451b4bf6c46efdd65b"
+    },
+    {
+      "path": ".github/workflows/produce-soldier-chronology.yml",
+      "previous": "f55199fb6fa50b7fcb317aa95cd28ad61bd91b83",
+      "after": "fb5b480c1973e644f5fa4d73934d0c48889efff3"
+    },
+    {
+      "path": "tools/build-soldier-chronology-publication.mjs",
+      "previous": "c52c96a57156761f587032d7686b8b1f73710b55",
+      "after": "ad48ce85f6dfd2da369a4a0124c14376f1aa5ba9"
+    },
+    {
+      "path": "public/branch-soldier-atlas-career.js",
+      "previous": "11cf63164a156247990d858e885246450f83a5fe",
+      "after": "d2a51675f57f567955c79ce7147b3bfa639d72af"
+    },
+    {
+      "path": "public/soldiers/modern/logical-research-route.js",
+      "previous": "45ba2b64bc4b5adc238e130e049d1b2e490a13b4",
+      "after": "a9ef0cde711952ef4c52ed8e9e491bf3cf9e562d"
+    },
+    {
+      "path": "public/soldiers/modern/acquisition-tech-view.js",
+      "previous": "ade52e4be55f0e40765f465e1285b810e7fa66e9",
+      "after": "689ca0a94301b93bc4d4eab09adc0237a373c664"
+    },
+    {
+      "path": "public/soldiers/modern/canonical-rules-v170.js",
+      "previous": "1ff39d3df6044dc98de68fc3b5b67202ecb3fdca",
+      "after": "abdc7566824bf2fec2dca1cda405931b3010b388"
+    },
+    {
+      "path": "public/branch-soldier-results.js",
+      "previous": "e5a712cd42333e99b090985e3ee51b525ea0f7bd",
+      "after": "970b213cac3f27192a905f481d36692f2d054a8a"
+    },
+    {
+      "path": "public/captains/index.html",
+      "previous": "89ff0f82461c801da7b3a7aafe80686f50c93912",
+      "after": "b292e69fbdc19457874098acca241dfa8a382af0"
+    },
+    {
+      "path": "public/facilities/app.js",
+      "previous": "43d9c64bdc0fe439ac84cb8bb3b05289019bd7b2",
+      "after": "37d6367fb48f1ae8143c7b5a8fe235e23f86fbe2"
+    },
+    {
+      "path": "public/tech-research-chronology.js",
+      "previous": "6904550b0c2c8ee37d43860f3562707a3505a89f",
+      "after": "dd72b00a0cc5d61e30bc975a1ec4911f0bdbcbd7"
+    },
+    {
+      "path": "public/items-v2/app.js",
+      "previous": "b64402099e1f825ee3899d1c62839732726c5717",
+      "after": "84ec2318cf5897ac3d16e4c41064a24e1fb270c6"
+    },
+    {
+      "path": "public/items-v2/index.html",
+      "previous": "72f711ee93cec72236abccdb2a6ceafc30bf7734",
+      "after": "b561b0517024e2ea152673463075f50c44142c18"
+    },
+    {
+      "path": "public/items/app.js",
+      "previous": "b6459947f3779928b32da34ba2d68a839e21c7ef",
+      "after": "8ba191650dc4ac87c0eb85878a2a8c17e74a39e9"
+    },
+    {
+      "path": "public/items/index.html",
+      "previous": "d56042f0d3fb05d1d60a5f08ac935245c1e8d8da",
+      "after": "fa9a14ba8952c9ec935cef0ce50cf5558012b0d5"
+    },
+    {
+      "path": "public/manufacture-v2/planner/index.html",
+      "previous": "d2723b11052bb5847f4f1ea3371fba07d38a76e8",
+      "after": "f59702997bc603350fb59dbb3246d30b4b945570"
+    },
+    {
+      "path": "public/manufacture-v2/planner/planner-ui.mjs",
+      "previous": "134ef14145587da5d0a1c2d169b0cda81f8da833",
+      "after": "63d722e96202973a0e8fcc3d8a0b5f86c5473b65"
+    },
+    {
+      "path": "public/manufacture/app.js",
+      "previous": "75a176bbcba2ce7692a7bf13a79f7807a8c695f7",
+      "after": "0d2c409a5b9c59fb072f26b0a564f80e06c912e8"
+    },
+    {
+      "path": "public/research-v2/forward/forward-app.js",
+      "previous": "a6c7475d64e492ea3ec85ca2228f7e96bdbc8e1e",
+      "after": "0c562b2f9c57b90ce4378d4bac04e0e6fe5759fe"
+    },
+    {
+      "path": "public/research-v2/forward/registered-routes.js",
+      "previous": "bf992292db626bb6a248717e08a88c80dc3fe57c",
+      "after": "51eb3dbe0f293f4cc68dc263ebe36022f961a7f5"
+    },
+    {
+      "path": "public/research-v2/forward/root-route-browser.mjs",
+      "previous": "f9c417c0d7ada6c441b55a1c83d8b18d5f56841c",
+      "after": "eaf1e5db350508fd788b5d7ac7b7f2b3ee150e7a"
+    },
+    {
+      "path": "public/soldiers/modern/origin-witness.js",
+      "previous": "3db8ddf5ca508448048780c7b7bb28b022cd81e6",
+      "after": "2ec1d8b5e3230f482826bbbefb1b4680b76e9c1e"
+    },
+    {
+      "path": "public/soldiers/modern/career-context-step.js",
+      "previous": "5671e2c19b9bfbbe03ef47a0c7dc198ccc97ec87",
+      "after": "0893ed3bbb6751b39d4e1bf8d72296e1d04a7b07"
+    },
+    {
+      "path": "public/research-v2/forward/index.html",
+      "previous": "cd64f640122fc2abb8bb4e4fea2b33f461957372",
+      "after": "9a7e48d6b9670db2c9a306b7cdbb9047dfe72051"
+    },
+    {
+      "path": "public/research-v2/forward/reward-chain-producer.mjs",
+      "previous": "ed668d5cc27ea772f3e2b8972e52d488366fe498",
+      "after": "bfd7f2e858bef86437a075b51b926ba061ba27ae"
+    },
+    {
+      "path": "public/research-v2/forward/reward-route-producer.mjs",
+      "previous": "14e30c99d1034ec163197abe7d745ecf3ea35041",
+      "after": "95f4fe132798145d167dfad35eac2c03f5c0a23a"
+    },
+    {
+      "path": "public/research-v2/forward/specimen-route-producer.mjs",
+      "previous": "08cbf42fd13f1afef5adb7cb49775e6f4727e338",
+      "after": "a4b9626f869bf1697d2078d597ceab5fce47eb2b"
+    },
+    {
+      "path": "public/research/index.html",
+      "previous": "4ebe39185255d7f14ffa8627009365b0313c7641",
+      "after": "2be5f9c45c2bdff592e907d8ee9db2eb1630a62c"
+    },
+    {
+      "path": "public/soldiers/modern/app.js",
+      "previous": "a062e389c2d27575d2a184df0d9550234b11db86",
+      "after": "cd4fa17c7c5c64baf70dcb2d51800d1274902a0e"
+    },
+    {
+      "path": "public/soldiers/modern/score-12.js",
+      "previous": "8541541d7f74e81c1c3799b33ca08e67b30f748f",
+      "after": "b189f4e13e09d589f11dec2381877185c18ea5d6"
+    },
+    {
+      "path": "public/soldiers/modern/score-growth-12.js",
+      "previous": "3ec1845d4b153a502bf9f0d970fbd2c5b89e0359",
+      "after": "a202bb7a2fe39710525be3f1a03bc7a1c1109fbe"
+    },
+    {
+      "path": "public/soldiers/modern/education-endgame.js",
+      "previous": "f149f8de5617244304f0b6646133508f1d9e1c2b",
+      "after": "f08f392658b10121c41437c456998a89f9bf0f47"
+    },
+    {
+      "path": "public/soldiers/modern/origin-route-tiebreak.js",
+      "previous": "b78c53a4a34cdbc136f085deef43dfad57e6e051",
+      "after": "7a22ea9bea47b4bfc723fc52ae95a63ee376904c"
+    },
+    {
+      "path": "public/soldiers/modern/campaign-proof.js",
+      "previous": "f556af4e6cc39ac8dd117e0c73a264809795b4ef",
+      "after": "1bb30c790bd2ad149d5a257b1df7052d6f01f101"
+    },
+    {
+      "path": "public/soldiers/modern/structural-routes-view-v175.js",
+      "previous": "5318618687d57769a26e19e5da9fb9d61fa0b5e1",
+      "after": "5b30cc8d38d0ac21082ef76169895d9ece5b1455"
+    },
+    {
+      "path": "public/soldiers/modern/comparison-main.js",
+      "previous": "6f6692edcdd323f6d08c2e01675d9db20489b37f",
+      "after": "c30f44217a348cf09f692f6d785704f47c05c509"
+    },
+    {
+      "path": "public/soldiers/modern/foundation-research-planner-context-v2.js",
+      "previous": "d2e5324ed4c8b6170a2b3f3c66ecce2cef701c34",
+      "after": "6ad3cedc71b35d8414ed3726ca17d87265e0ff19"
+    },
+    {
+      "path": "public/soldiers/modern/foundation-research-planner-context-v3-branch.js",
+      "previous": "42a11a521135164c553a1b8f7fd3f2d55622adff",
+      "after": "ab8f7bd7ddd8b4cdaf5b18f6f1c4b47acff82b22"
+    },
+    {
+      "path": "public/soldiers/modern/foundation-research-planner.js",
+      "previous": "60697f9ab1451b42f43b9fc83f9a3ed8433c64ac",
+      "after": "752033512211678f0a468716e610f7ad0b280b27"
+    },
+    {
+      "path": "public/soldiers/modern/route-finder.js",
+      "previous": "0494bda1547d190d3809d481b19dd8111172e4f6",
+      "after": "51718df5d5e9eb588f45b97dfd8498f5235ef139"
+    },
+    {
+      "path": "public/all-origin-cap-frontier.js",
+      "previous": "89f76246f75f0510fa471dec0ea1704dd13ab102",
+      "after": "721d26809a9bdc87e756bedbe8287dd2e466890a"
+    },
+    {
+      "path": "public/captain-origin-proof.js",
+      "previous": "4e03f77cac3cbe503a1e87f2f1ca1c001d4f23e6",
+      "after": "327fb1eb4a59f9fe705c0542c927919cb8f4f3a4"
+    },
+    {
+      "path": "public/soldiers/modern/archived-branch-proof.js",
+      "previous": "44a29498de763a6adbd0f7035e7534a556f55344",
+      "after": "c133d86a3314245ef871af52b86d785ebc667d33"
+    },
+    {
+      "path": "public/soldiers/modern/chort-archive-reference.js",
+      "previous": "b31d1a486b245a453236bb799b6e36bdd03bc69a",
+      "after": "7ce1091953fe2462fc140ba4c281973eb1051de8"
+    },
+    {
+      "path": "public/soldiers/modern/education-reference.js",
+      "previous": "18ae97e92709726b7ee9ce6af2a6c2a44de8465d",
+      "after": "e54519d8f40f112a2a18a93dea1d50cfac50d095"
+    },
+    {
+      "path": "public/soldiers/modern/origin-score-reference.js",
+      "previous": "d98dc4ba41ca52d16114ac3aca619f420be8a830",
+      "after": "82168c27f2691ebc7acc7b96e6cf6683d6821841"
+    },
+    {
+      "path": "public/soldiers/modern/route-pruning-evidence.js",
+      "previous": "20cda6b8432a02ed2d13854d48259a56a7ca624c",
+      "after": "ca1fb3140f1d602f8c2e8601952bc2a10349eafe"
+    }
+  ],
+  "cache": {
+    "token": "xpz-c-whole-candidate-54-10-b35-effective1",
+    "graphPaths": 75,
+    "affected": 46,
+    "rewrites": 87,
+    "scope": "Prior reviewed graph plus current candidate changed public source; no fresh full dependency/browser audit"
+  },
+  "checks": {
+    "coreSyntax": true,
+    "fullReplay": false,
+    "browser": false,
+    "fullGate": false,
+    "production": false
+  },
+  "identity": "Actual prepared itemSupply, mission sources, scoped bounty, source metadata and catalog IDs included in ALT4 version. Five earlier omitted assets included; mapClaimKeys and mission receipts in state key. Career publication fingerprints effective supply/mission inputs. Historical tries and actions unchanged. No generated seed mutation.",
+  "limitations": "No fresh game or replay proof. Prior B35 evidence deliberately restricted to 0/34/35 month buckets. Raw index, source report, main seeds and direct checkpoint unchanged. A has not admitted this candidate. Current global effective identity migration and final gate still pending.",
+  "next": [
+    "A review and adopt effective projection plus identity changes; exercise existing full checkpoint once under changed engine, preserving history and exact unresolved prefix if any. No duplicate historical run.",
+    "Finish deferred integrated acceptance, including real direct links/captain/graph/empty-origin fixture and transport gate. Address actual failures only.",
+    "A-only main/Pages promotion after acceptance; do not dispatch main production from this branch."
+  ]
+}

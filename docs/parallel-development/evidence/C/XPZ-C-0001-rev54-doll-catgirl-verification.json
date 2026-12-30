@@ -1,0 +1,109 @@
+{
+  "schema": "XPZ_C_REV54_DOLL_CATGIRL_VERIFICATION_V1",
+  "candidate": "6dcb83e0545459e8388cf1420f0151ec443245ea",
+  "tree": "cc4cd40f7d155630318d6b03b1fdc6e5724fda76",
+  "changed": {
+    "tools/check-soldier-modern-browser.mjs": "15c657630718049265c0d5a323f308abfdb78170",
+    "tools/check-soldier-origin-score-reference-contract.mjs": "474d6ac6e212d7fd0f866b30da2d944e16e34154"
+  },
+  "exactRequests": 111,
+  "generatedRequests": 0,
+  "distinctRequestBlobs": 103,
+  "verifiedAssets": 104,
+  "testFinishedAt": "2026-12-10T23:02:52.565Z",
+  "test": {
+    "ok": true,
+    "origins": 72,
+    "archived": 4386,
+    "ordinary": 4325,
+    "growthCount": 4325,
+    "cells": 15552,
+    "paths": 144,
+    "distinctBest": 54,
+    "farmer": {
+      "grown": 1231,
+      "provisional": 646,
+      "birth": 415,
+      "birthMax": 548
+    },
+    "catgirl": {
+      "birthMin": 660,
+      "birthMax": 880,
+      "growth": 1147,
+      "provisional": 850,
+      "certified": null
+    },
+    "poltergeist": {
+      "birthMin": 395,
+      "birthMax": 1291,
+      "growth": 1408,
+      "provisional": 646,
+      "certified": null
+    },
+    "dollCat": {
+      "doll": {
+        "growth": 1311,
+        "provisional": 1082,
+        "shortCurrent": 1032,
+        "shortDepth": 1,
+        "peers": 3,
+        "alternate": "origin-archive:direct:STR_SOLDIER_DOLL:99250bd1d94a957d8720"
+      },
+      "catgirl": {
+        "growth": 1147,
+        "provisional": 850,
+        "mana": 40,
+        "rawArchiveTotal": 810,
+        "rawResearch": 654
+      },
+      "noWitnessOrigins": []
+    },
+    "mobile": {
+      "viewport": 390,
+      "page": 390,
+      "shell": 366,
+      "table": 830,
+      "sticky": "sticky"
+    },
+    "negative": {
+      "ok": false,
+      "status": "rejected",
+      "tables": 0,
+      "message": "출생 점수 표시 중단: 출생·등록 원장 지문 불일치"
+    },
+    "errors": []
+  },
+  "sourceAudit": {
+    "candidate": "e86e88b0c78e28ff599d3cfd7aa656f24562788c",
+    "path": "docs/parallel-development/evidence/C/XPZ-C-0001-rev54-score-source-result.json",
+    "blob": "fa78f424a3f14979a3234011d49a3d23905295db",
+    "unchangedAssets": 24
+  },
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "4b4e668da24c60fdc54f6c3c8888642372994d4c",
+    "refs/heads/worker/c-0001": "59a2291c970a02b970b0cf0e56088da81c8da0fb",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "65dc7a4c625dc173da992e0d1d4f5b15bfad7396"
+  },
+  "priorEvidence": "451da51ed91bcb66f0b9384afa329df8809fd69a",
+  "activeAtPublication": [
+    {
+      "head_sha": "aec695c7bb9cad70a50c28b3da93e8416a5f4841",
+      "id": 48668721052,
+      "name": "Large DB browser performance",
+      "status": "in_progress"
+    }
+  ],
+  "independentCI": {
+    "id": 48665712123,
+    "conclusion": "failure",
+    "headSha": "c21226c662cb1cc8239afdbab08699582d105b74",
+    "name": "Large DB browser performance",
+    "status": "completed"
+  },
+  "activePolicy": "preserve PR170 and independent jobs; no dispatch of known broken CI",
+  "pendingEvidenceRef": "refs/heads/worker/c-0001-evidence-pending-clone-route",
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "verifiedAt": "2026-12-10T23:04:25.902Z"
+}

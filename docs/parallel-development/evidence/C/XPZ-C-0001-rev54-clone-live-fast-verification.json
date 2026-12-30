@@ -1,0 +1,71 @@
+{
+  "schema": "XPZ_C_REV54_CLONE_LIVE_FAST_V1",
+  "candidate": "8486db83bbb7c22699135b8a76fafc18ab4c03b9",
+  "tree": "9e690c115378aa85d304fa9cb706ff031a60ac9d",
+  "changed": {
+    "public/branch-soldier-atlas-career.js": "4f5b201ae42dd4631d3d7b463fddb6407e69124b",
+    "public/soldiers/modern/chort-archive-reference.js": "b31d1a486b245a453236bb799b6e36bdd03bc69a",
+    "public/soldiers/modern/comparison-main.js": "bcee770eda38aca534ef04356a0c8fe44535c98d",
+    "public/soldiers/modern/index.html": "6745cd9c73e451cb44ecd250b674b6e68b593794",
+    "public/soldiers/modern/origin-score-reference.js": "d98dc4ba41ca52d16114ac3aca619f420be8a830"
+  },
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "4b4e668da24c60fdc54f6c3c8888642372994d4c",
+    "refs/heads/worker/c-0001": "59a2291c970a02b970b0cf0e56088da81c8da0fb",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "514454b3c40e9d0a00a3bc9a0aa5ba22ccd7c6c1"
+  },
+  "priorEvidence": "3c7663f552a0c124e86f23f509d983ed8b525268",
+  "activeAtPublication": [],
+  "syntaxPassed": true,
+  "targetedReplay": {
+    "ref": "514454b3c40e9d0a00a3bc9a0aa5ba22ccd7c6c1",
+    "candidate": "bd5c9804440d1e3960e2",
+    "sourceHash": "092fd6440803fb01887cf7b19a3cfdcf76da5f6ee3f17034dc677b6ffb7bdf1d",
+    "originalActions": 662,
+    "direct": {
+      "kind": "conditional-replayed",
+      "actions": 662,
+      "failedAt": null,
+      "reason": null,
+      "admitted": true,
+      "projection": {
+        "origin": "manufacture:STR_THEBAN_ASSAULT_CLONE",
+        "body": "STR_SOLDIER_PEASANT",
+        "current": [
+          98,
+          133,
+          65,
+          110,
+          92,
+          111,
+          85,
+          51,
+          49,
+          0,
+          115,
+          91
+        ],
+        "cap": [
+          98,
+          165,
+          65,
+          110,
+          92,
+          130,
+          95,
+          51,
+          49,
+          33,
+          115,
+          188
+        ]
+      }
+    },
+    "ms": 4100
+  },
+  "browserExecuted": false,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "recordedAt": "2026-12-11T01:34:11.157Z"
+}

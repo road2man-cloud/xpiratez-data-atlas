@@ -1,0 +1,25 @@
+{
+  "schema": "XPZ_C_REV54_ORIGIN_REFERENCE_STAGE_V1",
+  "old": "b67a8b17ab809ec0a48fde2509f356430c9fd3fc",
+  "candidate": "f79a3a39fc0170f73bba9d8b0eb57970fc7a049c",
+  "tree": "f0d5ce2cd8e0674ed82911300c8aca6f5bc37c65",
+  "changes": {
+    "public/soldiers/modern/index.html": "ff22437eb8dabf73649e01b94aa0f647839302d6",
+    "public/soldiers/modern/comparison-main.js": "4fcab8c0849e833924f29ac18ff52c3609469547",
+    "tools/check-soldier-modern-browser.mjs": "31079c1a50137634aa9894bb48a6033b0371ca44",
+    "public/soldiers/modern/origin-depth-reference.js": "560c171c86cc377952da1665e2b39d59f8e2b906",
+    "public/soldiers/modern/origin-depth-reference.css": "96e51992723933b890c890ccfa3fd04967d4fc95",
+    "tools/check-soldier-origin-reference-contract.mjs": "a41170febf0479665d97983136cceacf971abec8"
+  },
+  "token": "xpz-c-whole-candidate-54-10-origin1",
+  "syntaxPassed": true,
+  "browserPassed": false,
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "refs": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/c-0001": "53207e2d4d558c32dc3993ee64d477b579ea59c4",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "b67a8b17ab809ec0a48fde2509f356430c9fd3fc"
+  }
+}

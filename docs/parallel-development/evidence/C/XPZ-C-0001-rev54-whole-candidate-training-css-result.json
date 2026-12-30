@@ -1,0 +1,1999 @@
+{
+  "schema": "XPZ_C_REV54_WHOLE_CANDIDATE_TRAINING_CSS_V1",
+  "base": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "main": "3fc950addc5760a9beef8e44ac138bcdeb4778a5",
+  "c": "069263b392e01cb2351f109bf8ca321aabef1f8c",
+  "token": "xpz-c-whole-candidate-54-1",
+  "planBlob": "68f7d451c38c271a09ea1382c28e6f725a6274ea",
+  "fixture": {
+    "id": "STR_BASIC_FIREARMS_TRAINING",
+    "name": "기본 총기 훈련",
+    "profileId": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+    "profileName": "국가: 히든 익스팬스",
+    "body": "STR_SOLDIER_SLAVE",
+    "requires": [
+      "STR_BASIC_FIREARMS_TRAINING"
+    ],
+    "items": {},
+    "cost": 5000,
+    "transferTime": 0,
+    "recoveryTime": 7,
+    "flat": {
+      "tu": 0,
+      "stamina": 0,
+      "health": 0,
+      "bravery": 0,
+      "reactions": 3,
+      "firing": 10,
+      "throwing": 0,
+      "strength": 0,
+      "psiStrength": 0,
+      "psiSkill": 0,
+      "melee": 0,
+      "mana": 0
+    },
+    "trait": {
+      "tu": 0,
+      "stamina": 0,
+      "health": 0,
+      "bravery": 0,
+      "reactions": 0,
+      "firing": 0,
+      "throwing": 0,
+      "strength": 0,
+      "psiStrength": 0,
+      "psiSkill": 0,
+      "melee": 0,
+      "mana": 1
+    },
+    "fixed": {
+      "tu": 0,
+      "stamina": 0,
+      "health": 0,
+      "bravery": 0,
+      "reactions": 3,
+      "firing": 10,
+      "throwing": 0,
+      "strength": 0,
+      "psiStrength": 0,
+      "psiSkill": 0,
+      "melee": 0,
+      "mana": 1
+    },
+    "forbidden": [
+      "STR_BASIC_FIREARMS_TRAINING",
+      "STR_CAREER_SOLDIER"
+    ]
+  },
+  "dataBlob": "256b053b36e95e8eb0c73038662e722bb8b6449a",
+  "checks": [
+    "exact main actual training redirect drops detail ID and 620px hides origin; direct legacy parameters checked",
+    "whole candidate actual training chain preserves detail ID, opens real rule and chronology; direct legacy parameters checked",
+    "mobile 620px origin restored with exact stylesheet; desktop origin and birth row retained",
+    "all loaded affected resources use exact new token and bytes, existing cache reused",
+    "zero browser, server, console and HTTP errors"
+  ],
+  "cases": [
+    {
+      "phase": "old",
+      "nav": [
+        "http://127.0.0.1:2802/trainings/?training=STR_BASIC_FIREARMS_TRAINING&origin=profile%3Aevent%3ASTR_START_COUNTRY_NIGERIA_EVENT",
+        "http://127.0.0.1:2802/soldiers/?training=STR_BASIC_FIREARMS_TRAINING&profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT",
+        "http://127.0.0.1:2802/soldiers/modern/?profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT&training=STR_BASIC_FIREARMS_TRAINING"
+      ],
+      "initialFinal": "/soldiers/modern/?profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT&training=STR_BASIC_FIREARMS_TRAINING",
+      "intermediate": "/soldiers/?training=STR_BASIC_FIREARMS_TRAINING&profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT",
+      "detail": null,
+      "ui": {
+        "validation": "validated",
+        "routeStatus": "birth",
+        "metric": "birthMin",
+        "origin": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+        "rows": [
+          {
+            "key": "birth:event:STR_START_COUNTRY_NIGERIA_EVENT",
+            "origin": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+            "body": "STR_SOLDIER_SLAVE",
+            "status": "birth"
+          }
+        ],
+        "tableStatus": "loaded",
+        "errors": "",
+        "rowCount": "1개 원장 후보 (자동 재생 판정 전 포함) / 1개 필터 일치 · 원장상 완결 후보 0 · 조건부 0 · 출생 1 · 미연결 0 · 전체 병종 (코르트 포함) · 성장캡 초과 기초 195개 / 후속 499개 / 재료 연결 694개 (최종 미합산) · 현재 재생 완료 0개 · 생산 경로 재생 대기 0개 · 기존 원장 지배 판정 미적용 · 미재생 후보의 검색 조건 일치 미확정"
+      },
+      "mobile": {
+        "viewport": 620,
+        "media600": false,
+        "media640": true,
+        "origin": {
+          "text": "국가: 히든 익스팬스노예병",
+          "display": "none",
+          "position": "sticky",
+          "left": "32px",
+          "minWidth": "150px",
+          "width": "150px",
+          "maxWidth": "150px",
+          "rectWidth": 0,
+          "zIndex": "2"
+        },
+        "originHead": {
+          "text": "출생처",
+          "display": "none",
+          "position": "sticky",
+          "left": "32px",
+          "minWidth": "150px",
+          "width": "150px",
+          "maxWidth": "150px",
+          "rectWidth": 0,
+          "zIndex": "6"
+        },
+        "body": {
+          "text": "노예병",
+          "display": "table-cell",
+          "position": "sticky",
+          "left": "182px",
+          "minWidth": "102px",
+          "width": "102px",
+          "maxWidth": "102px",
+          "rectWidth": 102,
+          "zIndex": "2"
+        },
+        "bodyHead": {
+          "text": "최종 병종",
+          "display": "table-cell",
+          "position": "sticky",
+          "left": "182px",
+          "minWidth": "102px",
+          "width": "102px",
+          "maxWidth": "102px",
+          "rectWidth": 102,
+          "zIndex": "6"
+        },
+        "rowId": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+        "rowKey": "birth:event:STR_START_COUNTRY_NIGERIA_EVENT",
+        "tableWidth": 3284
+      },
+      "desktop": {
+        "viewport": 1000,
+        "media600": false,
+        "media640": false,
+        "origin": {
+          "text": "국가: 히든 익스팬스노예병",
+          "display": "table-cell",
+          "position": "sticky",
+          "left": "32px",
+          "minWidth": "150px",
+          "width": "150px",
+          "maxWidth": "150px",
+          "rectWidth": 150,
+          "zIndex": "2"
+        },
+        "originHead": {
+          "text": "출생처",
+          "display": "table-cell",
+          "position": "sticky",
+          "left": "32px",
+          "minWidth": "150px",
+          "width": "150px",
+          "maxWidth": "150px",
+          "rectWidth": 150,
+          "zIndex": "6"
+        },
+        "body": {
+          "text": "노예병",
+          "display": "table-cell",
+          "position": "sticky",
+          "left": "182px",
+          "minWidth": "102px",
+          "width": "102px",
+          "maxWidth": "102px",
+          "rectWidth": 102,
+          "zIndex": "2"
+        },
+        "bodyHead": {
+          "text": "최종 병종",
+          "display": "table-cell",
+          "position": "sticky",
+          "left": "182px",
+          "minWidth": "102px",
+          "width": "102px",
+          "maxWidth": "102px",
+          "rectWidth": 102,
+          "zIndex": "6"
+        },
+        "rowId": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+        "rowKey": "birth:event:STR_START_COUNTRY_NIGERIA_EVENT",
+        "tableWidth": 3254.46875
+      },
+      "actual": [
+        {
+          "p": "public/branch-soldier-atlas-table.css",
+          "query": "?v=39-shared",
+          "transferSize": 7177
+        },
+        {
+          "p": "public/soldiers/modern/comparison-main.js",
+          "query": "?v=20261202-alt4-forward-10",
+          "transferSize": 9025
+        },
+        {
+          "p": "public/db-runtime.js",
+          "query": "",
+          "transferSize": 84196
+        },
+        {
+          "p": "public/branch-soldier-atlas-career.js",
+          "query": "?v=20261202-alt4-forward-10",
+          "transferSize": 57058
+        },
+        {
+          "p": "public/soldiers/modern/score-12.js",
+          "query": "",
+          "transferSize": 4221
+        },
+        {
+          "p": "public/soldiers/modern/score-growth-12.js",
+          "query": "",
+          "transferSize": 4896
+        },
+        {
+          "p": "public/branch-soldier-atlas-career-core.js",
+          "query": "?v=20261130-wide-career-production-1",
+          "transferSize": 33682
+        },
+        {
+          "p": "public/data/soldier-career-normalized-v1-direct.js",
+          "query": "?v=20261202-alt4-forward-10",
+          "transferSize": 22279136
+        },
+        {
+          "p": "public/branch-soldier-atlas-route-filter.js",
+          "query": "?v=20261130-current-replay-filter-1",
+          "transferSize": 10119
+        },
+        {
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "query": "?v=20261202-primary-completion-2",
+          "transferSize": 281024
+        },
+        {
+          "p": "public/branch-soldier-atlas-branch-compare-core.js",
+          "query": "?v=30",
+          "transferSize": 3711
+        },
+        {
+          "p": "public/branch-soldier-atlas-table-core.js",
+          "query": "?v=20261201-active-branch-1",
+          "transferSize": 10523
+        },
+        {
+          "p": "public/soldiers/modern/canonical-rules-v170.js",
+          "query": "",
+          "transferSize": 10253
+        },
+        {
+          "p": "public/soldiers/modern/acquisition-tech-view.js",
+          "query": "?v=20261202-primary-completion-2",
+          "transferSize": 48699
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "",
+          "transferSize": 10934
+        },
+        {
+          "p": "public/branch-soldier-atlas-career-core.js",
+          "query": "?v=46-completion",
+          "transferSize": 33682
+        },
+        {
+          "p": "public/branch-soldier-atlas-table-core.js",
+          "query": "?v=46-completion",
+          "transferSize": 10523
+        },
+        {
+          "p": "public/branch-soldier-atlas-career-core.js",
+          "query": "?v=29",
+          "transferSize": 33682
+        },
+        {
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=20261204-logical-funding",
+          "transferSize": 14869
+        },
+        {
+          "p": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+          "query": "?v=20",
+          "transferSize": 4186555
+        },
+        {
+          "p": "public/research-v2/forward/forward-core.js",
+          "query": "?v=20261201-coproduct-1",
+          "transferSize": 9696
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=20261201-coproduct-1",
+          "transferSize": 10934
+        },
+        {
+          "p": "public/soldiers/modern/campaign-proof.js",
+          "query": "?v=20261201-coproduct-1",
+          "transferSize": 32600
+        },
+        {
+          "p": "public/soldiers/modern/career-context-step.js",
+          "query": "?v=20261130-context-transform-1",
+          "transferSize": 9430
+        },
+        {
+          "p": "public/soldiers/modern/structural-routes-view-v175.js",
+          "query": "?v=20261202-completion-order-1",
+          "transferSize": 14732
+        },
+        {
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=20261201-map-condition-1",
+          "transferSize": 14869
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=20261130-event-timeline-5",
+          "transferSize": 10934
+        }
+      ],
+      "cached": [
+        {
+          "p": "public/data/items-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        }
+      ],
+      "initiators": [
+        {
+          "p": "public/branch-soldier-atlas-table.css",
+          "url": "http://127.0.0.1:2802/branch-soldier-atlas-table.css?v=39-shared",
+          "type": "parser",
+          "initiator": "http://127.0.0.1:2802/soldiers/modern/?profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT&training=STR_BASIC_FIREARMS_TRAINING"
+        },
+        {
+          "p": "public/soldiers/modern/comparison-main.js",
+          "url": "http://127.0.0.1:2802/soldiers/modern/comparison-main.js?v=20261202-alt4-forward-10",
+          "type": "parser",
+          "initiator": "http://127.0.0.1:2802/soldiers/modern/?profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT&training=STR_BASIC_FIREARMS_TRAINING"
+        },
+        {
+          "p": "public/db-runtime.js",
+          "url": "http://127.0.0.1:2802/db-runtime.js",
+          "type": "script",
+          "initiator": "http://127.0.0.1:2802/soldiers/modern/comparison-main.js?v=20261202-alt4-forward-10"
+        },
+        {
+          "p": "public/branch-soldier-atlas-career.js",
+          "url": "http://127.0.0.1:2802/branch-soldier-atlas-career.js?v=20261202-alt4-forward-10",
+          "type": "script",
+          "initiator": "http://127.0.0.1:2802/soldiers/modern/comparison-main.js?v=20261202-alt4-forward-10"
+        },
+        {
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "url": "http://127.0.0.1:2802/soldiers/modern/logical-research-route.js?v=20261202-primary-completion-2",
+          "type": "script",
+          "initiator": "http://127.0.0.1:2802/branch-soldier-atlas-career.js?v=20261202-alt4-forward-10"
+        },
+        {
+          "p": "public/soldiers/modern/acquisition-tech-view.js",
+          "url": "http://127.0.0.1:2802/soldiers/modern/acquisition-tech-view.js?v=20261202-primary-completion-2",
+          "type": "script",
+          "initiator": "http://127.0.0.1:2802/branch-soldier-atlas-career.js?v=20261202-alt4-forward-10"
+        }
+      ],
+      "consoleErrors": [],
+      "requests": [
+        {
+          "phase": "old",
+          "p": "public/trainings/index.html",
+          "query": "?training=STR_BASIC_FIREARMS_TRAINING&origin=profile%3Aevent%3ASTR_START_COUNTRY_NIGERIA_EVENT",
+          "blob": "a3488cb8c5febba2be57bd82a23fb86c83ca6424"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/index.html",
+          "query": "?training=STR_BASIC_FIREARMS_TRAINING&profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT",
+          "blob": "ce8131b0a9db5453a8479257e8e68004ad414a4f"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/index.html",
+          "query": "?profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT&training=STR_BASIC_FIREARMS_TRAINING",
+          "blob": "c285490d4c06003f7394446cb279a61870c50f1f"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/origin-catalog.css",
+          "query": "?v=20261121-recruit-cap-8",
+          "blob": "80d37eefa4965774d4e73803ae8eab267ef443b9"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/education-endgame.css",
+          "query": "?v=20261107-endgame-choice-1",
+          "blob": "245985ea7a724c5489e9e0305d3896d70212a9d1"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/shared-terminal-catalog.css",
+          "query": "?v=20261106-chort-separated-1",
+          "blob": "a61e838183578f79280476ffc25de03fd7e83e0a"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/acquisition-tech-view.css",
+          "query": "?v=20261125-origin-joint-suffix-1520",
+          "blob": "84dcdb2fdb617018be66e9b9e53c8e530caf7291"
+        },
+        {
+          "phase": "old",
+          "p": "public/atlas-reader-guide.css",
+          "query": "?v=20261105-horizontal-flow-1",
+          "blob": "daf6db47f766f4139f6a41e7494440c118c41e69"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-results.css",
+          "query": "?v=20261126-sequence-45",
+          "blob": "c24ce49d970c378d60cc3fa5a45a26929e1ce014"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-unified-nav.css",
+          "query": "?v=27",
+          "blob": "c35cfed4cde8764a76ae94d772d89cdfff1555be"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-atlas-table.css",
+          "query": "?v=39-shared",
+          "blob": "3c86c59d7bbb9863bdc18729df0d727dd07767bb"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/comparison-main.js",
+          "query": "?v=20261202-alt4-forward-10",
+          "blob": "59215f36637e9f467b323ceaa01ba1f6bcde9a3e"
+        },
+        {
+          "phase": "old",
+          "p": "public/db-runtime.js",
+          "query": "",
+          "blob": "261d3b4cc2c368590d428d691b14da043372bfcf"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-catalog.js",
+          "query": "?v=20261128-economy-codec-108",
+          "blob": "fe72dd6ba8db15346fdba64f21003bae4f7a005c"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-atlas-career.js",
+          "query": "?v=20261202-alt4-forward-10",
+          "blob": "2d13c0b0ce946b95eece768906acfaa9b75f997a"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/origin-gzip-compat.js",
+          "query": "?v=20261105-legacy-gzip-1",
+          "blob": "9f0a98aa5d0310f3b83eb2529f127a1e4a50d597"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/normalized-career-archive.js",
+          "query": "",
+          "blob": "90d201c9509744c8e7e387ac404425c5ab37bbdc"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/score-12.js",
+          "query": "",
+          "blob": "f515510e7771d671287bb6ca48d0f81cf82a3b0e"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/score-growth-12.js",
+          "query": "",
+          "blob": "88023bb4d07bd2df509013fb154056ea4f5f03e9"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-atlas-career-core.js",
+          "query": "?v=20261130-wide-career-production-1",
+          "blob": "7e1115af92c7bb6180ecacbb371116db5200be64"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-origin-cap.js",
+          "query": "?v=20261124-origin-extension-1",
+          "blob": "7f21b5d8e6f6dda001bdef940cd94bbd9b71786b"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/origin-gzip-compat.js",
+          "query": "",
+          "blob": "9f0a98aa5d0310f3b83eb2529f127a1e4a50d597"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-query.js",
+          "query": "?v=20261124-unified-maxima-1",
+          "blob": "5ac8ce93c84e0febe03ddfec4094d32abee36d4e"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-maxima.js",
+          "query": "?v=20261125-pop-v17",
+          "blob": "17b4812ba25fabb437651f2d31a6ec9a7f34d0bd"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-research-path-codec.js",
+          "query": "",
+          "blob": "607ad08aade21be5889f72382c00ae5b45431d6c"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-economy-detail-codec.js",
+          "query": "?v=108",
+          "blob": "b7596f2fbbc749fca2ee59ca36a0316b5a2e377e"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-registry-shared.js",
+          "query": "",
+          "blob": "c3f494ad10564c48dd6587a6bd27698609dc7a8d"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/soldier-career-normalized-v1-direct.js",
+          "query": "?v=20261202-alt4-forward-10",
+          "blob": "ce3deb99da76ceeab673e206bc0bae964a55982a"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/research-completion-view-v6.js",
+          "query": "?v=20261202-primary-completion-2",
+          "blob": "7402588aff8513a9c6c3d309b7464323f9e01ddb"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/normalized-career-replay-v11.js",
+          "query": "?v=20261201-unified-repeat-repair-1",
+          "blob": "1872d6de17368c874954961a99b5ce4eb4868062"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/hero-career-v171.js",
+          "query": "?v=20261130-unified-production-1",
+          "blob": "774d9f046a9b9b287ab590e6db877daa446ce238"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/career-replay-status-v8.js",
+          "query": "?v=11",
+          "blob": "4d33beea0ddd6f38a682463d7fac0ada16f2e621"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "query": "?v=20261202-primary-completion-2",
+          "blob": "1cd4b19942f12500b2e052fcea279f6c9a8e9134"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-atlas-route-filter.js",
+          "query": "?v=20261130-current-replay-filter-1",
+          "blob": "4eb028a6b281519ae4118735e81f64a31dd94d9b"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-atlas-branch-compare-core.js",
+          "query": "?v=30",
+          "blob": "4416faa5f9d6a375f990c827a7279f625f0b2022"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-atlas-table-core.js",
+          "query": "?v=20261201-active-branch-1",
+          "blob": "f77060120dc9db5555e576b38f4db38d86942908"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-unified-career-core.js",
+          "query": "?v=20261130-current-replay-filter-1",
+          "blob": "8ebb2acb83c7e78ce4408b02d3bad3e2fae322c0"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-max-frontier.js",
+          "query": "?v=82-repeat-compact",
+          "blob": "51f93d87b22c6248b19662696e57a99c599c1bff"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-material-frontier-v2.js",
+          "query": "?v=82-repeat-compact",
+          "blob": "80261ef505b455e7128b823b72f8e0d0afbc2b89"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-repeat-comparison.js",
+          "query": "?v=85-final-closure",
+          "blob": "8b6eb8720990a64b3c2bedfa178d38d5f514377b"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/live-career-guide.js",
+          "query": "?v=69",
+          "blob": "cf399c0283af3b7daeba39939911b32a6d02eed2"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-overcap-unified.js",
+          "query": "?v=111",
+          "blob": "36dd0be1f6333ca33d8e66f140bd755dcdeee1b4"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/acquisition-tech-view.js",
+          "query": "?v=20261202-primary-completion-2",
+          "blob": "e9e95fb1bf68f8ddb70329ca8400efb04f73e13c"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/canonical-rules-v170.js",
+          "query": "",
+          "blob": "7766b5893160d5d1a8965f73fac41ec2846732c3"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/eligibility.js",
+          "query": "",
+          "blob": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "",
+          "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/stat-envelope.js",
+          "query": "?v=20261103-stamina-bound-fix-1",
+          "blob": "088919434006fae4bcf4b98a9cc0b63d04335a9c"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/growth-envelope.js",
+          "query": "",
+          "blob": "2584e91c90e569d7429ae8007c90a4ff02c6b5fa"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-stat-comparison-policy.js",
+          "query": "?v=1",
+          "blob": "e243d7dcf149a282367c4e571c03ccb96a395894"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-atlas-career-core.js",
+          "query": "?v=46-completion",
+          "blob": "7e1115af92c7bb6180ecacbb371116db5200be64"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-atlas-table-core.js",
+          "query": "?v=46-completion",
+          "blob": "f77060120dc9db5555e576b38f4db38d86942908"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-atlas-career-core.js",
+          "query": "?v=29",
+          "blob": "7e1115af92c7bb6180ecacbb371116db5200be64"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/facility-capability.js",
+          "query": "",
+          "blob": "dad53074154406139ce4c50f10885ff06eee7f4d"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/event-chronology.js",
+          "query": "",
+          "blob": "5991b424aaa673e016cfae554d07ff4fd61207b4"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261204-weighted-repeat",
+          "blob": "fb087565c3620f78e597c61c772e563820966ea7"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/specimen-event-route.js",
+          "query": "?v=20261204-gate-order-2",
+          "blob": "dd3e578e8370bce92c6f7e5190be1e5b93a5b4f5"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/seed-supply-upgrade.js",
+          "query": "?v=20261202-batch-compaction-1",
+          "blob": "a5f513d8510d83c44df9808bc32221a048dedda3"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=20261204-logical-funding",
+          "blob": "6f2ae904beb24ee695dd019720046d6cd178c873"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+          "query": "?v=20",
+          "blob": "595a4259a34bb02660f344a68ba9612ab08d75f3"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/research-seed-priority-prefixes.js",
+          "query": "?v=3",
+          "blob": "010a98af9a0e5726641b87a3aceeb01bb0c624ed"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/research-root-tree.mjs",
+          "query": "?v=20261201-free-tickets-1",
+          "blob": "36f414505e6c750eae0f514a4774bb829ffc14f6"
+        },
+        {
+          "phase": "old",
+          "p": "public/research-v2/forward/forward-core.js",
+          "query": "?v=20261201-coproduct-1",
+          "blob": "3d32a3dbab22f0d3fa310447eacb8254f699baf4"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/research-prefix-repair.js",
+          "query": "",
+          "blob": "1a667e8a52ad16c395bff77a71ad41c87f417f07"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=20261201-coproduct-1",
+          "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+        },
+        {
+          "phase": "old",
+          "p": "public/research-methods-v173.js",
+          "query": "",
+          "blob": "60ef9f8577cbc082792aff9077ce2bf8b72b023a"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/origin-campaign-context.js",
+          "query": "?v=20261130-item-event-1",
+          "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/campaign-proof.js",
+          "query": "?v=20261201-coproduct-1",
+          "blob": "fe6849c5eb7802b8632f236510f6779b066fedb8"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/career-context-step.js",
+          "query": "?v=20261130-context-transform-1",
+          "blob": "c97aa665bd4c5d69220310f364f497d9a88fe3a7"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-material-frontier-v2.js",
+          "query": "?v=83-repeat-accounting",
+          "blob": "80261ef505b455e7128b823b72f8e0d0afbc2b89"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/save-adapter.js",
+          "query": "",
+          "blob": "a55b19a75b618018983fc841da716339f636832c"
+        },
+        {
+          "phase": "old",
+          "p": "public/branch-soldier-overcap-successor-core.js",
+          "query": "?v=1",
+          "blob": "86d5eb51d3d4e17cd75fd77fad2ef445f57eec0c"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/structural-routes-view-v175.js",
+          "query": "?v=20261202-completion-order-1",
+          "blob": "9f8a855088535e26423a726a307cfd447e703b91"
+        },
+        {
+          "phase": "old",
+          "p": "public/research/legacy-free-order.js",
+          "query": "?v=20261201-legacy-prefix-state-1",
+          "blob": "59b931f18225d733ce78f4ca20fdde1de8e24f16"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/acquisition-condition-tree.js",
+          "query": "?v=20261105-body-tech-1",
+          "blob": "f968c6166c276b4e5036d0bbd8bdc4eac1709b5c"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=20261201-map-condition-1",
+          "blob": "6f2ae904beb24ee695dd019720046d6cd178c873"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/origin-campaign-context.js",
+          "query": "?v=20261105-campaign-context-1",
+          "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/research-training-locks.js",
+          "query": "",
+          "blob": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/research-method-choice-v174.js",
+          "query": "",
+          "blob": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261204-random-one",
+          "blob": "fb087565c3620f78e597c61c772e563820966ea7"
+        },
+        {
+          "phase": "old",
+          "p": "public/research-v2/forward/item-reward-replay.mjs",
+          "query": "?v=20261204-random-receipt",
+          "blob": "89361edd2fcedf1627da473719b6e9f06b3902dd"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/start-geography.mjs",
+          "query": "?v=20261130-item-event-1",
+          "blob": "890748bb27001bad2063c11eeb5831525d9bd2a7"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261130-item-event-1",
+          "blob": "fb087565c3620f78e597c61c772e563820966ea7"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/auto-zero-cascade.js",
+          "query": "",
+          "blob": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=20261130-event-timeline-5",
+          "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+        },
+        {
+          "phase": "old",
+          "p": "public/captains/save-import-core.js",
+          "query": "",
+          "blob": "ac740165b8d0a332c5743c8fd0d9b6833cf4d40f"
+        },
+        {
+          "phase": "old",
+          "p": "public/soldiers/modern/save-personnel.js",
+          "query": "",
+          "blob": "53d952bb92cdf2f033f5107d6db31f636df8417d"
+        },
+        {
+          "phase": "old",
+          "p": "public/research/legacy-event-replay.js",
+          "query": "?v=20261201-legacy-event-source-2",
+          "blob": "d4aa2d3ac4df12bc943a3c551ff3e420dcbdc9ac"
+        },
+        {
+          "phase": "old",
+          "p": "public/items/acquisition-tech-adapter.js",
+          "query": "",
+          "blob": "0c40e58da44ef9e967dcdf3d49d0bb8a53614c05"
+        },
+        {
+          "phase": "old",
+          "p": "public/research/acquisition-tech-adapter.js",
+          "query": "",
+          "blob": "3c203f2bf0b5f60d5820f23dfc6f8291c6d4954a"
+        },
+        {
+          "phase": "old",
+          "p": "public/facilities/legacy-acquisition-tech.js",
+          "query": "",
+          "blob": "b1e91982a7bd97257bbeff5beda49149249c2cb5"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/soldiers-modern-index.json.gz",
+          "query": "",
+          "blob": "256b053b36e95e8eb0c73038662e722bb8b6449a"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/soldier-source-catalog.json",
+          "query": "",
+          "blob": "4e761bbc46bfe65d1743d468dc3a44c696f809b7"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/branch-soldier-results.json.gz",
+          "query": "",
+          "blob": "6db5c8c182ba4bc7533c1b67dab94476470672b2"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/manufacture-v2-index.json",
+          "query": "",
+          "blob": "9e7aa0d7bb6c6b5a456ddbaaec972c4be3939984"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/items-v2-index.json",
+          "query": "",
+          "blob": "b1fe6010393b2a90e576bfbf8c6233921952d934"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/research-v2-index.json",
+          "query": "",
+          "blob": "3469de6013a0e8ae963889fbbe83be84de4b6a5e"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/soldier-origin-candidates.json",
+          "query": "",
+          "blob": "05b5e10bb30f7b4366e5834d7fa044507d98dedb"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/career-batches/v165-tu105-run1/v165-production-report.json",
+          "query": "",
+          "blob": "92a4e789907fbc3c8d0521ddeeeefa1bac7218b3"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/career-batches/v169-gold-run2/v169-extension-route.json",
+          "query": "",
+          "blob": "62fd229eef2c60a3609e04dedee6095872ccf245"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/career-batches/v165-tu105-run1/v165-extension-route.json",
+          "query": "",
+          "blob": "787c44056a4f694474c4e37c6ba96b99ac23ecc5"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/career-batches/v169-gold-run2/v169-production-report.json",
+          "query": "",
+          "blob": "324a21041cd04f073bebb1bc153dfd199aeee517"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/career-batches/v169-gold-run2/v169-monthly-research-ledger.json",
+          "query": "",
+          "blob": "29b7491f61dab86428171ef71b0d3d0c5c7a90b2"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/soldier-final-career-alternating-candidates.json.gz",
+          "query": "",
+          "blob": "c974b0dae8cce97ff541a125ee2037e28ddf2f57"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/soldier-overcap-unified-exploration.json",
+          "query": "",
+          "blob": "4cc178c5918bc3e262ead41bd6a164c17a383414"
+        },
+        {
+          "phase": "old",
+          "p": "public/data/soldier-overcap-successor-unified-exploration.json",
+          "query": "",
+          "blob": "4d256c5d9185a27df9b43b16de8d53dfcc65b08f"
+        }
+      ],
+      "directNavigation": {
+        "target": "/soldiers/modern/?q=fixture&profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT&training=STR_BASIC_FIREARMS_TRAINING%2CSTR_PROUD_WARRIOR&metric=birthMin&min_tu=45&dataset=transformations",
+        "trainingDetail": null,
+        "stoppedBeforeModernDocument": true,
+        "served": [
+          {
+            "phase": "old",
+            "p": "public/soldiers/index.html",
+            "query": "?training=STR_BASIC_FIREARMS_TRAINING&training=STR_PROUD_WARRIOR&trainingDetail=STR_BASIC_FIREARMS_TRAINING&profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT&metric=birthMin&min_tu=45&dataset=transformations&q=fixture",
+            "blob": "ce8131b0a9db5453a8479257e8e68004ad414a4f"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "proposal",
+      "nav": [
+        "http://127.0.0.1:2802/trainings/?training=STR_BASIC_FIREARMS_TRAINING&origin=profile%3Aevent%3ASTR_START_COUNTRY_NIGERIA_EVENT",
+        "http://127.0.0.1:2802/soldiers/?training=STR_BASIC_FIREARMS_TRAINING&trainingDetail=STR_BASIC_FIREARMS_TRAINING&profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT",
+        "http://127.0.0.1:2802/soldiers/modern/?profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT&training=STR_BASIC_FIREARMS_TRAINING&trainingDetail=STR_BASIC_FIREARMS_TRAINING"
+      ],
+      "initialFinal": "/soldiers/modern/?profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT&training=STR_BASIC_FIREARMS_TRAINING&trainingDetail=STR_BASIC_FIREARMS_TRAINING",
+      "intermediate": "/soldiers/?training=STR_BASIC_FIREARMS_TRAINING&trainingDetail=STR_BASIC_FIREARMS_TRAINING&profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT",
+      "detail": {
+        "title": "기본 총기 훈련 · 훈련 연구경로",
+        "status": "conditional-replayed",
+        "chronology": "조건부 연구 순서 재생 · 실물 확보 미해결 (게임 미인증)실물 표본·재료 확보 미해결: #1 맨스토퍼 (STR_COLT45) ×1 / #25 발전된 소총 (STR_RIFLE_ADV) ×1. 아래 순서는 해당 물품을 이미 확보했다는 가정에서만 성립합니다.공급 경로 개선: 외부 실물 확보 가정 3개 → 2개. 아직 남은 가정은 위에 표시했습니다.외부 물품 주입 없는 대체 경로를 제한 탐색했으나 발견하지 못했습니다. 게임 내 획득 불가능 판정은 아닙니다.출생·훈련 시점별 연구 요구를 같은 연구 상태에서 처리합니다. 실제 모집·시술·자원·계급 충족은 별도이며 게임 인증이 아닙니다.기본 총기 훈련 · 훈련 직전 요구 조건 · 기본 총기 훈련 · 조건부 충족 · 앞선 실물 확보 가정 포함 · 행동 #1–29연구 완료 순서기록된 완료 44회 · 현재 재생에서 기록된 순서 · 실제 게임 인증 아님이 경로 검색  완료 순서 확인 완료된 연구의 앞뒤 순서를 확인합니다. 중간 연구가 있어도 일치하며, 정확한 비교는 내부 ID를 사용하세요.48/48개 완료·상태 항목 · 29/29개 행동 · 기록된 완료 44회완료 #1 · 연구 완료 · 맨스토퍼 (STR_COLT45)행동 #2 근거완료 #2 · 연구 완료 · 권총 요약 (STR_PISTOLS_SUMMARY)행동 #3 근거완료 #3 · 자동 연구 완료 · 화기 관련 지식 (STR_FIREARMS_SUMMARY) ← 권총 요약 · 조건부행동 #3 근거완료 아님 · 무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 (STR_JACKSTOWN_SCOUTING)행동 #4 근거완료 #4 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 (CIV_ARMOR_LOKNAR_1) ← 근처 마을 방문행동 #5 근거완료 #5 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 (STR_JACKSTOWN_SCOUTING) ← 로크'나르 주민 조사결과행동 #5 근거완료 #6 · 자동 연구 완료 · 근처 마을(연관) (STR_JACKSTOWN_ZZZ) ← 근처 마을 방문 · 조건부행동 #5 근거완료 #7 · 연구 완료 · 회의 소집 (STR_WAT_DO)행동 #6 근거완료 #8 · 연결 연구 완료 · 해적이다 우리는 (STR_PIRATE_LIFE) ← 회의 소집행동 #6 근거완료 #9 · 연구 완료 · 해적 스타일 (STR_PIRATE_STYLE)행동 #7 근거완료 #10 · 자동 연구 완료 · 선원 제복 (STR_SAILOR_UNIFORM) ← 해적 스타일 · 조건부행동 #7 근거완료 #11 · 연구 완료 · 우리의 문화 (STR_KULTUR)행동 #8 근거완료 #12 · 자동 연구 완료 · 해적 (STR_CLOTHING_UC) ← 우리의 문화 · 조건부행동 #8 근거완료 #13 · 자동 연구 완료 · 전투 깃발 (STR_PIRATE_FLAG) ← 우리의 문화 · 조건부행동 #8 근거완료 아님 · 무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 이상함 (STR_WEIRDNESS)행동 #9 근거완료 #14 · 무료 지급 연구 완료 · 고대 지구 연구실 (STR_LABORATORY) ← 이상함행동 #10 근거완료 #15 · 무료 지급 후 원천 연구 완료 · 이상함 (STR_WEIRDNESS) ← 고대 지구 연구실행동 #10 근거완료 #16 · 자동 연구 완료 · 이상함(연관) (STR_WEIRDNESS_ZZZ) ← 이상함 · 조건부행동 #10 근거완료 #17 · 연구 완료 · 하드웨어 쇼핑 (STR_HARDWARE_SHOPPING)행동 #11 근거완료 #18 · 연구 완료 · 봄맞이 청소하기 (STR_SCHOOLING_1)행동 #12 근거완료 #19 · 자동 연구 완료 · 쓰레기 더미 (STR_JUNK_PILE) ← 봄맞이 청소하기 · 조건부행동 #12 근거완료 #20 · 연결 연구 완료 · #001 (STR_PINUP_001) ← 봄맞이 청소하기행동 #12 근거완료 아님 · 무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 교활함 (STR_CUNNING)행동 #13 근거완료 #21 · 무료 지급 연구 완료 · X그로그 (STR_GROG_BARREL) ← 교활함행동 #14 근거완료 #22 · 무료 지급 후 원천 연구 완료 · 교활함 (STR_CUNNING) ← X그로그행동 #14 근거완료 #23 · 연구 완료 · 약사 (STR_THE_PHARMACIST)행동 #15 근거완료 #24 · 자동 연구 완료 · 응급치료 키트 (STR_FIRST_AID_KIT) ← 약사 · 조건부행동 #15 근거완료 #25 · 연구 완료 · 총기 쇼핑 (STR_GUN_SHOPPING)행동 #16 근거완료 #26 · 연구 완료 · 접촉: 상인 (STR_CONTACT_GENERAL_SUPPLIES)행동 #17 근거완료 #27 · 자동 연구 완료 · 상인(연관) (STR_CONTACT_GENERAL_SUPPLIES_ZZZ) ← 접촉: 상인 · 조건부행동 #17 근거완료 #28 · 연구 완료 · 생존 (STR_SURVIVAL)행동 #18 근거완료 #29 · 자동 연구 완료 · 생존(연관) (STR_SURVIVAL_ZZZ) ← 생존 · 조건부행동 #18 근거완료 #30 · 연구 완료 · 사냥활 (STR_BOW_H)행동 #19 근거완료 #31 · 연구 완료 · 활 요약 (STR_BOWS_SUMMARY)행동 #20 근거완료 #32 · 연구 완료 · 폭력 (STR_VIOLENCE)행동 #21 근거완료 #33 · 자동 연구 완료 · 폭력(연관) (STR_VIOLENCE_ZZZ) ← 폭력 · 조건부행동 #21 근거완료 #34 · 연구 완료 · 격투 요약 (STR_MELEE_SUMMARY)행동 #22 근거완료 #35 · 자동 연구 완료 · 가시돋친 주먹쇠 (STR_KNUCKLES_SPIKED) ← 격투 요약 · 조건부행동 #22 근거완료 #36 · 자동 연구 완료 · 건틀릿 (STR_UNARMED_GAUNTLET) ← 격투 요약 · 조건부행동 #22 근거완료 #37 · 자동 연구 완료 · 레슬링 (STR_UNARMED_WRESTLING) ← 격투 요약 · 조건부행동 #22 근거완료 #38 · 연구 완료 · 원시적 무기들 (STR_PRIMITIVE_WEAPONS)행동 #23 근거완료 #39 · 자동 연구 완료 · 원시적 무기들(연관) (STR_PRIMITIVE_WEAPONS_ZZZ) ← 원시적 무기들 · 조건부행동 #23 근거완료 #40 · 연구 완료 · 기관단총 요약 (STR_SMGS_SUMMARY)행동 #24 근거완료 #41 · 연구 완료 · 발전된 소총 (STR_RIFLE_ADV)행동 #26 근거완료 #42 · 연구 완료 · 소총 요약 (STR_RIFLES_SUMMARY)행동 #27 근거완료 아님 · 무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 기본 총기 훈련 (STR_BASIC_FIREARMS_TRAINING)행동 #28 근거완료 #43 · 무료 지급 연구 완료 · 훈련 및 변신 (STR_TRAININGS) ← 기본 총기 훈련행동 #29 근거완료 #44 · 무료 지급 후 원천 연구 완료 · 기본 총기 훈련 (STR_BASIC_FIREARMS_TRAINING) ← 훈련 및 변신행동 #29 근거시간순 연구 완료·행동 원장행동 번호와 연구 완료 번호는 다릅니다. 실제 완료 순서는 각 행동 아래의 기록 완료 번호를 따릅니다. 무료 지급 대기는 완료가 아니며 한 행동에서 여러 연구가 순차 완료될 수 있습니다.행동 #1 · 필요 실물·기지 기능 외부 확보 가정 · 맨스토퍼 ×1 · 조건부처리 근거 및 조건 (1)외부 획득 미검증: 원본 필요 표본의 외부 확보 가정: STR_COLT45행동 #2 · 연구실 처리 · 완료 기록 있음 · 맨스토퍼 · STR_COLT45기록 완료 #1 · 연구 완료 · 맨스토퍼 · STR_COLT45직접 해금 (완료 아님): 권총 요약행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 맨스토퍼행동 #3 · 연구실 처리 · 완료 기록 있음 · 권총 요약 · STR_PISTOLS_SUMMARY · 조건부기록 완료 #2 · 연구 완료 · 권총 요약 · STR_PISTOLS_SUMMARY직접 해금 원천: 맨스토퍼직접 해금 (완료 아님): 화기 관련 지식기록 완료 #3 · 자동 연구 완료 · 화기 관련 지식 · STR_FIREARMS_SUMMARY ← 권총 요약 · 조건부큐 등록 원천: 권총 요약 · 등록 시점 조건 (처리 시점 재판정 아님)직접 해금 원천: 권총 요약행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 화기 관련 지식 · 권총 요약처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_FIREARMS_SUMMARY ← STR_PISTOLS_SUMMARY행동 #4 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1행동 #5 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부기록 완료 #4 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 ← 근처 마을 방문지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #5 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING ← 로크'나르 주민 조사결과기록 완료 #6 · 자동 연구 완료 · 근처 마을(연관) · STR_JACKSTOWN_ZZZ ← 근처 마을 방문 · 조건부큐 등록 원천: 근처 마을 방문 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 로크'나르 주민 조사결과 · 근처 마을 방문 · 근처 마을(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_JACKSTOWN_ZZZ ← STR_JACKSTOWN_SCOUTING행동 #6 · 연구실 처리 · 완료 기록 있음 · 회의 소집 · STR_WAT_DO기록 완료 #7 · 연구 완료 · 회의 소집 · STR_WAT_DO기록 완료 #8 · 연결 연구 완료 · 해적이다 우리는 · STR_PIRATE_LIFE ← 회의 소집행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적이다 우리는 · 회의 소집처리 근거 및 조건 (1)OXCE lookup 후속 연구: STR_WAT_DO → STR_PIRATE_LIFE행동 #7 · 연구실 처리 · 완료 기록 있음 · 해적 스타일 · STR_PIRATE_STYLE · 조건부기록 완료 #9 · 연구 완료 · 해적 스타일 · STR_PIRATE_STYLE충족된 선행 연구: 해적이다 우리는기록 완료 #10 · 자동 연구 완료 · 선원 제복 · STR_SAILOR_UNIFORM ← 해적 스타일 · 조건부큐 등록 원천: 해적 스타일 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 해적 스타일행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적 스타일 · 선원 제복처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_SAILOR_UNIFORM ← STR_PIRATE_STYLE행동 #8 · 연구실 처리 · 완료 기록 있음 · 우리의 문화 · STR_KULTUR · 조건부기록 완료 #11 · 연구 완료 · 우리의 문화 · STR_KULTUR충족된 선행 연구: 근처 마을 방문 + 해적 스타일기록 완료 #12 · 자동 연구 완료 · 해적 · STR_CLOTHING_UC ← 우리의 문화 · 조건부큐 등록 원천: 우리의 문화 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 우리의 문화기록 완료 #13 · 자동 연구 완료 · 전투 깃발 · STR_PIRATE_FLAG ← 우리의 문화 · 조건부큐 등록 원천: 우리의 문화 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 우리의 문화행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적 · 우리의 문화 · 전투 깃발처리 근거 및 조건 (3)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_CLOTHING_UC ← STR_KULTUR조건부 자동 연구 큐(엔진 실행 미검증): STR_PIRATE_FLAG ← STR_KULTUR행동 #9 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 이상함 · STR_WEIRDNESS · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 이상함 · STR_WEIRDNESS충족된 선행 연구: 우리의 문화처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_LABORATORY행동 #10 · 무료 연구 지급 · 원 연구 완료 전 처리 · 고대 지구 연구실 · STR_LABORATORY · 조건부기록 완료 #14 · 무료 지급 연구 완료 · 고대 지구 연구실 · STR_LABORATORY ← 이상함지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #15 · 무료 지급 후 원천 연구 완료 · 이상함 · STR_WEIRDNESS ← 고대 지구 연구실충족된 선행 연구: 우리의 문화기록 완료 #16 · 자동 연구 완료 · 이상함(연관) · STR_WEIRDNESS_ZZZ ← 이상함 · 조건부큐 등록 원천: 이상함 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 이상함행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 고대 지구 연구실 · 이상함 · 이상함(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_WEIRDNESS_ZZZ ← STR_WEIRDNESS행동 #11 · 연구실 처리 · 완료 기록 있음 · 하드웨어 쇼핑 · STR_HARDWARE_SHOPPING기록 완료 #17 · 연구 완료 · 하드웨어 쇼핑 · STR_HARDWARE_SHOPPING충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 하드웨어 쇼핑행동 #12 · 연구실 처리 · 완료 기록 있음 · 봄맞이 청소하기 · STR_SCHOOLING_1 · 조건부기록 완료 #18 · 연구 완료 · 봄맞이 청소하기 · STR_SCHOOLING_1충족된 선행 연구: 이상함 + 하드웨어 쇼핑기록 완료 #19 · 자동 연구 완료 · 쓰레기 더미 · STR_JUNK_PILE ← 봄맞이 청소하기 · 조건부큐 등록 원천: 봄맞이 청소하기 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 봄맞이 청소하기기록 완료 #20 · 연결 연구 완료 · #001 · STR_PINUP_001 ← 봄맞이 청소하기행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 쓰레기 더미 · #001 · 봄맞이 청소하기처리 근거 및 조건 (3)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_JUNK_PILE ← STR_SCHOOLING_1OXCE lookup 후속 연구: STR_SCHOOLING_1 → STR_PINUP_001행동 #13 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 교활함 · STR_CUNNING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 교활함 · STR_CUNNING충족된 선행 연구: 우리의 문화처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_GROG_BARREL행동 #14 · 무료 연구 지급 · 원 연구 완료 전 처리 · X그로그 · STR_GROG_BARREL기록 완료 #21 · 무료 지급 연구 완료 · X그로그 · STR_GROG_BARREL ← 교활함지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #22 · 무료 지급 후 원천 연구 완료 · 교활함 · STR_CUNNING ← X그로그충족된 선행 연구: 우리의 문화행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 교활함 · X그로그행동 #15 · 연구실 처리 · 완료 기록 있음 · 약사 · STR_THE_PHARMACIST · 조건부기록 완료 #23 · 연구 완료 · 약사 · STR_THE_PHARMACIST충족된 선행 연구: 근처 마을 방문기록 완료 #24 · 자동 연구 완료 · 응급치료 키트 · STR_FIRST_AID_KIT ← 약사 · 조건부큐 등록 원천: 약사 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 약사행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 응급치료 키트 · 약사처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_FIRST_AID_KIT ← STR_THE_PHARMACIST행동 #16 · 연구실 처리 · 완료 기록 있음 · 총기 쇼핑 · STR_GUN_SHOPPING기록 완료 #25 · 연구 완료 · 총기 쇼핑 · STR_GUN_SHOPPING충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 총기 쇼핑행동 #17 · 연구실 처리 · 완료 기록 있음 · 접촉: 상인 · STR_CONTACT_GENERAL_SUPPLIES · 조건부기록 완료 #26 · 연구 완료 · 접촉: 상인 · STR_CONTACT_GENERAL_SUPPLIES충족된 선행 연구: 교활함 + 약사 + 총기 쇼핑 + 하드웨어 쇼핑직접 해금 (완료 아님): 응급치료 키트 · 기관단총 요약기록 완료 #27 · 자동 연구 완료 · 상인(연관) · STR_CONTACT_GENERAL_SUPPLIES_ZZZ ← 접촉: 상인 · 조건부큐 등록 원천: 접촉: 상인 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 접촉: 상인행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 접촉: 상인 · 상인(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_CONTACT_GENERAL_SUPPLIES_ZZZ ← STR_CONTACT_GENERAL_SUPPLIES행동 #18 · 연구실 처리 · 완료 기록 있음 · 생존 · STR_SURVIVAL · 조건부기록 완료 #28 · 연구 완료 · 생존 · STR_SURVIVAL충족된 선행 연구: 우리의 문화직접 해금 (완료 아님): 응급치료 키트기록 완료 #29 · 자동 연구 완료 · 생존(연관) · STR_SURVIVAL_ZZZ ← 생존 · 조건부큐 등록 원천: 생존 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 생존행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 생존 · 생존(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_SURVIVAL_ZZZ ← STR_SURVIVAL행동 #19 · 연구실 처리 · 완료 기록 있음 · 사냥활 · STR_BOW_H기록 완료 #30 · 연구 완료 · 사냥활 · STR_BOW_H충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 사냥활행동 #20 · 연구실 처리 · 완료 기록 있음 · 활 요약 · STR_BOWS_SUMMARY기록 완료 #31 · 연구 완료 · 활 요약 · STR_BOWS_SUMMARY충족된 선행 연구: 생존 + 사냥활행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 활 요약행동 #21 · 연구실 처리 · 완료 기록 있음 · 폭력 · STR_VIOLENCE · 조건부기록 완료 #32 · 연구 완료 · 폭력 · STR_VIOLENCE충족된 선행 연구: 우리의 문화기록 완료 #33 · 자동 연구 완료 · 폭력(연관) · STR_VIOLENCE_ZZZ ← 폭력 · 조건부큐 등록 원천: 폭력 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 폭력행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 폭력 · 폭력(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_VIOLENCE_ZZZ ← STR_VIOLENCE행동 #22 · 연구실 처리 · 완료 기록 있음 · 격투 요약 · STR_MELEE_SUMMARY · 조건부기록 완료 #34 · 연구 완료 · 격투 요약 · STR_MELEE_SUMMARY충족된 선행 연구: 폭력기록 완료 #35 · 자동 연구 완료 · 가시돋친 주먹쇠 · STR_KNUCKLES_SPIKED ← 격투 요약 · 조건부큐 등록 원천: 격투 요약 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 격투 요약기록 완료 #36 · 자동 연구 완료 · 건틀릿 · STR_UNARMED_GAUNTLET ← 격투 요약 · 조건부큐 등록 원천: 격투 요약 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 격투 요약기록 완료 #37 · 자동 연구 완료 · 레슬링 · STR_UNARMED_WRESTLING ← 격투 요약 · 조건부큐 등록 원천: 격투 요약 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 격투 요약행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 가시돋친 주먹쇠 · 격투 요약 · 건틀릿 · 레슬링처리 근거 및 조건 (4)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_KNUCKLES_SPIKED ← STR_MELEE_SUMMARY조건부 자동 연구 큐(엔진 실행 미검증): STR_UNARMED_GAUNTLET ← STR_MELEE_SUMMARY조건부 자동 연구 큐(엔진 실행 미검증): STR_UNARMED_WRESTLING ← STR_MELEE_SUMMARY행동 #23 · 연구실 처리 · 완료 기록 있음 · 원시적 무기들 · STR_PRIMITIVE_WEAPONS · 조건부기록 완료 #38 · 연구 완료 · 원시적 무기들 · STR_PRIMITIVE_WEAPONS충족된 선행 연구: 활 요약 + 격투 요약기록 완료 #39 · 자동 연구 완료 · 원시적 무기들(연관) · STR_PRIMITIVE_WEAPONS_ZZZ ← 원시적 무기들 · 조건부큐 등록 원천: 원시적 무기들 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 원시적 무기들행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 원시적 무기들 · 원시적 무기들(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_PRIMITIVE_WEAPONS_ZZZ ← STR_PRIMITIVE_WEAPONS행동 #24 · 연구실 처리 · 완료 기록 있음 · 기관단총 요약 · STR_SMGS_SUMMARY기록 완료 #40 · 연구 완료 · 기관단총 요약 · STR_SMGS_SUMMARY직접 해금 원천: 접촉: 상인직접 해금 (완료 아님): 화기 관련 지식행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 기관단총 요약행동 #25 · 필요 실물·기지 기능 외부 확보 가정 · 발전된 소총 ×1 · 조건부처리 근거 및 조건 (1)외부 획득 미검증: 원본 필요 표본의 외부 확보 가정: STR_RIFLE_ADV행동 #26 · 연구실 처리 · 완료 기록 있음 · 발전된 소총 · STR_RIFLE_ADV기록 완료 #41 · 연구 완료 · 발전된 소총 · STR_RIFLE_ADV직접 해금 (완료 아님): 소총 요약행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 발전된 소총처리 근거 및 조건 (1)무료 지급·자동 연구 처리 전 표본 소모: STR_RIFLE_ADV ×1 (시체 반환 옵션 별도 미모델링)행동 #27 · 연구실 처리 · 완료 기록 있음 · 소총 요약 · STR_RIFLES_SUMMARY기록 완료 #42 · 연구 완료 · 소총 요약 · STR_RIFLES_SUMMARY직접 해금 원천: 발전된 소총직접 해금 (완료 아님): 화기 관련 지식행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 소총 요약행동 #28 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 기본 총기 훈련 · STR_BASIC_FIREARMS_TRAINING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 기본 총기 훈련 · STR_BASIC_FIREARMS_TRAINING충족된 선행 연구: 권총 요약 + 기관단총 요약 + 소총 요약 + 생존처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_TRAININGS행동 #29 · 무료 연구 지급 · 원 연구 완료 전 처리 · 훈련 및 변신 · STR_TRAININGS기록 완료 #43 · 무료 지급 연구 완료 · 훈련 및 변신 · STR_TRAININGS ← 기본 총기 훈련지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #44 · 무료 지급 후 원천 연구 완료 · 기본 총기 훈련 · STR_BASIC_FIREARMS_TRAINING ← 훈련 및 변신충족된 선행 연구: 권총 요약 + 기관단총 요약 + 소총 요약 + 생존행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 기본 총기 훈련 · 훈련 및 변신초기 연구별 분기 보기 (시간순 아님)초기 4개 연구에서 시작하는 연구경로게임 시작 → 초기 연구 4개. 아래 분기는 승인된 원장의 기록입니다. #번호는 완료 순서입니다. 무료 지급 대기는 완료로 세지 않습니다. 표본·이벤트 독립 출발은 별도로 표시합니다.기계류 조사 · 이 경로 미완료근처 마을 방문 · 완료 기록 있음지역 농부 고용 · 이 경로 미완료회의 소집 · 완료 기록 있음기계류 조사 · STR_INSPECT_MACHINERY필요 기지 기능: SHOP현재 경로에서는 완료되지 않았습니다.근처 마을 방문 · STR_JACKSTOWN_SCOUTING무료 지급 대기 (완료 전) 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 행동 #4 · 조건부연구 완료 플래그를 기록하기 전 무료 지급을 먼저 처리해야 합니다.#4 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 행동 #5 · 조건부직접 처리 원천: 무료 지급 대기 (완료 전) 근처 마을 방문지급 추첨권 1/1 · 100.0% (해당 추첨 시점)#5 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 행동 #5 · 조건부이전 연구 실행: 무료 지급 대기 (완료 전) 근처 마을 방문직접 처리 원천: #4 로크'나르 주민 조사결과#6 근처 마을(연관) · STR_JACKSTOWN_ZZZ · 행동 #5 · 조건부필수 연구 조건 (AND): #5 근처 마을 방문자동 큐 등록을 발생시킨 처리 (필수 선행과 별개): #5 근처 마을 방문#17 하드웨어 쇼핑 · STR_HARDWARE_SHOPPING · 행동 #11필수 연구 조건 (AND): #5 근처 마을 방문#18 봄맞이 청소하기 · STR_SCHOOLING_1 · 행동 #12 · 조건부필수 연구 조건 (AND): #15 이상함 + #17 하드웨어 쇼핑#19 쓰레기 더미 · STR_JUNK_PILE · 행동 #12 · 조건부필수 연구 조건 (AND): #18 봄맞이 청소하기자동 큐 등록을 발생시킨 처리 (필수 선행과 별개): #18 봄맞이 청소하기#20 #001 · STR_PINUP_001 · 행동 #12 · 조건부직접 처리 원천: #18 봄맞이 청소하기#23 약사 · STR_THE_PHARMACIST · 행동 #15 · 조건부필수 연구 조건 (AND): #5 근처 마을 방문#24 응급치료 키트 · STR_FIRST_AID_KIT · 행동 #15 · 조건부필수 연구 조건 (AND): #23 약사자동 큐 등록을 발생시킨 처리 (필수 선행과 별개): #23 약사#25 총기 쇼핑 · STR_GUN_SHOPPING · 행동 #16필수 연구 조건 (AND): #5 근처 마을 방문#26 접촉: 상인 · STR_CONTACT_GENERAL_SUPPLIES · 행동 #17 · 조건부필수 연구 조건 (AND): #22 교활함 + #23 약사 + #25 총기 쇼핑 + #17 하드웨어 쇼핑#27 상인(연관) · STR_CONTACT_GENERAL_SUPPLIES_ZZZ · 행동 #17 · 조건부필수 연구 조건 (AND): #26 접촉: 상인자동 큐 등록을 발생시킨 처리 (필수 선행과 별개): #26 접촉: 상인#40 기관단총 요약 · STR_SMGS_SUMMARY · 행동 #24필수 연구 조건 (AND): #26 접촉: 상인#30 사냥활 · STR_BOW_H · 행동 #19필수 연구 조건 (AND): #5 근처 마을 방문#31 활 요약 · STR_BOWS_SUMMARY · 행동 #20필수 연구 조건 (AND): #28 생존 + #30 사냥활지역 농부 고용 · STR_RECRUIT_PEASANTS현재 경로에서는 완료되지 않았습니다.회의 소집 · STR_WAT_DO#7 회의 소집 · STR_WAT_DO · 행동 #6#8 해적이다 우리는 · STR_PIRATE_LIFE · 행동 #6직접 처리 원천: #7 회의 소집#9 해적 스타일 · STR_PIRATE_STYLE · 행동 #7 · 조건부필수 연구 조건 (AND): #8 해적이다 우리는#10 선원 제복 · STR_SAILOR_UNIFORM · 행동 #7 · 조건부필수 연구 조건 (AND): #9 해적 스타일자동 큐 등록을 발생시킨 처리 (필수 선행과 별개): #9 해적 스타일#11 우리의 문화 · STR_KULTUR · 행동 #8 · 조건부필수 연구 조건 (AND): #5 근처 마을 방문 + #9 해적 스타일#12 해적 · STR_CLOTHING_UC · 행동 #8 · 조건부필수 연구 조건 (AND): #11 우리의 문화자동 큐 등록을 발생시킨 처리 (필수 선행과 별개): #11 우리의 문화#13 전투 깃발 · STR_PIRATE_FLAG · 행동 #8 · 조건부필수 연구 조건 (AND): #11 우리의 문화자동 큐 등록을 발생시킨 처리 (필수 선행과 별개): #11 우리의 문화무료 지급 대기 (완료 전) 이상함 · STR_WEIRDNESS · 행동 #9 · 조건부필수 연구 조건 (AND): #11 우리의 문화연구 완료 플래그를 기록하기 전 무료 지급을 먼저 처리해야 합니다.#14 고대 지구 연구실 · STR_LABORATORY · 행동 #10 · 조건부직접 처리 원천: 무료 지급 대기 (완료 전) 이상함지급 추첨권 1/1 · 100.0% (해당 추첨 시점)#15 이상함 · STR_WEIRDNESS · 행동 #10 · 조건부이전 연구 실행: 무료 지급 대기 (완료 전) 이상함직접 처리 원천: #14 고대 지구 연구실#16 이상함(연관) · STR_WEIRDNESS_ZZZ · 행동 #10 · 조건부필수 연구 조건 (AND): #15 이상함자동 큐 등록을 발생시킨 처리 (필수 선행과 별개): #15 이상함무료 지급 대기 (완료 전) 교활함 · STR_CUNNING · 행동 #13 · 조건부필수 연구 조건 (AND): #11 우리의 문화연구 완료 플래그를 기록하기 전 무료 지급을 먼저 처리해야 합니다.#21 X그로그 · STR_GROG_BARREL · 행동 #14직접 처리 원천: 무료 지급 대기 (완료 전) 교활함지급 추첨권 1/1 · 100.0% (해당 추첨 시점)#22 교활함 · STR_CUNNING · 행동 #14이전 연구 실행: 무료 지급 대기 (완료 전) 교활함직접 처리 원천: #21 X그로그#28 생존 · STR_SURVIVAL · 행동 #18 · 조건부필수 연구 조건 (AND): #11 우리의 문화#29 생존(연관) · STR_SURVIVAL_ZZZ · 행동 #18 · 조건부필수 연구 조건 (AND): #28 생존자동 큐 등록을 발생시킨 처리 (필수 선행과 별개): #28 생존#32 폭력 · STR_VIOLENCE · 행동 #21 · 조건부필수 연구 조건 (AND): #11 우리의 문화#33 폭력(연관) · STR_VIOLENCE_ZZZ · 행동 #21 · 조건부필수 연구 조건 (AND): #32 폭력자동 큐 등록을 발생시킨 처리 (필수 선행과 별개): #32 폭력#34 격투 요약 · STR_MELEE_SUMMARY · 행동 #22 · 조건부필수 연구 조건 (AND): #32 폭력#35 가시돋친 주먹쇠 · STR_KNUCKLES_SPIKED · 행동 #22 · 조건부필수 연구 조건 (AND): #34 격투 요약자동 큐 등록을 발생시킨 처리 (필수 선행과 별개): #34 격투 요약#36 건틀릿 · STR_UNARMED_GAUNTLET · 행동 #22 · 조건부필수 연구 조건 (AND): #34 격투 요약자동 큐 등록을 발생시킨 처리 (필수 선행과 별개): #34 격투 요약#37 레슬링 · STR_UNARMED_WRESTLING · 행동 #22 · 조건부필수 연구 조건 (AND): #34 격투 요약자동 큐 등록을 발생시킨 처리 (필수 선행과 별개): #34 격투 요약#38 원시적 무기들 · STR_PRIMITIVE_WEAPONS · 행동 #23 · 조건부필수 연구 조건 (AND): #31 활 요약 + #34 격투 요약#39 원시적 무기들(연관) · STR_PRIMITIVE_WEAPONS_ZZZ · 행동 #23 · 조건부필수 연구 조건 (AND): #38 원시적 무기들자동 큐 등록을 발생시킨 처리 (필수 선행과 별개): #38 원시적 무기들초기 연구 외의 출발 조건 · 표본 / 이벤트 / 미확정선행 연구 없이 표본이나 이벤트로 시작하는 경로도 있습니다. 실제 입수·이벤트 발생을 증명하지 않은 경로를 초기 4개 연구에 강제로 연결하지 않습니다.#1 맨스토퍼 · STR_COLT45 · 행동 #2필요 실물 표본: 맨스토퍼앞선 외부 확보 가정 · 행동 #1: 맨스토퍼 ×1 (실제 입수 근거 아님)#2 권총 요약 · STR_PISTOLS_SUMMARY · 행동 #3 · 조건부필수 연구 조건 (AND): #1 맨스토퍼#3 화기 관련 지식 · STR_FIREARMS_SUMMARY · 행동 #3 · 조건부필수 연구 조건 (AND): #2 권총 요약자동 큐 등록을 발생시킨 처리 (필수 선행과 별개): #2 권총 요약#41 발전된 소총 · STR_RIFLE_ADV · 행동 #26필요 실물 표본: 발전된 소총앞선 외부 확보 가정 · 행동 #25: 발전된 소총 ×1 (실제 입수 근거 아님)#42 소총 요약 · STR_RIFLES_SUMMARY · 행동 #27필수 연구 조건 (AND): #41 발전된 소총무료 지급 대기 (완료 전) 기본 총기 훈련 · STR_BASIC_FIREARMS_TRAINING · 행동 #28 · 조건부필수 연구 조건 (AND): #2 권총 요약 + #40 기관단총 요약 + #42 소총 요약 + #28 생존연구 완료 플래그를 기록하기 전 무료 지급을 먼저 처리해야 합니다.#43 훈련 및 변신 · STR_TRAININGS · 행동 #29직접 처리 원천: 무료 지급 대기 (완료 전) 기본 총기 훈련지급 추첨권 1/1 · 100.0% (해당 추첨 시점)#44 기본 총기 훈련 · STR_BASIC_FIREARMS_TRAINING · 행동 #29이전 연구 실행: 무료 지급 대기 (완료 전) 기본 총기 훈련직접 처리 원천: #43 훈련 및 변신",
+        "notice": "동일 캠페인 원장에서 직접 연구 활성 상태와 명시 재료 보유를 확인합니다. 실제 시술·소비, 선행 변신, 병종, 능력치, 계급, 기지 기능, 비용과 날짜는 별도입니다.",
+        "ledger": [
+          "행동 #1 · 필요 실물·기지 기능 외부 확보 가정 · 맨스토퍼 ×1 · 조건부처리 근거 및 조건 (1)외부 획득 미검증: 원본 필요 표본의 외부 확보 가정: STR_COLT45",
+          "행동 #2 · 연구실 처리 · 완료 기록 있음 · 맨스토퍼 · STR_COLT45기록 완료 #1 · 연구 완료 · 맨스토퍼 · STR_COLT45직접 해금 (완료 아님): 권총 요약행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 맨스토퍼",
+          "행동 #3 · 연구실 처리 · 완료 기록 있음 · 권총 요약 · STR_PISTOLS_SUMMARY · 조건부기록 완료 #2 · 연구 완료 · 권총 요약 · STR_PISTOLS_SUMMARY직접 해금 원천: 맨스토퍼직접 해금 (완료 아님): 화기 관련 지식기록 완료 #3 · 자동 연구 완료 · 화기 관련 지식 · STR_FIREARMS_SUMMARY ← 권총 요약 · 조건부큐 등록 원천: 권총 요약 · 등록 시점 조건 (처리 시점 재판정 아님)직접 해금 원천: 권총 요약행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 화기 관련 지식 · 권총 요약처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_FIREARMS_SUMMARY ← STR_PISTOLS_SUMMARY",
+          "행동 #4 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1",
+          "행동 #5 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부기록 완료 #4 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 ← 근처 마을 방문지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #5 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING ← 로크'나르 주민 조사결과기록 완료 #6 · 자동 연구 완료 · 근처 마을(연관) · STR_JACKSTOWN_ZZZ ← 근처 마을 방문 · 조건부큐 등록 원천: 근처 마을 방문 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 로크'나르 주민 조사결과 · 근처 마을 방문 · 근처 마을(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_JACKSTOWN_ZZZ ← STR_JACKSTOWN_SCOUTING",
+          "행동 #6 · 연구실 처리 · 완료 기록 있음 · 회의 소집 · STR_WAT_DO기록 완료 #7 · 연구 완료 · 회의 소집 · STR_WAT_DO기록 완료 #8 · 연결 연구 완료 · 해적이다 우리는 · STR_PIRATE_LIFE ← 회의 소집행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적이다 우리는 · 회의 소집처리 근거 및 조건 (1)OXCE lookup 후속 연구: STR_WAT_DO → STR_PIRATE_LIFE",
+          "행동 #7 · 연구실 처리 · 완료 기록 있음 · 해적 스타일 · STR_PIRATE_STYLE · 조건부기록 완료 #9 · 연구 완료 · 해적 스타일 · STR_PIRATE_STYLE충족된 선행 연구: 해적이다 우리는기록 완료 #10 · 자동 연구 완료 · 선원 제복 · STR_SAILOR_UNIFORM ← 해적 스타일 · 조건부큐 등록 원천: 해적 스타일 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 해적 스타일행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적 스타일 · 선원 제복처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_SAILOR_UNIFORM ← STR_PIRATE_STYLE",
+          "행동 #8 · 연구실 처리 · 완료 기록 있음 · 우리의 문화 · STR_KULTUR · 조건부기록 완료 #11 · 연구 완료 · 우리의 문화 · STR_KULTUR충족된 선행 연구: 근처 마을 방문 + 해적 스타일기록 완료 #12 · 자동 연구 완료 · 해적 · STR_CLOTHING_UC ← 우리의 문화 · 조건부큐 등록 원천: 우리의 문화 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 우리의 문화기록 완료 #13 · 자동 연구 완료 · 전투 깃발 · STR_PIRATE_FLAG ← 우리의 문화 · 조건부큐 등록 원천: 우리의 문화 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 우리의 문화행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적 · 우리의 문화 · 전투 깃발처리 근거 및 조건 (3)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_CLOTHING_UC ← STR_KULTUR조건부 자동 연구 큐(엔진 실행 미검증): STR_PIRATE_FLAG ← STR_KULTUR",
+          "행동 #9 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 이상함 · STR_WEIRDNESS · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 이상함 · STR_WEIRDNESS충족된 선행 연구: 우리의 문화처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_LABORATORY",
+          "행동 #10 · 무료 연구 지급 · 원 연구 완료 전 처리 · 고대 지구 연구실 · STR_LABORATORY · 조건부기록 완료 #14 · 무료 지급 연구 완료 · 고대 지구 연구실 · STR_LABORATORY ← 이상함지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #15 · 무료 지급 후 원천 연구 완료 · 이상함 · STR_WEIRDNESS ← 고대 지구 연구실충족된 선행 연구: 우리의 문화기록 완료 #16 · 자동 연구 완료 · 이상함(연관) · STR_WEIRDNESS_ZZZ ← 이상함 · 조건부큐 등록 원천: 이상함 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 이상함행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 고대 지구 연구실 · 이상함 · 이상함(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_WEIRDNESS_ZZZ ← STR_WEIRDNESS",
+          "행동 #11 · 연구실 처리 · 완료 기록 있음 · 하드웨어 쇼핑 · STR_HARDWARE_SHOPPING기록 완료 #17 · 연구 완료 · 하드웨어 쇼핑 · STR_HARDWARE_SHOPPING충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 하드웨어 쇼핑",
+          "행동 #12 · 연구실 처리 · 완료 기록 있음 · 봄맞이 청소하기 · STR_SCHOOLING_1 · 조건부기록 완료 #18 · 연구 완료 · 봄맞이 청소하기 · STR_SCHOOLING_1충족된 선행 연구: 이상함 + 하드웨어 쇼핑기록 완료 #19 · 자동 연구 완료 · 쓰레기 더미 · STR_JUNK_PILE ← 봄맞이 청소하기 · 조건부큐 등록 원천: 봄맞이 청소하기 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 봄맞이 청소하기기록 완료 #20 · 연결 연구 완료 · #001 · STR_PINUP_001 ← 봄맞이 청소하기행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 쓰레기 더미 · #001 · 봄맞이 청소하기처리 근거 및 조건 (3)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_JUNK_PILE ← STR_SCHOOLING_1OXCE lookup 후속 연구: STR_SCHOOLING_1 → STR_PINUP_001",
+          "행동 #13 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 교활함 · STR_CUNNING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 교활함 · STR_CUNNING충족된 선행 연구: 우리의 문화처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_GROG_BARREL",
+          "행동 #14 · 무료 연구 지급 · 원 연구 완료 전 처리 · X그로그 · STR_GROG_BARREL기록 완료 #21 · 무료 지급 연구 완료 · X그로그 · STR_GROG_BARREL ← 교활함지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #22 · 무료 지급 후 원천 연구 완료 · 교활함 · STR_CUNNING ← X그로그충족된 선행 연구: 우리의 문화행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 교활함 · X그로그",
+          "행동 #15 · 연구실 처리 · 완료 기록 있음 · 약사 · STR_THE_PHARMACIST · 조건부기록 완료 #23 · 연구 완료 · 약사 · STR_THE_PHARMACIST충족된 선행 연구: 근처 마을 방문기록 완료 #24 · 자동 연구 완료 · 응급치료 키트 · STR_FIRST_AID_KIT ← 약사 · 조건부큐 등록 원천: 약사 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 약사행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 응급치료 키트 · 약사처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_FIRST_AID_KIT ← STR_THE_PHARMACIST",
+          "행동 #16 · 연구실 처리 · 완료 기록 있음 · 총기 쇼핑 · STR_GUN_SHOPPING기록 완료 #25 · 연구 완료 · 총기 쇼핑 · STR_GUN_SHOPPING충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 총기 쇼핑",
+          "행동 #17 · 연구실 처리 · 완료 기록 있음 · 접촉: 상인 · STR_CONTACT_GENERAL_SUPPLIES · 조건부기록 완료 #26 · 연구 완료 · 접촉: 상인 · STR_CONTACT_GENERAL_SUPPLIES충족된 선행 연구: 교활함 + 약사 + 총기 쇼핑 + 하드웨어 쇼핑직접 해금 (완료 아님): 응급치료 키트 · 기관단총 요약기록 완료 #27 · 자동 연구 완료 · 상인(연관) · STR_CONTACT_GENERAL_SUPPLIES_ZZZ ← 접촉: 상인 · 조건부큐 등록 원천: 접촉: 상인 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 접촉: 상인행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 접촉: 상인 · 상인(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_CONTACT_GENERAL_SUPPLIES_ZZZ ← STR_CONTACT_GENERAL_SUPPLIES",
+          "행동 #18 · 연구실 처리 · 완료 기록 있음 · 생존 · STR_SURVIVAL · 조건부기록 완료 #28 · 연구 완료 · 생존 · STR_SURVIVAL충족된 선행 연구: 우리의 문화직접 해금 (완료 아님): 응급치료 키트기록 완료 #29 · 자동 연구 완료 · 생존(연관) · STR_SURVIVAL_ZZZ ← 생존 · 조건부큐 등록 원천: 생존 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 생존행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 생존 · 생존(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_SURVIVAL_ZZZ ← STR_SURVIVAL",
+          "행동 #19 · 연구실 처리 · 완료 기록 있음 · 사냥활 · STR_BOW_H기록 완료 #30 · 연구 완료 · 사냥활 · STR_BOW_H충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 사냥활",
+          "행동 #20 · 연구실 처리 · 완료 기록 있음 · 활 요약 · STR_BOWS_SUMMARY기록 완료 #31 · 연구 완료 · 활 요약 · STR_BOWS_SUMMARY충족된 선행 연구: 생존 + 사냥활행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 활 요약",
+          "행동 #21 · 연구실 처리 · 완료 기록 있음 · 폭력 · STR_VIOLENCE · 조건부기록 완료 #32 · 연구 완료 · 폭력 · STR_VIOLENCE충족된 선행 연구: 우리의 문화기록 완료 #33 · 자동 연구 완료 · 폭력(연관) · STR_VIOLENCE_ZZZ ← 폭력 · 조건부큐 등록 원천: 폭력 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 폭력행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 폭력 · 폭력(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_VIOLENCE_ZZZ ← STR_VIOLENCE",
+          "행동 #22 · 연구실 처리 · 완료 기록 있음 · 격투 요약 · STR_MELEE_SUMMARY · 조건부기록 완료 #34 · 연구 완료 · 격투 요약 · STR_MELEE_SUMMARY충족된 선행 연구: 폭력기록 완료 #35 · 자동 연구 완료 · 가시돋친 주먹쇠 · STR_KNUCKLES_SPIKED ← 격투 요약 · 조건부큐 등록 원천: 격투 요약 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 격투 요약기록 완료 #36 · 자동 연구 완료 · 건틀릿 · STR_UNARMED_GAUNTLET ← 격투 요약 · 조건부큐 등록 원천: 격투 요약 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 격투 요약기록 완료 #37 · 자동 연구 완료 · 레슬링 · STR_UNARMED_WRESTLING ← 격투 요약 · 조건부큐 등록 원천: 격투 요약 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 격투 요약행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 가시돋친 주먹쇠 · 격투 요약 · 건틀릿 · 레슬링처리 근거 및 조건 (4)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_KNUCKLES_SPIKED ← STR_MELEE_SUMMARY조건부 자동 연구 큐(엔진 실행 미검증): STR_UNARMED_GAUNTLET ← STR_MELEE_SUMMARY조건부 자동 연구 큐(엔진 실행 미검증): STR_UNARMED_WRESTLING ← STR_MELEE_SUMMARY",
+          "행동 #23 · 연구실 처리 · 완료 기록 있음 · 원시적 무기들 · STR_PRIMITIVE_WEAPONS · 조건부기록 완료 #38 · 연구 완료 · 원시적 무기들 · STR_PRIMITIVE_WEAPONS충족된 선행 연구: 활 요약 + 격투 요약기록 완료 #39 · 자동 연구 완료 · 원시적 무기들(연관) · STR_PRIMITIVE_WEAPONS_ZZZ ← 원시적 무기들 · 조건부큐 등록 원천: 원시적 무기들 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 원시적 무기들행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 원시적 무기들 · 원시적 무기들(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_PRIMITIVE_WEAPONS_ZZZ ← STR_PRIMITIVE_WEAPONS",
+          "행동 #24 · 연구실 처리 · 완료 기록 있음 · 기관단총 요약 · STR_SMGS_SUMMARY기록 완료 #40 · 연구 완료 · 기관단총 요약 · STR_SMGS_SUMMARY직접 해금 원천: 접촉: 상인직접 해금 (완료 아님): 화기 관련 지식행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 기관단총 요약",
+          "행동 #25 · 필요 실물·기지 기능 외부 확보 가정 · 발전된 소총 ×1 · 조건부처리 근거 및 조건 (1)외부 획득 미검증: 원본 필요 표본의 외부 확보 가정: STR_RIFLE_ADV",
+          "행동 #26 · 연구실 처리 · 완료 기록 있음 · 발전된 소총 · STR_RIFLE_ADV기록 완료 #41 · 연구 완료 · 발전된 소총 · STR_RIFLE_ADV직접 해금 (완료 아님): 소총 요약행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 발전된 소총처리 근거 및 조건 (1)무료 지급·자동 연구 처리 전 표본 소모: STR_RIFLE_ADV ×1 (시체 반환 옵션 별도 미모델링)",
+          "행동 #27 · 연구실 처리 · 완료 기록 있음 · 소총 요약 · STR_RIFLES_SUMMARY기록 완료 #42 · 연구 완료 · 소총 요약 · STR_RIFLES_SUMMARY직접 해금 원천: 발전된 소총직접 해금 (완료 아님): 화기 관련 지식행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 소총 요약",
+          "행동 #28 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 기본 총기 훈련 · STR_BASIC_FIREARMS_TRAINING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 기본 총기 훈련 · STR_BASIC_FIREARMS_TRAINING충족된 선행 연구: 권총 요약 + 기관단총 요약 + 소총 요약 + 생존처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_TRAININGS",
+          "행동 #29 · 무료 연구 지급 · 원 연구 완료 전 처리 · 훈련 및 변신 · STR_TRAININGS기록 완료 #43 · 무료 지급 연구 완료 · 훈련 및 변신 · STR_TRAININGS ← 기본 총기 훈련지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #44 · 무료 지급 후 원천 연구 완료 · 기본 총기 훈련 · STR_BASIC_FIREARMS_TRAINING ← 훈련 및 변신충족된 선행 연구: 권총 요약 + 기관단총 요약 + 소총 요약 + 생존행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 기본 총기 훈련 · 훈련 및 변신"
+        ],
+        "milestones": [
+          {
+            "status": "ready",
+            "text": "기본 총기 훈련 · 훈련 직전 요구 조건 · 기본 총기 훈련 · 조건부 충족 · 앞선 실물 확보 가정 포함 · 행동 #1–29"
+          }
+        ],
+        "raw": {
+          "허용 병종": "미치광이 (STR_SOLDIER) · 싸움꾼 (STR_SOLDIER_S) · 전사 (STR_SOLDIER_M) · 숙련병 (STR_SOLDIER_V) · 괴짜 (STR_SOLDIER_X) · 위어드갈 (STR_SOLDIER_W) · 회개자 (STR_SOLDIER_R) · 노예병 (STR_SOLDIER_SLAVE) · 순수혈통 병사 (STR_SOLDIER_PUREBLOOD) · 영웅 (STR_SOLDIER_HERO) · 농부 (STR_SOLDIER_PEASANT) · 영애 (STR_SOLDIER_DAMSEL) · 버그아이 (STR_SOLDIER_HYBRID) · 로크'나르 (STR_SOLDIER_LOKNAR) · 라미아 (STR_SOLDIER_LAMIA) · 노움 (STR_SOLDIER_GNOME) · 오우거 (STR_SOLDIER_OGRE) · 신스 (STR_SOLDIER_SYNTH) · 코르트 (STR_SOLDIER_CHORT) · 캣걸 (STR_SOLDIER_NEKOMIMI) · 무법자 캣걸 (STR_SOLDIER_NEKOMIMI_O) · 캣전사 (STR_SOLDIER_NEKOMIMI_W) · 약초사 (STR_SOLDIER_NEKOMIMI_H)",
+          "별도 금지 병종": "미확인",
+          "직접 선행 연구": "기본 총기 훈련 (STR_BASIC_FIREARMS_TRAINING)",
+          "필수 이전 변신": "없음",
+          "금지 이전 변신": "기본 총기 훈련 (STR_BASIC_FIREARMS_TRAINING) · 경력직 병사 (STR_CAREER_SOLDIER)",
+          "필수 기지 기능": "없음",
+          "필수 재료": "없음",
+          "필수 훈장 (0도 보유 필요)": "없음",
+          "최소 계급": "0",
+          "최소 능력치": "없음",
+          "최대 능력치": "없음",
+          "최소 조건에 영구 보너스 포함": "예",
+          "최대 조건에 영구 보너스 포함": "아니오",
+          "건강한 병사 허용": "예",
+          "부상자 허용": "아니오",
+          "사망자 허용": "아니오",
+          "사망 시 시체 회수 필요": "예",
+          "비용": "5000",
+          "이송 시간 (규칙값)": "0",
+          "회복 시간 (규칙값)": "7",
+          "변경 후 병종": "없음",
+          "지정 방어구": "없음",
+          "기존 방어구 유지": "예",
+          "이력·보너스 초기화": "아니오",
+          "제거되는 이전 변신": "없음",
+          "계급 초기화": "아니오",
+          "복제 생성": "아니오",
+          "아이템으로 전환": "없음",
+          "부여 영구 보너스": "기본 총기 훈련 (STR_BASIC_FIREARMS_TRAINING)",
+          "고정 능력치 변화": "반응 : 3 · 사격 : 10",
+          "고정 영구 특성 변화": "Mana : 1",
+          "추가 난수 최솟값": "없음",
+          "추가 난수 최댓값": "없음",
+          "전체 능력치 % 변화": "없음",
+          "획득 능력치 % 변화": "없음",
+          "전체 % 난수 최소": "없음",
+          "전체 % 난수 최대": "없음",
+          "획득분 % 난수 최소": "없음",
+          "획득분 % 난수 최대": "없음",
+          "최소 능력치 하한 적용": "예",
+          "최대 능력치 상한 적용": "예",
+          "성장 상한 적용": "아니오",
+          "상한 적용 방식 (규칙값)": "0",
+          "재추첨 규칙": "없음",
+          "출처 룰셋": "Piratez_Bonuses.rul · Piratez_Transformations.rul · Piratez.rul"
+        },
+        "rawText": "시간순 연구 완료·행동 원장행동 번호와 연구 완료 번호는 다릅니다. 실제 완료 순서는 각 행동 아래의 기록 완료 번호를 따릅니다. 무료 지급 대기는 완료가 아니며 한 행동에서 여러 연구가 순차 완료될 수 있습니다.행동 #1 · 필요 실물·기지 기능 외부 확보 가정 · 맨스토퍼 ×1 · 조건부처리 근거 및 조건 (1)외부 획득 미검증: 원본 필요 표본의 외부 확보 가정: STR_COLT45행동 #2 · 연구실 처리 · 완료 기록 있음 · 맨스토퍼 · STR_COLT45기록 완료 #1 · 연구 완료 · 맨스토퍼 · STR_COLT45직접 해금 (완료 아님): 권총 요약행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 맨스토퍼행동 #3 · 연구실 처리 · 완료 기록 있음 · 권총 요약 · STR_PISTOLS_SUMMARY · 조건부기록 완료 #2 · 연구 완료 · 권총 요약 · STR_PISTOLS_SUMMARY직접 해금 원천: 맨스토퍼직접 해금 (완료 아님): 화기 관련 지식기록 완료 #3 · 자동 연구 완료 · 화기 관련 지식 · STR_FIREARMS_SUMMARY ← 권총 요약 · 조건부큐 등록 원천: 권총 요약 · 등록 시점 조건 (처리 시점 재판정 아님)직접 해금 원천: 권총 요약행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 화기 관련 지식 · 권총 요약처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_FIREARMS_SUMMARY ← STR_PISTOLS_SUMMARY행동 #4 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 CIV_ARMOR_LOKNAR_1행동 #5 · 무료 연구 지급 · 원 연구 완료 전 처리 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 · 조건부기록 완료 #4 · 무료 지급 연구 완료 · 로크'나르 주민 조사결과 · CIV_ARMOR_LOKNAR_1 ← 근처 마을 방문지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #5 · 무료 지급 후 원천 연구 완료 · 근처 마을 방문 · STR_JACKSTOWN_SCOUTING ← 로크'나르 주민 조사결과기록 완료 #6 · 자동 연구 완료 · 근처 마을(연관) · STR_JACKSTOWN_ZZZ ← 근처 마을 방문 · 조건부큐 등록 원천: 근처 마을 방문 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 로크'나르 주민 조사결과 · 근처 마을 방문 · 근처 마을(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_JACKSTOWN_ZZZ ← STR_JACKSTOWN_SCOUTING행동 #6 · 연구실 처리 · 완료 기록 있음 · 회의 소집 · STR_WAT_DO기록 완료 #7 · 연구 완료 · 회의 소집 · STR_WAT_DO기록 완료 #8 · 연결 연구 완료 · 해적이다 우리는 · STR_PIRATE_LIFE ← 회의 소집행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적이다 우리는 · 회의 소집처리 근거 및 조건 (1)OXCE lookup 후속 연구: STR_WAT_DO → STR_PIRATE_LIFE행동 #7 · 연구실 처리 · 완료 기록 있음 · 해적 스타일 · STR_PIRATE_STYLE · 조건부기록 완료 #9 · 연구 완료 · 해적 스타일 · STR_PIRATE_STYLE충족된 선행 연구: 해적이다 우리는기록 완료 #10 · 자동 연구 완료 · 선원 제복 · STR_SAILOR_UNIFORM ← 해적 스타일 · 조건부큐 등록 원천: 해적 스타일 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 해적 스타일행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적 스타일 · 선원 제복처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_SAILOR_UNIFORM ← STR_PIRATE_STYLE행동 #8 · 연구실 처리 · 완료 기록 있음 · 우리의 문화 · STR_KULTUR · 조건부기록 완료 #11 · 연구 완료 · 우리의 문화 · STR_KULTUR충족된 선행 연구: 근처 마을 방문 + 해적 스타일기록 완료 #12 · 자동 연구 완료 · 해적 · STR_CLOTHING_UC ← 우리의 문화 · 조건부큐 등록 원천: 우리의 문화 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 우리의 문화기록 완료 #13 · 자동 연구 완료 · 전투 깃발 · STR_PIRATE_FLAG ← 우리의 문화 · 조건부큐 등록 원천: 우리의 문화 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 우리의 문화행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 해적 · 우리의 문화 · 전투 깃발처리 근거 및 조건 (3)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_CLOTHING_UC ← STR_KULTUR조건부 자동 연구 큐(엔진 실행 미검증): STR_PIRATE_FLAG ← STR_KULTUR행동 #9 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 이상함 · STR_WEIRDNESS · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 이상함 · STR_WEIRDNESS충족된 선행 연구: 우리의 문화처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_LABORATORY행동 #10 · 무료 연구 지급 · 원 연구 완료 전 처리 · 고대 지구 연구실 · STR_LABORATORY · 조건부기록 완료 #14 · 무료 지급 연구 완료 · 고대 지구 연구실 · STR_LABORATORY ← 이상함지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #15 · 무료 지급 후 원천 연구 완료 · 이상함 · STR_WEIRDNESS ← 고대 지구 연구실충족된 선행 연구: 우리의 문화기록 완료 #16 · 자동 연구 완료 · 이상함(연관) · STR_WEIRDNESS_ZZZ ← 이상함 · 조건부큐 등록 원천: 이상함 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 이상함행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 고대 지구 연구실 · 이상함 · 이상함(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_WEIRDNESS_ZZZ ← STR_WEIRDNESS행동 #11 · 연구실 처리 · 완료 기록 있음 · 하드웨어 쇼핑 · STR_HARDWARE_SHOPPING기록 완료 #17 · 연구 완료 · 하드웨어 쇼핑 · STR_HARDWARE_SHOPPING충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 하드웨어 쇼핑행동 #12 · 연구실 처리 · 완료 기록 있음 · 봄맞이 청소하기 · STR_SCHOOLING_1 · 조건부기록 완료 #18 · 연구 완료 · 봄맞이 청소하기 · STR_SCHOOLING_1충족된 선행 연구: 이상함 + 하드웨어 쇼핑기록 완료 #19 · 자동 연구 완료 · 쓰레기 더미 · STR_JUNK_PILE ← 봄맞이 청소하기 · 조건부큐 등록 원천: 봄맞이 청소하기 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 봄맞이 청소하기기록 완료 #20 · 연결 연구 완료 · #001 · STR_PINUP_001 ← 봄맞이 청소하기행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 쓰레기 더미 · #001 · 봄맞이 청소하기처리 근거 및 조건 (3)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_JUNK_PILE ← STR_SCHOOLING_1OXCE lookup 후속 연구: STR_SCHOOLING_1 → STR_PINUP_001행동 #13 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 교활함 · STR_CUNNING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 교활함 · STR_CUNNING충족된 선행 연구: 우리의 문화처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_GROG_BARREL행동 #14 · 무료 연구 지급 · 원 연구 완료 전 처리 · X그로그 · STR_GROG_BARREL기록 완료 #21 · 무료 지급 연구 완료 · X그로그 · STR_GROG_BARREL ← 교활함지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #22 · 무료 지급 후 원천 연구 완료 · 교활함 · STR_CUNNING ← X그로그충족된 선행 연구: 우리의 문화행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 교활함 · X그로그행동 #15 · 연구실 처리 · 완료 기록 있음 · 약사 · STR_THE_PHARMACIST · 조건부기록 완료 #23 · 연구 완료 · 약사 · STR_THE_PHARMACIST충족된 선행 연구: 근처 마을 방문기록 완료 #24 · 자동 연구 완료 · 응급치료 키트 · STR_FIRST_AID_KIT ← 약사 · 조건부큐 등록 원천: 약사 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 약사행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 응급치료 키트 · 약사처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_FIRST_AID_KIT ← STR_THE_PHARMACIST행동 #16 · 연구실 처리 · 완료 기록 있음 · 총기 쇼핑 · STR_GUN_SHOPPING기록 완료 #25 · 연구 완료 · 총기 쇼핑 · STR_GUN_SHOPPING충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 총기 쇼핑행동 #17 · 연구실 처리 · 완료 기록 있음 · 접촉: 상인 · STR_CONTACT_GENERAL_SUPPLIES · 조건부기록 완료 #26 · 연구 완료 · 접촉: 상인 · STR_CONTACT_GENERAL_SUPPLIES충족된 선행 연구: 교활함 + 약사 + 총기 쇼핑 + 하드웨어 쇼핑직접 해금 (완료 아님): 응급치료 키트 · 기관단총 요약기록 완료 #27 · 자동 연구 완료 · 상인(연관) · STR_CONTACT_GENERAL_SUPPLIES_ZZZ ← 접촉: 상인 · 조건부큐 등록 원천: 접촉: 상인 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 접촉: 상인행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 접촉: 상인 · 상인(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_CONTACT_GENERAL_SUPPLIES_ZZZ ← STR_CONTACT_GENERAL_SUPPLIES행동 #18 · 연구실 처리 · 완료 기록 있음 · 생존 · STR_SURVIVAL · 조건부기록 완료 #28 · 연구 완료 · 생존 · STR_SURVIVAL충족된 선행 연구: 우리의 문화직접 해금 (완료 아님): 응급치료 키트기록 완료 #29 · 자동 연구 완료 · 생존(연관) · STR_SURVIVAL_ZZZ ← 생존 · 조건부큐 등록 원천: 생존 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 생존행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 생존 · 생존(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_SURVIVAL_ZZZ ← STR_SURVIVAL행동 #19 · 연구실 처리 · 완료 기록 있음 · 사냥활 · STR_BOW_H기록 완료 #30 · 연구 완료 · 사냥활 · STR_BOW_H충족된 선행 연구: 근처 마을 방문행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 사냥활행동 #20 · 연구실 처리 · 완료 기록 있음 · 활 요약 · STR_BOWS_SUMMARY기록 완료 #31 · 연구 완료 · 활 요약 · STR_BOWS_SUMMARY충족된 선행 연구: 생존 + 사냥활행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 활 요약행동 #21 · 연구실 처리 · 완료 기록 있음 · 폭력 · STR_VIOLENCE · 조건부기록 완료 #32 · 연구 완료 · 폭력 · STR_VIOLENCE충족된 선행 연구: 우리의 문화기록 완료 #33 · 자동 연구 완료 · 폭력(연관) · STR_VIOLENCE_ZZZ ← 폭력 · 조건부큐 등록 원천: 폭력 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 폭력행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 폭력 · 폭력(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_VIOLENCE_ZZZ ← STR_VIOLENCE행동 #22 · 연구실 처리 · 완료 기록 있음 · 격투 요약 · STR_MELEE_SUMMARY · 조건부기록 완료 #34 · 연구 완료 · 격투 요약 · STR_MELEE_SUMMARY충족된 선행 연구: 폭력기록 완료 #35 · 자동 연구 완료 · 가시돋친 주먹쇠 · STR_KNUCKLES_SPIKED ← 격투 요약 · 조건부큐 등록 원천: 격투 요약 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 격투 요약기록 완료 #36 · 자동 연구 완료 · 건틀릿 · STR_UNARMED_GAUNTLET ← 격투 요약 · 조건부큐 등록 원천: 격투 요약 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 격투 요약기록 완료 #37 · 자동 연구 완료 · 레슬링 · STR_UNARMED_WRESTLING ← 격투 요약 · 조건부큐 등록 원천: 격투 요약 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 격투 요약행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 가시돋친 주먹쇠 · 격투 요약 · 건틀릿 · 레슬링처리 근거 및 조건 (4)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_KNUCKLES_SPIKED ← STR_MELEE_SUMMARY조건부 자동 연구 큐(엔진 실행 미검증): STR_UNARMED_GAUNTLET ← STR_MELEE_SUMMARY조건부 자동 연구 큐(엔진 실행 미검증): STR_UNARMED_WRESTLING ← STR_MELEE_SUMMARY행동 #23 · 연구실 처리 · 완료 기록 있음 · 원시적 무기들 · STR_PRIMITIVE_WEAPONS · 조건부기록 완료 #38 · 연구 완료 · 원시적 무기들 · STR_PRIMITIVE_WEAPONS충족된 선행 연구: 활 요약 + 격투 요약기록 완료 #39 · 자동 연구 완료 · 원시적 무기들(연관) · STR_PRIMITIVE_WEAPONS_ZZZ ← 원시적 무기들 · 조건부큐 등록 원천: 원시적 무기들 · 등록 시점 조건 (처리 시점 재판정 아님)충족된 선행 연구: 원시적 무기들행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 원시적 무기들 · 원시적 무기들(연관)처리 근거 및 조건 (2)가상 비용 0 연구 연쇄: 엔진 실행 미증명 · 원천 연구의 실제 완료와 완료 순서 · 다른 연구·이벤트의 동시 완료조건부 자동 연구 큐(엔진 실행 미검증): STR_PRIMITIVE_WEAPONS_ZZZ ← STR_PRIMITIVE_WEAPONS행동 #24 · 연구실 처리 · 완료 기록 있음 · 기관단총 요약 · STR_SMGS_SUMMARY기록 완료 #40 · 연구 완료 · 기관단총 요약 · STR_SMGS_SUMMARY직접 해금 원천: 접촉: 상인직접 해금 (완료 아님): 화기 관련 지식행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 기관단총 요약행동 #25 · 필요 실물·기지 기능 외부 확보 가정 · 발전된 소총 ×1 · 조건부처리 근거 및 조건 (1)외부 획득 미검증: 원본 필요 표본의 외부 확보 가정: STR_RIFLE_ADV행동 #26 · 연구실 처리 · 완료 기록 있음 · 발전된 소총 · STR_RIFLE_ADV기록 완료 #41 · 연구 완료 · 발전된 소총 · STR_RIFLE_ADV직접 해금 (완료 아님): 소총 요약행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 발전된 소총처리 근거 및 조건 (1)무료 지급·자동 연구 처리 전 표본 소모: STR_RIFLE_ADV ×1 (시체 반환 옵션 별도 미모델링)행동 #27 · 연구실 처리 · 완료 기록 있음 · 소총 요약 · STR_RIFLES_SUMMARY기록 완료 #42 · 연구 완료 · 소총 요약 · STR_RIFLES_SUMMARY직접 해금 원천: 발전된 소총직접 해금 (완료 아님): 화기 관련 지식행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 소총 요약행동 #28 · 연구실 처리 · 무료 지급 대기 (원 연구 미완료) · 기본 총기 훈련 · STR_BASIC_FIREARMS_TRAINING · 조건부무료 지급 대기 (1종 · 추첨 · 원천 완료 전) · 기본 총기 훈련 · STR_BASIC_FIREARMS_TRAINING충족된 선행 연구: 권총 요약 + 기관단총 요약 + 소총 요약 + 생존처리 근거 및 조건 (1)일반 연구실 완료: 원천 연구 전에 지급할 무료 연구 후보 STR_TRAININGS행동 #29 · 무료 연구 지급 · 원 연구 완료 전 처리 · 훈련 및 변신 · STR_TRAININGS기록 완료 #43 · 무료 지급 연구 완료 · 훈련 및 변신 · STR_TRAININGS ← 기본 총기 훈련지급 추첨권 1/1 · 100.0%지급 경로 (OR): 일반 지급기록 완료 #44 · 무료 지급 후 원천 연구 완료 · 기본 총기 훈련 · STR_BASIC_FIREARMS_TRAINING ← 훈련 및 변신충족된 선행 연구: 권총 요약 + 기관단총 요약 + 소총 요약 + 생존행동 전후 상태 차이 (순서 아님)단계 종료 시 추가 완료 기록: 기본 총기 훈련 · 훈련 및 변신"
+      },
+      "ui": {
+        "validation": "validated",
+        "routeStatus": "birth",
+        "metric": "birthMin",
+        "origin": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+        "rows": [
+          {
+            "key": "birth:event:STR_START_COUNTRY_NIGERIA_EVENT",
+            "origin": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+            "body": "STR_SOLDIER_SLAVE",
+            "status": "birth"
+          }
+        ],
+        "tableStatus": "loaded",
+        "errors": "",
+        "rowCount": "1개 원장 후보 (자동 재생 판정 전 포함) / 1개 필터 일치 · 원장상 완결 후보 0 · 조건부 0 · 출생 1 · 미연결 0 · 전체 병종 (코르트 포함) · 성장캡 초과 기초 195개 / 후속 499개 / 재료 연결 694개 (최종 미합산) · 현재 재생 완료 0개 · 생산 경로 재생 대기 0개 · 기존 원장 지배 판정 미적용 · 미재생 후보의 검색 조건 일치 미확정"
+      },
+      "mobile": {
+        "viewport": 620,
+        "media600": false,
+        "media640": true,
+        "origin": {
+          "text": "국가: 히든 익스팬스노예병",
+          "display": "table-cell",
+          "position": "sticky",
+          "left": "32px",
+          "minWidth": "110px",
+          "width": "110px",
+          "maxWidth": "110px",
+          "rectWidth": 110,
+          "zIndex": "2"
+        },
+        "originHead": {
+          "text": "출생처",
+          "display": "table-cell",
+          "position": "sticky",
+          "left": "32px",
+          "minWidth": "110px",
+          "width": "110px",
+          "maxWidth": "110px",
+          "rectWidth": 110,
+          "zIndex": "6"
+        },
+        "body": {
+          "text": "노예병",
+          "display": "table-cell",
+          "position": "static",
+          "left": "182px",
+          "minWidth": "85px",
+          "width": "102px",
+          "maxWidth": "85px",
+          "rectWidth": 102,
+          "zIndex": "2"
+        },
+        "bodyHead": {
+          "text": "최종 병종",
+          "display": "table-cell",
+          "position": "sticky",
+          "left": "auto",
+          "minWidth": "102px",
+          "width": "102px",
+          "maxWidth": "102px",
+          "rectWidth": 102,
+          "zIndex": "4"
+        },
+        "rowId": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+        "rowKey": "birth:event:STR_START_COUNTRY_NIGERIA_EVENT",
+        "tableWidth": 3394
+      },
+      "desktop": {
+        "viewport": 1000,
+        "media600": false,
+        "media640": false,
+        "origin": {
+          "text": "국가: 히든 익스팬스노예병",
+          "display": "table-cell",
+          "position": "sticky",
+          "left": "32px",
+          "minWidth": "150px",
+          "width": "150px",
+          "maxWidth": "150px",
+          "rectWidth": 150,
+          "zIndex": "2"
+        },
+        "originHead": {
+          "text": "출생처",
+          "display": "table-cell",
+          "position": "sticky",
+          "left": "32px",
+          "minWidth": "150px",
+          "width": "150px",
+          "maxWidth": "150px",
+          "rectWidth": 150,
+          "zIndex": "6"
+        },
+        "body": {
+          "text": "노예병",
+          "display": "table-cell",
+          "position": "sticky",
+          "left": "182px",
+          "minWidth": "102px",
+          "width": "102px",
+          "maxWidth": "102px",
+          "rectWidth": 102,
+          "zIndex": "2"
+        },
+        "bodyHead": {
+          "text": "최종 병종",
+          "display": "table-cell",
+          "position": "sticky",
+          "left": "182px",
+          "minWidth": "102px",
+          "width": "102px",
+          "maxWidth": "102px",
+          "rectWidth": 102,
+          "zIndex": "6"
+        },
+        "rowId": "event:STR_START_COUNTRY_NIGERIA_EVENT",
+        "rowKey": "birth:event:STR_START_COUNTRY_NIGERIA_EVENT",
+        "tableWidth": 3254.46875
+      },
+      "actual": [
+        {
+          "p": "public/branch-soldier-atlas-table.css",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 7280
+        },
+        {
+          "p": "public/soldiers/modern/comparison-main.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 11334
+        },
+        {
+          "p": "public/db-runtime.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 87032
+        },
+        {
+          "p": "public/branch-soldier-atlas-career.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 57125
+        },
+        {
+          "p": "public/soldiers/modern/normalized-career-browser-transport.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 6417
+        },
+        {
+          "p": "public/soldiers/modern/terminal-career-details.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 34930
+        },
+        {
+          "p": "public/soldiers/modern/score-12.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 4250
+        },
+        {
+          "p": "public/soldiers/modern/score-growth-12.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 4925
+        },
+        {
+          "p": "public/branch-soldier-atlas-career-core.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 33893
+        },
+        {
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 11407
+        },
+        {
+          "p": "public/data/soldier-career-normalized-v1-direct.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 22279136
+        },
+        {
+          "p": "public/branch-soldier-atlas-route-filter.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 10145
+        },
+        {
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 281812
+        },
+        {
+          "p": "public/branch-soldier-atlas-branch-compare-core.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 3735
+        },
+        {
+          "p": "public/branch-soldier-atlas-table-core.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 10536
+        },
+        {
+          "p": "public/soldiers/modern/acquisition-tech-view.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 48736
+        },
+        {
+          "p": "public/soldiers/modern/canonical-rules-v170.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 10252
+        },
+        {
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 21053
+        },
+        {
+          "p": "public/soldiers/modern/campaign-proof.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 34594
+        },
+        {
+          "p": "public/soldiers/modern/structural-routes-view-v175.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 14726
+        },
+        {
+          "p": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 4186555
+        },
+        {
+          "p": "public/research-v2/forward/forward-core.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 10646
+        },
+        {
+          "p": "public/soldiers/modern/career-context-step.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "transferSize": 9431
+        }
+      ],
+      "cached": [
+        {
+          "p": "public/soldiers/modern/origin-catalog.css",
+          "query": "?v=20261121-recruit-cap-8",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/education-endgame.css",
+          "query": "?v=20261107-endgame-choice-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/shared-terminal-catalog.css",
+          "query": "?v=20261106-chort-separated-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/acquisition-tech-view.css",
+          "query": "?v=20261125-origin-joint-suffix-1520",
+          "transferSize": 0
+        },
+        {
+          "p": "public/atlas-reader-guide.css",
+          "query": "?v=20261105-horizontal-flow-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-results.css",
+          "query": "?v=20261126-sequence-45",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-unified-nav.css",
+          "query": "?v=27",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-catalog.js",
+          "query": "?v=20261128-economy-codec-108",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/origin-gzip-compat.js",
+          "query": "?v=20261105-legacy-gzip-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/normalized-career-archive.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-origin-cap.js",
+          "query": "?v=20261124-origin-extension-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/origin-gzip-compat.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-query.js",
+          "query": "?v=20261124-unified-maxima-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-maxima.js",
+          "query": "?v=20261125-pop-v17",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-research-path-codec.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-economy-detail-codec.js",
+          "query": "?v=108",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-registry-shared.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/eligibility.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/stat-envelope.js",
+          "query": "?v=20261103-stamina-bound-fix-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/growth-envelope.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261130-item-event-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-completion-view-v6.js",
+          "query": "?v=20261202-primary-completion-2",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/normalized-career-replay-v11.js",
+          "query": "?v=20261201-unified-repeat-repair-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/career-replay-status-v8.js",
+          "query": "?v=11",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/hero-career-v171.js",
+          "query": "?v=20261130-unified-production-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-unified-career-core.js",
+          "query": "?v=20261130-current-replay-filter-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-max-frontier.js",
+          "query": "?v=82-repeat-compact",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-material-frontier-v2.js",
+          "query": "?v=82-repeat-compact",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-repeat-comparison.js",
+          "query": "?v=85-final-closure",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/live-career-guide.js",
+          "query": "?v=69",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-overcap-unified.js",
+          "query": "?v=111",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-stat-comparison-policy.js",
+          "query": "?v=1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/event-chronology.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-material-frontier-v2.js",
+          "query": "?v=83-repeat-accounting",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/save-adapter.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/branch-soldier-overcap-successor-core.js",
+          "query": "?v=1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-training-locks.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research-methods-v173.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-method-choice-v174.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/facility-capability.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/origin-campaign-context.js",
+          "query": "?v=20261105-campaign-context-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/captains/save-import-core.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/save-personnel.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/auto-zero-cascade.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research/legacy-free-order.js",
+          "query": "?v=20261201-legacy-prefix-state-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/acquisition-condition-tree.js",
+          "query": "?v=20261105-body-tech-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research/legacy-event-replay.js",
+          "query": "?v=20261201-legacy-event-source-2",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261204-weighted-repeat",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/specimen-event-route.js",
+          "query": "?v=20261204-gate-order-2",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/seed-supply-upgrade.js",
+          "query": "?v=20261202-batch-compaction-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-seed-priority-prefixes.js",
+          "query": "?v=3",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-root-tree.mjs",
+          "query": "?v=20261201-free-tickets-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/research-prefix-repair.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/origin-campaign-context.js",
+          "query": "?v=20261130-item-event-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/items/acquisition-tech-adapter.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research/acquisition-tech-adapter.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/facilities/legacy-acquisition-tech.js",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/item-only-event.js",
+          "query": "?v=20261204-random-one",
+          "transferSize": 0
+        },
+        {
+          "p": "public/research-v2/forward/item-reward-replay.mjs",
+          "query": "?v=20261204-random-receipt",
+          "transferSize": 0
+        },
+        {
+          "p": "public/soldiers/modern/start-geography.mjs",
+          "query": "?v=20261130-item-event-1",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/soldiers-modern-index.json.gz",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/soldier-source-catalog.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/manufacture-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/items-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/research-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/items-v2-index.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/soldier-final-career-alternating-candidates.json.gz",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/soldier-overcap-unified-exploration.json",
+          "query": "",
+          "transferSize": 0
+        },
+        {
+          "p": "public/data/soldier-overcap-successor-unified-exploration.json",
+          "query": "",
+          "transferSize": 0
+        }
+      ],
+      "initiators": [
+        {
+          "p": "public/branch-soldier-atlas-table.css",
+          "url": "http://127.0.0.1:2802/branch-soldier-atlas-table.css?v=xpz-c-whole-candidate-54-1",
+          "type": "parser",
+          "initiator": "http://127.0.0.1:2802/soldiers/modern/?profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT&training=STR_BASIC_FIREARMS_TRAINING&trainingDetail=STR_BASIC_FIREARMS_TRAINING"
+        },
+        {
+          "p": "public/soldiers/modern/comparison-main.js",
+          "url": "http://127.0.0.1:2802/soldiers/modern/comparison-main.js?v=xpz-c-whole-candidate-54-1",
+          "type": "parser",
+          "initiator": "http://127.0.0.1:2802/soldiers/modern/?profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT&training=STR_BASIC_FIREARMS_TRAINING&trainingDetail=STR_BASIC_FIREARMS_TRAINING"
+        },
+        {
+          "p": "public/db-runtime.js",
+          "url": "http://127.0.0.1:2802/db-runtime.js?v=xpz-c-whole-candidate-54-1",
+          "type": "script",
+          "initiator": "http://127.0.0.1:2802/soldiers/modern/comparison-main.js?v=xpz-c-whole-candidate-54-1"
+        },
+        {
+          "p": "public/branch-soldier-atlas-career.js",
+          "url": "http://127.0.0.1:2802/branch-soldier-atlas-career.js?v=xpz-c-whole-candidate-54-1",
+          "type": "script",
+          "initiator": "http://127.0.0.1:2802/soldiers/modern/comparison-main.js?v=xpz-c-whole-candidate-54-1"
+        },
+        {
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "url": "http://127.0.0.1:2802/soldiers/modern/logical-research-route.js?v=xpz-c-whole-candidate-54-1",
+          "type": "script",
+          "initiator": "http://127.0.0.1:2802/branch-soldier-atlas-career.js?v=xpz-c-whole-candidate-54-1"
+        },
+        {
+          "p": "public/soldiers/modern/acquisition-tech-view.js",
+          "url": "http://127.0.0.1:2802/soldiers/modern/acquisition-tech-view.js?v=xpz-c-whole-candidate-54-1",
+          "type": "script",
+          "initiator": "http://127.0.0.1:2802/branch-soldier-atlas-career.js?v=xpz-c-whole-candidate-54-1"
+        }
+      ],
+      "consoleErrors": [],
+      "requests": [
+        {
+          "phase": "proposal",
+          "p": "public/trainings/index.html",
+          "query": "?training=STR_BASIC_FIREARMS_TRAINING&origin=profile%3Aevent%3ASTR_START_COUNTRY_NIGERIA_EVENT",
+          "blob": "82d10b41b9e51422b01c2a421bc15902a0c1f06c"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/index.html",
+          "query": "?training=STR_BASIC_FIREARMS_TRAINING&trainingDetail=STR_BASIC_FIREARMS_TRAINING&profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT",
+          "blob": "03dddc8962e7b8702d3e57bc9ba0d1ec13f99d8e"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/modern/index.html",
+          "query": "?profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT&training=STR_BASIC_FIREARMS_TRAINING&trainingDetail=STR_BASIC_FIREARMS_TRAINING",
+          "blob": "9c7ee0a340adea4f012ee18fe195625edf998f5e"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/branch-soldier-atlas-table.css",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "42b94f1876b2d431dc6a4a9e874e845697f8989e"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/modern/comparison-main.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "ac99347953c29ec200e73dcb6295bde552d25f04"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/db-runtime.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "ddb120b0c7def5a639116e9c085799013ae7a819"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/branch-soldier-atlas-career.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "25f51380ecc02442cb10ce4a0993387f375f3db7"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/modern/normalized-career-browser-transport.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "0e902bbaa1e449777c42b34c7e0f1c4e6db85933"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/modern/terminal-career-details.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "d4a139f640bfc40a77ff1bde8ea30870b5ff0398"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/modern/score-12.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "566c1f0c863ef9e31197d50b0fa953b6f4995b35"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/modern/origin-campaign-context.js",
+          "query": "",
+          "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/modern/score-growth-12.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "5e915390dda9a6763b816899be9b7cb28332489f"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/branch-soldier-atlas-career-core.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "94af6c2cf7e17215b3ea3b5091d253ffd10f598e"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/modern/origin-witness.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "c288f85829d2c83242c8afd7f2109a5c94d24a7d"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/modern/financed-career-view.js",
+          "query": "?v=55",
+          "blob": "c0b9602687ef595909545f64ff26b8b7e946b7cc"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/data/soldier-career-normalized-v1-direct.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "ce3deb99da76ceeab673e206bc0bae964a55982a"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/modern/logical-research-route.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "a1a977fc83f1dfa4709af3d7581d81291a4103cc"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/branch-soldier-atlas-route-filter.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "1f4956ffb46d67da1603c851ab4da89321d0867d"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/branch-soldier-atlas-branch-compare-core.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "aafd3d4542e06d24914c2b4641b0070fb35993c6"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/branch-soldier-atlas-table-core.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "dde371fcf14700c1d1f332ea1c70df648c5fd9f8"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/modern/acquisition-tech-view.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "5e3a27d4c5f4ba1610e06560f28ed0dee9ca758a"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/modern/canonical-rules-v170.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "1784878d5ae81062afa9df9b2bcd6cd612bddf4f"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/modern/specimen-supply.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "818530649330018a2731985ab25ea6b33bff9077"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/modern/campaign-proof.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "be9ac67233726b102893897577d3121ea0f24d7c"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/modern/structural-routes-view-v175.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "f66a68eeed4b74bcd358840d4cecfbe7cb0306b8"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/modern/precomputed-research-seeds-v10.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "595a4259a34bb02660f344a68ba9612ab08d75f3"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/research-v2/forward/forward-core.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "93cd7e1a42ac773a2533190a627acef77d92ab50"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/soldiers/modern/career-context-step.js",
+          "query": "?v=xpz-c-whole-candidate-54-1",
+          "blob": "98aba060ce5898f7732788fac277c7ebcb8ad8d6"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/data/branch-soldier-results.json.gz",
+          "query": "",
+          "blob": "6db5c8c182ba4bc7533c1b67dab94476470672b2"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/data/soldier-origin-candidates.json",
+          "query": "",
+          "blob": "05b5e10bb30f7b4366e5834d7fa044507d98dedb"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/data/career-batches/v165-tu105-run1/v165-extension-route.json",
+          "query": "",
+          "blob": "787c44056a4f694474c4e37c6ba96b99ac23ecc5"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/data/career-batches/v165-tu105-run1/v165-production-report.json",
+          "query": "",
+          "blob": "92a4e789907fbc3c8d0521ddeeeefa1bac7218b3"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/data/career-batches/v169-gold-run2/v169-extension-route.json",
+          "query": "",
+          "blob": "62fd229eef2c60a3609e04dedee6095872ccf245"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/data/career-batches/v169-gold-run2/v169-production-report.json",
+          "query": "",
+          "blob": "324a21041cd04f073bebb1bc153dfd199aeee517"
+        },
+        {
+          "phase": "proposal",
+          "p": "public/data/career-batches/v169-gold-run2/v169-monthly-research-ledger.json",
+          "query": "",
+          "blob": "29b7491f61dab86428171ef71b0d3d0c5c7a90b2"
+        }
+      ],
+      "directNavigation": {
+        "target": "/soldiers/modern/?q=fixture&profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT&training=STR_BASIC_FIREARMS_TRAINING%2CSTR_PROUD_WARRIOR&trainingDetail=STR_BASIC_FIREARMS_TRAINING&metric=birthMin&min_tu=45&dataset=transformations",
+        "trainingDetail": "STR_BASIC_FIREARMS_TRAINING",
+        "stoppedBeforeModernDocument": true,
+        "served": [
+          {
+            "phase": "proposal",
+            "p": "public/soldiers/index.html",
+            "query": "?training=STR_BASIC_FIREARMS_TRAINING&training=STR_PROUD_WARRIOR&trainingDetail=STR_BASIC_FIREARMS_TRAINING&profile=event%3ASTR_START_COUNTRY_NIGERIA_EVENT&metric=birthMin&min_tu=45&dataset=transformations&q=fixture",
+            "blob": "03dddc8962e7b8702d3e57bc9ba0d1ec13f99d8e"
+          }
+        ]
+      }
+    }
+  ],
+  "productionChanged": false,
+  "actualGameCertified": false,
+  "actualProductionCachePolicyTested": false,
+  "fullRouteRepeated": false,
+  "browser": "158.0.4370.33",
+  "ok": true,
+  "requests": 142,
+  "verifiedAssets": 149,
+  "notFound": [],
+  "pageErrors": [],
+  "serverErrors": []
+}

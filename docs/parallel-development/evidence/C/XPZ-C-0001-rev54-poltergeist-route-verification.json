@@ -1,0 +1,111 @@
+{
+  "schema": "XPZ_C_REV54_POLTERGEIST_ROUTE_VERIFICATION_V1",
+  "candidate": "ce5c9d3fa89851e9168cc544f0d728b2040d8685",
+  "testedCandidate": "cba2658d181d6cc59a3f4349742c93721c547a86",
+  "postTestChange": [
+    "tools/check-soldier-modern-browser.mjs"
+  ],
+  "tree": "98354d24694eaa64eb8285f9c5d27528dbb163e9",
+  "changed": {
+    "public/soldiers/modern/comparison-main.js": "b32d2a5194e4d12d2be1210534bb1e7447c6eb9c",
+    "public/soldiers/modern/index.html": "6635a80a8e300ab113ce03320d79fc1a866f1d9d",
+    "public/soldiers/modern/origin-score-reference.js": "675697d7dca8b2b0d53272bc2c3d1dd2927458dc",
+    "tools/check-poltergeist-route-contract.mjs": "70dba94d30ce27b7b61e6a099bd7c3c5440cc770",
+    "tools/check-soldier-modern-browser.mjs": "c5d9921687e36fa7e5dab304e0f86e4687a0a2ab"
+  },
+  "exactRequests": 218,
+  "generatedRequests": 0,
+  "distinctRequestBlobs": 103,
+  "verifiedAssets": 104,
+  "testFinishedAt": "2026-12-10T19:24:01.021Z",
+  "test": {
+    "ok": true,
+    "profile": "manufacture:STR_POLTERGEIST_EMBODIMENT",
+    "archive": 89,
+    "rejected": 66,
+    "excludedCounterexample": "304ec34d86e0d69ff116",
+    "selected": "301f7c4ea59acded61c7",
+    "depth": 3,
+    "growth": 1408,
+    "current": 570,
+    "provisionalMax": 646,
+    "mana": 88,
+    "peers": [
+      {
+        "id": "512b15ba6c0fe2c843ca",
+        "depth": 4,
+        "current": 615
+      },
+      {
+        "id": "c3096e9b42dfa115515c",
+        "depth": 4,
+        "current": 615
+      },
+      {
+        "id": "d110df23f1d7633ba3a7",
+        "depth": 4,
+        "current": 601
+      },
+      {
+        "id": "d941c2b6b7595e6addd5",
+        "depth": 4,
+        "current": 601
+      },
+      {
+        "id": "301f7c4ea59acded61c7",
+        "depth": 3,
+        "current": 570
+      },
+      {
+        "id": "c54d6855460b99f0d316",
+        "depth": 3,
+        "current": 570
+      },
+      {
+        "id": "372fa59f84eb52cbcd52",
+        "depth": 3,
+        "current": 556
+      },
+      {
+        "id": "8fd4273be74bd7dd8401",
+        "depth": 3,
+        "current": 556
+      }
+    ],
+    "longer": "512b15ba6c0fe2c843ca",
+    "allowedDifficulties": [
+      1
+    ],
+    "live": {
+      "status": "conditional-replayed",
+      "actions": 379,
+      "message": []
+    },
+    "errors": []
+  },
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "4b4e668da24c60fdc54f6c3c8888642372994d4c",
+    "refs/heads/worker/c-0001": "59a2291c970a02b970b0cf0e56088da81c8da0fb",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "6e2a88a9d0def540ddea753379d59741deb52de8"
+  },
+  "priorEvidence": "2f489c91c2df4a693ecbb4e28104cb6cd07a097c",
+  "activeAtPublication": [],
+  "activePolicy": "preserve PR170 and independent jobs; no dispatch of known broken CI",
+  "pendingEvidenceRef": "refs/heads/worker/c-0001-evidence-pending-clone-route",
+  "ci": {
+    "id": 48620545573,
+    "conclusion": "failure",
+    "headSha": "0ad4802b9d5175083a24cb4bfacda1a7cd51ba9d",
+    "name": "Large DB browser performance",
+    "status": "completed",
+    "lines": [
+      "benchmark\tVerify runtime and all catalogs\t2026-12-10T19:10:07.6184201Z   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);",
+      "benchmark\tVerify runtime and all catalogs\t2026-12-10T19:10:07.6187189Z Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'js-yaml' imported from /home/runner/work/xpiratez-data-atlas/xpiratez-data-atlas/tools/build-v2-items.mjs",
+      "benchmark\tVerify runtime and all catalogs\t2026-12-10T19:10:07.6193214Z   code: 'ERR_MODULE_NOT_FOUND'"
+    ]
+  },
+  "fullGatePassed": false,
+  "productionPublished": false,
+  "verifiedAt": "2026-12-10T19:26:10.120Z"
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "XPZ_C_REV54_SOURCE_INTEGRITY_STAGE_V1",
+  "old": "9a79925949952e69f786417b49abe43842498062",
+  "main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+  "c": "b83674982fbac5a5f747446a80c927df5fa91c07",
+  "pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+  "branch": "worker/c-0001-cache-rollout-54-4",
+  "oldToken": "xpz-c-whole-candidate-54-10",
+  "token": "xpz-c-whole-candidate-54-10-integrity1",
+  "checks": [
+    "only one changed entry cache reference; all three changed scripts parse; legacy unrelated assertions preserved",
+    "exact staged tree, unchanged workflow and ledger, previous candidate parent, refs unchanged"
+  ],
+  "productionPublished": false,
+  "fullGatePassed": false,
+  "changes": [
+    {
+      "path": "public/soldiers/modern/comparison-main.js",
+      "from": "fb6dae2534aea7b15c9d9231978128aebc355ddd",
+      "to": "c49d69334c62ca35a9ec31c40b6693375589803e",
+      "kind": "fail closed on semantic stat reconstruction mismatch; expose counted validation",
+      "bytes": 12862
+    },
+    {
+      "path": "public/soldiers/modern/index.html",
+      "from": "20069aa0f34ef2e4992c707d99b94dc128d89d64",
+      "to": "e7f02141cae0db863b80e904e74e0176226cedb5",
+      "kind": "only changed entry module cache version",
+      "bytes": 8714
+    },
+    {
+      "path": "tools/check-soldier-source-integrity.mjs",
+      "from": null,
+      "to": "dbccf1123d40fc5a1f5dc9627f07c764a3d3e5ef",
+      "kind": "mandatory current source integrity contract, including rehashed numeric claims",
+      "bytes": 4585
+    },
+    {
+      "path": "tools/check-soldier-modern-browser.mjs",
+      "from": "8ae258ace9d3ae926f5c473182c7ab50ee582309",
+      "to": "07ed26ade6e590fa852d8ca9d36e26271d778f04",
+      "kind": "mandatory new source contract plus retained unmigrated legacy obligations",
+      "bytes": 47440
+    }
+  ],
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "0a5887a7ad6b916b9d3964a45c4db37245a8fb03",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "d453e897364536fab1c4d254526331b58e3a5143",
+    "refs/heads/worker/c-0001": "b83674982fbac5a5f747446a80c927df5fa91c07",
+    "refs/heads/worker/c-0001-cache-rollout-54-4": "9a79925949952e69f786417b49abe43842498062"
+  },
+  "projectionEvidence": "bd6daa53550fa5ae434b0a87e64614a808bf0b70",
+  "commit": "86300056701983c4071971beab1e2883c6bbc2a4",
+  "tree": "957060d11f7aa4aacc6efc871a5db1bd61632640",
+  "moduleBlob": "dbccf1123d40fc5a1f5dc9627f07c764a3d3e5ef",
+  "appBlob": "c49d69334c62ca35a9ec31c40b6693375589803e",
+  "wrapperBlob": "07ed26ade6e590fa852d8ca9d36e26271d778f04",
+  "rewrites": 1,
+  "changed": 4,
+  "ok": true
+}

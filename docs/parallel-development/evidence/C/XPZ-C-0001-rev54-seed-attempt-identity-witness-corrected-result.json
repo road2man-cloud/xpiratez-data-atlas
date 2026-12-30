@@ -1,0 +1,1119 @@
+{
+  "schema": "XPZ_C_REV54_SEED_ATTEMPT_WITNESS_CORRECTION_V1",
+  "main": "5e4535dbf8a4867157b6fbd1660c477034f5e55e",
+  "a": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+  "fast": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+  "c": "6ef353d3a6c786cd6bdfd46b35d9d057db192b41",
+  "pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+  "refsBefore": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "5e4535dbf8a4867157b6fbd1660c477034f5e55e",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "6ef353d3a6c786cd6bdfd46b35d9d057db192b41"
+  },
+  "productionChanged": false,
+  "actualGameCertified": false,
+  "input": {
+    "candidate": "116a9d941bc241d5a240",
+    "profile": "manufacture:STR_ZOMBIE_EMBODIMENT",
+    "target": "STR_ZOMBIE_EMBODIMENT",
+    "end": 698,
+    "step2": {
+      "type": "externalInputs",
+      "items": {
+        "STR_CODEX_GREEN": 1
+      },
+      "functions": [
+        "CPU"
+      ],
+      "funds": 0,
+      "reason": "연구 표본·기지 기능: STR_CODEX_GREEN",
+      "assumption": true
+    },
+    "sourceItemIds": 4014,
+    "codexKnown": true,
+    "externalInputs": [
+      {
+        "step": 2,
+        "id": "STR_CODEX_GREEN",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 9,
+        "id": "STR_NEWSPAPER",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 12,
+        "id": "STR_TROPHY_GAMBLER",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 22,
+        "id": "STR_ACADEMY_COUNSELLOR",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 35,
+        "id": "STR_GNOME",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 49,
+        "id": "STR_HUMAN_MASTER",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 68,
+        "id": "CIVILIAN_YOUNG_UBER",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 73,
+        "id": "STR_GDX_005",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 78,
+        "id": "STR_ACADEMY_COUNSELLOR",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 87,
+        "id": "STR_ACADEMY_COUNSELLOR",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 92,
+        "id": "STR_GOVT_CORPSE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 94,
+        "id": "STR_PADD",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 108,
+        "id": "CIVILIAN_YOUNG_UBER",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 111,
+        "id": "STR_DAMSEL_VICTIM",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 117,
+        "id": "STR_DAMSEL_VICTIM",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 120,
+        "id": "STR_BANDIT_GHOUL_SCI",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 123,
+        "id": "STR_BIG_BONE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 125,
+        "id": "STR_ACADEMY_COUNSELLOR",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 132,
+        "id": "STR_BANDIT_GHOUL_SCI",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 136,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 143,
+        "id": "STR_BANDIT_GHOUL_SCI",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 146,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 152,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 157,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 160,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 165,
+        "id": "STR_NECROPLANE_PARTS",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 188,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 194,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 197,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 200,
+        "id": "STR_GOVT_PILOT",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 207,
+        "id": "STR_SIDEWINDER_MISSILES",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 213,
+        "id": "STR_GRAV_CORPSE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 217,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 220,
+        "id": "STR_DAMSEL_VICTIM",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 223,
+        "id": "STR_PISTOL_BM",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 231,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 237,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 240,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 243,
+        "id": "STR_CAWS",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 248,
+        "id": "STR_GRENADE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 251,
+        "id": "STR_BANDIT_GHOUL_SCI",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 259,
+        "id": "STR_HAND_FLAMER",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 261,
+        "id": "STR_BANDIT_GHOUL_SCI",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 269,
+        "id": "STR_DAMSEL_VICTIM",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 275,
+        "id": "STR_GUILD_ATTENDANT",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 278,
+        "id": "STR_ATG_RIFLE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 281,
+        "id": "STR_RIFLE_AK",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 285,
+        "id": "STR_BIKINI",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 287,
+        "id": "CIVILIAN_YOUNG_UBER",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 298,
+        "id": "STR_HUMAN_MASTER",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 301,
+        "id": "STR_LOBSTERMAN_HIDE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 304,
+        "id": "STR_ZOMBIE_GRUBAS_TERRORIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 306,
+        "id": "STR_ZOMBIE_STERILE_TERRORIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 308,
+        "id": "STR_ZOMBIE_STERILE_CORPSE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 310,
+        "id": "STR_ZOMBIE_GRUBAS_CORPSE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 313,
+        "id": "STR_NECROPIRATE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 319,
+        "id": "STR_SECTOID_ENGINEER",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 323,
+        "id": "STR_NUCLEAR_MATERIALS",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 325,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 329,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 333,
+        "id": "STR_ACADEMY_COUNSELLOR",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 336,
+        "id": "STR_ACADEMY_COUNSELLOR",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 339,
+        "id": "CIVILIAN_YOUNG_UBER",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 344,
+        "id": "STR_SECTOID_MEDIC",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 351,
+        "id": "STR_GLAMOUR",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 357,
+        "id": "STR_MUTANT_BLESSINGS",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 361,
+        "id": "STR_DAMSEL_VICTIM",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 366,
+        "id": "STR_BOOK_OF_SERMONS",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 369,
+        "id": "CIVILIAN_YOUNG_UBER",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 372,
+        "id": "STR_BANDIT_GHOUL_SCI",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 376,
+        "id": "STR_BOUNTY_HUNTING_PRIZE_BANK_FAVORS",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 379,
+        "id": "STR_CONSUMER_GOODS",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 382,
+        "id": "CIVILIAN_YOUNG_UBER",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 385,
+        "id": "CIVILIAN_YOUNG_UBER",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 392,
+        "id": "STR_BANDIT_GHOUL_SCI",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 396,
+        "id": "STR_ACADEMY_COUNSELLOR",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 401,
+        "id": "STR_SECTOID_MEDIC",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 405,
+        "id": "CIVILIAN_YOUNG_UBER",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 413,
+        "id": "STR_SECTOID_ENGINEER",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 418,
+        "id": "STR_TECH_CLEAVER",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 420,
+        "id": "STR_OLD_BOOKS",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 425,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 429,
+        "id": "STR_SKYFORGE_BOOK",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 436,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 440,
+        "id": "STR_DAMSEL_VICTIM",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 457,
+        "id": "STR_DAMSEL_VICTIM",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 460,
+        "id": "STR_GOLDEN_CROSS",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 462,
+        "id": "STR_GOLDEN_CUP",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 472,
+        "id": "STR_AMPHORE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 482,
+        "id": "STR_HUMAN_MASTER",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 487,
+        "id": "STR_OLD_BOOKS",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 494,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 499,
+        "id": "STR_SPARTAN_CORPSE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 508,
+        "id": "STR_WASTELANDER_BACKPACK",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 513,
+        "id": "STR_SECTOID_MEDIC",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 517,
+        "id": "STR_SLAVE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 522,
+        "id": "STR_ACADEMY_COUNSELLOR",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 528,
+        "id": "STR_SISTER_VICTIM",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 532,
+        "id": "STR_CRY_GRENADE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 536,
+        "id": "STR_ACADEMY_COUNSELLOR",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 542,
+        "id": "STR_ACADEMY_COUNSELLOR",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 546,
+        "id": "STR_ACADEMY_COUNSELLOR",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 549,
+        "id": "STR_LOOTBOX_MEDICAL",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 555,
+        "id": "STR_SKULL",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 558,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 561,
+        "id": "STR_ACADEMY_COUNSELLOR",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 567,
+        "id": "STR_RETICULAN_CORPSE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 569,
+        "id": "STR_RET_SIREN",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 572,
+        "id": "STR_RET_SECTOGRE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 589,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 592,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 595,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 598,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 601,
+        "id": "STR_ACADEMY_SCIENTIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 604,
+        "id": "STR_CHURCH_CORPSE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 606,
+        "id": "STR_DAMSEL_VICTIM",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 610,
+        "id": "STR_ANKH",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 613,
+        "id": "STR_RET_MECHTOID",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 617,
+        "id": "STR_RET_MECHTOID",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 620,
+        "id": "STR_BEASTMASTER_TERRORIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 626,
+        "id": "STR_BEASTMASTER_TERRORIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 630,
+        "id": "STR_RET_HYBRID",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 636,
+        "id": "STR_ZOMBIE_ESSENCE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 638,
+        "id": "STR_JUNGLE_GAL",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 643,
+        "id": "STR_JUNGLE_GAL",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 646,
+        "id": "STR_RET_SECTOGRE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 649,
+        "id": "STR_ZOMBIE_CARRIE_CORPSE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 651,
+        "id": "STR_RET_SECTOGRE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 655,
+        "id": "STR_ZOMBIE_BRAIN",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 663,
+        "id": "STR_ACADEMY_COUNSELLOR",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 666,
+        "id": "STR_SKYFORGE_BOOK",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 670,
+        "id": "STR_SKYFORGE_BOOK",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 674,
+        "id": "STR_PILLOW_BOOK",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 677,
+        "id": "STR_TOMB_GUARDIAN",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 679,
+        "id": "STR_ANG_001",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 681,
+        "id": "STR_BOGEYMAN_TERRORIST",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 683,
+        "id": "STR_GOVT_ELITE",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 689,
+        "id": "STR_MAIDEN_VICTIM",
+        "n": 1,
+        "known": true,
+        "finite": null
+      },
+      {
+        "step": 691,
+        "id": "STR_WANDERER_VICTIM",
+        "n": 1,
+        "known": true,
+        "finite": null
+      }
+    ]
+  },
+  "replay": {
+    "actionsReplayed": 698,
+    "failure": null,
+    "firstActive": 698,
+    "active": true,
+    "pendingFree": false,
+    "finiteExternalInputs": []
+  },
+  "previousHarness": {
+    "data": "raw modern without sourceItemIds",
+    "failureAt": 2,
+    "reason": "missing original item STR_CODEX_GREEN",
+    "corrected": "prepareForwardData before bindRegisteredPack, as in actual forward-app.js"
+  },
+  "scope": "One exact registered prefix, current A effective-identity branch bytes without fast overlay; conditional guide replay, not canonical cold-search success or actual game. No scheduler rerun.",
+  "ok": true,
+  "refsAfter": {
+    "refs/heads/gh-pages": "28cfd2f026123f4915c057dd7b8726eb11aa221b",
+    "refs/heads/main": "5e4535dbf8a4867157b6fbd1660c477034f5e55e",
+    "refs/heads/worker/a-0003-effective-identity": "ba7b60805fe0bb059717d239ad7507fd4175cd45",
+    "refs/heads/worker/a-0003-forward-fast-20261208": "279ff24c01ef2186171f51dfbadb65805881e1bc",
+    "refs/heads/worker/c-0001": "6ef353d3a6c786cd6bdfd46b35d9d057db192b41"
+  },
+  "refsUnchanged": true,
+  "objectsVerified": 20,
+  "inputPins": [
+    {
+      "path": "public/data/soldiers-modern-index.json",
+      "blob": "270fd95ec03e1c8b64d6d538173afec6f86fb1ed"
+    },
+    {
+      "path": "public/data/soldier-source-catalog.json",
+      "blob": "4e761bbc46bfe65d1743d468dc3a44c696f809b7"
+    },
+    {
+      "path": "public/research-v2/forward/registered-routes.json",
+      "blob": "1ab5cece900a6a609072aae6b2387caa1133fb0b"
+    },
+    {
+      "path": "public/research-v2/forward/forward-core.js",
+      "blob": "229444f907104e9767b6c16a2f77a59d1f44e639"
+    },
+    {
+      "path": "public/soldiers/modern/item-only-event.js",
+      "blob": "fb087565c3620f78e597c61c772e563820966ea7"
+    },
+    {
+      "path": "public/soldiers/modern/origin-witness.js",
+      "blob": "ec0c405197f3ecdf476c0b046d04297541a4ef43"
+    },
+    {
+      "path": "public/soldiers/modern/specimen-supply.js",
+      "blob": "09d50354f298399314a1948975908f3ba3ba3820"
+    },
+    {
+      "path": "public/soldiers/modern/event-chronology.js",
+      "blob": "5991b424aaa673e016cfae554d07ff4fd61207b4"
+    },
+    {
+      "path": "public/soldiers/modern/origin-campaign-context.js",
+      "blob": "6d9dc8c05ebf2bdae6bcd213260778028a1c32e8"
+    },
+    {
+      "path": "public/research-v2/forward/item-reward-replay.mjs",
+      "blob": "89361edd2fcedf1627da473719b6e9f06b3902dd"
+    },
+    {
+      "path": "public/soldiers/modern/start-geography.mjs",
+      "blob": "890748bb27001bad2063c11eeb5831525d9bd2a7"
+    },
+    {
+      "path": "public/soldiers/modern/career-context-step.js",
+      "blob": "c97aa665bd4c5d69220310f364f497d9a88fe3a7"
+    },
+    {
+      "path": "public/soldiers/modern/facility-capability.js",
+      "blob": "dad53074154406139ce4c50f10885ff06eee7f4d"
+    },
+    {
+      "path": "public/soldiers/modern/campaign-proof.js",
+      "blob": "fe6849c5eb7802b8632f236510f6779b066fedb8"
+    },
+    {
+      "path": "public/soldiers/modern/eligibility.js",
+      "blob": "6a65d6af0fece6c8c162c3dde0b5a2605f24b4bc"
+    },
+    {
+      "path": "public/soldiers/modern/auto-zero-cascade.js",
+      "blob": "f77b75ef1966a929bb528b3a7adbe8ecdb6989bc"
+    },
+    {
+      "path": "public/soldiers/modern/research-training-locks.js",
+      "blob": "ec61740b0ea2e3fac05efff9796ae328c2ccf7c2"
+    },
+    {
+      "path": "public/research-methods-v173.js",
+      "blob": "60ef9f8577cbc082792aff9077ce2bf8b72b023a"
+    },
+    {
+      "path": "public/soldiers/modern/research-method-choice-v174.js",
+      "blob": "2d34a75c592bd16acb82b5b4e51504fa3c5f6ea1"
+    },
+    {
+      "path": "public/research-v2/forward/registered-routes.js",
+      "blob": "54714da258fac994f315255c72139c3ade6b9e80"
+    }
+  ]
+}

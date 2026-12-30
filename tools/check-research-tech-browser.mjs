@@ -9,7 +9,7 @@ import os from 'node:os';
 import {chromium} from 'playwright-core';
 
 const root=path.resolve('public');
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8',
   '.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8',
   '.gz':'application/gzip'};
 const server=http.createServer(async(req,res)=>{
@@ -41,7 +41,7 @@ try{
   const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   page.setDefaultTimeout(30000);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(base+'/research/#research=STR_SDD_CONTROL',{waitUntil:'domcontentloaded'});
+  await page.goto(base+'/research/?version=legacy#research=STR_SDD_CONTROL',{waitUntil:'domcontentloaded'});
   const launch=page.locator('#detail [data-open-research-tech="STR_SDD_CONTROL"]');
   await launch.waitFor({timeout:90000});
   assert.equal(await page.locator('#researchTechDialog').evaluate(x=>x.open),false);
@@ -103,7 +103,7 @@ try{
     topics[target]?.dependencies.length&&!topics[source].disables.includes(target)&&
       !topics[source].disables.includes(source));
   assert(direct,'Expected original unlock alternative');
-  await page.goto(base+'/research/#research='+encodeURIComponent(direct.target),
+  await page.goto(base+'/research/?version=legacy#research='+encodeURIComponent(direct.target),
     {waitUntil:'domcontentloaded'});
   const other=page.locator('#detail [data-open-research-tech="'+direct.target+'"]');
   await other.waitFor();
@@ -121,7 +121,7 @@ try{
   await dialog.locator('#closeResearchTech').click();
   // A laboratory's physical specimen must recurse into actual item acquisition
   // choices in this same dialog, not stop at a link to a different database.
-  await page.goto(base+'/research/#research=STR_AT_RIFLE',{waitUntil:'domcontentloaded'});
+  await page.goto(base+'/research/?version=legacy#research=STR_AT_RIFLE',{waitUntil:'domcontentloaded'});
   await page.locator('#detail [data-open-research-tech="STR_AT_RIFLE"]').waitFor();
   await page.locator('#detail [data-open-research-tech="STR_AT_RIFLE"]').click();
   const integrated=dialog.locator('.tech-viewer');
