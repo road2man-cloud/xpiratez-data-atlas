@@ -1,0 +1,39 @@
+name: Validate A-0003 comparison scopes
+on:
+  push:
+    branches: [worker/a-0003-archive-transport]
+    paths:
+      - '.github/workflows/validate-a-0003-scopes.yml'
+      - 'tools/check-atlas-completion-browser.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: validate-a-0003-scopes
+  cancel-in-progress: false
+jobs:
+  scopes:
+    if: github.ref == 'refs/heads/worker/a-0003-archive-transport'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare the same Pages inputs
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
+          node tools/build-public-gzip.mjs --only=soldier-source-catalog
+          node tools/normalized-career-pages-transport.mjs prepare HEAD origin/gh-pages "$RUNNER_TEMP/career-pages-receipt.json"
+      - name: Install Chromium test dependency
+        run: |
+          npm install --no-save --package-lock=false playwright-core@1.64.0
+          if ! command -v google-chrome >/dev/null 2>&1 && ! command -v chromium >/dev/null 2>&1; then
+            npx playwright-core install chromium
+          fi
+      - name: Validate current comparison scope semantics
+        run: |
+          node --check tools/check-atlas-completion-browser.mjs
+          node tools/check-atlas-completion-browser.mjs --scope-only

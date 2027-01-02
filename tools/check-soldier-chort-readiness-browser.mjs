@@ -14,7 +14,7 @@ if(!external){
       let file=path.resolve(root,'.'+pathname);
       if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
       if(!file.startsWith(root+path.sep)||!fs.existsSync(file))throw Error('404');
-      const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
+      const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8',
         '.json':'application/json','.css':'text/css; charset=utf-8'};
       res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});
       fs.createReadStream(file).pipe(res);

@@ -45,8 +45,9 @@
 #routeResearchDialog .dialog-list{padding-left:24px}
 #routeResearchContent p{margin:6px 0}
 #routeResearchContent li{margin:4px 0}
-@media(max-width:600px){
-.route-table-active #originTable .sticky-origin{min-width:110px;width:110px;max-width:110px}
+@media(max-width:640px){
+/* The legacy second column was status; the unified second column is the origin. */
+.route-table-active #originTable .sticky-origin{display:table-cell;min-width:110px;width:110px;max-width:110px}
 .route-table-active #originTable td.sticky-body{position:static;min-width:85px;width:85px;max-width:85px}
 .route-table-active #originTable th.sticky-body{left:auto;z-index:4}
 .route-filters select{max-width:140px}}
